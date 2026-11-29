@@ -444,11 +444,15 @@ function arvore(g, x, z, h = 6, r = 3) {
   esfera(g, r * .55, M.folhaClara, x - r * .45, h * .5 + r * .35, z + r * .35);
 }
 function coqueiro(g, x, z, h = 8) {
-  cil(g, .16, .26, h, M.tronco, x, 0, z, 8);
-  for (let i = 0; i < 7; i++) {
-    const ang = i * Math.PI * 2 / 7;
-    const f = caixa(g, 3.2, .1, .8, M.folha, x + Math.cos(ang) * 1.5, h - .3, z + Math.sin(ang) * 1.5);
-    f.rotation.y = ang; f.rotation.z = .22;
+  cil(g, .17, .27, h, M.tronco, x, 0, z, 8);
+  esfera(g, .42, M.folhaEsc, x, h + .1, z, 8);
+  for (let i = 0; i < 9; i++) {
+    const ang = i * Math.PI * 2 / 9;
+    const comp = 2.3 + (i % 2) * .4;
+    const f = caixa(g, comp, .09, .52, i % 2 ? M.folha : M.folhaEsc,
+      x + Math.cos(ang) * comp * .45, h - .25, z + Math.sin(ang) * comp * .45);
+    f.rotation.y = -ang;
+    f.rotation.z = .42;
   }
 }
 function arbusto(g, x, z, r = .7, mat = M.folha) {
@@ -694,7 +698,11 @@ function peitoril(g, eixo, fixo, a0, a1, y, mat = M.paredeExt) {
 
   /* ---- deck e piscina ---- */
   const D = EXT.deck, P = EXT.piscina;
-  piso(g, D, M.pisoExt, .16, .16);
+  /* deck em faixas, contornando a piscina */
+  piso(g, { x0: D.x0, x1: D.x1, z0: D.z0, z1: P.z0 }, M.pisoExt, .16, .16);
+  piso(g, { x0: D.x0, x1: D.x1, z0: P.z1, z1: D.z1 }, M.pisoExt, .16, .16);
+  piso(g, { x0: D.x0, x1: P.x0, z0: P.z0, z1: P.z1 }, M.pisoExt, .16, .16);
+  piso(g, { x0: P.x1, x1: D.x1, z0: P.z0, z1: P.z1 }, M.pisoExt, .16, .16);
   caixa(g, P.x1 - P.x0, .1, P.z1 - P.z0, M.borda, (P.x0 + P.x1) / 2, -1.5, (P.z0 + P.z1) / 2, false);
   parede(g, 'x', P.z0, P.x0, P.x1, -1.5, 1.66, M.borda);
   parede(g, 'x', P.z1, P.x0, P.x1, -1.5, 1.66, M.borda);
