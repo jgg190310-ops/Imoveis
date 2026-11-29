@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casa de Veraneio em Paripueira · Beira-mar no litoral norte de Alagoas</title>
+<meta name="description" content="Casa de veraneio beira-mar em Paripueira, Alagoas: 6 quartos, acomoda até 12 pessoas, piscina, churrasqueira, varanda coberta e garagem para mais de 5 carros. A 30 km de Maceió.">
+<meta name="theme-color" content="#0a4039">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Casa de Veraneio em Paripueira · Alagoas">
+<meta property="og:description" content="Beira-mar, 6 quartos, até 12 pessoas, piscina e churrasqueira, a 30 km de Maceió.">
+<meta property="og:image" content="https://img.olx.com.br/images/85/857649216866318.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mar:#0a4039; --mar-2:#0f6054; --mar-3:#2a9d8a; --mar-4:#7ed0bd;
+  --terra:#c4623a; --terra-2:#e08d60; --terra-3:#994523;
+  --dourado:#d9a441; --dourado-2:#f1d08c;
+  --areia:#f8f3ea; --areia-2:#efe7d7; --areia-3:#fdfbf5;
+  --tinta:#16241f; --texto:#4d5f59; --suave:#8a9a94;
+  --sans:'Jost',system-ui,-apple-system,Segoe UI,sans-serif;
+  --display:'Fraunces',Georgia,serif;
+  --borda:rgba(22,36,31,.12);
+  --sombra:0 26px 64px -34px rgba(10,64,57,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{background:var(--areia);color:var(--texto);font:400 16px/1.72 var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+::selection{background:var(--mar-3);color:#fff}
+
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.olho{display:inline-block;font:600 10.5px var(--sans);letter-spacing:.3em;
+  text-transform:uppercase;color:var(--terra)}
+h2{font:600 clamp(31px,5.2vw,56px)/1.06 var(--display);color:var(--tinta);letter-spacing:-.02em;
+  font-variation-settings:'opsz' 60}
+h3{font:600 19px var(--display);color:var(--tinta)}
+.lead{font-size:clamp(15.5px,1.8vw,18px);line-height:1.8;color:var(--texto);max-width:62ch}
+
+/* ---------- recorte das fotos (tira a interface do celular) ---------- */
+.cut{position:relative;overflow:hidden;width:100%;aspect-ratio:var(--ar,1.3333);
+  background:var(--areia-2)}
+.cut img{position:absolute;left:0;top:0;width:100%;height:auto;
+  transform:translateY(calc(-1 * var(--ty,0%)));transition:transform .6s}
+.cover{position:relative;overflow:hidden}
+.cover>.cut{position:absolute;top:50%;left:50%;height:100%;width:auto;min-width:100%;
+  transform:translate(-50%,-50%)}
+
+/* marca d'agua de previa */
+#wm{position:fixed;inset:-50%;z-index:9998;pointer-events:none;transform:rotate(-28deg);opacity:.5;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='210'%3E%3Ctext x='10' y='70' font-family='Georgia,serif' font-size='21' letter-spacing='4' fill='rgba(255,255,255,0.15)'%3EPR%C3%89VIA %C2%B7 N%C3%83O AUTORIZADO%3C/text%3E%3Ctext x='10' y='104' font-family='Georgia,serif' font-size='14' letter-spacing='2' fill='rgba(255,255,255,0.12)'%3ESite por Jo%C3%A3o Gabriel Geo %C2%B7 (31) 99913-1903%3C/text%3E%3Ctext x='10' y='134' font-family='Georgia,serif' font-size='11' fill='rgba(255,255,255,0.1)'%3EProtegido pela Lei 9.610/98%3C/text%3E%3C/svg%3E");background-repeat:repeat}
+
+/* ---------- barra de vidro ---------- */
+#bar{position:fixed;z-index:60;top:0;left:0;right:0;padding:15px 0;
+  transition:background .4s,backdrop-filter .4s,padding .4s,border-color .4s,box-shadow .4s;
+  border-bottom:1px solid transparent}
+#bar.on{background:rgba(248,243,234,.76);backdrop-filter:blur(18px) saturate(1.5);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);padding:9px 0;
+  border-bottom-color:var(--borda);box-shadow:0 10px 30px -24px rgba(10,64,57,.6)}
+#bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap}
+.marca{display:flex;align-items:center;gap:10px;flex:none;min-width:0}
+.marca svg{width:28px;height:28px;color:var(--mar-4);flex:none;transition:color .4s}
+.marca b{display:block;font:600 17px/1.1 var(--display);color:#fff;letter-spacing:-.01em;
+  white-space:nowrap;transition:color .4s}
+.marca i{display:block;font:500 8px var(--sans);letter-spacing:.26em;text-transform:uppercase;
+  color:var(--dourado-2);font-style:normal;margin-top:3px;transition:color .4s}
+#bar.on .marca b{color:var(--tinta)}
+#bar.on .marca i{color:var(--terra)}
+#bar.on .marca svg{color:var(--mar-2)}
+#nav{display:flex;align-items:center;gap:clamp(14px,1.9vw,28px);min-width:0;flex-shrink:1}
+#nav a{font:400 13.5px var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.92);white-space:nowrap;
+  position:relative;padding:4px 0;transition:color .3s}
+#bar.on #nav a{color:var(--texto)}
+#nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;
+  background:var(--terra);transition:right .3s}
+#nav a:hover::after{right:0}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:999px;font:500 12px var(--sans);
+  letter-spacing:.12em;text-transform:uppercase;transition:transform .25s,background .25s,box-shadow .25s}
+.btn svg{width:15px;height:15px;flex:none}
+.btn-mar{background:var(--mar);color:var(--dourado-2)}
+.btn-mar:hover{background:var(--mar-2);transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(10,64,57,.85)}
+.btn-terra{background:var(--terra);color:#fff}
+.btn-terra:hover{background:var(--terra-3);transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(153,69,35,.8)}
+.btn-linha{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn-linha:hover{background:rgba(255,255,255,.14);border-color:#fff;transform:translateY(-2px)}
+#burger{display:none;width:42px;height:42px;place-items:center;color:#fff;transition:color .4s}
+#bar.on #burger{color:var(--tinta)}
+#burger svg{width:24px;height:24px}
+
+/* menu mobile */
+#menu{position:fixed;inset:0;z-index:70;background:var(--mar);display:none;
+  flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:32px}
+#menu.aberto{display:flex}
+#menu a{font:600 clamp(26px,7vw,40px)/1.5 var(--display);color:var(--areia);letter-spacing:-.01em}
+#menu a:active{color:var(--dourado)}
+#menu .fecha{position:absolute;top:20px;right:20px;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(248,243,234,.14);color:var(--areia);font-size:26px;line-height:1}
+#menu .zap{margin-top:22px}
+
+/* ---------- capa com parallax ---------- */
+#hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;
+  overflow:hidden;background:var(--mar)}
+#herofoto{position:absolute;inset:-12% 0 -12%;will-change:transform}
+#herofoto .cut img{filter:saturate(1.08) contrast(1.04)}
+#hero .veu{position:absolute;inset:0;
+  background:linear-gradient(170deg,rgba(10,64,57,.52) 0%,rgba(15,96,84,.2) 32%,rgba(10,64,57,.5) 64%,rgba(7,38,34,.93) 100%)}
+#hero .bola{position:absolute;top:-16vh;right:-14vw;width:62vw;height:62vw;max-width:720px;max-height:720px;
+  border-radius:50%;background:radial-gradient(circle,rgba(241,208,140,.22) 0%,rgba(42,157,138,.16) 46%,rgba(42,157,138,0) 72%);
+  pointer-events:none}
+#hero .wrap{position:relative;z-index:2;padding:132px 0 clamp(40px,7vh,76px)}
+.selo{display:inline-flex;align-items:center;gap:9px;padding:8px 17px;margin-bottom:24px;
+  border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(10,64,57,.34);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.selo i{width:7px;height:7px;border-radius:50%;background:var(--dourado);font-style:normal;
+  box-shadow:0 0 0 4px rgba(217,164,65,.26)}
+.selo span{font:500 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#fff}
+#hero h1{font:300 clamp(40px,9vw,98px)/.96 var(--display);color:#fff;
+  letter-spacing:-.035em;text-shadow:0 10px 40px rgba(3,24,21,.45);font-variation-settings:'opsz' 120}
+#hero h1 em{display:block;font-style:normal;font-weight:700;color:var(--dourado-2)}
+#hero .local{margin-top:22px;font:500 clamp(11px,1.7vw,13.5px) var(--sans);
+  letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.92)}
+#hero .sub{margin-top:14px;font-size:clamp(15px,1.9vw,18px);color:rgba(255,255,255,.9);max-width:48ch}
+#hero .acoes{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.rolar{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);
+  display:grid;place-items:center;gap:7px;color:rgba(255,255,255,.8)}
+.rolar span{font:500 9px var(--sans);letter-spacing:.26em;text-transform:uppercase}
+.rolar i{display:block;width:2px;height:34px;border-radius:2px;
+  background:linear-gradient(var(--dourado),transparent);animation:desce 2.1s infinite}
+@keyframes desce{0%{opacity:0;transform:scaleY(.2);transform-origin:top}
+  50%{opacity:1;transform:scaleY(1);transform-origin:top}
+  100%{opacity:0;transform:scaleY(1);transform-origin:bottom}}
+
+/* ---------- faixa ---------- */
+#faixa{background:var(--mar);color:var(--dourado-2);position:relative;z-index:3}
+#faixa .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px 26px;padding:17px 0}
+#faixa b{font:500 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:9px}
+#faixa b svg{width:16px;height:16px;color:var(--mar-4);flex:none}
+
+/* ---------- números ---------- */
+#numeros{background:var(--areia-2);border-bottom:1px solid var(--borda)}
+#numeros .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.num{padding:clamp(26px,4vw,40px) 10px;text-align:center;border-right:1px solid var(--borda);min-width:0}
+.num:last-child{border-right:0}
+.num b{display:block;font:700 clamp(26px,4.2vw,46px)/1 var(--display);color:var(--mar-2);letter-spacing:-.03em}
+.num span{display:block;margin-top:8px;font:500 9.5px var(--sans);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--suave)}
+
+/* ---------- seções ---------- */
+section{padding:clamp(64px,10vh,118px) 0}
+.cab{max-width:66ch;margin-bottom:clamp(32px,5vh,54px)}
+.cab .olho{margin-bottom:14px}
+.cab h2+p{margin-top:18px}
+
+/* a casa */
+#acasa .duo{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,5vw,64px);align-items:center}
+#acasa .fig{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
+#acasa .fig .tag{position:absolute;left:16px;bottom:16px;padding:9px 16px;border-radius:999px;
+  background:var(--dourado);color:var(--mar);font:500 10px var(--sans);
+  letter-spacing:.2em;text-transform:uppercase;z-index:2}
+
+/* cards */
+.cards{margin-top:clamp(34px,5vh,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{position:relative;border-radius:20px;overflow:hidden;height:330px;display:flex;
+  align-items:flex-end;padding:22px;color:#fff;box-shadow:var(--sombra)}
+.card>.cover{position:absolute;inset:0;z-index:0}
+.card .cor{position:absolute;inset:0;z-index:1}
+.card.c1 .cor{background:linear-gradient(to top,rgba(7,45,40,.95) 0%,rgba(15,96,84,.58) 36%,rgba(42,157,138,.12) 68%,rgba(42,157,138,0) 100%)}
+.card.c2 .cor{background:linear-gradient(to top,rgba(153,69,35,.95) 0%,rgba(196,98,58,.56) 36%,rgba(224,141,96,.12) 68%,rgba(224,141,96,0) 100%)}
+.card.c3 .cor{background:linear-gradient(to top,rgba(58,46,26,.95) 0%,rgba(118,92,45,.56) 36%,rgba(217,164,65,.12) 68%,rgba(217,164,65,0) 100%)}
+.card .txt{position:relative;z-index:2}
+.card h3{color:#fff;font-size:22px;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.card p{margin-top:6px;font-size:14.2px;line-height:1.62;color:rgba(255,255,255,.95);text-shadow:0 1px 10px rgba(0,0,0,.45)}
+
+/* galeria em mosaico */
+#galeria{background:var(--areia-2)}
+.grade{columns:3;column-gap:14px}
+.ft{display:block;width:100%;break-inside:avoid;margin:0 0 14px;padding:0;border-radius:14px;
+  overflow:hidden;cursor:zoom-in;background:var(--areia);
+  transition:transform .35s,box-shadow .35s;box-shadow:0 10px 26px -22px rgba(10,64,57,.7)}
+.ft:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+.ft:hover .cut img{transform:translateY(calc(-1 * var(--ty,0%))) scale(1.06)}
+.maisft{margin-top:10px;text-align:center}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:9999;background:rgba(6,20,18,.985);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;
+  align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)}
+#lb.aberto{display:flex}
+#lbBox{position:relative;overflow:hidden;border-radius:10px;
+  width:min(100%,calc(82vh * var(--ar,1.3333)));aspect-ratio:var(--ar,1.3333);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+#lbBox img{position:absolute;left:0;top:0;width:100%;height:auto;
+  transform:translateY(calc(-1 * var(--ty,0%)))}
+#lb .fechalb{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;
+  border-radius:50%;background:rgba(248,243,234,.16);color:#fff;font-size:26px;line-height:1;
+  display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:3}
+#lb .seta{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;
+  background:rgba(248,243,234,.16);color:#fff;display:grid;place-items:center;z-index:3;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#lb .seta svg{width:22px;height:22px}
+#lb .ant{left:max(10px,env(safe-area-inset-left))}
+#lb .prox{right:max(10px,env(safe-area-inset-right))}
+#lb .cont{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  font:500 11px var(--sans);letter-spacing:.2em;color:rgba(255,255,255,.85);
+  background:rgba(6,20,18,.65);padding:8px 16px;border-radius:999px;z-index:3;text-align:center;max-width:86vw}
+
+/* estrutura */
+.listas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4vw,52px)}
+.bloco{background:#fff;border:1px solid var(--borda);border-radius:20px;padding:clamp(22px,3vw,32px);
+  box-shadow:0 18px 44px -38px rgba(10,64,57,.5)}
+.bloco h3{margin-bottom:16px;padding-bottom:14px;border-bottom:2px solid var(--dourado);
+  letter-spacing:-.01em;font-size:17px}
+.bloco ul{list-style:none;display:grid;gap:11px}
+.bloco li{display:flex;align-items:flex-start;gap:11px;font-size:15.2px;line-height:1.58}
+.bloco li svg{width:17px;height:17px;flex:none;margin-top:4px;color:var(--mar-3)}
+.bloco li b{color:var(--tinta);font-weight:500}
+
+/* planta 3d */
+#planta3d{background:var(--mar);color:var(--areia)}
+#planta3d h2{color:#fff}
+#planta3d .lead{color:rgba(248,243,234,.82)}
+#planta3d .olho{color:var(--dourado)}
+#planta3d .caixa{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,60px);align-items:center}
+.plantafig{position:relative;border-radius:20px;padding:clamp(20px,3vw,34px);
+  background:rgba(248,243,234,.07);border:1px solid rgba(248,243,234,.16);display:grid;place-items:center}
+.plantafig svg{width:100%;max-width:400px;height:auto}
+.plantafig .tag{position:absolute;right:14px;top:14px;padding:7px 14px;border-radius:999px;
+  background:var(--dourado);color:var(--mar);font:500 9.5px var(--sans);
+  letter-spacing:.2em;text-transform:uppercase}
+#planta3d .aviso{margin-top:18px;font-size:13.4px;color:rgba(248,243,234,.6);max-width:52ch}
+
+/* localização */
+.mapa{border-radius:20px;overflow:hidden;border:1px solid var(--borda);box-shadow:var(--sombra);
+  background:var(--areia-2)}
+.mapa iframe{display:block;width:100%;height:clamp(300px,48vh,460px);border:0}
+.perto{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.perto div{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:18px 20px}
+.perto b{display:block;font:700 22px var(--display);color:var(--terra);letter-spacing:-.02em}
+.perto span{display:block;margin-top:4px;font-size:14px;color:var(--suave)}
+
+/* valores */
+#valores{background:var(--areia-3)}
+.preco{background:var(--mar);border-radius:24px;padding:clamp(28px,4.5vw,46px);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;
+  box-shadow:0 30px 70px -40px rgba(10,64,57,.85)}
+.preco .v small{display:block;font:500 10px var(--sans);letter-spacing:.24em;
+  text-transform:uppercase;color:var(--mar-4)}
+.preco .v b{display:block;margin-top:8px;font:700 clamp(38px,6.5vw,64px)/1 var(--display);
+  color:var(--dourado-2);letter-spacing:-.035em}
+.preco .v span{display:block;margin-top:8px;font-size:14.5px;color:rgba(248,243,234,.78)}
+.preco .acao{display:grid;gap:10px}
+.preco .acao .btn{padding:16px 30px;font-size:13px}
+.obs{margin-top:22px;font-size:14px;color:var(--suave);max-width:70ch}
+
+/* rodapé */
+footer{background:var(--tinta);color:rgba(248,243,234,.68);padding:clamp(44px,7vh,76px) 0 calc(32px + 76px)}
+footer .topo{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;
+  padding-bottom:28px;border-bottom:1px solid rgba(248,243,234,.14)}
+footer .marca b{color:var(--areia);font-size:21px}
+footer .marca i{color:var(--dourado)}
+footer .marca svg{color:var(--dourado)}
+footer .cont{display:grid;gap:8px;font-size:14.6px}
+footer .cont a{display:inline-flex;align-items:center;gap:9px;transition:color .25s}
+footer .cont a:hover{color:var(--dourado-2)}
+footer .cont svg{width:16px;height:16px;flex:none;color:var(--mar-3)}
+footer .fim{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
+  font-size:12.6px;color:rgba(248,243,234,.5)}
+footer .fim a{color:var(--dourado-2)}
+footer .credito{margin-top:18px;font-size:12.6px;line-height:1.7;color:rgba(248,243,234,.42)}
+footer .credito a{color:var(--dourado-2)}
+
+/* botão fixo */
+#zap{position:fixed;z-index:50;right:max(16px,env(safe-area-inset-right));
+  bottom:max(16px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:10px;
+  padding:14px 22px;border-radius:999px;background:var(--terra);color:#fff;
+  font:500 12.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 18px 40px -18px rgba(153,69,35,.85);transition:transform .25s,box-shadow .25s}
+#zap svg{width:19px;height:19px;flex:none}
+#zap:hover{transform:translateY(-3px);box-shadow:0 24px 50px -20px rgba(153,69,35,.9)}
+
+/* revelar */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,.9,.3,1),transform .8s cubic-bezier(.22,.9,.3,1)}
+.rv.on{opacity:1;transform:none}
+
+@media (max-width:1150px){
+  #nav{display:none}
+  #bar .btn{display:none}
+  #burger{display:grid}
+  #acasa .duo,#planta3d .caixa{grid-template-columns:minmax(0,1fr)}
+  .cards{grid-template-columns:1fr}
+  .card{height:250px}
+  .listas{grid-template-columns:1fr}
+  .grade{columns:2;column-gap:12px}
+  .ft{margin-bottom:12px}
+  #numeros .wrap{grid-template-columns:repeat(2,1fr)}
+  .num:nth-child(2){border-right:0}
+  .num:nth-child(1),.num:nth-child(2){border-bottom:1px solid var(--borda)}
+  .perto{grid-template-columns:1fr}
+  #faixa .wrap{justify-content:flex-start}
+  #zap{padding:13px 18px;font-size:11.5px}
+  #hero .wrap{padding-top:112px}
+}
+@media (max-width:520px){
+  #faixa b{font-size:10px;letter-spacing:.14em}
+  #hero .local{letter-spacing:.14em}
+  .preco{flex-direction:column;align-items:stretch}
+  .preco .acao .btn{width:100%}
+  .grade{columns:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div id="wm" aria-hidden="true"></div>
+
+<!-- ================= BARRA ================= -->
+<header id="bar">
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Casa de veraneio em Paripueira">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/>
+      </svg>
+      <span><b>Casa de Veraneio</b><i>Paripueira · AL</i></span>
+    </a>
+    <nav id="nav">
+      <a href="#acasa">A casa</a>
+      <a href="#galeria">Fotos</a>
+      <a href="#estrutura">Estrutura</a>
+      <a href="#planta3d">Planta 3D</a>
+      <a href="#local">Local</a>
+      <a href="#valores">Diária</a>
+    </nav>
+    <a class="btn btn-terra" href="https://wa.me/5582991235678?text=Ol%C3%A1%20Giovanni%2C%20vi%20o%20site%20da%20casa%20em%20Paripueira%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Reservar</a>
+    <button id="burger" aria-label="Abrir menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 7h18M3 12h18M3 17h18"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="fecha" id="fechaMenu" aria-label="Fechar menu">&times;</button>
+  <a href="#acasa">A casa</a>
+  <a href="#galeria">Fotos</a>
+  <a href="#estrutura">Estrutura</a>
+  <a href="#planta3d">Planta 3D</a>
+  <a href="#local">Local</a>
+  <a href="#valores">Diária</a>
+  <a class="btn btn-terra zap" href="https://wa.me/5582991235678?text=Ol%C3%A1%20Giovanni%2C%20vi%20o%20site%20da%20casa%20em%20Paripueira%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Consultar datas</a>
+</div>
+
+<!-- ================= CAPA ================= -->
+<section id="hero" aria-label="Casa de veraneio em Paripueira">
+  <span id="topo" style="position:absolute;top:0"></span>
+  <div id="herofoto">
+    <div class="cover" style="position:absolute;inset:0">
+      <div class="cut" style="--ar:1.3258;--ty:32.66%">
+        <img src="https://img.olx.com.br/images/85/857649216866318.jpg" alt="Varanda coberta de telha com a piscina e os coqueiros ao fundo" fetchpriority="high">
+      </div>
+    </div>
+  </div>
+  <div class="veu"></div>
+  <div class="bola"></div>
+  <div class="wrap">
+    <div class="selo"><i></i><span>Beira-mar · Paripueira</span></div>
+    <h1>Casa de<em>Veraneio</em></h1>
+    <p class="local">Paripueira · Litoral Norte de Alagoas</p>
+    <p class="sub">Seis quartos, piscina, churrasqueira e varanda coberta de frente para os coqueiros, a 30 km de Maceió e a um passo das piscinas naturais.</p>
+    <div class="acoes">
+      <a class="btn btn-mar" href="https://wa.me/5582991235678?text=Ol%C3%A1%20Giovanni%2C%20vi%20o%20site%20da%20casa%20em%20Paripueira%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Consultar datas</a>
+      <a class="btn btn-linha" href="#galeria">Ver as fotos</a>
+    </div>
+  </div>
+  <div class="rolar"><span>Role</span><i></i></div>
+</section>
+
+<!-- ================= FAIXA ================= -->
+<div id="faixa">
+  <div class="wrap">
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 16c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M2 11c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M6 8V5a2 2 0 1 1 4 0"/></svg>Piscina</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18"/><path d="M7 10V7h10v3"/></svg>6 quartos · 12 pessoas</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c1.5 2 .5 3.2 0 4-.6 1 .3 2 1 2.6"/><path d="M4 13h16"/><path d="M6 13v4a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4v-4"/></svg>Churrasqueira</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 15.8a5.5 5.5 0 0 1 7 0"/><path d="M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>Internet e TV a cabo</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 17h14"/><path d="M6 17v-4.2L7.6 8A2 2 0 0 1 9.5 6.6h5A2 2 0 0 1 16.4 8L18 12.8V17"/><circle cx="8" cy="17" r="1.6"/><circle cx="16" cy="17" r="1.6"/></svg>Garagem +5 carros</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/></svg>Planta 3D</b>
+  </div>
+</div>
+
+<!-- ================= NÚMEROS ================= -->
+<div id="numeros">
+  <div class="wrap">
+    <div class="num"><b>12</b><span>Pessoas</span></div>
+    <div class="num"><b>6</b><span>Quartos</span></div>
+    <div class="num"><b>+5</b><span>Vagas</span></div>
+    <div class="num"><b>Beira-mar</b><span>Paripueira · AL</span></div>
+  </div>
+</div>
+
+<!-- ================= A CASA ================= -->
+<section id="acasa">
+  <div class="wrap">
+    <div class="duo">
+      <div class="rv">
+        <span class="olho">A casa</span>
+        <h2>Beira-mar,<br>com espaço de sobra</h2>
+        <p class="lead" style="margin-top:18px">Uma casa de veraneio em Paripueira, no litoral norte de Alagoas, feita para receber a família inteira de uma vez. São seis quartos, sendo dois de serviço, e capacidade para até doze pessoas.</p>
+        <p class="lead" style="margin-top:14px">A casa é toda mobiliada, com sala de estar e de jantar integradas, cozinha equipada com fogão e geladeira, ar-condicionado, internet e TV a cabo. Os ambientes são em tijolo aparente e madeira, com o frescor que combina com o clima do litoral alagoano.</p>
+        <p class="lead" style="margin-top:14px">Do lado de fora, a piscina fica cercada de deck e jardim, com a varanda coberta de telha ao lado, churrasqueira para o fim de tarde e garagem coberta para mais de cinco carros.</p>
+        <p style="margin-top:26px"><a class="btn btn-terra" href="#estrutura">Ver a estrutura completa</a></p>
+      </div>
+      <div class="fig rv">
+        <div class="cut" style="--ar:1.7824;--ty:37.11%">
+          <img src="https://img.olx.com.br/images/85/852613692153621.jpg" alt="Fachada da casa vista da rua, entre coqueiros e o portão de tijolo" loading="lazy">
+        </div>
+        <span class="tag">A chegada</span>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card c1 rv">
+        <div class="cover"><div class="cut" style="--ar:1.3318;--ty:32.73%">
+          <img src="https://img.olx.com.br/images/79/798675451155163.jpg" alt="Piscina azul com o deck em volta e a casa ao fundo" loading="lazy">
+        </div></div>
+        <span class="cor"></span>
+        <div class="txt">
+          <h3>Piscina</h3>
+          <p>Piscina em formato de lagoa, cercada de deck e jardim, bem na frente da varanda.</p>
+        </div>
+      </article>
+      <article class="card c2 rv">
+        <div class="cover"><div class="cut" style="--ar:1.3288;--ty:32.66%">
+          <img src="https://img.olx.com.br/images/86/861609334043285.jpg" alt="Varanda coberta de telha com sofá, vasos de planta e vista para a piscina" loading="lazy">
+        </div></div>
+        <span class="cor"></span>
+        <div class="txt">
+          <h3>Varanda coberta</h3>
+          <p>Telhado de madeira e telha, sofá na sombra e a piscina logo à frente. O ponto da casa.</p>
+        </div>
+      </article>
+      <article class="card c3 rv">
+        <div class="cover"><div class="cut" style="--ar:1.3333;--ty:0%">
+          <img src="https://img.olx.com.br/images/80/805621571703014.jpg" alt="Garagem coberta comprida, com pilares de tijolo e piso de pedra" loading="lazy">
+        </div></div>
+        <span class="cor"></span>
+        <div class="txt">
+          <h3>Garagem coberta</h3>
+          <p>Área coberta comprida, com pilares de tijolo e espaço para mais de cinco carros.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= GALERIA ================= -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Fotos</span>
+      <h2>A casa por dentro<br>e por fora</h2>
+      <p class="lead">Toque em qualquer foto para ver em tamanho grande.</p>
+    </div>
+    <div class="grade rv" id="grade"></div>
+    <div class="maisft"><button class="btn btn-mar" id="maisFt">Ver todas as fotos</button></div>
+  </div>
+</section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="fechalb" id="fechaLb" aria-label="Fechar">&times;</button>
+  <button class="seta ant" id="lbAnt" aria-label="Foto anterior">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg>
+  </button>
+  <div id="lbBox"><img id="lbImg" src="" alt=""></div>
+  <button class="seta prox" id="lbProx" aria-label="Próxima foto">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+  <span class="cont" id="lbCont"></span>
+</div>
+
+<!-- ================= ESTRUTURA ================= -->
+<section id="estrutura">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Estrutura</span>
+      <h2>O que tem na casa</h2>
+    </div>
+    <div class="listas">
+      <div class="bloco rv">
+        <h3>Quartos e acomodação</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>6 quartos</b>, sendo 2 de serviço</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Capacidade para <b>até 12 pessoas</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Casa <b>toda mobiliada</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Ar-condicionado</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Sala de estar e de jantar integradas</span></li>
+        </ul>
+      </div>
+      <div class="bloco rv">
+        <h3>Lazer e área externa</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Piscina</b> com deck em volta</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Churrasqueira</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Varanda e terraço</b> cobertos</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Jardim com coqueiros e área verde</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Garagem coberta para mais de 5 carros</b></span></li>
+        </ul>
+      </div>
+      <div class="bloco rv">
+        <h3>Cozinha e comodidades</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Fogão</b> e <b>geladeira</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Cozinha com bancada de granito e armários</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Internet</b> e <b>TV a cabo</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Estacionamento na propriedade</span></li>
+        </ul>
+      </div>
+      <div class="bloco rv">
+        <h3>Bom saber</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Permitido animais</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Casa <b>beira-mar</b>, em Paripueira</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Aluguel por <b>diária, fim de semana ou temporada</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Ideal para férias, feriados e reuniões de família</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLANTA 3D ================= -->
+<section id="planta3d">
+  <div class="wrap">
+    <div class="caixa">
+      <div class="rv">
+        <span class="olho">Planta 3D</span>
+        <h2 style="margin:14px 0 18px">Passeie pela casa<br>antes de reservar</h2>
+        <p class="lead">Um modelo tridimensional da casa e do terreno que você gira com o dedo, tira a cobertura e entra em cada ambiente. É o jeito mais rápido de quem vai alugar entender o tamanho do espaço sem receber foto por foto no WhatsApp.</p>
+        <p style="margin-top:24px"><a class="btn btn-terra" href="planta/">Abrir a planta 3D</a></p>
+        <p class="aviso">O modelo foi montado a partir das fotos e da descrição do imóvel, para dar a noção da distribuição dos ambientes. As medidas são aproximadas.</p>
+      </div>
+      <div class="plantafig rv">
+        <svg viewBox="0 0 400 300" fill="none" stroke="#f1d08c" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+          <rect x="22" y="22" width="356" height="256" stroke-opacity=".28" stroke-dasharray="6 6"/>
+          <rect x="42" y="40" width="166" height="96" stroke-opacity=".9"/>
+          <path d="M42 88h166M97 40v96M152 40v96" stroke-opacity=".45"/>
+          <rect x="222" y="40" width="116" height="60" stroke-opacity=".75"/>
+          <path d="M222 70h116" stroke-opacity=".35"/>
+          <rect x="222" y="112" width="116" height="52" stroke-opacity=".55"/>
+          <path d="M280 112v52" stroke-opacity=".3"/>
+          <path d="M42 160h166v34H42z" stroke-opacity=".5"/>
+          <path d="M70 160v34M98 160v34M126 160v34M154 160v34M182 160v34" stroke-opacity=".25"/>
+          <ellipse cx="168" cy="236" rx="66" ry="34" stroke-opacity=".95"/>
+          <ellipse cx="168" cy="236" rx="46" ry="20" stroke-opacity=".4"/>
+          <rect x="262" y="206" width="78" height="52" stroke-opacity=".6"/>
+          <path d="M262 206l39-16 39 16" stroke-opacity=".45"/>
+          <circle cx="62" cy="222" r="11" stroke-opacity=".3"/>
+          <circle cx="62" cy="256" r="8" stroke-opacity=".25"/>
+          <path d="M22 278h356" stroke-opacity=".22"/>
+        </svg>
+        <span class="tag">Modelo 3D</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCAL ================= -->
+<section id="local">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Onde fica</span>
+      <h2>Paripueira,<br>litoral norte de Alagoas</h2>
+      <p class="lead">Paripueira fica a cerca de 30 km de Maceió, entre 45 minutos e uma hora de carro pela AL-101 Norte. O nome vem do tupi e quer dizer águas tranquilas, que é exatamente o que a cidade tem: na maré baixa o mar recua e aparece uma das maiores concentrações de piscinas naturais do país, a poucos minutos de catamarã da praia. É lá também que fica o parque marinho de preservação do peixe-boi.</p>
+    </div>
+    <div class="mapa rv">
+      <iframe title="Mapa de Paripueira - AL" src="https://www.google.com/maps?q=Paripueira%2C%20AL&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <div class="perto rv">
+      <div><b>30 km</b><span>De Maceió</span></div>
+      <div><b>Piscinas naturais</b><span>Passeio de catamarã saindo da praia</span></div>
+      <div><b>Beira-mar</b><span>Praia de águas calmas e mornas</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VALORES ================= -->
+<section id="valores">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Diária</span>
+      <h2>Reserve a sua data</h2>
+    </div>
+    <div class="preco rv">
+      <div class="v">
+        <small>A partir de</small>
+        <b>R$ 1.000</b>
+        <span>Por dia · casa inteira, até 12 pessoas</span>
+      </div>
+      <div class="acao">
+        <a class="btn btn-terra" href="https://wa.me/5582991235678?text=Ol%C3%A1%20Giovanni%2C%20vi%20o%20site%20da%20casa%20em%20Paripueira%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Consultar datas</a>
+        <a class="btn btn-linha" style="border-color:rgba(248,243,234,.5)" href="#galeria">Ver as fotos</a>
+      </div>
+    </div>
+    <p class="obs">Para feriados, alta temporada, réveillon e estadias mais longas, fale direto com o proprietário para confirmar o valor, a disponibilidade e as condições de reserva.</p>
+  </div>
+</section>
+
+<!-- ================= RODAPÉ ================= -->
+<footer>
+  <div class="wrap">
+    <div class="topo">
+      <div class="marca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/>
+        </svg>
+        <span><b>Casa de Veraneio em Paripueira</b><i>Paripueira · Alagoas</i></span>
+      </div>
+      <div class="cont">
+        <a href="https://wa.me/5582991235678?text=Ol%C3%A1%20Giovanni%2C%20vi%20o%20site%20da%20casa%20em%20Paripueira%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H7l-3 3V4Z"/></svg>
+          Falar com o proprietário
+        </a>
+        <a href="#galeria">Ver as fotos da casa</a>
+        <a href="planta/">Abrir a planta 3D</a>
+      </div>
+    </div>
+    <div class="fim">
+      <span>Casa de veraneio em Paripueira · litoral norte de Alagoas</span>
+      <span>Site criado por <a href="https://jgg190310-ops.github.io/Imoveis/portfolio/" target="_blank" rel="noopener">João Gabriel Geo</a></span>
+    </div>
+    <p class="credito">Prévia não autorizada, protegida pela Lei 9.610/98.<br>
+      Site criado por <a href="https://wa.me/5531999131903" target="_blank" rel="noopener">João Gabriel Geo</a> · (31) 99913-1903</p>
+  </div>
+</footer>
+
+<a id="zap" href="https://wa.me/5582991235678?text=Ol%C3%A1%20Giovanni%2C%20vi%20o%20site%20da%20casa%20em%20Paripueira%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H7l-3 3V4Z"/></svg>
+  Reservar
+</a>
+
+<script>
+/* ---------- barra de vidro ---------- */
+var bar = document.getElementById('bar');
+function barra(){ bar.classList.toggle('on', scrollY > 40); }
+addEventListener('scroll', barra, {passive:true});
+barra();
+
+/* ---------- parallax da capa ---------- */
+var heroFoto = document.getElementById('herofoto');
+var animando = false;
+function parallax(){
+  animando = false;
+  var y = scrollY;
+  if (y > innerHeight * 1.2) return;
+  heroFoto.style.transform = 'translate3d(0,' + (y * 0.32) + 'px,0)';
+}
+addEventListener('scroll', function(){
+  if (!animando){ animando = true; requestAnimationFrame(parallax); }
+}, {passive:true});
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) heroFoto.style.transform = '';
+
+/* ---------- menu mobile ---------- */
+var menu = document.getElementById('menu'), burger = document.getElementById('burger');
+function abreMenu(){ menu.classList.add('aberto'); burger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+function fechaMenu(){ menu.classList.remove('aberto'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+burger.addEventListener('click', abreMenu);
+document.getElementById('fechaMenu').addEventListener('click', fechaMenu);
+menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', fechaMenu); });
+
+/* ---------- galeria ----------
+   ty = quanto cortar do topo (tira a barra do celular da foto)
+   ar = proporção da foto já recortada                        */
+var FOTOS = [
+  ['https://img.olx.com.br/images/85/857649216866318.jpg','Varanda coberta de telha com a piscina e os coqueiros ao fundo','32.66%',1.3258],
+  ['https://img.olx.com.br/images/79/798675451155163.jpg','Piscina azul com o deck em volta e a casa ao fundo','32.73%',1.3318],
+  ['https://img.olx.com.br/images/86/861609334043285.jpg','Varanda coberta com sofá, vasos de planta e vista para a piscina','32.66%',1.3288],
+  ['https://img.olx.com.br/images/85/852613692153621.jpg','Fachada da casa vista da rua, entre coqueiros e o portão de tijolo','37.11%',1.7824],
+  ['https://img.olx.com.br/images/78/784675699669689.jpg','Portão e muro de tijolo da frente, com o jardim e as palmeiras','32.73%',1.3288],
+  ['https://img.olx.com.br/images/80/805621571703014.jpg','Garagem coberta comprida, com pilares de tijolo e piso de pedra','0%',1.3333],
+  ['https://img.olx.com.br/images/81/811625570587770.jpg','Sala de jantar e de estar, com mesa, sofá e a parede de pratos','0%',1.3333],
+  ['https://img.olx.com.br/images/82/822632694151951.jpg','Cozinha com fogão, bancada de granito e armários de madeira','0%',0.75],
+  ['https://img.olx.com.br/images/83/837642819989469.jpg','Quarto com cama de casal, parede de tijolo e piso de madeira','0%',0.75],
+  ['https://img.olx.com.br/images/84/844646335967509.jpg','Quarto com cama de casal, quadro e parede de tijolo','0%',0.75]
+];
+var MOSTRA = 6;
+var grade = document.getElementById('grade');
+var maisFt = document.getElementById('maisFt');
+var visiveis = 0;
+
+function pinta(ate){
+  for (var i = visiveis; i < ate && i < FOTOS.length; i++){
+    var fig = document.createElement('button');
+    fig.className = 'ft';
+    fig.type = 'button';
+    fig.setAttribute('data-i', i);
+    fig.setAttribute('aria-label', 'Ampliar foto: ' + FOTOS[i][1]);
+    var cut = document.createElement('div');
+    cut.className = 'cut';
+    cut.style.setProperty('--ty', FOTOS[i][2]);
+    cut.style.setProperty('--ar', FOTOS[i][3]);
+    var im = document.createElement('img');
+    im.src = FOTOS[i][0];
+    im.alt = FOTOS[i][1];
+    im.loading = 'lazy';
+    cut.appendChild(im);
+    fig.appendChild(cut);
+    grade.appendChild(fig);
+  }
+  visiveis = Math.min(ate, FOTOS.length);
+  maisFt.style.display = visiveis >= FOTOS.length ? 'none' : '';
+}
+pinta(MOSTRA);
+maisFt.addEventListener('click', function(){ pinta(FOTOS.length); });
+
+/* ---------- lightbox ---------- */
+var lb = document.getElementById('lb'),
+    lbBox = document.getElementById('lbBox'),
+    lbImg = document.getElementById('lbImg'),
+    lbCont = document.getElementById('lbCont'),
+    atual = 0;
+
+function mostra(i){
+  atual = (i + FOTOS.length) % FOTOS.length;
+  lbBox.style.setProperty('--ty', FOTOS[atual][2]);
+  lbBox.style.setProperty('--ar', FOTOS[atual][3]);
+  lbImg.src = FOTOS[atual][0];
+  lbImg.alt = FOTOS[atual][1];
+  lbCont.textContent = (atual + 1) + ' / ' + FOTOS.length;
+}
+function abreLb(i){
+  mostra(i);
+  lb.classList.add('aberto');
+  document.body.style.overflow = 'hidden';
+}
+function fechaLb(){
+  lb.classList.remove('aberto');
+  document.body.style.overflow = '';
+}
+grade.addEventListener('click', function(e){
+  var b = e.target.closest('.ft');
+  if (b) abreLb(parseInt(b.getAttribute('data-i'), 10));
+});
+document.getElementById('fechaLb').addEventListener('click', fechaLb);
+document.getElementById('lbAnt').addEventListener('click', function(e){ e.stopPropagation(); mostra(atual - 1); });
+document.getElementById('lbProx').addEventListener('click', function(e){ e.stopPropagation(); mostra(atual + 1); });
+lb.addEventListener('click', function(e){ if (e.target === lb) fechaLb(); });
+addEventListener('keydown', function(e){
+  if (!lb.classList.contains('aberto')) return;
+  if (e.key === 'Escape') fechaLb();
+  if (e.key === 'ArrowLeft') mostra(atual - 1);
+  if (e.key === 'ArrowRight') mostra(atual + 1);
+});
+/* arrastar no celular */
+var tx = 0;
+lb.addEventListener('touchstart', function(e){ tx = e.changedTouches[0].clientX; }, {passive:true});
+lb.addEventListener('touchend', function(e){
+  var d = e.changedTouches[0].clientX - tx;
+  if (Math.abs(d) > 50) mostra(atual + (d < 0 ? 1 : -1));
+}, {passive:true});
+
+/* ---------- revelar ao rolar ---------- */
+var obs = new IntersectionObserver(function(ents){
+  ents.forEach(function(en){
+    if (en.isIntersecting){ en.target.classList.add('on'); obs.unobserve(en.target); }
+  });
+}, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+document.querySelectorAll('.rv').forEach(function(el){ obs.observe(el); });
+</script>
+</body>
+</html>
