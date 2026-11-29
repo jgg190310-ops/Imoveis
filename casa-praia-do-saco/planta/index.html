@@ -719,7 +719,7 @@ function peitoril(g, eixo, fixo, a0, a1, y, mat = M.paredeExt) {
   borda.scale.set(Rx, 1, Rz);
   const agua = new THREE.Mesh(new THREE.CircleGeometry(1, 56), M.agua);
   agua.rotation.x = -Math.PI / 2;
-  agua.position.set(pcx, .26, pcz);
+  agua.position.set(pcx, .33, pcz);
   agua.scale.set(Rx - .45, Rz - .45, 1);
   agua.receiveShadow = true;
   g.add(agua);
@@ -728,7 +728,7 @@ function peitoril(g, eixo, fixo, a0, a1, y, mat = M.paredeExt) {
   bi.scale.set(2.2, 1, 1.5);
   const ai = new THREE.Mesh(new THREE.CircleGeometry(1, 40), M.agua);
   ai.rotation.x = -Math.PI / 2;
-  ai.position.set(P.x0 + 1.2, .24, P.z0 - 2.2);
+  ai.position.set(P.x0 + 1.2, .31, P.z0 - 2.2);
   ai.scale.set(1.8, 1.15, 1);
   ai.receiveShadow = true;
   g.add(ai);
