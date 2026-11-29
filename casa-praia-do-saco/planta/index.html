@@ -628,9 +628,18 @@ function peitoril(g, eixo, fixo, a0, a1, y, mat = M.paredeExt) {
   const g = G.cobertura;
   telhadoHip(g, { x0: CASA.x0, x1: CASA.x1, z0: CASA.z0, z1: CASA.z1 }, Y2 + PDS, 2.4, 1.0)
     .forEach(t => TETOS.push(t));
-  /* telhado do salão: pirâmide de telha */
+  /* telhado do salão: pirâmide octogonal de telha */
   const S = EXT.salao;
-  telhadoHip(g, S, 3.6, 3.0, 1.1).forEach(t => TETOS.push(t));
+  const scx = (S.x0 + S.x1) / 2, scz = (S.z0 + S.z1) / 2, Rsal = (S.x1 - S.x0) / 2 + 1.1;
+  const cone = new THREE.Mesh(new THREE.ConeGeometry(Rsal, 3.1, 8), M.telha);
+  cone.position.set(scx, 3.6 + 1.55, scz);
+  cone.rotation.y = Math.PI / 8;
+  cone.castShadow = true; cone.receiveShadow = true;
+  g.add(cone); TETOS.push(cone);
+  const aro = new THREE.Mesh(new THREE.CylinderGeometry(Rsal * .99, Rsal * .99, .22, 8), M.telhaBorda);
+  aro.position.set(scx, 3.62, scz);
+  aro.rotation.y = Math.PI / 8;
+  g.add(aro); TETOS.push(aro);
 })();
 
 /* ===================== MOBÍLIA ===================== */
@@ -702,21 +711,19 @@ function peitoril(g, eixo, fixo, a0, a1, y, mat = M.paredeExt) {
 
   /* ---- deck e piscina ---- */
   const D = EXT.deck, P = EXT.piscina;
-  /* deck em faixas, contornando a piscina */
-  piso(g, { x0: D.x0, x1: D.x1, z0: D.z0, z1: P.z0 }, M.pisoExt, .16, .16);
-  piso(g, { x0: D.x0, x1: D.x1, z0: P.z1, z1: D.z1 }, M.pisoExt, .16, .16);
-  piso(g, { x0: D.x0, x1: P.x0, z0: P.z0, z1: P.z1 }, M.pisoExt, .16, .16);
-  piso(g, { x0: P.x1, x1: D.x1, z0: P.z0, z1: P.z1 }, M.pisoExt, .16, .16);
-  caixa(g, P.x1 - P.x0, .1, P.z1 - P.z0, M.borda, (P.x0 + P.x1) / 2, -1.5, (P.z0 + P.z1) / 2, false);
-  parede(g, 'x', P.z0, P.x0, P.x1, -1.5, 1.66, M.borda);
-  parede(g, 'x', P.z1, P.x0, P.x1, -1.5, 1.66, M.borda);
-  parede(g, 'z', P.x0, P.z0, P.z1, -1.5, 1.66, M.borda);
-  parede(g, 'z', P.x1, P.z0, P.z1, -1.5, 1.66, M.borda);
-  caixa(g, P.x1 - P.x0 - .2, .06, P.z1 - P.z0 - .2, M.agua,
-    (P.x0 + P.x1) / 2, .02, (P.z0 + P.z1) / 2, false);
+  piso(g, D, M.pisoExt, .16, .16);
+  /* piscina oval, com borda levemente elevada (como na foto aérea) */
+  const pcx = (P.x0 + P.x1) / 2, pcz = (P.z0 + P.z1) / 2;
+  const Rx = (P.x1 - P.x0) / 2, Rz = (P.z1 - P.z0) / 2;
+  const borda = cil(g, 1, 1, .3, M.borda, pcx, .02, pcz, 40);
+  borda.scale.set(Rx, 1, Rz);
+  const agua = cil(g, 1, 1, .1, M.agua, pcx, .22, pcz, 40, false);
+  agua.scale.set(Rx - .45, 1, Rz - .45);
   /* piscina infantil ao lado */
-  caixa(g, 4.0, .5, 2.6, M.borda, P.x0 + 2.4, -.34, P.z0 - 1.9, false);
-  caixa(g, 3.6, .06, 2.2, M.agua, P.x0 + 2.4, .02, P.z0 - 1.9, false);
+  const bi = cil(g, 1, 1, .28, M.borda, P.x0 + 1.2, .02, P.z0 - 2.2, 28);
+  bi.scale.set(2.2, 1, 1.5);
+  const ai = cil(g, 1, 1, .1, M.agua, P.x0 + 1.2, .2, P.z0 - 2.2, 28, false);
+  ai.scale.set(1.8, 1, 1.15);
   /* cascata */
   caixa(g, .5, 1.8, 4.4, M.borda, P.x1 + .45, 0, (P.z0 + P.z1) / 2);
   caixa(g, .12, 1.55, 3.6, M.agua, P.x1 + .22, .05, (P.z0 + P.z1) / 2, false);
@@ -742,12 +749,16 @@ function peitoril(g, eixo, fixo, a0, a1, y, mat = M.paredeExt) {
   /* ---- salão / espaço gourmet ---- */
   const S = EXT.salao;
   const scx = (S.x0 + S.x1) / 2, scz = (S.z0 + S.z1) / 2;
-  piso(g, S, M.pisoExt, .3, .3);
-  caixa(g, S.x1 - S.x0 + .8, .3, S.z1 - S.z0 + .8, M.concreto, scx, 0, scz, false);
-  const cols = [];
-  for (const x of [S.x0 + .7, scx, S.x1 - .7]) for (const z of [S.z0 + .7, scz, S.z1 - .7])
-    if (!(x === scx && z === scz)) cols.push([x, z]);
-  cols.forEach(([x, z]) => caixa(g, .42, 3.3, .42, M.paredeExt, x, .3, z));
+  /* piso octogonal */
+  const Rsal = (S.x1 - S.x0) / 2;
+  cil(g, Rsal + .5, Rsal + .5, .3, M.concreto, scx, 0, scz, 8, false).rotateY(Math.PI / 8);
+  cil(g, Rsal + .2, Rsal + .2, .06, M.pisoExt, scx, .3, scz, 8, false).rotateY(Math.PI / 8);
+  /* oito pilares em volta */
+  for (let i = 0; i < 8; i++) {
+    const ang = Math.PI / 8 + i * Math.PI / 4;
+    caixa(g, .42, 3.3, .42, M.paredeExt,
+      scx + Math.cos(ang) * (Rsal - .2), .3, scz + Math.sin(ang) * (Rsal - .2));
+  }
   /* mesa redonda grande e cadeiras */
   cil(g, 1.8, 1.8, .12, M.madeira, scx, 1.04, scz, 24);
   cil(g, .32, .44, .92, M.madeira, scx, .3, scz, 12);
