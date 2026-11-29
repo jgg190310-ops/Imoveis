@@ -713,10 +713,10 @@ function peitoril(g, eixo, fixo, a0, a1, y, mat = M.paredeExt) {
   parede(g, 'z', P.x0, P.z0, P.z1, -1.5, 1.66, M.borda);
   parede(g, 'z', P.x1, P.z0, P.z1, -1.5, 1.66, M.borda);
   caixa(g, P.x1 - P.x0 - .2, .06, P.z1 - P.z0 - .2, M.agua,
-    (P.x0 + P.x1) / 2, -.2, (P.z0 + P.z1) / 2, false);
+    (P.x0 + P.x1) / 2, .02, (P.z0 + P.z1) / 2, false);
   /* piscina infantil ao lado */
-  caixa(g, 4.0, .4, 2.6, M.borda, P.x0 + 2.4, -.42, P.z0 - 1.9, false);
-  caixa(g, 3.6, .06, 2.2, M.agua, P.x0 + 2.4, -.2, P.z0 - 1.9, false);
+  caixa(g, 4.0, .5, 2.6, M.borda, P.x0 + 2.4, -.34, P.z0 - 1.9, false);
+  caixa(g, 3.6, .06, 2.2, M.agua, P.x0 + 2.4, .02, P.z0 - 1.9, false);
   /* cascata */
   caixa(g, .5, 1.8, 4.4, M.borda, P.x1 + .45, 0, (P.z0 + P.z1) / 2);
   caixa(g, .12, 1.55, 3.6, M.agua, P.x1 + .22, .05, (P.z0 + P.z1) / 2, false);
