@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mansão Pé na Areia em Paripueira · Alagoas">
 <meta property="og:description" content="Pé na areia, 6 quartos, até 12 pessoas, piscina de frente para o mar e churrasqueira, a 30 km de Maceió.">
-<meta property="og:image" content="https://jgg190310-ops.github.io/Imoveis/casa-paripueira/fotos/00-piscina-mar.jpg">
+<meta property="og:image" content="https://jgg190310-ops.github.io/Imoveis/casa-paripueira/fotos/02-piscina-pedra.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Jost:wght@300..600&display=swap" rel="stylesheet">
@@ -341,6 +341,19 @@ footer .credito a{color:var(--dourado-2)}
 #video .play svg{width:26px;height:26px;color:var(--mar);margin-left:4px}
 #video .play b{position:absolute;bottom:22px;left:0;right:0;text-align:center;
   font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+#video .cab{text-align:center;max-width:720px;margin:0 auto clamp(34px,5vh,56px)}
+#video .cab .lead{margin:18px auto 0}
+#video .cab .olho{justify-content:center}
+#video .cab .olho::after{content:"";width:26px;height:1px;background:currentColor;opacity:.55;flex:none}
+#video .player.aereo{aspect-ratio:16/9;max-height:none;border-radius:3px;
+  margin:0 auto clamp(40px,6vh,76px);box-shadow:0 36px 84px -48px rgba(10,64,57,.85)}
+#video .player.aereo::after{content:"";position:absolute;inset:14px;z-index:2;pointer-events:none;
+  border:1px solid rgba(248,243,234,.3);transition:opacity .35s}
+#video .player.aereo.rodando::after{opacity:0}
+#video .tit{font:400 clamp(25px,3.4vw,38px)/1.08 var(--display);color:var(--tinta);
+  letter-spacing:-.025em;margin:14px 0 0;font-variation-settings:'opsz' 60}
+#video .tit em{font-style:italic;color:var(--terra);font-weight:400}
+#video .player{border-radius:3px}
 #video .notas{display:grid;gap:14px;margin-top:26px}
 #video .notas div{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--texto)}
 #video .notas svg{width:18px;height:18px;flex:none;margin-top:4px;color:var(--terra)}
@@ -451,6 +464,7 @@ footer .credito a{color:var(--dourado-2)}
 @media (max-width:980px){
   #video .duo,#praia .duo,#faq .caixa{grid-template-columns:1fr}
   #video .player{max-width:420px;aspect-ratio:9/13}
+  #video .player.aereo{max-width:none;aspect-ratio:16/9}
   #reservar .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
   .amb{grid-template-columns:1fr;gap:24px}
   .amb.inv .fotos{order:0}
@@ -491,6 +505,14 @@ h2{line-height:1.02;letter-spacing:-.028em}
 .cab h2+p,.cab h2+.lead{margin-top:20px}
 
 /* ---------- capa ---------- */
+#capavid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+#capavid.on{opacity:1}
+#hero.comvideo .veu{background:
+  linear-gradient(180deg,rgba(4,22,20,.46) 0%,rgba(4,22,20,.08) 26%,rgba(4,22,20,.34) 58%,rgba(4,22,20,.93) 100%),
+  linear-gradient(90deg,rgba(4,22,20,.58) 0%,rgba(4,22,20,.1) 56%,rgba(4,22,20,0) 100%)}
+#hero.comvideo .bola{opacity:.45}
+@media (prefers-reduced-motion:reduce){#capavid{display:none}}
 #hero h1{font-weight:200;letter-spacing:-.045em}
 #hero h1 em{font-weight:600;font-style:italic;letter-spacing:-.035em;
   background:linear-gradient(100deg,#fbeec9 0%,var(--dourado-2) 42%,var(--dourado) 100%);
@@ -724,10 +746,13 @@ footer .cont a{letter-spacing:.01em}
   <span id="topo" style="position:absolute;top:0"></span>
   <div id="herofoto">
     <div class="cover" style="position:absolute;inset:0">
-      <div class="cut" style="--ar:1.4345;--ty:0%">
-        <img src="fotos/00-capa.jpg" alt="Piscina da casa vista do alto, com os coqueiros e o mar de Paripueira logo atrás" fetchpriority="high">
+      <div class="cut" style="--ar:1.3333;--ty:0%">
+        <img src="fotos/02-piscina-pedra.jpg" alt="Piscina em formato de lagoa com o deck em volta e a casa de tijolo ao fundo" fetchpriority="high">
       </div>
     </div>
+    <video id="capavid" poster="video/capa-poster.jpg" muted loop playsinline autoplay preload="auto" aria-hidden="true" tabindex="-1">
+      <source src="video/aerea-capa.mp4" type="video/mp4">
+    </video>
   </div>
   <div class="veu"></div>
   <div class="bola"></div>
@@ -830,17 +855,31 @@ footer .cont a{letter-spacing:.01em}
 <!-- ================= VÍDEO ================= -->
 <section id="video">
   <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Vídeo</span>
+      <h2>A casa e a orla,<br><em>em movimento</em></h2>
+      <p class="lead">Duas filmagens do próprio proprietário: o sobrevoo de drone pela orla de Paripueira e o passeio a pé por dentro da casa.</p>
+    </div>
+
+    <div class="player aereo rv" id="playerAereo">
+      <video src="video/aerea-completa.mp4" poster="video/aerea-poster.jpg" playsinline preload="none"></video>
+      <div class="play">
+        <i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1l-10.6-6.8A.6.6 0 0 0 8 5.2Z"/></svg></i>
+        <b>Vista aérea de Paripueira · 5min11</b>
+      </div>
+    </div>
+
     <div class="duo">
       <div class="player rv" id="player">
         <video id="tour" src="video/tour-casa.mp4" poster="video/tour-poster.jpg" playsinline preload="none"></video>
-        <div class="play" id="btPlay">
+        <div class="play">
           <i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1l-10.6-6.8A.6.6 0 0 0 8 5.2Z"/></svg></i>
           <b>Tocar o vídeo · 1min29</b>
         </div>
       </div>
       <div class="rv">
-        <span class="olho">Vídeo</span>
-        <h2>Um passeio pela<br><em>casa de verdade</em></h2>
+        <span class="olho">Tour a pé</span>
+        <h3 class="tit">Um passeio pela<br><em>casa de verdade</em></h3>
         <p class="lead" style="margin-top:18px">Gravado pelo próprio proprietário, andando pela casa. Em um minuto e meio você vê a piscina, o deck, a varanda, a área da churrasqueira e a garagem coberta, na sequência em que eles realmente aparecem quando você entra.</p>
         <div class="notas">
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>A piscina em formato de lagoa e o deck em volta</span></div>
@@ -1242,6 +1281,27 @@ function barra(){ bar.classList.toggle('on', scrollY > 40); }
 addEventListener('scroll', barra, {passive:true});
 barra();
 
+/* ---------- vídeo da capa ---------- */
+var capavid = document.getElementById('capavid');
+if (capavid && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+  capavid.addEventListener('playing', function(){
+    capavid.classList.add('on');
+    document.getElementById('hero').classList.add('comvideo');
+  });
+  var tenta = capavid.play();
+  if (tenta && tenta.catch) tenta.catch(function(){ /* sem autoplay: fica a foto */ });
+  /* alguns celulares só liberam o autoplay depois do primeiro toque */
+  addEventListener('touchstart', function um(){
+    if (capavid.paused) capavid.play().catch(function(){});
+    removeEventListener('touchstart', um);
+  }, {passive:true, once:true});
+  /* não gasta bateria/dados com a capa fora da tela */
+  addEventListener('scroll', function(){
+    if (scrollY > innerHeight * 1.2){ if (!capavid.paused) capavid.pause(); }
+    else if (capavid.paused && capavid.classList.contains('on')) capavid.play().catch(function(){});
+  }, {passive:true});
+}
+
 /* ---------- parallax da capa ---------- */
 var heroFoto = document.getElementById('herofoto');
 var animando = false;
@@ -1397,17 +1457,21 @@ lb.addEventListener('touchend', function(e){
   if (Math.abs(d) > 50) mostra(atual + (d < 0 ? 1 : -1));
 }, {passive:true});
 
-/* ---------- video ---------- */
-var player = document.getElementById('player'), tour = document.getElementById('tour');
-if (player && tour){
-  document.getElementById('btPlay').addEventListener('click', function(){
-    player.classList.add('rodando');
-    tour.controls = true;
-    tour.play();
+/* ---------- vídeos da seção ---------- */
+document.querySelectorAll('#video .player').forEach(function(pl){
+  var v = pl.querySelector('video'), bt = pl.querySelector('.play');
+  if (!v || !bt) return;
+  bt.addEventListener('click', function(){
+    pl.classList.add('rodando');
+    v.controls = true;
+    v.play();
   });
-  tour.addEventListener('pause', function(){ if (tour.currentTime === 0) player.classList.remove('rodando'); });
-  tour.addEventListener('ended', function(){ player.classList.remove('rodando'); tour.currentTime = 0; });
-}
+  v.addEventListener('ended', function(){
+    pl.classList.remove('rodando');
+    v.controls = false;
+    v.currentTime = 0;
+  });
+});
 
 /* ---------- revelar ao rolar ---------- */
 var obs = new IntersectionObserver(function(ents){
