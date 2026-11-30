@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Casa de Veraneio em Paripueira · Alagoas">
 <meta property="og:description" content="Beira-mar, 6 quartos, até 12 pessoas, piscina e churrasqueira, a 30 km de Maceió.">
-<meta property="og:image" content="https://img.olx.com.br/images/85/857649216866318.jpg">
+<meta property="og:image" content="https://jgg190310-ops.github.io/Imoveis/casa-paripueira/fotos/01-piscina-casa.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Jost:wght@300..600&display=swap" rel="stylesheet">
@@ -96,9 +96,10 @@ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/sv
 
 /* menu mobile */
 #menu{position:fixed;inset:0;z-index:70;background:var(--mar);display:none;
-  flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:32px}
+  flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:72px 32px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #menu.aberto{display:flex}
-#menu a{font:600 clamp(26px,7vw,40px)/1.5 var(--display);color:var(--areia);letter-spacing:-.01em}
+#menu a{font:600 clamp(21px,5.4vw,32px)/1.45 var(--display);color:var(--areia);letter-spacing:-.01em}
 #menu a:active{color:var(--dourado)}
 #menu .fecha{position:absolute;top:20px;right:20px;width:46px;height:46px;border-radius:50%;
   display:grid;place-items:center;background:rgba(248,243,234,.14);color:var(--areia);font-size:26px;line-height:1}
@@ -321,6 +322,144 @@ footer .credito a{color:var(--dourado-2)}
   *{animation:none!important;transition-duration:.01ms!important}
   .rv{opacity:1;transform:none}
 }
+
+/* ================= VÍDEO ================= */
+#video{background:var(--areia-3);padding:clamp(56px,9vh,104px) 0}
+#video .duo{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(28px,5vw,64px);align-items:center}
+#video .player{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--sombra);
+  background:var(--mar);aspect-ratio:9/12;max-height:72vh;margin-inline:auto;width:100%}
+#video .player video{width:100%;height:100%;object-fit:cover;display:block;background:var(--mar)}
+#video .player .play{position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(10,64,57,.18),rgba(10,64,57,.55));
+  transition:opacity .35s;cursor:pointer}
+#video .player.rodando .play{opacity:0;pointer-events:none}
+#video .play i{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(248,243,234,.92);box-shadow:0 18px 44px -18px rgba(0,0,0,.6);
+  transition:transform .3s;font-style:normal}
+#video .play:hover i{transform:scale(1.07)}
+#video .play svg{width:26px;height:26px;color:var(--mar);margin-left:4px}
+#video .play b{position:absolute;bottom:22px;left:0;right:0;text-align:center;
+  font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+#video .notas{display:grid;gap:14px;margin-top:26px}
+#video .notas div{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--texto)}
+#video .notas svg{width:18px;height:18px;flex:none;margin-top:4px;color:var(--terra)}
+#video .aviso{margin-top:22px;font-size:13.2px;color:var(--suave);max-width:50ch}
+
+/* ================= AMBIENTES ================= */
+#ambientes{background:var(--areia);padding:clamp(60px,10vh,120px) 0}
+#ambientes .cab{text-align:center;max-width:720px;margin:0 auto clamp(40px,6vh,72px)}
+#ambientes .cab .lead{margin:16px auto 0}
+.amb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(26px,4.5vw,60px);align-items:center;margin-bottom:clamp(44px,7vh,88px)}
+.amb:last-child{margin-bottom:0}
+.amb.inv .fotos{order:2}
+.amb .fotos{display:grid;gap:14px}
+.amb .fotos.dupla{grid-template-columns:1.25fr .75fr}
+.amb .fotos .q{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--sombra)}
+.amb .fotos .q img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.amb .fotos .q:hover img{transform:scale(1.045)}
+.amb .fotos.dupla .q:first-child{aspect-ratio:4/3}
+.amb .fotos.dupla .q:last-child{aspect-ratio:3/4}
+.amb .fotos.solo .q{aspect-ratio:4/3}
+.amb .texto h3{font-size:clamp(25px,3.4vw,36px);line-height:1.12;letter-spacing:-.02em;
+  font-variation-settings:'opsz' 48;margin:12px 0 16px}
+.amb .texto p{font-size:clamp(15px,1.7vw,17px);line-height:1.8;max-width:50ch}
+.amb .marcas{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.amb .marcas span{padding:7px 14px;border-radius:999px;background:var(--areia-2);
+  border:1px solid var(--borda);font:500 12px var(--sans);letter-spacing:.06em;color:var(--mar-2)}
+
+/* ================= FILTROS DA GALERIA ================= */
+#galeria .filtros{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px}
+#galeria .filtros button{padding:9px 18px;border-radius:999px;border:1px solid var(--borda);
+  background:transparent;font:500 12.5px var(--sans);letter-spacing:.05em;color:var(--texto);
+  transition:background .25s,color .25s,border-color .25s}
+#galeria .filtros button:hover{border-color:var(--mar-3);color:var(--mar-2)}
+#galeria .filtros button.on{background:var(--mar);border-color:var(--mar);color:var(--dourado-2)}
+
+/* ================= A PRAIA ================= */
+#praia{background:var(--mar-2);color:var(--areia);padding:clamp(60px,10vh,120px) 0;
+  position:relative;overflow:hidden}
+#praia::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;
+  background:radial-gradient(60% 100% at 50% 100%,rgba(126,208,189,.22),transparent 70%)}
+#praia .wrap{position:relative}
+#praia h2{color:#fff}
+#praia .olho{color:var(--dourado)}
+#praia .lead{color:rgba(248,243,234,.84)}
+#praia .duo{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(28px,5vw,64px);align-items:center}
+#praia .fotos{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}
+#praia .fotos .q{border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -36px rgba(0,0,0,.75);
+  position:relative}
+#praia .fotos .q img{width:100%;height:100%;object-fit:cover;display:block}
+#praia .fotos .q:first-child{aspect-ratio:4/3}
+#praia .fotos .q:last-child{aspect-ratio:3/4}
+#praia .fotos .q .leg{position:absolute;left:10px;right:10px;bottom:10px;padding:7px 12px;
+  border-radius:12px;background:rgba(10,64,57,.68);backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);font:500 11px var(--sans);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--dourado-2);text-align:center}
+#praia .itens{display:grid;gap:16px;margin-top:28px}
+#praia .itens div{display:flex;gap:14px;align-items:flex-start}
+#praia .itens svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--mar-4)}
+#praia .itens b{display:block;color:#fff;font:600 16px var(--display);margin-bottom:2px}
+#praia .itens p{font-size:14.6px;line-height:1.7;color:rgba(248,243,234,.76);max-width:46ch}
+
+/* ================= COMO RESERVAR ================= */
+#reservar{background:var(--areia-2);padding:clamp(56px,9vh,104px) 0}
+#reservar .cab{text-align:center;max-width:680px;margin:0 auto clamp(38px,6vh,64px)}
+#reservar .passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+#reservar .p{background:var(--areia-3);border:1px solid var(--borda);border-radius:20px;
+  padding:clamp(22px,3vw,30px);position:relative;overflow:hidden;
+  transition:transform .35s,box-shadow .35s}
+#reservar .p:hover{transform:translateY(-5px);box-shadow:var(--sombra)}
+#reservar .p b.n{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+  background:var(--mar);color:var(--dourado-2);font:600 17px var(--display);margin-bottom:18px}
+#reservar .p h3{margin-bottom:9px}
+#reservar .p p{font-size:14.6px;line-height:1.72}
+#reservar .p::after{content:"";position:absolute;right:-28px;top:-28px;width:92px;height:92px;
+  border-radius:50%;background:var(--terra);opacity:.07}
+#reservar .fecho{margin-top:clamp(30px,5vh,48px);text-align:center}
+#reservar .fecho .btn{margin:0 6px 10px}
+
+/* ================= FAQ ================= */
+#faq{background:var(--areia-3);padding:clamp(56px,9vh,104px) 0}
+#faq .caixa{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  gap:clamp(28px,5vw,64px);align-items:start}
+#faq .lista{display:grid;gap:10px}
+#faq details{border:1px solid var(--borda);border-radius:16px;background:var(--areia);
+  overflow:hidden;transition:border-color .3s,box-shadow .3s}
+#faq details[open]{border-color:rgba(42,157,138,.4);box-shadow:0 18px 44px -32px rgba(10,64,57,.6)}
+#faq summary{list-style:none;cursor:pointer;padding:17px 54px 17px 20px;position:relative;
+  font:600 16px var(--display);color:var(--tinta);line-height:1.4}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"";position:absolute;right:21px;top:50%;width:11px;height:11px;
+  margin-top:-7px;border-right:2px solid var(--terra);border-bottom:2px solid var(--terra);
+  transform:rotate(45deg);transition:transform .3s}
+#faq details[open] summary::after{transform:rotate(-135deg);margin-top:-3px}
+#faq .resp{padding:0 20px 19px;font-size:15px;line-height:1.78;color:var(--texto)}
+#faq .apoio{position:sticky;top:96px}
+#faq .apoio .cartao{margin-top:24px;background:var(--mar);color:var(--areia);border-radius:20px;
+  padding:clamp(22px,3vw,30px)}
+#faq .apoio .cartao h3{color:#fff;margin-bottom:8px}
+#faq .apoio .cartao p{font-size:14.6px;line-height:1.7;color:rgba(248,243,234,.78);margin-bottom:18px}
+
+/* ================= AJUSTES RESPONSIVOS DAS SEÇÕES NOVAS ================= */
+@media (max-width:980px){
+  #video .duo,#praia .duo,#faq .caixa{grid-template-columns:1fr}
+  #video .player{max-width:420px;aspect-ratio:9/13}
+  #reservar .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .amb{grid-template-columns:1fr;gap:24px}
+  .amb.inv .fotos{order:0}
+  #faq .apoio{position:static}
+}
+@media (max-width:600px){
+  #reservar .passos{grid-template-columns:1fr}
+  .amb .fotos.dupla{grid-template-columns:1fr}
+  .amb .fotos.dupla .q:last-child{aspect-ratio:4/3}
+  #praia .fotos{grid-template-columns:1fr}
+  #praia .fotos .q:last-child{aspect-ratio:4/3}
+}
 </style>
 </head>
 <body>
@@ -338,10 +477,11 @@ footer .credito a{color:var(--dourado-2)}
     </a>
     <nav id="nav">
       <a href="#acasa">A casa</a>
+      <a href="#video">Vídeo</a>
+      <a href="#ambientes">Ambientes</a>
       <a href="#galeria">Fotos</a>
-      <a href="#estrutura">Estrutura</a>
       <a href="#planta3d">Planta 3D</a>
-      <a href="#local">Local</a>
+      <a href="#praia">A praia</a>
       <a href="#valores">Diária</a>
     </nav>
     <a class="btn btn-terra" href="https://wa.me/5582991235678?text=Ol%C3%A1%20Giovanni%2C%20vi%20o%20site%20da%20casa%20em%20Paripueira%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Reservar</a>
@@ -356,11 +496,15 @@ footer .credito a{color:var(--dourado-2)}
 <div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
   <button class="fecha" id="fechaMenu" aria-label="Fechar menu">&times;</button>
   <a href="#acasa">A casa</a>
+  <a href="#video">Vídeo</a>
+  <a href="#ambientes">Ambientes</a>
   <a href="#galeria">Fotos</a>
   <a href="#estrutura">Estrutura</a>
   <a href="#planta3d">Planta 3D</a>
+  <a href="#praia">A praia</a>
   <a href="#local">Local</a>
-  <a href="#valores">Diária</a>
+  <a href="#reservar">Reservar</a>
+  <a href="#faq">Dúvidas</a>
   <a class="btn btn-terra zap" href="https://wa.me/5582991235678?text=Ol%C3%A1%20Giovanni%2C%20vi%20o%20site%20da%20casa%20em%20Paripueira%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Consultar datas</a>
 </div>
 
@@ -369,8 +513,8 @@ footer .credito a{color:var(--dourado-2)}
   <span id="topo" style="position:absolute;top:0"></span>
   <div id="herofoto">
     <div class="cover" style="position:absolute;inset:0">
-      <div class="cut" style="--ar:1.3258;--ty:32.66%">
-        <img src="https://img.olx.com.br/images/85/857649216866318.jpg" alt="Varanda coberta de telha com a piscina e os coqueiros ao fundo" fetchpriority="high">
+      <div class="cut" style="--ar:1.3333;--ty:0%">
+        <img src="fotos/01-piscina-casa.jpg" alt="Piscina da casa com o deck de cerâmica, o sobrado de tijolo e a área coberta ao fundo" fetchpriority="high">
       </div>
     </div>
   </div>
@@ -424,8 +568,8 @@ footer .credito a{color:var(--dourado-2)}
         <p style="margin-top:26px"><a class="btn btn-terra" href="#estrutura">Ver a estrutura completa</a></p>
       </div>
       <div class="fig rv">
-        <div class="cut" style="--ar:1.7824;--ty:37.11%">
-          <img src="https://img.olx.com.br/images/85/852613692153621.jpg" alt="Fachada da casa vista da rua, entre coqueiros e o portão de tijolo" loading="lazy">
+        <div class="cut" style="--ar:1.3333;--ty:0%">
+          <img src="fotos/07-fachada.jpg" alt="Fachada da casa vista da rua, com muro de tijolo, portão de madeira e jardim na frente" loading="lazy">
         </div>
         <span class="tag">A chegada</span>
       </div>
@@ -433,8 +577,8 @@ footer .credito a{color:var(--dourado-2)}
 
     <div class="cards">
       <article class="card c1 rv">
-        <div class="cover"><div class="cut" style="--ar:1.3318;--ty:32.73%">
-          <img src="https://img.olx.com.br/images/79/798675451155163.jpg" alt="Piscina azul com o deck em volta e a casa ao fundo" loading="lazy">
+        <div class="cover"><div class="cut" style="--ar:1.3333;--ty:0%">
+          <img src="fotos/02-piscina-pedra.jpg" alt="Piscina em formato de lagoa com o deck em volta e a parede de pedra ao lado" loading="lazy">
         </div></div>
         <span class="cor"></span>
         <div class="txt">
@@ -443,8 +587,8 @@ footer .credito a{color:var(--dourado-2)}
         </div>
       </article>
       <article class="card c2 rv">
-        <div class="cover"><div class="cut" style="--ar:1.3288;--ty:32.66%">
-          <img src="https://img.olx.com.br/images/86/861609334043285.jpg" alt="Varanda coberta de telha com sofá, vasos de planta e vista para a piscina" loading="lazy">
+        <div class="cover"><div class="cut" style="--ar:1.3333;--ty:0%">
+          <img src="fotos/04-varanda-sofa.jpg" alt="Varanda coberta com sofá de vime, vasos de planta e a porta de madeira da casa" loading="lazy">
         </div></div>
         <span class="cor"></span>
         <div class="txt">
@@ -454,15 +598,106 @@ footer .credito a{color:var(--dourado-2)}
       </article>
       <article class="card c3 rv">
         <div class="cover"><div class="cut" style="--ar:1.3333;--ty:0%">
-          <img src="https://img.olx.com.br/images/80/805621571703014.jpg" alt="Garagem coberta comprida, com pilares de tijolo e piso de pedra" loading="lazy">
+          <img src="fotos/05-deck-jardim.jpg" alt="Deck com canteiros de tijolo, plantas e os coqueiros acima do muro" loading="lazy">
         </div></div>
         <span class="cor"></span>
         <div class="txt">
-          <h3>Garagem coberta</h3>
-          <p>Área coberta comprida, com pilares de tijolo e espaço para mais de cinco carros.</p>
+          <h3>Pátio e jardim</h3>
+          <p>Caminho largo de cerâmica, canteiros de tijolo com flores e coqueiros fechando o terreno.</p>
         </div>
       </article>
     </div>
+  </div>
+</section>
+
+
+<!-- ================= VÍDEO ================= -->
+<section id="video">
+  <div class="wrap">
+    <div class="duo">
+      <div class="player rv" id="player">
+        <video id="tour" src="video/tour-casa.mp4" poster="video/tour-poster.jpg" playsinline preload="none" controls></video>
+        <div class="play" id="btPlay">
+          <i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1l-10.6-6.8A.6.6 0 0 0 8 5.2Z"/></svg></i>
+          <b>Tocar o vídeo · 1min29</b>
+        </div>
+      </div>
+      <div class="rv">
+        <span class="olho">Vídeo</span>
+        <h2>Um passeio pela<br>casa de verdade</h2>
+        <p class="lead" style="margin-top:18px">Gravado pelo próprio proprietário, andando pela casa. Em um minuto e meio você vê a piscina, o deck, a varanda, a área da churrasqueira e a garagem coberta, na sequência em que eles realmente aparecem quando você entra.</p>
+        <div class="notas">
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>A piscina em formato de lagoa e o deck em volta</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>A varanda coberta e o caminho até a casa</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>A churrasqueira e o salão coberto do fundo</span></div>
+          <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>A garagem coberta e a entrada da casa</span></div>
+        </div>
+        <p style="margin-top:28px"><a class="btn btn-terra" href="https://wa.me/5582991235678?text=Ol%C3%A1%20Giovanni%2C%20vi%20o%20site%20da%20casa%20em%20Paripueira%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Consultar datas</a></p>
+        <p class="aviso">Vídeo caseiro, gravado no celular. Serve para você ter a noção real do tamanho e da distribuição dos espaços.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AMBIENTES ================= -->
+<section id="ambientes">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Por dentro</span>
+      <h2>Ambiente por ambiente</h2>
+      <p class="lead">A casa é toda em tijolo aparente e madeira, do jeito que se construía no litoral alagoano. Os espaços de convivência ficam todos abertos para a piscina, cobertos de telha, com sombra o dia inteiro.</p>
+    </div>
+
+    <article class="amb rv">
+      <div class="fotos dupla">
+        <div class="q"><img src="fotos/02-piscina-pedra.jpg" alt="Piscina em formato de lagoa com o deck em volta, parede de pedra e a casa ao fundo" loading="lazy"></div>
+        <div class="q"><img src="fotos/06-piscina-detalhe.jpg" alt="Piscina vista de perto, com a escada de inox e o deck de cerâmica em volta" loading="lazy"></div>
+      </div>
+      <div class="texto">
+        <span class="olho">01 · Área da piscina</span>
+        <h3>A piscina é o centro da casa</h3>
+        <p>Piscina em formato de lagoa, com escada de inox e deck de cerâmica contornando toda a borda. De um lado, uma parede decorativa de pedra; do outro, os canteiros de tijolo com plantas e os coqueiros que aparecem por cima do muro. É para onde todas as áreas cobertas da casa estão viradas.</p>
+        <div class="marcas"><span>Deck em volta</span><span>Escada de inox</span><span>Jardim e canteiros</span><span>Sol o dia todo</span></div>
+      </div>
+    </article>
+
+    <article class="amb inv rv">
+      <div class="fotos dupla">
+        <div class="q"><img src="fotos/03-varanda-piscina.jpg" alt="Varanda coberta de telha com pilares de tijolo, vista para a piscina e coqueiros ao fundo" loading="lazy"></div>
+        <div class="q"><img src="fotos/04-varanda-sofa.jpg" alt="Varanda coberta com sofá de vime, vasos de planta e a porta de madeira da casa" loading="lazy"></div>
+      </div>
+      <div class="texto">
+        <span class="olho">02 · Varanda coberta</span>
+        <h3>Sombra, sofá e a piscina na frente</h3>
+        <p>A varanda acompanha a casa inteira: telhado de madeira e telha apoiado em pilares de tijolo, piso frio e sofá de vime na sombra. É onde se passa a maior parte do dia, com a piscina logo à frente e os vasos de planta pendurados nas vigas. Daqui também se chega direto à sala, pelas portas de madeira e vidro.</p>
+        <div class="marcas"><span>Telhado de madeira</span><span>Sofá na sombra</span><span>Acesso direto à sala</span></div>
+      </div>
+    </article>
+
+    <article class="amb rv">
+      <div class="fotos dupla">
+        <div class="q"><img src="fotos/01-piscina-casa.jpg" alt="Vista geral do pátio: piscina, caminho de cerâmica, o sobrado e a área coberta do fundo" loading="lazy"></div>
+        <div class="q"><img src="fotos/05-deck-jardim.jpg" alt="Deck com canteiros de tijolo, plantas e os coqueiros acima do muro" loading="lazy"></div>
+      </div>
+      <div class="texto">
+        <span class="olho">03 · Pátio e jardim</span>
+        <h3>Espaço de sobra entre os blocos</h3>
+        <p>O pátio liga a parte de cima da casa, o sobrado de madeira e tijolo, à área coberta do fundo, onde ficam a churrasqueira e o salão. No meio, o caminho largo de cerâmica, os canteiros de tijolo com flores e folhagens e a muralha de coqueiros que fecha o terreno. Dá para montar mesa, rede e espreguiçadeira sem ninguém esbarrar em ninguém.</p>
+        <div class="marcas"><span>Churrasqueira</span><span>Salão coberto</span><span>Canteiros e coqueiros</span><span>Terreno fechado</span></div>
+      </div>
+    </article>
+
+    <article class="amb inv rv">
+      <div class="fotos solo">
+        <div class="q"><img src="fotos/07-fachada.jpg" alt="Fachada da casa vista da rua, com o muro de tijolo, o portão de madeira e o jardim da frente" loading="lazy"></div>
+      </div>
+      <div class="texto">
+        <span class="olho">04 · A chegada</span>
+        <h3>Portão, garagem coberta e rua tranquila</h3>
+        <p>A casa fica em rua calma da orla, atrás de muro de tijolo com portão de madeira e jardim na frente. Entrando, a garagem coberta é comprida, com pilares de tijolo, e cabem mais de cinco carros sem precisar manobrar na rua. Quem chega com a família inteira e dois ou três carros estaciona tudo dentro.</p>
+        <div class="marcas"><span>Garagem coberta</span><span>+5 vagas</span><span>Portão de madeira</span><span>Rua tranquila</span></div>
+      </div>
+    </article>
   </div>
 </section>
 
@@ -473,6 +708,14 @@ footer .credito a{color:var(--dourado-2)}
       <span class="olho">Fotos</span>
       <h2>A casa por dentro<br>e por fora</h2>
       <p class="lead">Toque em qualquer foto para ver em tamanho grande.</p>
+    </div>
+    <div class="filtros rv" id="filtros">
+      <button type="button" class="on" data-f="tudo">Tudo</button>
+      <button type="button" data-f="piscina">Piscina</button>
+      <button type="button" data-f="varanda">Varanda</button>
+      <button type="button" data-f="interna">Por dentro</button>
+      <button type="button" data-f="externa">Área externa</button>
+      <button type="button" data-f="praia">A praia</button>
     </div>
     <div class="grade rv" id="grade"></div>
     <div class="maisft"><button class="btn btn-mar" id="maisFt">Ver todas as fotos</button></div>
@@ -577,6 +820,42 @@ footer .credito a{color:var(--dourado-2)}
   </div>
 </section>
 
+
+<!-- ================= A PRAIA ================= -->
+<section id="praia">
+  <div class="wrap">
+    <div class="duo">
+      <div class="rv">
+        <span class="olho">A praia</span>
+        <h2>O mar fica<br>do outro lado da rua</h2>
+        <p class="lead" style="margin-top:18px">A casa dá de frente para a orla de Paripueira: é atravessar a rua e pisar na areia. A praia é de água morna e calma, com recife logo à frente, que segura as ondas e deixa o mar quase parado perto da areia. Na maré baixa, a faixa de areia aumenta e aparecem as piscinas naturais.</p>
+        <div class="itens">
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M2 11c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></svg>
+            <div><b>Piscinas naturais</b><p>Paripueira tem uma das maiores concentrações de piscinas naturais do país. O passeio de catamarã sai da própria praia e leva poucos minutos.</p></div>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            <div><b>30 km de Maceió</b><p>Entre 45 minutos e uma hora de carro pela AL-101 Norte, com estrada asfaltada o caminho inteiro.</p></div>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11c3-4 6-4 9 0s6 4 9 0"/><path d="M4 16h16"/></svg>
+            <div><b>Parque do peixe-boi</b><p>Paripueira abriga a área de preservação do peixe-boi marinho, um dos cartões-postais do litoral norte de Alagoas.</p></div>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18"/><path d="M5 9c4-3 10-3 14 0"/><path d="M7 21h10"/></svg>
+            <div><b>Barracas na orla</b><p>Quiosques e barracas de praia com mesa, cadeira e rede na areia, a poucos metros do portão da casa.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="fotos rv">
+        <div class="q"><img src="fotos/08-praia.jpg" alt="Praia de Paripueira vista de uma barraca na areia, com o mar esverdeado e calmo" loading="lazy"><span class="leg">A praia em frente</span></div>
+        <div class="q"><img src="fotos/09-aerea-praia.jpg" alt="Vista aérea mostrando a casa, a rua da orla e a faixa de areia logo em seguida" loading="lazy"><span class="leg">Vista de cima</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= LOCAL ================= -->
 <section id="local">
   <div class="wrap">
@@ -592,6 +871,28 @@ footer .credito a{color:var(--dourado-2)}
       <div><b>30 km</b><span>De Maceió</span></div>
       <div><b>Piscinas naturais</b><span>Passeio de catamarã saindo da praia</span></div>
       <div><b>Beira-mar</b><span>Praia de águas calmas e mornas</span></div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ================= COMO RESERVAR ================= -->
+<section id="reservar">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Passo a passo</span>
+      <h2>Como reservar a casa</h2>
+      <p class="lead" style="margin:16px auto 0">Sem cadastro, sem taxa de plataforma e sem intermediário: a conversa é direta com o proprietário, pelo WhatsApp.</p>
+    </div>
+    <div class="passos">
+      <div class="p rv"><b class="n">1</b><h3>Escolha as datas</h3><p>Veja quantos dias você quer ficar e quantas pessoas vão. A casa é alugada inteira, para até doze pessoas.</p></div>
+      <div class="p rv"><b class="n">2</b><h3>Chame no WhatsApp</h3><p>Mande as datas pelo botão do site. O proprietário confirma na hora se o período está livre.</p></div>
+      <div class="p rv"><b class="n">3</b><h3>Confirme o valor</h3><p>Ele passa o valor fechado do período, a forma de pagamento e as condições de entrada e saída.</p></div>
+      <div class="p rv"><b class="n">4</b><h3>É só chegar</h3><p>Na data combinada você recebe o endereço e as orientações de chegada, e entra direto na casa.</p></div>
+    </div>
+    <div class="fecho rv">
+      <a class="btn btn-terra" href="https://wa.me/5582991235678?text=Ol%C3%A1%20Giovanni%2C%20vi%20o%20site%20da%20casa%20em%20Paripueira%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Consultar datas no WhatsApp</a>
+      <a class="btn btn-mar" href="planta/">Ver a planta 3D</a>
     </div>
   </div>
 </section>
@@ -618,6 +919,35 @@ footer .credito a{color:var(--dourado-2)}
   </div>
 </section>
 
+
+<!-- ================= DÚVIDAS ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="caixa">
+      <div class="apoio rv">
+        <span class="olho">Dúvidas</span>
+        <h2>Perguntas<br>frequentes</h2>
+        <div class="cartao">
+          <h3>Ficou alguma dúvida?</h3>
+          <p>Qualquer coisa que não esteja aqui, é só perguntar direto para o proprietário. A resposta vem pelo WhatsApp.</p>
+          <a class="btn btn-terra" href="https://wa.me/5582991235678?text=Ol%C3%A1%20Giovanni%2C%20vi%20o%20site%20da%20casa%20em%20Paripueira%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Falar agora</a>
+        </div>
+      </div>
+      <div class="lista rv">
+        <details open><summary>Quantas pessoas a casa acomoda?</summary><div class="resp">A casa acomoda até doze pessoas. São seis quartos no total, sendo dois deles de serviço, e a casa é alugada sempre inteira, nunca por quarto.</div></details>
+        <details><summary>A casa fica mesmo de frente para a praia?</summary><div class="resp">Fica. A casa é beira-mar, na orla de Paripueira: entre o portão e a areia há só a rua da orla. Dá para ir e voltar da praia a pé, sem pegar o carro.</div></details>
+        <details><summary>Quanto tempo de carro desde Maceió?</summary><div class="resp">São cerca de 30 km pela AL-101 Norte, entre 45 minutos e uma hora de viagem, dependendo do trânsito na saída da capital. O caminho é asfaltado do começo ao fim.</div></details>
+        <details><summary>Tem estacionamento para quantos carros?</summary><div class="resp">A garagem é coberta e comprida, com espaço para mais de cinco carros dentro da propriedade. Ninguém precisa deixar carro na rua.</div></details>
+        <details><summary>Pode levar animal de estimação?</summary><div class="resp">Pode. A casa aceita animais de estimação.</div></details>
+        <details><summary>A casa é mobiliada? O que já vem nela?</summary><div class="resp">A casa é toda mobiliada, com sala de estar e de jantar integradas, cozinha equipada com fogão e geladeira, ar-condicionado nos ambientes, internet e TV a cabo.</div></details>
+        <details><summary>Dá para alugar só um fim de semana?</summary><div class="resp">Dá. O aluguel pode ser por diária, por fim de semana ou por temporada inteira. Para feriados, alta temporada e réveillon, vale confirmar a disponibilidade com antecedência.</div></details>
+        <details><summary>Qual é o valor da diária?</summary><div class="resp">A diária começa em R$ 1.000 pela casa inteira, para até doze pessoas. Em feriados, alta temporada e réveillon o valor muda, e o proprietário confirma o preço fechado do período na conversa.</div></details>
+        <details><summary>Como funciona a reserva e o pagamento?</summary><div class="resp">A reserva é feita direto com o proprietário, pelo WhatsApp, sem taxa de plataforma. Ele confirma a data, passa o valor do período e combina com você a forma de pagamento e os horários de entrada e saída.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ================= RODAPÉ ================= -->
 <footer>
   <div class="wrap">
@@ -634,6 +964,7 @@ footer .credito a{color:var(--dourado-2)}
           Falar com o proprietário
         </a>
         <a href="#galeria">Ver as fotos da casa</a>
+        <a href="#video">Assistir ao vídeo</a>
         <a href="planta/">Abrir a planta 3D</a>
       </div>
     </div>
@@ -680,32 +1011,50 @@ burger.addEventListener('click', abreMenu);
 document.getElementById('fechaMenu').addEventListener('click', fechaMenu);
 menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', fechaMenu); });
 
-/* ---------- galeria ----------
-   ty = quanto cortar do topo (tira a barra do celular da foto)
-   ar = proporção da foto já recortada                        */
+/* ---------- galeria com filtros ----------
+   [arquivo, descricao, corte do topo, proporcao, categoria]        */
 var FOTOS = [
-  ['https://img.olx.com.br/images/85/857649216866318.jpg','Varanda coberta de telha com a piscina e os coqueiros ao fundo','32.66%',1.3258],
-  ['https://img.olx.com.br/images/79/798675451155163.jpg','Piscina azul com o deck em volta e a casa ao fundo','32.73%',1.3318],
-  ['https://img.olx.com.br/images/86/861609334043285.jpg','Varanda coberta com sofá, vasos de planta e vista para a piscina','32.66%',1.3288],
-  ['https://img.olx.com.br/images/85/852613692153621.jpg','Fachada da casa vista da rua, entre coqueiros e o portão de tijolo','37.11%',1.7824],
-  ['https://img.olx.com.br/images/78/784675699669689.jpg','Portão e muro de tijolo da frente, com o jardim e as palmeiras','32.73%',1.3288],
-  ['https://img.olx.com.br/images/80/805621571703014.jpg','Garagem coberta comprida, com pilares de tijolo e piso de pedra','0%',1.3333],
-  ['https://img.olx.com.br/images/81/811625570587770.jpg','Sala de jantar e de estar, com mesa, sofá e a parede de pratos','0%',1.3333],
-  ['https://img.olx.com.br/images/82/822632694151951.jpg','Cozinha com fogão, bancada de granito e armários de madeira','0%',0.75],
-  ['https://img.olx.com.br/images/83/837642819989469.jpg','Quarto com cama de casal, parede de tijolo e piso de madeira','0%',0.75],
-  ['https://img.olx.com.br/images/84/844646335967509.jpg','Quarto com cama de casal, quadro e parede de tijolo','0%',0.75]
+  ['fotos/01-piscina-casa.jpg','Piscina com o deck de cerâmica, o sobrado de tijolo e a área coberta ao fundo','0%',1.3333,'externa'],
+  ['fotos/02-piscina-pedra.jpg','Piscina em formato de lagoa com o deck em volta e a parede de pedra ao lado','0%',1.3333,'piscina'],
+  ['fotos/06-piscina-detalhe.jpg','Piscina vista de perto, com a escada de inox e o deck em volta','0%',0.75,'piscina'],
+  ['fotos/03-varanda-piscina.jpg','Varanda coberta de telha com pilares de tijolo e vista para a piscina','0%',1.3333,'varanda'],
+  ['fotos/04-varanda-sofa.jpg','Varanda coberta com sofá de vime, vasos de planta e a porta de madeira','0%',1.3333,'varanda'],
+  ['fotos/05-deck-jardim.jpg','Deck com canteiros de tijolo, plantas e os coqueiros acima do muro','0%',1.3333,'externa'],
+  ['fotos/07-fachada.jpg','Fachada da casa vista da rua, com muro de tijolo e portão de madeira','0%',1.3333,'externa'],
+  ['fotos/08-praia.jpg','Praia de Paripueira vista de uma barraca na areia, com o mar calmo','0%',1.3333,'praia'],
+  ['fotos/09-aerea-praia.jpg','Vista aérea mostrando a casa, a rua da orla e a faixa de areia logo em seguida','0%',0.63,'praia'],
+  ['https://img.olx.com.br/images/85/857649216866318.jpg','Varanda coberta de telha com a piscina e os coqueiros ao fundo','32.66%',1.3258,'varanda'],
+  ['https://img.olx.com.br/images/79/798675451155163.jpg','Piscina azul com o deck em volta e a casa ao fundo','32.73%',1.3318,'piscina'],
+  ['https://img.olx.com.br/images/86/861609334043285.jpg','Varanda coberta com sofá, vasos de planta e vista para a piscina','32.66%',1.3288,'varanda'],
+  ['https://img.olx.com.br/images/85/852613692153621.jpg','Fachada da casa vista da rua, entre coqueiros e o portão de tijolo','37.11%',1.7824,'externa'],
+  ['https://img.olx.com.br/images/78/784675699669689.jpg','Portão e muro de tijolo da frente, com o jardim e as palmeiras','32.73%',1.3288,'externa'],
+  ['https://img.olx.com.br/images/80/805621571703014.jpg','Garagem coberta comprida, com pilares de tijolo e piso de pedra','0%',1.3333,'externa'],
+  ['https://img.olx.com.br/images/81/811625570587770.jpg','Sala de jantar e de estar, com mesa, sofá e a parede de pratos','0%',1.3333,'interna'],
+  ['https://img.olx.com.br/images/82/822632694151951.jpg','Cozinha com fogão, bancada de granito e armários de madeira','0%',0.75,'interna'],
+  ['https://img.olx.com.br/images/83/837642819989469.jpg','Quarto com cama de casal, parede de tijolo e piso de madeira','0%',0.75,'interna'],
+  ['https://img.olx.com.br/images/84/844646335967509.jpg','Quarto com cama de casal, quadro e parede de tijolo','0%',0.75,'interna']
 ];
 var MOSTRA = 6;
 var grade = document.getElementById('grade');
 var maisFt = document.getElementById('maisFt');
+var filtros = document.getElementById('filtros');
+var filtro = 'tudo';
+var LISTA = [];     /* indices visiveis no filtro atual */
 var visiveis = 0;
 
+function filtra(){
+  LISTA = [];
+  for (var i = 0; i < FOTOS.length; i++){
+    if (filtro === 'tudo' || FOTOS[i][4] === filtro) LISTA.push(i);
+  }
+}
 function pinta(ate){
-  for (var i = visiveis; i < ate && i < FOTOS.length; i++){
+  for (var k = visiveis; k < ate && k < LISTA.length; k++){
+    var i = LISTA[k];
     var fig = document.createElement('button');
     fig.className = 'ft';
     fig.type = 'button';
-    fig.setAttribute('data-i', i);
+    fig.setAttribute('data-k', k);
     fig.setAttribute('aria-label', 'Ampliar foto: ' + FOTOS[i][1]);
     var cut = document.createElement('div');
     cut.className = 'cut';
@@ -719,11 +1068,25 @@ function pinta(ate){
     fig.appendChild(cut);
     grade.appendChild(fig);
   }
-  visiveis = Math.min(ate, FOTOS.length);
-  maisFt.style.display = visiveis >= FOTOS.length ? 'none' : '';
+  visiveis = Math.min(ate, LISTA.length);
+  maisFt.style.display = visiveis >= LISTA.length ? 'none' : '';
 }
-pinta(MOSTRA);
-maisFt.addEventListener('click', function(){ pinta(FOTOS.length); });
+function recarrega(limite){
+  grade.innerHTML = '';
+  visiveis = 0;
+  filtra();
+  pinta(limite);
+}
+recarrega(MOSTRA);
+maisFt.addEventListener('click', function(){ pinta(LISTA.length); });
+filtros.addEventListener('click', function(e){
+  var b = e.target.closest('button[data-f]');
+  if (!b || b.getAttribute('data-f') === filtro) return;
+  filtros.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+  b.classList.add('on');
+  filtro = b.getAttribute('data-f');
+  recarrega(filtro === 'tudo' ? MOSTRA : 99);
+});
 
 /* ---------- lightbox ---------- */
 var lb = document.getElementById('lb'),
@@ -732,16 +1095,17 @@ var lb = document.getElementById('lb'),
     lbCont = document.getElementById('lbCont'),
     atual = 0;
 
-function mostra(i){
-  atual = (i + FOTOS.length) % FOTOS.length;
-  lbBox.style.setProperty('--ty', FOTOS[atual][2]);
-  lbBox.style.setProperty('--ar', FOTOS[atual][3]);
-  lbImg.src = FOTOS[atual][0];
-  lbImg.alt = FOTOS[atual][1];
-  lbCont.textContent = (atual + 1) + ' / ' + FOTOS.length;
+function mostra(k){
+  atual = (k + LISTA.length) % LISTA.length;
+  var f = FOTOS[LISTA[atual]];
+  lbBox.style.setProperty('--ty', f[2]);
+  lbBox.style.setProperty('--ar', f[3]);
+  lbImg.src = f[0];
+  lbImg.alt = f[1];
+  lbCont.textContent = (atual + 1) + ' / ' + LISTA.length;
 }
-function abreLb(i){
-  mostra(i);
+function abreLb(k){
+  mostra(k);
   lb.classList.add('aberto');
   document.body.style.overflow = 'hidden';
 }
@@ -751,7 +1115,7 @@ function fechaLb(){
 }
 grade.addEventListener('click', function(e){
   var b = e.target.closest('.ft');
-  if (b) abreLb(parseInt(b.getAttribute('data-i'), 10));
+  if (b) abreLb(parseInt(b.getAttribute('data-k'), 10));
 });
 document.getElementById('fechaLb').addEventListener('click', fechaLb);
 document.getElementById('lbAnt').addEventListener('click', function(e){ e.stopPropagation(); mostra(atual - 1); });
@@ -770,6 +1134,17 @@ lb.addEventListener('touchend', function(e){
   var d = e.changedTouches[0].clientX - tx;
   if (Math.abs(d) > 50) mostra(atual + (d < 0 ? 1 : -1));
 }, {passive:true});
+
+/* ---------- video ---------- */
+var player = document.getElementById('player'), tour = document.getElementById('tour');
+if (player && tour){
+  document.getElementById('btPlay').addEventListener('click', function(){
+    player.classList.add('rodando');
+    tour.play();
+  });
+  tour.addEventListener('pause', function(){ if (tour.currentTime === 0) player.classList.remove('rodando'); });
+  tour.addEventListener('ended', function(){ player.classList.remove('rodando'); tour.currentTime = 0; });
+}
 
 /* ---------- revelar ao rolar ---------- */
 var obs = new IntersectionObserver(function(ents){
