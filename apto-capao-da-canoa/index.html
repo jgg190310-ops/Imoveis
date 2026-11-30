@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
+<title>Apartamento no Centro · Capão da Canoa</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+--areia:#f4efe8;--carvao:#1c1b19;--brasa:#b4743f;--pedra:#6f6a63;--linha:rgba(28,27,25,.12);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--areia);color:var(--carvao);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3{font-weight:300;letter-spacing:-.02em;line-height:1.1}
+
+/* ---------- barra de vidro ---------- */
+.barra{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
+padding:14px 26px;background:rgba(244,239,232,.6);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
+border-bottom:1px solid rgba(255,255,255,.35);transition:background .4s,padding .4s}
+.barra.solida{background:rgba(244,239,232,.92);padding:10px 26px}
+.marca{font-size:14px;letter-spacing:.22em;text-transform:uppercase}
+.marca b{font-weight:500}
+.menu{display:flex;gap:26px}
+.menu a{color:var(--carvao);text-decoration:none;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;transition:opacity .3s}
+.menu a:hover{opacity:1}
+@media(max-width:760px){.menu{display:none}}
+
+/* ---------- capa parallax ---------- */
+.capa{position:relative;height:100svh;min-height:540px;overflow:hidden;display:flex;align-items:flex-end}
+.capa-img{position:absolute;inset:-12% 0 -12% 0;background-size:cover;background-position:center;will-change:transform}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,.72) 100%)}
+.capa-txt{position:relative;z-index:2;padding:0 26px 58px;color:#fff;max-width:1180px;margin:0 auto;width:100%}
+.selo{display:inline-block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);
+padding:6px 13px;border-radius:40px;margin-bottom:20px;backdrop-filter:blur(6px)}
+.capa h1{font-size:clamp(2.6rem,8vw,5.4rem);margin-bottom:12px}
+.capa p{font-size:clamp(.95rem,2.2vw,1.15rem);opacity:.9;font-weight:300;letter-spacing:.04em}
+.rolar{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;width:1px;height:46px;background:rgba(255,255,255,.5);overflow:hidden}
+.rolar::after{content:"";position:absolute;top:-46px;left:0;width:1px;height:46px;background:#fff;animation:desce 2.1s infinite}
+@keyframes desce{to{top:46px}}
+
+/* ---------- blocos ---------- */
+.bloco{max-width:1180px;margin:0 auto;padding:clamp(60px,9vw,118px) 26px}
+.titulo{font-size:clamp(1.7rem,4.4vw,2.9rem);margin-bottom:14px}
+.linha-fina{width:52px;height:1px;background:var(--brasa);margin-bottom:30px}
+.texto{font-size:1.02rem;line-height:1.85;color:var(--pedra);max-width:640px;font-weight:300}
+
+/* ---------- destaques ---------- */
+.destaques{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha)}
+.dest{background:var(--areia);padding:30px 18px;text-align:center}
+.dest .n{font-size:2.1rem;font-weight:200;color:var(--brasa);line-height:1}
+.dest .r{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--pedra);margin-top:9px}
+
+/* ---------- mosaico ---------- */
+.mosaico{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:min(21vw,230px);gap:9px}
+.mosaico figure{overflow:hidden;position:relative;background:#ddd6cc;cursor:pointer}
+.mosaico img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.05s cubic-bezier(.2,.7,.3,1)}
+.mosaico figure:hover img{transform:scale(1.07)}
+.g1{grid-column:span 2;grid-row:span 2}
+.g2{grid-column:span 2}
+.g3{grid-row:span 2}
+@media(max-width:860px){.mosaico{grid-template-columns:repeat(2,1fr);grid-auto-rows:40vw}
+.g1{grid-column:span 2;grid-row:span 1}.g2{grid-column:span 2}.g3{grid-row:span 1}}
+
+/* ---------- comodidades ---------- */
+.coms{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px;margin-top:34px}
+.com{display:flex;align-items:center;gap:13px;padding:17px 19px;background:#fff;border:1px solid var(--linha)}
+.com span{font-size:.93rem;color:var(--carvao);font-weight:300}
+.pt{width:5px;height:5px;background:var(--brasa);border-radius:50%;flex-shrink:0}
+
+/* ---------- tarifas ---------- */
+.tarifas{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:13px;margin-top:34px}
+.tar{background:#fff;border:1px solid var(--linha);padding:30px 26px;position:relative;overflow:hidden}
+.tar.destaque{background:var(--carvao);color:#fff;border-color:var(--carvao)}
+.tar h4{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--pedra);font-weight:400;margin-bottom:13px}
+.tar.destaque h4{color:rgba(255,255,255,.62)}
+.tar .v{font-size:2.05rem;font-weight:200;letter-spacing:-.02em}
+.tar .obs{font-size:.83rem;color:var(--pedra);margin-top:7px;font-weight:300}
+.tar.destaque .obs{color:rgba(255,255,255,.6)}
+
+/* ---------- planta 3d ---------- */
+.palco{height:440px;background:linear-gradient(170deg,#efe9e1,#e2dbd1);border:1px solid var(--linha);
+display:flex;align-items:center;justify-content:center;perspective:1300px;touch-action:none;cursor:grab;margin-top:34px;position:relative;overflow:hidden}
+.palco:active{cursor:grabbing}
+.palco,.palco *{user-select:none;-webkit-user-select:none;-ms-user-select:none}
+.casa3d{transform-style:preserve-3d;transition:transform .08s linear}
+.piso{position:relative;width:330px;height:240px;transform-style:preserve-3d;background:rgba(255,255,255,.5);
+border:1px solid rgba(28,27,25,.2);box-shadow:0 44px 60px -32px rgba(0,0,0,.42)}
+.comodo{position:absolute;border:1px solid rgba(28,27,25,.26);background:rgba(255,255,255,.72);
+font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;color:#4a453f;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px}
+.parede{position:absolute;background:rgba(180,116,63,.2);border:1px solid rgba(180,116,63,.42);transform-origin:bottom}
+.dica{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);font-size:10.5px;letter-spacing:.15em;
+text-transform:uppercase;color:var(--pedra);background:rgba(255,255,255,.72);padding:6px 14px;border-radius:30px;pointer-events:none}
+
+/* ---------- mapa ---------- */
+.mapa{width:100%;height:400px;border:1px solid var(--linha);filter:grayscale(1) contrast(1.05);margin-top:34px}
+
+/* ---------- whatsapp ---------- */
+.zap{position:fixed;right:20px;bottom:20px;z-index:110;display:flex;align-items:center;gap:11px;
+background:var(--carvao);color:#fff;text-decoration:none;padding:15px 25px;border-radius:50px;
+box-shadow:0 14px 34px -10px rgba(0,0,0,.5);font-size:13.5px;letter-spacing:.08em;transition:transform .3s}
+.zap:hover{transform:translateY(-3px)}
+
+/* ---------- rodapé ---------- */
+footer{background:var(--carvao);color:rgba(255,255,255,.62);padding:62px 26px 92px;text-align:center}
+footer .fm{color:#fff;font-size:1.25rem;font-weight:300;margin-bottom:11px;letter-spacing:-.01em}
+footer .fs{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
+footer .cred{margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:11.5px;letter-spacing:.1em}
+
+/* ---------- aviso prévia ---------- */
+.aviso{background:#2a2724;color:rgba(255,255,255,.8);text-align:center;padding:13px 26px;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase}
+
+/* ---------- lightbox ---------- */
+.lb{position:fixed;inset:0;background:rgba(14,13,12,.96);z-index:200;display:none;align-items:center;justify-content:center;padding:26px}
+.lb.on{display:flex}
+.lb img{max-width:94%;max-height:88vh;object-fit:contain}
+.lb .x{position:absolute;top:22px;right:28px;color:#fff;font-size:30px;cursor:pointer;line-height:1;font-weight:200}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:34px;cursor:pointer;padding:18px;user-select:none;font-weight:200;opacity:.75}
+.lb .nav:hover{opacity:1}
+.lb .pv{left:8px}.lb .px{right:8px}
+.lb .cont{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.65);font-size:12.5px;letter-spacing:.15em}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.3,1),transform 1s cubic-bezier(.2,.7,.3,1)}
+.rv.vis{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<div class="barra" id="barra">
+  <div class="marca"><b>Capão da Canoa</b></div>
+  <nav class="menu">
+    <a href="#casa">A casa</a>
+    <a href="#fotos">Fotos</a>
+    <a href="#planta">Planta 3D</a>
+    <a href="#valores">Valores</a>
+    <a href="#local">Localização</a>
+  </nav>
+</div>
+
+<section class="capa">
+  <div class="capa-img" id="cimg" style="background-image:url('https://img.olx.com.br/images/62/622614709255967.jpg')"></div>
+  <div class="capa-txt">
+    <span class="selo">Centro · Capão da Canoa · RS</span>
+    <h1>Duas quadras do mar</h1>
+    <p>Apartamento no coração do centro de Capão da Canoa, a duas quadras da praia</p>
+  </div>
+  <div class="rolar"></div>
+</section>
+
+<section class="bloco rv" id="casa">
+  <h2 class="titulo">No centro,<br>a dois minutos da areia</h2>
+  <div class="linha-fina"></div>
+  <p class="texto">Apartamento a duas quadras do mar, no coração do centro de Capão da Canoa, com prédio com elevador. Tem ar-condicionado, ventilador de teto em todas as peças, internet de 300 Mega, Smart TV LG com Claro TV, Netflix e Globoplay, máquina de lavar, churrasqueira, chuveiro externo pra tirar a areia e até as cadeiras de praia já inclusas.</p>
+
+  <div class="destaques" style="margin-top:46px">
+    <div class="dest"><div class="n">1</div><div class="r">Quarto</div></div>
+    <div class="dest"><div class="n">3</div><div class="r">Hóspedes</div></div>
+    <div class="dest"><div class="n">2</div><div class="r">Quadras do mar</div></div>
+    <div class="dest"><div class="n">300</div><div class="r">Mega de Wi-Fi</div></div>
+  </div>
+</section>
+
+<section class="bloco rv" id="fotos" style="padding-top:0">
+  <h2 class="titulo">O apartamento</h2>
+  <div class="linha-fina"></div>
+  <div class="mosaico" id="mos"></div>
+</section>
+
+<section class="bloco rv">
+  <h2 class="titulo">O que tem na casa</h2>
+  <div class="linha-fina"></div>
+  <div class="coms">
+    <div class="com"><i class="pt"></i><span>Prédio com elevador</span></div>
+    <div class="com"><i class="pt"></i><span>Ar-condicionado</span></div>
+    <div class="com"><i class="pt"></i><span>Ventilador de teto em todas as peças</span></div>
+    <div class="com"><i class="pt"></i><span>Wi-Fi de 300 Mega</span></div>
+    <div class="com"><i class="pt"></i><span>Smart TV LG</span></div>
+    <div class="com"><i class="pt"></i><span>Claro TV, Netflix e Globoplay</span></div>
+    <div class="com"><i class="pt"></i><span>Máquina de lavar</span></div>
+    <div class="com"><i class="pt"></i><span>Churrasqueira</span></div>
+    <div class="com"><i class="pt"></i><span>Chuveiro externo</span></div>
+    <div class="com"><i class="pt"></i><span>Cadeiras de praia inclusas</span></div>
+    <div class="com"><i class="pt"></i><span>Área com varal</span></div>
+    <div class="com"><i class="pt"></i><span>Fogão e geladeira</span></div>
+  </div>
+</section>
+
+<section class="bloco rv" id="planta">
+  <h2 class="titulo">Planta em 3D</h2>
+  <div class="linha-fina"></div>
+  <p class="texto">Arraste para girar e entender a distribuição do apartamento antes de reservar.</p>
+  <div class="palco" id="palco">
+    <div class="casa3d" id="casa3d">
+      <div class="piso">
+        <div class="comodo" style="left:0;top:0;width:52%;height:44%">Quarto</div>
+        <div class="comodo" style="left:52%;top:0;width:48%;height:44%">Banho</div>
+        <div class="comodo" style="left:0;top:44%;width:58%;height:34%">Sala</div>
+        <div class="comodo" style="left:58%;top:44%;width:42%;height:34%">Cozinha</div>
+        <div class="comodo" style="left:0;top:78%;width:100%;height:22%">Área · Churrasqueira</div>
+        <div class="parede" style="left:0;top:0;width:330px;height:46px;transform:rotateX(-90deg)"></div>
+        <div class="parede" style="left:0;bottom:0;width:330px;height:46px;transform:rotateX(90deg);transform-origin:top"></div>
+        <div class="parede" style="left:0;top:0;width:46px;height:240px;transform:rotateY(90deg);transform-origin:left"></div>
+        <div class="parede" style="right:0;top:0;width:46px;height:240px;transform:rotateY(-90deg);transform-origin:right"></div>
+      </div>
+    </div>
+    <div class="dica">Arraste para girar</div>
+  </div>
+  <p class="texto" style="margin-top:17px;font-size:.87rem;opacity:.75">Planta ilustrativa, feita a partir das fotos e da descrição do anúncio. Com a planta real do apartamento o modelo fica fiel ao imóvel.</p>
+</section>
+
+<section class="bloco rv" id="valores">
+  <h2 class="titulo">Valores</h2>
+  <div class="linha-fina"></div>
+  <div class="tarifas">
+    <div class="tar destaque">
+      <h4>Diária</h4>
+      <div class="v">R$ 300</div>
+      <div class="obs">por dia</div>
+    </div>
+  </div>
+</section>
+
+<section class="bloco rv" id="local">
+  <h2 class="titulo">Onde fica</h2>
+  <div class="linha-fina"></div>
+  <p class="texto">Centro de Capão da Canoa, no litoral norte gaúcho. Duas quadras até a praia, com comércio, bares e restaurantes em volta.</p>
+  <iframe class="mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+    src="https://www.google.com/maps?q=Centro,%20Cap%C3%A3o%20da%20Canoa,%20RS&output=embed"></iframe>
+</section>
+
+<a class="zap" href="https://wa.me/5531999131903?text=Ol%C3%A1!%20Vi%20o%20site%20do%20apartamento%20em%20Cap%C3%A3o%20da%20Canoa%20e%20queria%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Reservar no WhatsApp</a>
+
+<footer>
+  <div class="fm">Duas quadras do mar</div>
+  <div class="fs">Capão da Canoa · Rio Grande do Sul</div>
+  <div class="cred">Site criado por João Gabriel Geo</div>
+</footer>
+
+<div class="aviso">Prévia de demonstração · não autorizada para uso comercial</div>
+
+<div class="lb" id="lb">
+  <span class="x" id="lbx">&times;</span>
+  <span class="nav pv" id="lbp">&#8249;</span>
+  <img id="lbi" alt="">
+  <span class="nav px" id="lbn">&#8250;</span>
+  <span class="cont" id="lbc"></span>
+</div>
+
+<script>
+const FOTOS=["https://img.olx.com.br/images/62/622614709255967.jpg", "https://img.olx.com.br/images/64/648644461864889.jpg", "https://img.olx.com.br/images/66/666652468538156.jpg", "https://img.olx.com.br/images/68/687697828336557.jpg", "https://img.olx.com.br/images/69/694600582573227.jpg", "https://img.olx.com.br/images/71/713689700306572.jpg", "https://img.olx.com.br/images/72/727641228640127.jpg", "https://img.olx.com.br/images/74/746665825487744.jpg"];
+const CLS=["g1","","","g3","g2","","",""];
+const mos=document.getElementById('mos');
+FOTOS.forEach((u,i)=>{
+  const f=document.createElement('figure');
+  if(CLS[i])f.className=CLS[i];
+  const im=document.createElement('img');
+  im.referrerPolicy='no-referrer';im.src=u;im.loading=i<4?'eager':'lazy';im.alt='Apartamento em Capão da Canoa, foto '+(i+1);
+  f.appendChild(im);f.addEventListener('click',()=>abre(i));mos.appendChild(f);
+});
+
+/* lightbox */
+let at=0;
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
+function abre(i){at=i;lbi.referrerPolicy='no-referrer';lbi.src=FOTOS[i];lbc.textContent=(i+1)+' / '+FOTOS.length;lb.classList.add('on');document.body.style.overflow='hidden';}
+function fecha(){lb.classList.remove('on');document.body.style.overflow='';}
+function anda(d){at=(at+d+FOTOS.length)%FOTOS.length;lbi.src=FOTOS[at];lbc.textContent=(at+1)+' / '+FOTOS.length;}
+document.getElementById('lbx').onclick=fecha;
+document.getElementById('lbp').onclick=e=>{e.stopPropagation();anda(-1)};
+document.getElementById('lbn').onclick=e=>{e.stopPropagation();anda(1)};
+lb.addEventListener('click',e=>{if(e.target===lb)fecha()});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
+ if(e.key==='Escape')fecha();if(e.key==='ArrowRight')anda(1);if(e.key==='ArrowLeft')anda(-1);});
+let tx=0;
+lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
+lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>45)anda(d<0?1:-1)},{passive:true});
+
+/* parallax + barra */
+const cimg=document.getElementById('cimg'),barra=document.getElementById('barra');
+let ticking=false;
+window.addEventListener('scroll',()=>{
+  if(ticking)return;ticking=true;
+  requestAnimationFrame(()=>{
+    const y=window.scrollY;
+    cimg.style.transform='translate3d(0,'+(y*.42)+'px,0)';
+    barra.classList.toggle('solida',y>80);
+    ticking=false;
+  });
+},{passive:true});
+
+/* planta 3d */
+const casa3d=document.getElementById('casa3d'),palco=document.getElementById('palco');
+let rx=58,ry=-26,arrasta=false,px=0,py=0;
+function pinta(){casa3d.style.transform='rotateX('+rx+'deg) rotateZ('+ry+'deg)';}
+pinta();
+function ini(x,y){arrasta=true;px=x;py=y;}
+function move(x,y){if(!arrasta)return;ry+=(x-px)*.52;rx-=(y-py)*.38;rx=Math.max(14,Math.min(86,rx));px=x;py=y;pinta();}
+function fim(){arrasta=false;}
+palco.addEventListener('mousedown',e=>{e.preventDefault();ini(e.clientX,e.clientY)});
+window.addEventListener('mousemove',e=>{if(arrasta)e.preventDefault();move(e.clientX,e.clientY)});
+window.addEventListener('mouseup',fim);
+palco.addEventListener('touchstart',e=>ini(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
+palco.addEventListener('touchmove',e=>{e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY)},{passive:false});
+palco.addEventListener('touchend',fim,{passive:true});
+
+/* revelar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+</script>
+</body>
+</html>
