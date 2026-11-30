@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Casa de Veraneio em Paripueira · Alagoas">
 <meta property="og:description" content="Beira-mar, 6 quartos, até 12 pessoas, piscina e churrasqueira, a 30 km de Maceió.">
-<meta property="og:image" content="https://jgg190310-ops.github.io/Imoveis/casa-paripueira/fotos/01-piscina-casa.jpg">
+<meta property="og:image" content="https://jgg190310-ops.github.io/Imoveis/casa-paripueira/fotos/02-piscina-pedra.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Jost:wght@300..600&display=swap" rel="stylesheet">
@@ -363,6 +363,7 @@ footer .credito a{color:var(--dourado-2)}
 .amb .fotos.dupla .q:first-child{aspect-ratio:4/3}
 .amb .fotos.dupla .q:last-child{aspect-ratio:3/4}
 .amb .fotos.solo .q{aspect-ratio:4/3}
+.amb .fotos.solo .q img{object-position:50% 62%}
 .amb .texto h3{font-size:clamp(25px,3.4vw,36px);line-height:1.12;letter-spacing:-.02em;
   font-variation-settings:'opsz' 48;margin:12px 0 16px}
 .amb .texto p{font-size:clamp(15px,1.7vw,17px);line-height:1.8;max-width:50ch}
@@ -390,6 +391,8 @@ footer .credito a{color:var(--dourado-2)}
 #praia .duo{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
   gap:clamp(28px,5vw,64px);align-items:center}
 #praia .fotos{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}
+#praia .fotos.uma{grid-template-columns:1fr}
+#praia .fotos.uma .q{aspect-ratio:4/3}
 #praia .fotos .q{border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -36px rgba(0,0,0,.75);
   position:relative}
 #praia .fotos .q img{width:100%;height:100%;object-fit:cover;display:block}
@@ -514,7 +517,7 @@ footer .credito a{color:var(--dourado-2)}
   <div id="herofoto">
     <div class="cover" style="position:absolute;inset:0">
       <div class="cut" style="--ar:1.3333;--ty:0%">
-        <img src="fotos/01-piscina-casa.jpg" alt="Piscina da casa com o deck de cerâmica, o sobrado de tijolo e a área coberta ao fundo" fetchpriority="high">
+        <img src="fotos/02-piscina-pedra.jpg" alt="Piscina em formato de lagoa com o deck em volta e a casa de tijolo ao fundo" fetchpriority="high">
       </div>
     </div>
   </div>
@@ -569,16 +572,16 @@ footer .credito a{color:var(--dourado-2)}
       </div>
       <div class="fig rv">
         <div class="cut" style="--ar:1.3333;--ty:0%">
-          <img src="fotos/07-fachada.jpg" alt="Fachada da casa vista da rua, com muro de tijolo, portão de madeira e jardim na frente" loading="lazy">
+          <img src="fotos/01-piscina-casa.jpg" alt="Pátio da casa com a piscina, o caminho de cerâmica e o sobrado de tijolo ao fundo" loading="lazy">
         </div>
-        <span class="tag">A chegada</span>
+        <span class="tag">O pátio</span>
       </div>
     </div>
 
     <div class="cards">
       <article class="card c1 rv">
         <div class="cover"><div class="cut" style="--ar:1.3333;--ty:0%">
-          <img src="fotos/02-piscina-pedra.jpg" alt="Piscina em formato de lagoa com o deck em volta e a parede de pedra ao lado" loading="lazy">
+          <img src="fotos/06-piscina-detalhe.jpg" alt="Piscina vista de perto, com a escada de inox e o deck em volta" loading="lazy">
         </div></div>
         <span class="cor"></span>
         <div class="txt">
@@ -616,7 +619,7 @@ footer .credito a{color:var(--dourado-2)}
   <div class="wrap">
     <div class="duo">
       <div class="player rv" id="player">
-        <video id="tour" src="video/tour-casa.mp4" poster="video/tour-poster.jpg" playsinline preload="none" controls></video>
+        <video id="tour" src="video/tour-casa.mp4" poster="video/tour-poster.jpg" playsinline preload="none"></video>
         <div class="play" id="btPlay">
           <i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.2v13.6a.6.6 0 0 0 .92.5l10.6-6.8a.6.6 0 0 0 0-1l-10.6-6.8A.6.6 0 0 0 8 5.2Z"/></svg></i>
           <b>Tocar o vídeo · 1min29</b>
@@ -689,7 +692,7 @@ footer .credito a{color:var(--dourado-2)}
 
     <article class="amb inv rv">
       <div class="fotos solo">
-        <div class="q"><img src="fotos/07-fachada.jpg" alt="Fachada da casa vista da rua, com o muro de tijolo, o portão de madeira e o jardim da frente" loading="lazy"></div>
+        <div class="q"><img src="fotos/07-fachada.jpg" alt="Portão de madeira e muro de tijolo da entrada, com as buganvílias por cima" loading="lazy"></div>
       </div>
       <div class="texto">
         <span class="olho">04 · A chegada</span>
@@ -848,9 +851,8 @@ footer .credito a{color:var(--dourado-2)}
           </div>
         </div>
       </div>
-      <div class="fotos rv">
-        <div class="q"><img src="fotos/08-praia.jpg" alt="Praia de Paripueira vista de uma barraca na areia, com o mar esverdeado e calmo" loading="lazy"><span class="leg">A praia em frente</span></div>
-        <div class="q"><img src="fotos/09-aerea-praia.jpg" alt="Vista aérea mostrando a casa, a rua da orla e a faixa de areia logo em seguida" loading="lazy"><span class="leg">Vista de cima</span></div>
+      <div class="fotos uma rv">
+        <div class="q"><img src="fotos/08-praia.jpg" alt="Praia de Paripueira vista de uma barraca na areia, com o mar esverdeado e calmo" loading="lazy"><span class="leg">A praia, em frente à casa</span></div>
       </div>
     </div>
   </div>
@@ -1020,9 +1022,8 @@ var FOTOS = [
   ['fotos/03-varanda-piscina.jpg','Varanda coberta de telha com pilares de tijolo e vista para a piscina','0%',1.3333,'varanda'],
   ['fotos/04-varanda-sofa.jpg','Varanda coberta com sofá de vime, vasos de planta e a porta de madeira','0%',1.3333,'varanda'],
   ['fotos/05-deck-jardim.jpg','Deck com canteiros de tijolo, plantas e os coqueiros acima do muro','0%',1.3333,'externa'],
-  ['fotos/07-fachada.jpg','Fachada da casa vista da rua, com muro de tijolo e portão de madeira','0%',1.3333,'externa'],
+  ['fotos/07-fachada.jpg','Portão de madeira e muro de tijolo da entrada, com as buganvílias por cima','0%',0.6083,'externa'],
   ['fotos/08-praia.jpg','Praia de Paripueira vista de uma barraca na areia, com o mar calmo','0%',1.3333,'praia'],
-  ['fotos/09-aerea-praia.jpg','Vista aérea mostrando a casa, a rua da orla e a faixa de areia logo em seguida','0%',0.63,'praia'],
   ['https://img.olx.com.br/images/85/857649216866318.jpg','Varanda coberta de telha com a piscina e os coqueiros ao fundo','32.66%',1.3258,'varanda'],
   ['https://img.olx.com.br/images/79/798675451155163.jpg','Piscina azul com o deck em volta e a casa ao fundo','32.73%',1.3318,'piscina'],
   ['https://img.olx.com.br/images/86/861609334043285.jpg','Varanda coberta com sofá, vasos de planta e vista para a piscina','32.66%',1.3288,'varanda'],
@@ -1140,6 +1141,7 @@ var player = document.getElementById('player'), tour = document.getElementById('
 if (player && tour){
   document.getElementById('btPlay').addEventListener('click', function(){
     player.classList.add('rodando');
+    tour.controls = true;
     tour.play();
   });
   tour.addEventListener('pause', function(){ if (tour.currentTime === 0) player.classList.remove('rodando'); });
