@@ -82,6 +82,7 @@ padding:6px 13px;border-radius:40px;margin-bottom:20px;backdrop-filter:blur(6px)
 .palco{height:440px;background:linear-gradient(170deg,#efe9e1,#e2dbd1);border:1px solid var(--linha);
 display:flex;align-items:center;justify-content:center;perspective:1300px;touch-action:none;cursor:grab;margin-top:34px;position:relative;overflow:hidden}
 .palco:active{cursor:grabbing}
+.palco,.palco *{user-select:none;-webkit-user-select:none;-ms-user-select:none}
 .casa3d{transform-style:preserve-3d;transition:transform .08s linear}
 .piso{position:relative;width:330px;height:240px;transform-style:preserve-3d;background:rgba(255,255,255,.5);
 border:1px solid rgba(28,27,25,.2);box-shadow:0 44px 60px -32px rgba(0,0,0,.42)}
@@ -308,8 +309,8 @@ pinta();
 function ini(x,y){arrasta=true;px=x;py=y;}
 function move(x,y){if(!arrasta)return;ry+=(x-px)*.52;rx-=(y-py)*.38;rx=Math.max(14,Math.min(86,rx));px=x;py=y;pinta();}
 function fim(){arrasta=false;}
-palco.addEventListener('mousedown',e=>ini(e.clientX,e.clientY));
-window.addEventListener('mousemove',e=>move(e.clientX,e.clientY));
+palco.addEventListener('mousedown',e=>{e.preventDefault();ini(e.clientX,e.clientY)});
+window.addEventListener('mousemove',e=>{if(arrasta)e.preventDefault();move(e.clientX,e.clientY)});
 window.addEventListener('mouseup',fim);
 palco.addEventListener('touchstart',e=>ini(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
 palco.addEventListener('touchmove',e=>{e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY)},{passive:false});
