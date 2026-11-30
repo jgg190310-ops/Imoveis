@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="referrer" content="no-referrer">
 <title>Casa em Geribá · Armação dos Búzios</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
@@ -266,14 +267,14 @@ FOTOS.forEach((u,i)=>{
   const f=document.createElement('figure');
   if(CLS[i])f.className=CLS[i];
   const im=document.createElement('img');
-  im.src=u;im.loading=i<4?'eager':'lazy';im.alt='Casa em Geribá, foto '+(i+1);
+  im.referrerPolicy='no-referrer';im.src=u;im.loading=i<4?'eager':'lazy';im.alt='Casa em Geribá, foto '+(i+1);
   f.appendChild(im);f.addEventListener('click',()=>abre(i));mos.appendChild(f);
 });
 
 /* lightbox */
 let at=0;
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
-function abre(i){at=i;lbi.src=FOTOS[i];lbc.textContent=(i+1)+' / '+FOTOS.length;lb.classList.add('on');document.body.style.overflow='hidden';}
+function abre(i){at=i;lbi.referrerPolicy='no-referrer';lbi.src=FOTOS[i];lbc.textContent=(i+1)+' / '+FOTOS.length;lb.classList.add('on');document.body.style.overflow='hidden';}
 function fecha(){lb.classList.remove('on');document.body.style.overflow='';}
 function anda(d){at=(at+d+FOTOS.length)%FOTOS.length;lbi.src=FOTOS[at];lbc.textContent=(at+1)+' / '+FOTOS.length;}
 document.getElementById('lbx').onclick=fecha;
