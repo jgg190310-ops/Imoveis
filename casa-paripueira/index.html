@@ -56,6 +56,16 @@ h3{font:600 19px var(--display);color:var(--tinta)}
 #wm{position:fixed;inset:-50%;z-index:9998;pointer-events:none;transform:rotate(-28deg);opacity:.5;
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='210'%3E%3Ctext x='10' y='70' font-family='Georgia,serif' font-size='21' letter-spacing='4' fill='rgba(255,255,255,0.15)'%3EPR%C3%89VIA %C2%B7 N%C3%83O AUTORIZADO%3C/text%3E%3Ctext x='10' y='104' font-family='Georgia,serif' font-size='14' letter-spacing='2' fill='rgba(255,255,255,0.12)'%3ESite por Jo%C3%A3o Gabriel Geo %C2%B7 (31) 99913-1903%3C/text%3E%3Ctext x='10' y='134' font-family='Georgia,serif' font-size='11' fill='rgba(255,255,255,0.1)'%3EProtegido pela Lei 9.610/98%3C/text%3E%3C/svg%3E");background-repeat:repeat}
 
+/* ---------- barra de progresso de leitura ---------- */
+var prog = document.getElementById('prog');
+function progresso(){
+  var alt = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (alt > 0 ? Math.min(100, scrollY / alt * 100) : 0) + '%';
+}
+addEventListener('scroll', progresso, {passive:true});
+addEventListener('resize', progresso, {passive:true});
+progresso();
+
 /* ---------- barra de vidro ---------- */
 #bar{position:fixed;z-index:60;top:0;left:0;right:0;padding:15px 0;
   transition:background .4s,backdrop-filter .4s,padding .4s,border-color .4s,box-shadow .4s;
@@ -463,10 +473,209 @@ footer .credito a{color:var(--dourado-2)}
   #praia .fotos{grid-template-columns:1fr}
   #praia .fotos .q:last-child{aspect-ratio:4/3}
 }
+
+/* ================================================================
+   REFINAMENTO VISUAL
+   ================================================================ */
+
+/* ---------- textura de papel nas seções claras ---------- */
+#acasa,#ambientes,#galeria,#estrutura,#local,#valores,#reservar,#faq,#video,#numeros{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E")}
+
+/* ---------- barra de progresso de leitura ---------- */
+#prog{position:fixed;z-index:65;top:0;left:0;height:2px;width:0;
+  background:linear-gradient(90deg,var(--dourado),var(--terra-2));
+  box-shadow:0 0 12px rgba(217,164,65,.6);transition:width .12s linear}
+
+/* ---------- olho com régua ---------- */
+.olho{display:inline-flex;align-items:center;gap:11px}
+.olho::before{content:"";width:26px;height:1px;background:currentColor;opacity:.55;flex:none}
+#ambientes .cab .olho,#reservar .cab .olho{justify-content:center}
+#ambientes .cab .olho::after,#reservar .cab .olho::after{
+  content:"";width:26px;height:1px;background:currentColor;opacity:.55;flex:none}
+
+/* ---------- títulos com ênfase editorial ---------- */
+h2 em{font-style:italic;font-weight:400;color:var(--terra);font-variation-settings:'opsz' 72}
+#praia h2 em,#planta3d h2 em{color:var(--dourado-2)}
+h2{line-height:1.02;letter-spacing:-.028em}
+.cab h2+p,.cab h2+.lead{margin-top:20px}
+
+/* ---------- capa ---------- */
+#hero h1{font-weight:200;letter-spacing:-.045em}
+#hero h1 em{font-weight:600;font-style:italic;letter-spacing:-.035em;
+  background:linear-gradient(100deg,#fbeec9 0%,var(--dourado-2) 42%,var(--dourado) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+#hero .veu{background:
+  linear-gradient(170deg,rgba(10,64,57,.46) 0%,rgba(15,96,84,.12) 30%,rgba(10,64,57,.46) 62%,rgba(5,30,27,.95) 100%),
+  linear-gradient(90deg,rgba(5,30,27,.62) 0%,rgba(5,30,27,.12) 56%,rgba(5,30,27,0) 100%)}
+#hero .local{position:relative;padding-left:0}
+#hero .acoes{margin-top:34px;gap:14px}
+#hero .wrap{padding-bottom:clamp(96px,14vh,150px)}
+
+/* painel de vidro com os destaques */
+.painel{position:absolute;z-index:3;right:max(4vw,calc((100vw - 1180px)/2));bottom:clamp(96px,14vh,150px);
+  display:grid;grid-template-columns:repeat(3,auto);gap:0;
+  border:1px solid rgba(255,255,255,.26);border-radius:18px;overflow:hidden;
+  background:rgba(8,46,41,.4);backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 26px 60px -34px rgba(0,0,0,.8)}
+.painel div{padding:18px 26px;text-align:center;border-right:1px solid rgba(255,255,255,.16)}
+.painel div:last-child{border-right:0}
+.painel b{display:block;font:600 26px/1 var(--display);color:#fff;letter-spacing:-.02em}
+.painel span{display:block;margin-top:7px;font:500 9px var(--sans);letter-spacing:.22em;
+  text-transform:uppercase;color:var(--dourado-2)}
+
+.rolar{bottom:26px;gap:10px;opacity:.85}
+.rolar i{height:44px;width:1px;background:linear-gradient(var(--dourado-2),transparent)}
+
+/* ---------- faixa com losangos ---------- */
+#faixa .wrap{gap:clamp(16px,2.6vw,34px);padding-block:clamp(15px,2.4vh,22px)}
+#faixa b{gap:10px;letter-spacing:.17em;position:relative}
+#faixa b+b::before{content:"";position:absolute;left:clamp(-18px,-1.3vw,-10px);top:50%;
+  width:4px;height:4px;margin-top:-2px;transform:rotate(45deg);background:var(--dourado);opacity:.65}
+#faixa b svg{color:var(--mar-4);opacity:.9}
+
+/* ---------- números ---------- */
+#numeros .wrap{border-left:1px solid var(--borda);border-right:1px solid var(--borda)}
+.num{position:relative;transition:background .35s}
+.num:hover{background:rgba(217,164,65,.07)}
+.num b{font-weight:300;letter-spacing:-.045em}
+.num::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(16px,2.4vw,26px);
+  width:22px;height:1px;background:var(--dourado);opacity:0;transition:opacity .35s,width .35s}
+.num:hover::after{opacity:.9;width:38px}
+
+/* ---------- a casa: moldura deslocada ---------- */
+#acasa .fig{border-radius:4px;box-shadow:0 36px 80px -44px rgba(10,64,57,.75)}
+#acasa .duo>.rv:first-child{position:relative}
+#acasa .fig::after{content:"";position:absolute;inset:14px;border:1px solid rgba(248,243,234,.42);
+  border-radius:2px;pointer-events:none;z-index:3}
+#acasa .fig .tag{left:0;bottom:0;border-radius:0 12px 0 0;padding:11px 20px}
+
+/* ---------- cards ---------- */
+.card{height:380px;border-radius:4px;padding:26px}
+.card .txt{position:relative;padding-top:16px}
+.card .txt::before{content:"";position:absolute;top:0;left:0;width:34px;height:1px;
+  background:var(--dourado-2);transition:width .45s}
+.card:hover .txt::before{width:72px}
+.card .cut img{transition:transform .9s cubic-bezier(.2,.7,.3,1)}
+.card:hover .cut img{transform:translateY(calc(-1 * var(--ty,0%))) scale(1.07)}
+.card h3{font-weight:500;letter-spacing:-.01em}
+
+/* ---------- ambientes ---------- */
+.amb{position:relative;align-items:center}
+.amb .texto{position:relative}
+.amb .texto::before{content:attr(data-n);position:absolute;top:-56px;left:-10px;
+  font:700 clamp(84px,11vw,150px)/1 var(--display);color:var(--mar);opacity:.045;
+  letter-spacing:-.06em;pointer-events:none;z-index:0}
+.amb .texto>*{position:relative;z-index:1}
+.amb .texto h3{font-weight:400;letter-spacing:-.025em}
+.amb .fotos .q{border-radius:3px;box-shadow:0 30px 70px -42px rgba(10,64,57,.8)}
+.amb .fotos.dupla{grid-template-columns:1.18fr .82fr;gap:18px;align-items:center}
+.amb .fotos.dupla .q:last-child{box-shadow:0 36px 76px -40px rgba(10,64,57,.9)}
+.amb .fotos.solo .q{border-radius:3px}
+.amb .marcas span{border-radius:2px;background:transparent;border-color:rgba(22,36,31,.18);
+  letter-spacing:.09em;text-transform:uppercase;font-size:10.5px;padding:8px 13px}
+
+/* ---------- galeria ---------- */
+#galeria .filtros{gap:8px;margin-bottom:30px}
+#galeria .filtros button{border-radius:2px;text-transform:uppercase;letter-spacing:.14em;
+  font-size:10.5px;padding:11px 18px}
+.grade{column-gap:18px}
+.ft{border-radius:3px;margin-bottom:18px;position:relative;
+  box-shadow:0 14px 34px -26px rgba(10,64,57,.8)}
+.ft::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,rgba(5,30,27,.5),rgba(5,30,27,0) 42%);
+  opacity:0;transition:opacity .4s}
+.ft:hover::after{opacity:1}
+.ft .leg{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;text-align:left;
+  font:500 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fff;
+  opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;pointer-events:none}
+.ft:hover .leg{opacity:1;transform:none}
+.ft:hover{transform:none;box-shadow:0 26px 54px -30px rgba(10,64,57,.85)}
+
+/* ---------- estrutura ---------- */
+.bloco{border-radius:3px;background:var(--areia-3)}
+.bloco h3{border-bottom-width:1px;text-transform:uppercase;letter-spacing:.15em;
+  font-family:var(--sans);font-size:11px;font-weight:600;color:var(--terra);padding-bottom:12px}
+
+/* ---------- planta 3d ---------- */
+#planta3d{position:relative;overflow:hidden}
+#planta3d::after{content:"";position:absolute;left:-12%;top:-30%;width:60vw;height:60vw;
+  max-width:760px;max-height:760px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(217,164,65,.14),transparent 68%)}
+#planta3d .wrap{position:relative;z-index:1}
+.plantafig{border-radius:3px}
+
+/* ---------- praia ---------- */
+#praia .fotos .q{border-radius:3px}
+#praia .fotos .q::after{content:"";position:absolute;inset:12px;border:1px solid rgba(248,243,234,.3);
+  pointer-events:none;z-index:1}
+#praia .fotos .q .leg{left:12px;right:12px;bottom:12px;border-radius:0;background:rgba(5,30,27,.72);
+  letter-spacing:.18em;font-size:9.5px;z-index:2}
+#praia .itens b{font-weight:500;letter-spacing:-.01em}
+
+/* ---------- como reservar ---------- */
+#reservar .passos{position:relative}
+#reservar .passos::before{content:"";position:absolute;top:clamp(42px,5vw,51px);left:12%;right:12%;
+  height:1px;background:repeating-linear-gradient(90deg,var(--borda) 0 6px,transparent 6px 12px);z-index:0}
+#reservar .p{border-radius:3px;background:var(--areia-3);z-index:1}
+#reservar .p b.n{border-radius:0;background:transparent;border:1px solid var(--dourado);
+  color:var(--terra);font-weight:400;font-size:19px;width:48px;height:48px;
+  transition:background .35s,color .35s}
+#reservar .p:hover b.n{background:var(--mar);border-color:var(--mar);color:var(--dourado-2)}
+#reservar .p::after{display:none}
+#reservar .p h3{font-weight:500;letter-spacing:-.01em}
+
+/* ---------- faq ---------- */
+#faq details{border-radius:3px;background:var(--areia-3)}
+#faq summary{font-weight:500;letter-spacing:-.01em}
+#faq .apoio .cartao{border-radius:3px;position:relative;overflow:hidden}
+#faq .apoio .cartao::before{content:"";position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;
+  border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.22),transparent 70%)}
+#faq .apoio .cartao>*{position:relative}
+
+/* ---------- valores ---------- */
+.preco{border-radius:4px;position:relative;overflow:hidden}
+.preco::before{content:"";position:absolute;inset:14px;border:1px solid rgba(248,243,234,.18);
+  pointer-events:none}
+.preco::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,164,65,.2),transparent 70%);pointer-events:none}
+.preco>*{position:relative;z-index:1}
+.preco .v b{font-weight:300;letter-spacing:-.05em}
+.preco .acao .btn{border-radius:2px}
+.mapa{border-radius:3px}
+.perto div{border-radius:3px;background:var(--areia-3);transition:border-color .35s,transform .35s}
+.perto div:hover{border-color:var(--dourado);transform:translateY(-3px)}
+.perto b{font-weight:400;letter-spacing:-.03em}
+
+/* ---------- botões ---------- */
+.btn{border-radius:2px;letter-spacing:.17em;font-size:11px;padding:14px 26px}
+#bar .btn{padding:12px 22px}
+#zap{border-radius:2px;letter-spacing:.16em;font-size:11px;padding:15px 24px}
+
+/* ---------- rodapé ---------- */
+footer .topo{padding-bottom:34px}
+footer .marca b{font-weight:400;letter-spacing:-.01em}
+footer .cont a{letter-spacing:.01em}
+
+/* ---------- responsivo do refino ---------- */
+@media (max-width:1150px){
+  .painel{display:none}
+  #hero .wrap{padding-bottom:clamp(64px,9vh,96px)}
+  .card{height:300px}
+  .amb .texto::before{top:-40px;font-size:clamp(70px,16vw,110px)}
+  #reservar .passos::before{display:none}
+}
+@media (max-width:520px){
+  #faixa b+b::before{display:none}
+  .btn{font-size:10.5px;padding:13px 20px}
+  .amb .texto::before{opacity:.035}
+}
 </style>
 </head>
 <body>
 
+<div id="prog" aria-hidden="true"></div>
 <div id="wm" aria-hidden="true"></div>
 
 <!-- ================= BARRA ================= -->
@@ -533,6 +742,11 @@ footer .credito a{color:var(--dourado-2)}
       <a class="btn btn-linha" href="#galeria">Ver as fotos</a>
     </div>
   </div>
+  <div class="painel" aria-hidden="true">
+    <div><b>6</b><span>Quartos</span></div>
+    <div><b>12</b><span>Pessoas</span></div>
+    <div><b>+5</b><span>Vagas</span></div>
+  </div>
   <div class="rolar"><span>Role</span><i></i></div>
 </section>
 
@@ -564,7 +778,7 @@ footer .credito a{color:var(--dourado-2)}
     <div class="duo">
       <div class="rv">
         <span class="olho">A casa</span>
-        <h2>Beira-mar,<br>com espaço de sobra</h2>
+        <h2>Beira-mar,<br>com <em>espaço de sobra</em></h2>
         <p class="lead" style="margin-top:18px">Uma mansão de veraneio pé na areia em Paripueira, no litoral norte de Alagoas, feita para receber a família inteira de uma vez. São seis quartos, sendo dois de serviço, e capacidade para até doze pessoas.</p>
         <p class="lead" style="margin-top:14px">A casa é toda mobiliada, com sala de estar e de jantar integradas, cozinha equipada com fogão e geladeira, ar-condicionado, internet e TV a cabo. Os ambientes são em tijolo aparente e madeira, com o frescor que combina com o clima do litoral alagoano.</p>
         <p class="lead" style="margin-top:14px">Do lado de fora, a piscina fica cercada de deck e jardim, com a varanda coberta de telha ao lado, churrasqueira para o fim de tarde e garagem coberta para mais de cinco carros.</p>
@@ -627,7 +841,7 @@ footer .credito a{color:var(--dourado-2)}
       </div>
       <div class="rv">
         <span class="olho">Vídeo</span>
-        <h2>Um passeio pela<br>casa de verdade</h2>
+        <h2>Um passeio pela<br><em>casa de verdade</em></h2>
         <p class="lead" style="margin-top:18px">Gravado pelo próprio proprietário, andando pela casa. Em um minuto e meio você vê a piscina, o deck, a varanda, a área da churrasqueira e a garagem coberta, na sequência em que eles realmente aparecem quando você entra.</p>
         <div class="notas">
           <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>A piscina em formato de lagoa e o deck em volta</span></div>
@@ -647,7 +861,7 @@ footer .credito a{color:var(--dourado-2)}
   <div class="wrap">
     <div class="cab rv">
       <span class="olho">Por dentro</span>
-      <h2>Ambiente por ambiente</h2>
+      <h2>Ambiente <em>por ambiente</em></h2>
       <p class="lead">A casa é toda em tijolo aparente e madeira, do jeito que se construía no litoral alagoano. Os espaços de convivência ficam todos abertos para a piscina, cobertos de telha, com sombra o dia inteiro.</p>
     </div>
 
@@ -656,7 +870,7 @@ footer .credito a{color:var(--dourado-2)}
         <div class="q"><img src="fotos/02-piscina-pedra.jpg" alt="Piscina em formato de lagoa com o deck em volta, parede de pedra e a casa ao fundo" loading="lazy"></div>
         <div class="q"><img src="fotos/06-piscina-detalhe.jpg" alt="Piscina vista de perto, com a escada de inox e o deck de cerâmica em volta" loading="lazy"></div>
       </div>
-      <div class="texto">
+      <div class="texto" data-n="01">
         <span class="olho">01 · Área da piscina</span>
         <h3>A piscina é o centro da casa</h3>
         <p>Piscina em formato de lagoa, com escada de inox e deck de cerâmica contornando toda a borda. De um lado, uma parede decorativa de pedra; do outro, os canteiros de tijolo com plantas e os coqueiros que aparecem por cima do muro. É para onde todas as áreas cobertas da casa estão viradas.</p>
@@ -669,7 +883,7 @@ footer .credito a{color:var(--dourado-2)}
         <div class="q"><img src="fotos/03-varanda-piscina.jpg" alt="Varanda coberta de telha com pilares de tijolo, vista para a piscina e coqueiros ao fundo" loading="lazy"></div>
         <div class="q"><img src="fotos/10-varanda-vista-piscina.jpg" alt="Vista da varanda para a piscina, com a buganvília florida e as espreguiçadeiras" loading="lazy"></div>
       </div>
-      <div class="texto">
+      <div class="texto" data-n="02">
         <span class="olho">02 · Varanda coberta</span>
         <h3>Sombra, sofá e a piscina na frente</h3>
         <p>A varanda acompanha a casa inteira: telhado de madeira e telha apoiado em pilares de tijolo, piso frio e sofá de vime na sombra. É onde se passa a maior parte do dia, com a piscina logo à frente e os vasos de planta pendurados nas vigas. Daqui também se chega direto à sala, pelas portas de madeira e vidro.</p>
@@ -682,7 +896,7 @@ footer .credito a{color:var(--dourado-2)}
         <div class="q"><img src="fotos/01-piscina-casa.jpg" alt="Vista geral do pátio: piscina, caminho de cerâmica, o sobrado e a área coberta do fundo" loading="lazy"></div>
         <div class="q"><img src="fotos/05-deck-jardim.jpg" alt="Deck com canteiros de tijolo, plantas e os coqueiros acima do muro" loading="lazy"></div>
       </div>
-      <div class="texto">
+      <div class="texto" data-n="03">
         <span class="olho">03 · Pátio e jardim</span>
         <h3>Espaço de sobra entre os blocos</h3>
         <p>O pátio liga a parte de cima da casa, o sobrado de madeira e tijolo, à área coberta do fundo, onde ficam a churrasqueira e o salão. No meio, o caminho largo de cerâmica, os canteiros de tijolo com flores e folhagens e a muralha de coqueiros que fecha o terreno. Dá para montar mesa, rede e espreguiçadeira sem ninguém esbarrar em ninguém.</p>
@@ -696,7 +910,7 @@ footer .credito a{color:var(--dourado-2)}
         <div class="q"><img src="fotos/14-sala.jpg" alt="Sala de estar e de jantar com sofá branco, mesa de jantar e a parede de pratos" loading="lazy"></div>
         <div class="q"><img src="fotos/15-quarto-casal.jpg" alt="Quarto de casal com parede de tijolo, cabeceira de madeira e ar-condicionado" loading="lazy"></div>
       </div>
-      <div class="texto">
+      <div class="texto" data-n="04">
         <span class="olho">04 · Por dentro</span>
         <h3>Sala grande e seis quartos</h3>
         <p>A sala de estar e a de jantar são integradas, com sofá para a família toda, mesa de jantar de madeira e a parede de pratos que o dono foi montando com os anos. Os quartos têm cabeceira e armário de madeira maciça, parede de tijolo aparente e ar-condicionado. São seis no total, dois deles de serviço, com cama para até doze pessoas.</p>
@@ -709,7 +923,7 @@ footer .credito a{color:var(--dourado-2)}
         <div class="q"><img src="fotos/17-lazer-churrasqueira.jpg" alt="Área de lazer coberta com churrasqueira, geladeira, TV, mesa e sofá" loading="lazy"></div>
         <div class="q"><img src="fotos/16-quarto-listrado.jpg" alt="Quarto com cama de casal, armário antigo de madeira e piso de ladrilho" loading="lazy"></div>
       </div>
-      <div class="texto">
+      <div class="texto" data-n="05">
         <span class="olho">05 · Área de lazer</span>
         <h3>Churrasqueira, TV e sofá na sombra</h3>
         <p>Nos fundos, o salão coberto funciona como a segunda sala da casa: churrasqueira, bancada, geladeira, televisão, mesa com cadeiras e sofá encostado na parede amarela. É onde o pessoal fica depois da praia, com o portão do pátio aberto e a brisa passando direto.</p>
@@ -721,7 +935,7 @@ footer .credito a{color:var(--dourado-2)}
       <div class="fotos solo">
         <div class="q"><img src="fotos/07-entrada.jpg" alt="Portão de madeira e muro de tijolo da entrada, com as buganvílias por cima" loading="lazy"></div>
       </div>
-      <div class="texto">
+      <div class="texto" data-n="06">
         <span class="olho">06 · A chegada</span>
         <h3>Portão, garagem coberta e rua tranquila</h3>
         <p>A casa fica em rua calma da orla, atrás de muro de tijolo com portão de madeira e jardim na frente. Entrando, a garagem coberta é comprida, com pilares de tijolo, e cabem mais de cinco carros sem precisar manobrar na rua. Quem chega com a família inteira e dois ou três carros estaciona tudo dentro.</p>
@@ -736,7 +950,7 @@ footer .credito a{color:var(--dourado-2)}
   <div class="wrap">
     <div class="cab rv">
       <span class="olho">Fotos</span>
-      <h2>A casa por dentro<br>e por fora</h2>
+      <h2>A casa por dentro<br>e <em>por fora</em></h2>
       <p class="lead">Toque em qualquer foto para ver em tamanho grande.</p>
     </div>
     <div class="filtros rv" id="filtros">
@@ -769,7 +983,7 @@ footer .credito a{color:var(--dourado-2)}
   <div class="wrap">
     <div class="cab rv">
       <span class="olho">Estrutura</span>
-      <h2>O que tem na casa</h2>
+      <h2>O que tem <em>na casa</em></h2>
     </div>
     <div class="listas">
       <div class="bloco rv">
@@ -820,7 +1034,7 @@ footer .credito a{color:var(--dourado-2)}
     <div class="caixa">
       <div class="rv">
         <span class="olho">Planta 3D</span>
-        <h2 style="margin:14px 0 18px">Passeie pela casa<br>antes de reservar</h2>
+        <h2 style="margin:14px 0 18px">Passeie pela casa<br><em>antes de reservar</em></h2>
         <p class="lead">Um modelo tridimensional da casa e do terreno que você gira com o dedo, tira a cobertura e entra em cada ambiente. É o jeito mais rápido de quem vai alugar entender o tamanho do espaço sem receber foto por foto no WhatsApp.</p>
         <p style="margin-top:24px"><a class="btn btn-terra" href="planta/">Abrir a planta 3D</a></p>
         <p class="aviso">O modelo foi montado a partir das fotos e da descrição do imóvel, para dar a noção da distribuição dos ambientes. As medidas são aproximadas.</p>
@@ -857,7 +1071,7 @@ footer .credito a{color:var(--dourado-2)}
     <div class="duo">
       <div class="rv">
         <span class="olho">A praia</span>
-        <h2>A piscina de um lado,<br>o mar do outro</h2>
+        <h2>A piscina de um lado,<br><em>o mar do outro</em></h2>
         <p class="lead" style="margin-top:18px">Da varanda de cima você vê a piscina e, logo atrás dela, o mar. A casa dá de frente para a orla de Paripueira: é atravessar a rua e pisar na areia. A praia é de água morna e calma, com recife logo à frente, que segura as ondas e deixa o mar quase parado perto da areia. Na maré baixa, a faixa de areia aumenta e aparecem as piscinas naturais.</p>
         <div class="itens">
           <div>
@@ -891,7 +1105,7 @@ footer .credito a{color:var(--dourado-2)}
   <div class="wrap">
     <div class="cab rv">
       <span class="olho">Onde fica</span>
-      <h2>Paripueira,<br>litoral norte de Alagoas</h2>
+      <h2>Paripueira,<br><em>litoral norte de Alagoas</em></h2>
       <p class="lead">Paripueira fica a cerca de 30 km de Maceió, entre 45 minutos e uma hora de carro pela AL-101 Norte. O nome vem do tupi e quer dizer águas tranquilas, que é exatamente o que a cidade tem: na maré baixa o mar recua e aparece uma das maiores concentrações de piscinas naturais do país, a poucos minutos de catamarã da praia. É lá também que fica o parque marinho de preservação do peixe-boi.</p>
     </div>
     <div class="mapa rv">
@@ -911,7 +1125,7 @@ footer .credito a{color:var(--dourado-2)}
   <div class="wrap">
     <div class="cab rv">
       <span class="olho">Passo a passo</span>
-      <h2>Como reservar a casa</h2>
+      <h2>Como <em>reservar</em> a casa</h2>
       <p class="lead" style="margin:16px auto 0">Sem cadastro, sem taxa de plataforma e sem intermediário: a conversa é direta com o proprietário, pelo WhatsApp.</p>
     </div>
     <div class="passos">
@@ -932,7 +1146,7 @@ footer .credito a{color:var(--dourado-2)}
   <div class="wrap">
     <div class="cab rv">
       <span class="olho">Diária</span>
-      <h2>Reserve a sua data</h2>
+      <h2>Reserve a <em>sua data</em></h2>
     </div>
     <div class="preco rv">
       <div class="v">
@@ -956,7 +1170,7 @@ footer .credito a{color:var(--dourado-2)}
     <div class="caixa">
       <div class="apoio rv">
         <span class="olho">Dúvidas</span>
-        <h2>Perguntas<br>frequentes</h2>
+        <h2>Perguntas<br><em>frequentes</em></h2>
         <div class="cartao">
           <h3>Ficou alguma dúvida?</h3>
           <p>Qualquer coisa que não esteja aqui, é só perguntar direto para o proprietário. A resposta vem pelo WhatsApp.</p>
@@ -1101,6 +1315,10 @@ function pinta(ate){
     im.loading = 'lazy';
     cut.appendChild(im);
     fig.appendChild(cut);
+    var leg = document.createElement('span');
+    leg.className = 'leg';
+    leg.textContent = FOTOS[i][1];
+    fig.appendChild(leg);
     grade.appendChild(fig);
   }
   visiveis = Math.min(ate, LISTA.length);
