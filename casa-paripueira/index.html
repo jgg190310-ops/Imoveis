@@ -56,16 +56,6 @@ h3{font:600 19px var(--display);color:var(--tinta)}
 #wm{position:fixed;inset:-50%;z-index:9998;pointer-events:none;transform:rotate(-28deg);opacity:.5;
 background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='210'%3E%3Ctext x='10' y='70' font-family='Georgia,serif' font-size='21' letter-spacing='4' fill='rgba(255,255,255,0.15)'%3EPR%C3%89VIA %C2%B7 N%C3%83O AUTORIZADO%3C/text%3E%3Ctext x='10' y='104' font-family='Georgia,serif' font-size='14' letter-spacing='2' fill='rgba(255,255,255,0.12)'%3ESite por Jo%C3%A3o Gabriel Geo %C2%B7 (31) 99913-1903%3C/text%3E%3Ctext x='10' y='134' font-family='Georgia,serif' font-size='11' fill='rgba(255,255,255,0.1)'%3EProtegido pela Lei 9.610/98%3C/text%3E%3C/svg%3E");background-repeat:repeat}
 
-/* ---------- barra de progresso de leitura ---------- */
-var prog = document.getElementById('prog');
-function progresso(){
-  var alt = document.documentElement.scrollHeight - innerHeight;
-  prog.style.width = (alt > 0 ? Math.min(100, scrollY / alt * 100) : 0) + '%';
-}
-addEventListener('scroll', progresso, {passive:true});
-addEventListener('resize', progresso, {passive:true});
-progresso();
-
 /* ---------- barra de vidro ---------- */
 #bar{position:fixed;z-index:60;top:0;left:0;right:0;padding:15px 0;
   transition:background .4s,backdrop-filter .4s,padding .4s,border-color .4s,box-shadow .4s;
@@ -564,9 +554,9 @@ h2{line-height:1.02;letter-spacing:-.028em}
 /* ---------- ambientes ---------- */
 .amb{position:relative;align-items:center}
 .amb .texto{position:relative}
-.amb .texto::before{content:attr(data-n);position:absolute;top:-56px;left:-10px;
-  font:700 clamp(84px,11vw,150px)/1 var(--display);color:var(--mar);opacity:.045;
-  letter-spacing:-.06em;pointer-events:none;z-index:0}
+.amb .texto::before{content:attr(data-n);position:absolute;top:-30px;left:-6px;
+  font:300 clamp(70px,9vw,124px)/1 var(--display);color:var(--terra);opacity:.1;
+  letter-spacing:-.05em;pointer-events:none;z-index:0}
 .amb .texto>*{position:relative;z-index:1}
 .amb .texto h3{font-weight:400;letter-spacing:-.025em}
 .amb .fotos .q{border-radius:3px;box-shadow:0 30px 70px -42px rgba(10,64,57,.8)}
@@ -666,10 +656,19 @@ footer .cont a{letter-spacing:.01em}
   .amb .texto::before{top:-40px;font-size:clamp(70px,16vw,110px)}
   #reservar .passos::before{display:none}
 }
+@media (max-width:1150px){
+  #zap{padding:12px 18px;font-size:10.5px}
+}
+@media (max-width:600px){
+  .amb .fotos.dupla{grid-template-columns:1fr;gap:14px}
+  .amb .fotos.dupla .q:last-child{aspect-ratio:4/3}
+  #praia .fotos .q:last-child{aspect-ratio:4/3}
+}
 @media (max-width:520px){
   #faixa b+b::before{display:none}
   .btn{font-size:10.5px;padding:13px 20px}
   .amb .texto::before{opacity:.035}
+  .grade{column-gap:0}
 }
 </style>
 </head>
@@ -725,8 +724,8 @@ footer .cont a{letter-spacing:.01em}
   <span id="topo" style="position:absolute;top:0"></span>
   <div id="herofoto">
     <div class="cover" style="position:absolute;inset:0">
-      <div class="cut" style="--ar:.905;--ty:0%">
-        <img src="fotos/00-piscina-mar.jpg" alt="Piscina da casa vista do alto, com os coqueiros e o mar de Paripueira logo atrás" fetchpriority="high">
+      <div class="cut" style="--ar:1.4345;--ty:0%">
+        <img src="fotos/00-capa.jpg" alt="Piscina da casa vista do alto, com os coqueiros e o mar de Paripueira logo atrás" fetchpriority="high">
       </div>
     </div>
   </div>
@@ -871,7 +870,7 @@ footer .cont a{letter-spacing:.01em}
         <div class="q"><img src="fotos/06-piscina-detalhe.jpg" alt="Piscina vista de perto, com a escada de inox e o deck de cerâmica em volta" loading="lazy"></div>
       </div>
       <div class="texto" data-n="01">
-        <span class="olho">01 · Área da piscina</span>
+        <span class="olho">Área da piscina</span>
         <h3>A piscina é o centro da casa</h3>
         <p>Piscina em formato de lagoa, com escada de inox e deck de cerâmica contornando toda a borda. De um lado, uma parede decorativa de pedra; do outro, os canteiros de tijolo com plantas e os coqueiros que aparecem por cima do muro. É para onde todas as áreas cobertas da casa estão viradas.</p>
         <div class="marcas"><span>Deck em volta</span><span>Escada de inox</span><span>Jardim e canteiros</span><span>Sol o dia todo</span></div>
@@ -884,7 +883,7 @@ footer .cont a{letter-spacing:.01em}
         <div class="q"><img src="fotos/10-varanda-vista-piscina.jpg" alt="Vista da varanda para a piscina, com a buganvília florida e as espreguiçadeiras" loading="lazy"></div>
       </div>
       <div class="texto" data-n="02">
-        <span class="olho">02 · Varanda coberta</span>
+        <span class="olho">Varanda coberta</span>
         <h3>Sombra, sofá e a piscina na frente</h3>
         <p>A varanda acompanha a casa inteira: telhado de madeira e telha apoiado em pilares de tijolo, piso frio e sofá de vime na sombra. É onde se passa a maior parte do dia, com a piscina logo à frente e os vasos de planta pendurados nas vigas. Daqui também se chega direto à sala, pelas portas de madeira e vidro.</p>
         <div class="marcas"><span>Telhado de madeira</span><span>Sofá na sombra</span><span>Acesso direto à sala</span></div>
@@ -897,7 +896,7 @@ footer .cont a{letter-spacing:.01em}
         <div class="q"><img src="fotos/05-deck-jardim.jpg" alt="Deck com canteiros de tijolo, plantas e os coqueiros acima do muro" loading="lazy"></div>
       </div>
       <div class="texto" data-n="03">
-        <span class="olho">03 · Pátio e jardim</span>
+        <span class="olho">Pátio e jardim</span>
         <h3>Espaço de sobra entre os blocos</h3>
         <p>O pátio liga a parte de cima da casa, o sobrado de madeira e tijolo, à área coberta do fundo, onde ficam a churrasqueira e o salão. No meio, o caminho largo de cerâmica, os canteiros de tijolo com flores e folhagens e a muralha de coqueiros que fecha o terreno. Dá para montar mesa, rede e espreguiçadeira sem ninguém esbarrar em ninguém.</p>
         <div class="marcas"><span>Churrasqueira</span><span>Salão coberto</span><span>Canteiros e coqueiros</span><span>Terreno fechado</span></div>
@@ -911,7 +910,7 @@ footer .cont a{letter-spacing:.01em}
         <div class="q"><img src="fotos/15-quarto-casal.jpg" alt="Quarto de casal com parede de tijolo, cabeceira de madeira e ar-condicionado" loading="lazy"></div>
       </div>
       <div class="texto" data-n="04">
-        <span class="olho">04 · Por dentro</span>
+        <span class="olho">Por dentro</span>
         <h3>Sala grande e seis quartos</h3>
         <p>A sala de estar e a de jantar são integradas, com sofá para a família toda, mesa de jantar de madeira e a parede de pratos que o dono foi montando com os anos. Os quartos têm cabeceira e armário de madeira maciça, parede de tijolo aparente e ar-condicionado. São seis no total, dois deles de serviço, com cama para até doze pessoas.</p>
         <div class="marcas"><span>6 quartos</span><span>Ar-condicionado</span><span>Sala integrada</span><span>Mobília de madeira</span></div>
@@ -924,7 +923,7 @@ footer .cont a{letter-spacing:.01em}
         <div class="q"><img src="fotos/16-quarto-listrado.jpg" alt="Quarto com cama de casal, armário antigo de madeira e piso de ladrilho" loading="lazy"></div>
       </div>
       <div class="texto" data-n="05">
-        <span class="olho">05 · Área de lazer</span>
+        <span class="olho">Área de lazer</span>
         <h3>Churrasqueira, TV e sofá na sombra</h3>
         <p>Nos fundos, o salão coberto funciona como a segunda sala da casa: churrasqueira, bancada, geladeira, televisão, mesa com cadeiras e sofá encostado na parede amarela. É onde o pessoal fica depois da praia, com o portão do pátio aberto e a brisa passando direto.</p>
         <div class="marcas"><span>Churrasqueira</span><span>Geladeira e bancada</span><span>TV</span><span>Mesa e sofá</span></div>
@@ -936,7 +935,7 @@ footer .cont a{letter-spacing:.01em}
         <div class="q"><img src="fotos/07-entrada.jpg" alt="Portão de madeira e muro de tijolo da entrada, com as buganvílias por cima" loading="lazy"></div>
       </div>
       <div class="texto" data-n="06">
-        <span class="olho">06 · A chegada</span>
+        <span class="olho">A chegada</span>
         <h3>Portão, garagem coberta e rua tranquila</h3>
         <p>A casa fica em rua calma da orla, atrás de muro de tijolo com portão de madeira e jardim na frente. Entrando, a garagem coberta é comprida, com pilares de tijolo, e cabem mais de cinco carros sem precisar manobrar na rua. Quem chega com a família inteira e dois ou três carros estaciona tudo dentro.</p>
         <div class="marcas"><span>Garagem coberta</span><span>+5 vagas</span><span>Portão de madeira</span><span>Rua tranquila</span></div>
@@ -950,7 +949,7 @@ footer .cont a{letter-spacing:.01em}
   <div class="wrap">
     <div class="cab rv">
       <span class="olho">Fotos</span>
-      <h2>A casa por dentro<br>e <em>por fora</em></h2>
+      <h2>A casa inteira,<br><em>canto por canto</em></h2>
       <p class="lead">Toque em qualquer foto para ver em tamanho grande.</p>
     </div>
     <div class="filtros rv" id="filtros">
@@ -1227,6 +1226,16 @@ footer .cont a{letter-spacing:.01em}
 </a>
 
 <script>
+/* ---------- barra de progresso de leitura ---------- */
+var prog = document.getElementById('prog');
+function progresso(){
+  var alt = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (alt > 0 ? Math.min(100, scrollY / alt * 100) : 0) + '%';
+}
+addEventListener('scroll', progresso, {passive:true});
+addEventListener('resize', progresso, {passive:true});
+progresso();
+
 /* ---------- barra de vidro ---------- */
 var bar = document.getElementById('bar');
 function barra(){ bar.classList.toggle('on', scrollY > 40); }
