@@ -7,6 +7,7 @@
 <meta name="theme-color" content="#14130f">
 <title>Casa em Guarajuba · Condomínio Água · Camaçari, BA</title>
 <meta name="description" content="Casa de temporada em Guarajuba, Camaçari-BA. Sobrado de 3 quartos, 2 suítes com varanda, em condomínio de 6 casas com piscina, churrasqueira e segurança 24 horas.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%2314130f'/%3E%3Cpath d='M6 20h20M8 20l8-8 8 8M12 20v6h8v-6' stroke='%23b4743f' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
@@ -687,8 +688,15 @@ var SPAN={0:"g22",5:"g12",10:"g22",15:"g12"};
 
 /* ---------- abertura ---------- */
 var abre=document.getElementById('abre');
-addEventListener('load',function(){setTimeout(function(){abre.classList.add('sai')},900)});
-setTimeout(function(){abre.classList.add('sai')},3200);
+function fechaAbertura(){
+  if(!abre||abre.classList.contains('sai'))return;
+  abre.classList.add('sai');
+  setTimeout(function(){if(abre&&abre.parentNode)abre.parentNode.removeChild(abre)},1200);
+}
+if(document.readyState==='complete')setTimeout(fechaAbertura,400);
+else addEventListener('load',function(){setTimeout(fechaAbertura,400)});
+setTimeout(fechaAbertura,1800);
+addEventListener('pointerdown',fechaAbertura,{once:true});
 
 /* ---------- capa ---------- */
 var palcoCapa=document.getElementById('palcoCapa'),pontos=document.getElementById('pontos');
