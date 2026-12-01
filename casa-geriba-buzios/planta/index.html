@@ -140,7 +140,7 @@ button{font-family:var(--sans);color:inherit;cursor:pointer;border:0;background:
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/>
     </svg>
-    Casa em Geribá · Armação dos Búzios
+    Casa em Geribá · Búzios
   </span>
   <a href="../">Voltar ao site</a>
 </div>
@@ -519,8 +519,8 @@ function cadeiraMad(g, x, z, giro = 0, y = 0) {
   /* palmeiras e arbustos do condomínio */
   [[-4, -5.6], [7, -5.6], [18, -5.6], [29, -5.6], [-9, -5.6]]
     .forEach(([x, z], i) => coqueiro(g, x, z, 7.2 + (i % 3) * 1.0));
-  arvore(g, 1.4, 24, 4.6, 2.2);
-  arvore(g, 14.6, 24.2, 4.2, 2.0);
+  arvore(g, 1.2, 24.6, 3.6, 1.5);
+  arvore(g, 14.8, 24.8, 3.4, 1.4);
 
   /* jardim da frente da casa */
   const J = EXT.jardim;
@@ -597,7 +597,7 @@ function cadeiraMad(g, x, z, giro = 0, y = 0) {
   TETOS.push(caixa(g, CASA.x1 - CASA.x0 + .3, .16, CASA.z1 - CASA.z0 + .3, M.concreto,
     (CASA.x0 + CASA.x1) / 2, Y0 + PD, (CASA.z0 + CASA.z1) / 2, false));
   /* forro de madeira da sala e do jantar, que aparece com o telhado aberto */
-  caixa(g, 10, .07, 6, M.forro, 8, Y0 + PD - .1, 10, false);
+  TETOS.push(caixa(g, 10, .07, 6, M.forro, 8, Y0 + PD - .1, 10, false));
 
   /* ---------- ENTRADA COBERTA ---------- */
   const E = EXT.entrada;
@@ -745,7 +745,7 @@ function cadeiraMad(g, x, z, giro = 0, y = 0) {
       caixa(g, .05, .6, .05, M.plastico, mx + dx + ax, .16, mz + dz + az, false));
   });
   cil(g, .05, .05, 2.4, M.inox, mx, .16, mz, 8);
-  const gs = new THREE.Mesh(new THREE.ConeGeometry(1.5, .5, 10), M.lona);
+  const gs = new THREE.Mesh(new THREE.ConeGeometry(1.25, .45, 10), M.lona);
   gs.position.set(mx, 2.9, mz); gs.castShadow = true; g.add(gs);
 
   /* varal e canteirinho no fundo */
