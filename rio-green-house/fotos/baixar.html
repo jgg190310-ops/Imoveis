@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Baixar fotos · Rio Green House</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#06211a;color:#efe7d8;font:400 16px/1.6 system-ui,-apple-system,sans-serif;
+  min-height:100vh;display:grid;place-items:center;padding:24px}
+.caixa{width:min(100%,460px);background:rgba(239,231,216,.06);border:1px solid rgba(239,231,216,.16);
+  border-radius:20px;padding:28px}
+h1{font-size:1.35rem;font-weight:600;margin-bottom:6px;color:#fff}
+p.sub{font-size:.92rem;color:rgba(239,231,216,.62);margin-bottom:22px}
+button{width:100%;padding:16px;border:0;border-radius:100px;background:#d9b877;color:#06211a;
+  font:600 1rem system-ui;cursor:pointer;transition:background .2s,transform .2s}
+button:hover:not(:disabled){background:#f0dcae;transform:translateY(-2px)}
+button:disabled{opacity:.55;cursor:default;transform:none}
+.barra{height:8px;border-radius:99px;background:rgba(239,231,216,.14);margin-top:20px;overflow:hidden;display:none}
+.barra.on{display:block}
+.barra i{display:block;height:100%;width:0;background:#7ee3a8;transition:width .25s}
+#log{margin-top:14px;font-size:.88rem;color:rgba(239,231,216,.72);min-height:1.6em}
+#log b{color:#7ee3a8;font-weight:600}
+#log.err b{color:#ff9d8a}
+.ok{margin-top:18px;padding:14px 16px;border-radius:14px;background:rgba(126,227,168,.12);
+  border:1px solid rgba(126,227,168,.35);font-size:.9rem;display:none}
+.ok.on{display:block}
+</style>
+</head>
+<body>
+<div class="caixa">
+  <h1>Fotos do Rio Green House</h1>
+  <p class="sub">Clica no botão. Ele junta as 19 fotos do anúncio num único arquivo .zip e baixa.</p>
+  <button id="btn">Baixar as 19 fotos</button>
+  <div class="barra" id="barra"><i id="prog"></i></div>
+  <div id="log"></div>
+  <div class="ok" id="ok">Pronto. O arquivo <b>rio-green-house-fotos.zip</b> foi para a sua pasta de downloads. Agora é só anexar ele no chat.</div>
+</div>
+<script>
+var ARQ = [
+ ["01-casa-piscina","68/688454360586072"],["02-piscina-guarda-sol","55/552480360828243"],
+ ["03-varandao-mesas","55/559468489438137"],["04-estar-externo","55/553490605079517"],
+ ["05-piscina-gramado","55/556413601641369"],["06-quadra-campo","55/559450366205955"],
+ ["07-piscina-verde","56/562430240265122"],["08-fachada","56/562461489911576"],
+ ["09-campinho","56/567406368685276"],["10-piscina-tarde","56/564460481427215"],
+ ["11-sinuca","56/569406486904347"],["12-varandao-noite","36/366415125671030"],
+ ["13-varandao-espreguicadeiras","36/368490727105464"],["14-area-gourmet","36/362452605523845"],
+ ["15-piscina-noite","37/370410360830299"],["16-hidro-cromoterapia","37/379496721384889"],
+ ["17-sala-jantar","19/196442216629606"],["18-quadra-areia","19/192436695033399"],
+ ["19-home-theater","80/801628416854264"]
+];
+
+var TAB=(function(){var t=new Uint32Array(256);for(var n=0;n<256;n++){var c=n;
+  for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0;}return t;})();
+function crc32(u8){var c=0xFFFFFFFF;for(var i=0;i<u8.length;i++)c=TAB[(c^u8[i])&0xFF]^(c>>>8);return (c^0xFFFFFFFF)>>>0;}
+
+var btn=document.getElementById('btn'), log=document.getElementById('log'),
+    barra=document.getElementById('barra'), prog=document.getElementById('prog'),
+    ok=document.getElementById('ok');
+function diz(t,erro){log.innerHTML=t;log.className=erro?'err':'';}
+function espera(ms){return new Promise(function(r){setTimeout(r,ms);});}
+
+btn.addEventListener('click', async function(){
+  btn.disabled=true; ok.className='ok'; barra.className='barra on';
+  var fotos=[], falhas=[];
+  for(var i=0;i<ARQ.length;i++){
+    var nome=ARQ[i][0], id=ARQ[i][1], feito=false;
+    diz('Baixando <b>'+(i+1)+' de '+ARQ.length+'</b> &middot; '+nome);
+    for(var t=0;t<4 && !feito;t++){
+      try{
+        var r=await fetch('https://img.olx.com.br/images/'+id+'.jpg',{cache:'reload'});
+        if(!r.ok) throw 0;
+        var b=new Uint8Array(await r.arrayBuffer());
+        if(b.length<2000) throw 0;
+        fotos.push({nome:nome+'.jpg',dados:b}); feito=true;
+      }catch(e){ await espera(900*(t+1)); }
+    }
+    if(!feito) falhas.push(nome);
+    prog.style.width=Math.round((i+1)/ARQ.length*100)+'%';
+    await espera(260);
+  }
+  if(!fotos.length){ diz('Não consegui baixar nenhuma foto. Tenta de novo em 1 minuto.',true); btn.disabled=false; return; }
+
+  diz('Montando o arquivo...');
+  var partes=[], central=[], offset=0, enc=new TextEncoder();
+  for(var j=0;j<fotos.length;j++){
+    var nm=enc.encode(fotos[j].nome), dd=fotos[j].dados, cc=crc32(dd);
+    var lh=new DataView(new ArrayBuffer(30));
+    lh.setUint32(0,0x04034b50,true); lh.setUint16(4,20,true); lh.setUint16(6,0,true);
+    lh.setUint16(8,0,true); lh.setUint16(10,0,true); lh.setUint16(12,0,true);
+    lh.setUint32(14,cc,true); lh.setUint32(18,dd.length,true); lh.setUint32(22,dd.length,true);
+    lh.setUint16(26,nm.length,true); lh.setUint16(28,0,true);
+    partes.push(new Uint8Array(lh.buffer),nm,dd);
+    var cd=new DataView(new ArrayBuffer(46));
+    cd.setUint32(0,0x02014b50,true); cd.setUint16(4,20,true); cd.setUint16(6,20,true);
+    cd.setUint16(8,0,true); cd.setUint16(10,0,true); cd.setUint16(12,0,true); cd.setUint16(14,0,true);
+    cd.setUint32(16,cc,true); cd.setUint32(20,dd.length,true); cd.setUint32(24,dd.length,true);
+    cd.setUint16(28,nm.length,true); cd.setUint16(30,0,true); cd.setUint16(32,0,true);
+    cd.setUint16(34,0,true); cd.setUint16(36,0,true); cd.setUint32(38,0,true);
+    cd.setUint32(42,offset,true);
+    central.push(new Uint8Array(cd.buffer),nm);
+    offset += 30+nm.length+dd.length;
+  }
+  var cdTam=0; for(var k=0;k<central.length;k++) cdTam+=central[k].length;
+  var eo=new DataView(new ArrayBuffer(22));
+  eo.setUint32(0,0x06054b50,true); eo.setUint16(4,0,true); eo.setUint16(6,0,true);
+  eo.setUint16(8,fotos.length,true); eo.setUint16(10,fotos.length,true);
+  eo.setUint32(12,cdTam,true); eo.setUint32(16,offset,true); eo.setUint16(20,0,true);
+
+  var blob=new Blob(partes.concat(central,[new Uint8Array(eo.buffer)]),{type:'application/zip'});
+  var a=document.createElement('a');
+  a.href=URL.createObjectURL(blob); a.download='rio-green-house-fotos.zip';
+  document.body.appendChild(a); a.click(); a.remove();
+
+  diz('<b>'+fotos.length+' fotos</b> no arquivo &middot; '+Math.round(blob.size/1024)+' KB'
+      + (falhas.length ? ' &middot; faltaram: '+falhas.join(', ') : ''), falhas.length>0);
+  ok.className='ok on';
+  btn.disabled=false; btn.textContent='Baixar de novo';
+});
+</script>
+</body>
+</html>
