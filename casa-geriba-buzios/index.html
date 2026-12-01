@@ -1234,6 +1234,17 @@ if (!('IntersectionObserver' in window)){
     });
   }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
   document.querySelectorAll('.rv').forEach(function(el){ obs.observe(el); });
+  /* quem pula por link do menu ve a secao ja montada, sem piscar em branco */
+  function revelaAlvo(hash){
+    if (!hash || hash.length < 2) return;
+    var alvo = document.getElementById(hash.slice(1));
+    if (alvo) alvo.querySelectorAll('.rv').forEach(revela);
+  }
+  document.querySelectorAll('a[href^="#"]').forEach(function(a){
+    a.addEventListener('click', function(){ revelaAlvo(a.getAttribute('href')); });
+  });
+  revelaAlvo(location.hash);
+  addEventListener('hashchange', function(){ revelaAlvo(location.hash); });
   /* rede de seguranca: nada pode ficar invisivel na tela do cliente */
   addEventListener('load', function(){ setTimeout(function(){
     document.querySelectorAll('.rv:not(.on)').forEach(function(e){
