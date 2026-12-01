@@ -4,177 +4,350 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="referrer" content="no-referrer">
-<title>Casa em Guarajuba · Condomínio Água</title>
+<meta name="theme-color" content="#14130f">
+<title>Casa em Guarajuba · Condomínio Água · Camaçari, BA</title>
+<meta name="description" content="Casa de temporada em Guarajuba, Camaçari-BA. Três quartos, duas suítes com varanda, condomínio de 6 casas com piscina, churrasqueira e segurança 24 horas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
---areia:#f4efe8;--carvao:#1c1b19;--brasa:#b4743f;--pedra:#6f6a63;--linha:rgba(28,27,25,.12);
+  --areia:#f6f2ec; --papel:#fffdfa; --carvao:#14130f; --grafite:#2a2823;
+  --brasa:#b4743f; --mar:#3f7f86; --pedra:#756f66; --linha:rgba(20,19,15,.11);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Jost','Helvetica Neue',Helvetica,Arial,sans-serif;
+  --borda:1px solid var(--linha);
 }
 html{scroll-behavior:smooth}
-body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--areia);color:var(--carvao);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3{font-weight:300;letter-spacing:-.02em;line-height:1.1}
+body{font-family:var(--sans);background:var(--areia);color:var(--carvao);-webkit-font-smoothing:antialiased;overflow-x:hidden;font-weight:300}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:300;letter-spacing:-.018em;line-height:1.06}
+img{display:block}
+a{color:inherit}
+::selection{background:var(--brasa);color:#fff}
+:focus-visible{outline:2px solid var(--brasa);outline-offset:3px}
 
-/* ---------- barra de vidro ---------- */
-.barra{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
-padding:14px 26px;background:rgba(244,239,232,.6);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
-border-bottom:1px solid rgba(255,255,255,.35);transition:background .4s,padding .4s}
-.barra.solida{background:rgba(244,239,232,.92);padding:10px 26px}
-.marca{font-size:14px;letter-spacing:.22em;text-transform:uppercase}
-.marca b{font-weight:500}
-.menu{display:flex;gap:26px}
-.menu a{color:var(--carvao);text-decoration:none;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;transition:opacity .3s}
-.menu a:hover{opacity:1}
-@media(max-width:760px){.menu{display:none}}
+/* ============ barra de vidro ============ */
+.barra{position:fixed;top:0;left:0;right:0;z-index:120;background:rgba(246,242,236,.52);
+  backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7);
+  border-bottom:1px solid rgba(255,255,255,.4);transition:background .45s ease,box-shadow .45s ease}
+.barra.solida{background:rgba(246,242,236,.93);box-shadow:0 10px 30px -22px rgba(20,19,15,.5)}
+.barra-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 22px;transition:padding .45s ease}
+.barra.solida .barra-in{padding:9px 22px}
+.marca{display:flex;align-items:baseline;gap:9px;min-width:0}
+.marca b{font-family:var(--serif);font-size:16.5px;font-weight:400;letter-spacing:-.01em;white-space:nowrap}
+.marca i{font-style:normal;font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--pedra);white-space:nowrap}
+.menu{display:flex;align-items:center;gap:24px}
+.menu a{text-decoration:none;font-size:11.5px;letter-spacing:.15em;text-transform:uppercase;color:var(--grafite);opacity:.72;transition:opacity .3s;position:relative;padding:3px 0}
+.menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--brasa);transition:width .35s}
+.menu a:hover{opacity:1}.menu a:hover::after{width:100%}
+.btn-barra{display:inline-flex;align-items:center;gap:8px;background:var(--carvao);color:#fff;text-decoration:none;
+  padding:11px 20px;border-radius:40px;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;transition:transform .3s,background .3s}
+.btn-barra:hover{transform:translateY(-2px);background:var(--brasa)}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:0;background:linear-gradient(90deg,var(--brasa),var(--mar));transition:width .12s linear}
+.hamb{display:none;width:42px;height:42px;border:var(--borda);border-radius:50%;background:rgba(255,255,255,.5);position:relative;cursor:pointer}
+.hamb span{position:absolute;left:12px;width:18px;height:1px;background:var(--carvao);transition:transform .35s,opacity .3s}
+.hamb span:nth-child(1){top:17px}.hamb span:nth-child(2){top:21px}.hamb span:nth-child(3){top:25px}
+.hamb.x span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+.hamb.x span:nth-child(2){opacity:0}
+.hamb.x span:nth-child(3){transform:translateY(-4px) rotate(-45deg)}
+.gaveta{position:fixed;inset:0;z-index:115;background:rgba(246,242,236,.97);backdrop-filter:blur(14px);
+  display:flex;flex-direction:column;justify-content:center;gap:4px;padding:40px 30px;
+  opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s}
+.gaveta.on{opacity:1;visibility:visible}
+.gaveta a{font-family:var(--serif);font-size:clamp(1.8rem,8vw,2.6rem);text-decoration:none;padding:11px 0;border-bottom:var(--borda)}
+.gaveta a small{display:block;font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--pedra);margin-top:4px}
+@media(max-width:900px){.menu,.btn-barra{display:none}.hamb{display:block}}
 
-/* ---------- capa parallax ---------- */
-.capa{position:relative;height:100svh;min-height:540px;overflow:hidden;display:flex;align-items:flex-end}
-.capa-img{position:absolute;inset:-12% 0 -12% 0;background-size:cover;background-position:center;will-change:transform}
-.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,.72) 100%)}
-.capa-txt{position:relative;z-index:2;padding:0 26px 58px;color:#fff;max-width:1180px;margin:0 auto;width:100%}
-.selo{display:inline-block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);
-padding:6px 13px;border-radius:40px;margin-bottom:20px;backdrop-filter:blur(6px)}
-.capa h1{font-size:clamp(2.6rem,8vw,5.4rem);margin-bottom:12px}
-.capa p{font-size:clamp(.95rem,2.2vw,1.15rem);opacity:.9;font-weight:300;letter-spacing:.04em}
-.rolar{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;width:1px;height:46px;background:rgba(255,255,255,.5);overflow:hidden}
-.rolar::after{content:"";position:absolute;top:-46px;left:0;width:1px;height:46px;background:#fff;animation:desce 2.1s infinite}
-@keyframes desce{to{top:46px}}
+/* ============ capa ============ */
+.capa{position:relative;height:100svh;min-height:560px;overflow:hidden;display:flex;align-items:flex-end}
+.capa-palco{position:absolute;inset:-10% 0 -10% 0;will-change:transform}
+.capa-sl{position:absolute;inset:0;background-size:cover;background-position:center;opacity:0;
+  transition:opacity 2s ease;transform:scale(1.04);animation:kb 16s ease-out infinite alternate}
+.capa-sl.on{opacity:1}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.13)}}
+.capa::after{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg,rgba(10,9,7,.46) 0%,rgba(10,9,7,.06) 34%,rgba(10,9,7,.26) 62%,rgba(10,9,7,.84) 100%)}
+.capa-txt{position:relative;z-index:3;padding:0 22px 44px;color:#fff;max-width:1240px;margin:0 auto;width:100%}
+.selo{display:inline-flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;
+  border:1px solid rgba(255,255,255,.45);padding:7px 15px;border-radius:40px;margin-bottom:18px;backdrop-filter:blur(6px)}
+.selo i{width:5px;height:5px;border-radius:50%;background:var(--brasa);font-style:normal}
+.capa h1{font-size:clamp(2.7rem,9vw,6.1rem);line-height:.96;margin-bottom:16px;max-width:15ch}
+.capa h1 em{font-style:italic;font-weight:300}
+.capa .sub{font-size:clamp(.95rem,2.2vw,1.12rem);opacity:.92;max-width:50ch;line-height:1.6}
+.tiras{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 26px}
+.tira{font-size:11px;letter-spacing:.11em;text-transform:uppercase;background:rgba(255,255,255,.13);
+  border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(8px);padding:8px 14px;border-radius:40px}
+.ctas{display:flex;flex-wrap:wrap;gap:11px}
+.bt{display:inline-flex;align-items:center;gap:10px;text-decoration:none;padding:15px 27px;border-radius:50px;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:transform .3s,background .3s,color .3s;cursor:pointer;border:0;font-family:var(--sans)}
+.bt-1{background:#fff;color:var(--carvao)}
+.bt-1:hover{transform:translateY(-3px);background:var(--brasa);color:#fff}
+.bt-2{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(8px)}
+.bt-2:hover{transform:translateY(-3px);background:rgba(255,255,255,.2)}
+.pontos{position:absolute;right:22px;bottom:46px;z-index:3;display:flex;flex-direction:column;gap:9px}
+.pt-c{width:7px;height:7px;border-radius:50%;border:1px solid rgba(255,255,255,.65);background:transparent;cursor:pointer;padding:0;transition:background .3s,transform .3s}
+.pt-c.on{background:#fff;transform:scale(1.25)}
+@media(max-width:700px){.pontos{display:none}}
+.rolar{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:3;width:1px;height:42px;background:rgba(255,255,255,.4);overflow:hidden}
+.rolar::after{content:"";position:absolute;top:-42px;left:0;width:1px;height:42px;background:#fff;animation:desce 2.2s infinite}
+@keyframes desce{to{top:42px}}
 
-/* ---------- blocos ---------- */
-.bloco{max-width:1180px;margin:0 auto;padding:clamp(60px,9vw,118px) 26px}
-.titulo{font-size:clamp(1.7rem,4.4vw,2.9rem);margin-bottom:14px}
-.linha-fina{width:52px;height:1px;background:var(--brasa);margin-bottom:30px}
-.texto{font-size:1.02rem;line-height:1.85;color:var(--pedra);max-width:640px;font-weight:300}
+/* ============ estrutura ============ */
+.bloco{max-width:1240px;margin:0 auto;padding:clamp(62px,9vw,124px) 22px}
+.cab{display:flex;align-items:flex-end;justify-content:space-between;gap:26px;flex-wrap:wrap;margin-bottom:34px}
+.num{font-family:var(--sans);font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;color:var(--brasa);display:block;margin-bottom:14px}
+.titulo{font-size:clamp(1.8rem,4.6vw,3.1rem)}
+.titulo em{font-style:italic}
+.texto{font-size:1.04rem;line-height:1.82;color:var(--pedra);max-width:62ch}
+.texto b{color:var(--grafite);font-weight:400}
 
-/* ---------- destaques ---------- */
-.destaques{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha)}
-.dest{background:var(--areia);padding:30px 18px;text-align:center}
-.dest .n{font-size:2.1rem;font-weight:200;color:var(--brasa);line-height:1}
-.dest .r{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--pedra);margin-top:9px}
+/* ============ destaques ============ */
+.destaques{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));gap:1px;background:var(--linha);border:var(--borda);margin-top:46px}
+.dest{background:var(--papel);padding:32px 18px;text-align:center}
+.dest .n{font-family:var(--serif);font-size:2.5rem;font-weight:300;color:var(--brasa);line-height:1}
+.dest .r{font-size:10.5px;letter-spacing:.19em;text-transform:uppercase;color:var(--pedra);margin-top:10px}
 
-/* ---------- mosaico ---------- */
-.mosaico{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:min(21vw,230px);gap:9px}
-.mosaico figure{overflow:hidden;position:relative;background:#ddd6cc;cursor:pointer}
-.mosaico img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.05s cubic-bezier(.2,.7,.3,1)}
+/* ============ mosaico ============ */
+.mosaico{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:min(20vw,218px);gap:8px;grid-auto-flow:row dense}
+.mosaico figure{overflow:hidden;position:relative;background:#e4ded4;cursor:zoom-in;margin:0}
+.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.7,.3,1),filter .6s}
 .mosaico figure:hover img{transform:scale(1.07)}
-.g1{grid-column:span 2;grid-row:span 2}
-.g2{grid-column:span 2}
-.g3{grid-row:span 2}
-@media(max-width:860px){.mosaico{grid-template-columns:repeat(2,1fr);grid-auto-rows:40vw}
-.g1{grid-column:span 2;grid-row:span 1}.g2{grid-column:span 2}.g3{grid-row:span 1}}
+.mosaico figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 55%,rgba(0,0,0,.38));opacity:0;transition:opacity .5s}
+.mosaico figure:hover::after{opacity:1}
+.lupa{position:absolute;right:11px;bottom:11px;z-index:2;width:34px;height:34px;border-radius:50%;
+  background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;
+  opacity:0;transform:translateY(7px);transition:opacity .4s,transform .4s;font-size:14px;color:var(--carvao)}
+.mosaico figure:hover .lupa{opacity:1;transform:none}
+.g22{grid-column:span 2;grid-row:span 2}
+.g12{grid-row:span 2}
+@media(max-width:860px){
+  .mosaico{grid-template-columns:repeat(2,1fr);grid-auto-rows:38vw;gap:6px}
+  .g22{grid-column:span 2;grid-row:span 2}
+}
+.conta-fotos{margin-top:16px;font-size:11.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--pedra)}
 
-/* ---------- comodidades ---------- */
-.coms{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px;margin-top:34px}
-.com{display:flex;align-items:center;gap:13px;padding:17px 19px;background:#fff;border:1px solid var(--linha)}
-.com span{font-size:.93rem;color:var(--carvao);font-weight:300}
+/* ============ comodidades ============ */
+.coms{display:grid;grid-template-columns:repeat(auto-fit,minmax(218px,1fr));gap:10px;margin-top:34px}
+.com{display:flex;align-items:center;gap:13px;padding:17px 19px;background:var(--papel);border:var(--borda);transition:transform .35s,border-color .35s}
+.com:hover{transform:translateY(-3px);border-color:rgba(180,116,63,.5)}
+.com span{font-size:.94rem;color:var(--grafite)}
 .pt{width:5px;height:5px;background:var(--brasa);border-radius:50%;flex-shrink:0}
 
-/* ---------- tarifas ---------- */
-.tarifas{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:13px;margin-top:34px}
-.tar{background:#fff;border:1px solid var(--linha);padding:30px 26px;position:relative;overflow:hidden}
-.tar.destaque{background:var(--carvao);color:#fff;border-color:var(--carvao)}
-.tar h4{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--pedra);font-weight:400;margin-bottom:13px}
-.tar.destaque h4{color:rgba(255,255,255,.62)}
-.tar .v{font-size:2.05rem;font-weight:200;letter-spacing:-.02em}
-.tar .obs{font-size:.83rem;color:var(--pedra);margin-top:7px;font-weight:300}
-.tar.destaque .obs{color:rgba(255,255,255,.6)}
-
-/* ---------- planta 3d ---------- */
-.palco{height:440px;background:linear-gradient(170deg,#efe9e1,#e2dbd1);border:1px solid var(--linha);
-display:flex;align-items:center;justify-content:center;perspective:1300px;touch-action:none;cursor:grab;margin-top:34px;position:relative;overflow:hidden}
+/* ============ planta 3d ============ */
+.planta-topo{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.ct{background:var(--papel);border:var(--borda);padding:11px 18px;border-radius:40px;font-size:11px;
+  letter-spacing:.13em;text-transform:uppercase;cursor:pointer;font-family:var(--sans);color:var(--grafite);transition:all .3s}
+.ct:hover{border-color:var(--brasa);color:var(--brasa)}
+.ct.on{background:var(--carvao);color:#fff;border-color:var(--carvao)}
+.palco{height:min(62vh,520px);background:
+   radial-gradient(130% 90% at 50% 8%,#fbf8f3 0%,#ece5db 55%,#ddd4c7 100%);
+  border:var(--borda);display:flex;align-items:center;justify-content:center;perspective:1500px;
+  touch-action:none;cursor:grab;margin-top:12px;position:relative;overflow:hidden}
 .palco:active{cursor:grabbing}
-.palco,.palco *{user-select:none;-webkit-user-select:none;-ms-user-select:none}
-.casa3d{transform-style:preserve-3d;transition:transform .08s linear}
-.piso{position:relative;width:330px;height:240px;transform-style:preserve-3d;background:rgba(255,255,255,.5);
-border:1px solid rgba(28,27,25,.2);box-shadow:0 44px 60px -32px rgba(0,0,0,.42)}
-.comodo{position:absolute;border:1px solid rgba(28,27,25,.26);background:rgba(255,255,255,.72);
-font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;color:#4a453f;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px}
-.parede{position:absolute;background:rgba(180,116,63,.2);border:1px solid rgba(180,116,63,.42);transform-origin:bottom}
-.dica{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);font-size:10.5px;letter-spacing:.15em;
-text-transform:uppercase;color:var(--pedra);background:rgba(255,255,255,.72);padding:6px 14px;border-radius:30px;pointer-events:none}
+.palco,.palco *{user-select:none;-webkit-user-select:none}
+.casa3d{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
+.casa3d.livre{transition:none}
+.terreno{position:relative;transform-style:preserve-3d;background:rgba(255,255,255,.32);
+  border:1px solid rgba(20,19,15,.13);box-shadow:0 60px 80px -40px rgba(0,0,0,.45)}
+.cm{position:absolute;transform-style:preserve-3d;background:rgba(255,255,255,.8);border:1px solid rgba(20,19,15,.2)}
+.cm>.rot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
+.cm .lb2{font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#45403a;line-height:1.25}
+.cm.varanda{background:rgba(180,116,63,.14)}
+.cm.banho{background:rgba(63,127,134,.13)}
+.cm.circ{background:rgba(20,19,15,.055)}
+.cm.garagem{background:rgba(20,19,15,.085)}
+.cm.piscina{background:linear-gradient(160deg,rgba(63,127,134,.5),rgba(63,127,134,.28));border-color:rgba(63,127,134,.5)}
+.pr{position:absolute;background:rgba(255,255,255,.5);border:1px solid rgba(20,19,15,.17);backface-visibility:visible}
+.cm.varanda .pr,.cm.garagem .pr,.cm.piscina .pr{background:rgba(180,116,63,.1);border-color:rgba(180,116,63,.3)}
+.mob{position:absolute;background:rgba(20,19,15,.17);border:1px solid rgba(20,19,15,.2);transform-style:preserve-3d}
+.mob.agua{background:rgba(63,127,134,.3);border-color:rgba(63,127,134,.4)}
+.dica{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.15em;
+  text-transform:uppercase;color:var(--pedra);background:rgba(255,255,255,.8);padding:6px 15px;border-radius:30px;pointer-events:none;white-space:nowrap}
+.legenda{display:flex;flex-wrap:wrap;gap:16px;margin-top:16px}
+.lg{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.09em;text-transform:uppercase;color:var(--pedra)}
+.lg i{width:13px;height:13px;border:1px solid rgba(20,19,15,.22);display:block}
+.lg i.v{background:rgba(180,116,63,.2)}.lg i.b{background:rgba(63,127,134,.18)}
+.lg i.q{background:rgba(255,255,255,.9)}.lg i.p{background:rgba(63,127,134,.45)}
+.obs{font-size:.86rem;color:var(--pedra);margin-top:16px;max-width:62ch;line-height:1.7}
 
-/* ---------- mapa ---------- */
-.mapa{width:100%;height:400px;border:1px solid var(--linha);filter:grayscale(1) contrast(1.05);margin-top:34px}
+/* ============ valores ============ */
+.tarifas{display:grid;grid-template-columns:repeat(auto-fit,minmax(246px,1fr));gap:10px;margin-top:34px}
+.tar{background:var(--papel);border:var(--borda);padding:30px 26px;display:flex;flex-direction:column;gap:7px}
+.tar.destaque{background:var(--carvao);color:#fff;border-color:var(--carvao)}
+.tar h4{font-family:var(--sans);font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--pedra);font-weight:400}
+.tar.destaque h4{color:rgba(255,255,255,.6)}
+.tar .v{font-family:var(--serif);font-size:2.2rem;font-weight:300;letter-spacing:-.02em}
+.tar .obs2{font-size:.84rem;color:var(--pedra)}
+.tar.destaque .obs2{color:rgba(255,255,255,.6)}
+.tar a{margin-top:9px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--brasa)}
+.tar.destaque a{color:#e5b98d}
 
-/* ---------- whatsapp ---------- */
-.zap{position:fixed;right:20px;bottom:20px;z-index:110;display:flex;align-items:center;gap:11px;
-background:var(--carvao);color:#fff;text-decoration:none;padding:15px 25px;border-radius:50px;
-box-shadow:0 14px 34px -10px rgba(0,0,0,.5);font-size:13.5px;letter-spacing:.08em;transition:transform .3s}
-.zap:hover{transform:translateY(-3px)}
+/* ============ passos ============ */
+.passos{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1px;background:var(--linha);border:var(--borda);margin-top:34px}
+.pa{background:var(--papel);padding:30px 24px}
+.pa .pn{font-family:var(--serif);font-size:1.6rem;color:var(--brasa);line-height:1}
+.pa h4{font-family:var(--sans);font-size:11px;letter-spacing:.17em;text-transform:uppercase;margin:14px 0 9px;font-weight:500}
+.pa p{font-size:.93rem;color:var(--pedra);line-height:1.7}
 
-/* ---------- rodapé ---------- */
-footer{background:var(--carvao);color:rgba(255,255,255,.62);padding:62px 26px 92px;text-align:center}
-footer .fm{color:#fff;font-size:1.25rem;font-weight:300;margin-bottom:11px;letter-spacing:-.01em}
-footer .fs{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
-footer .cred{margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:11.5px;letter-spacing:.1em}
+/* ============ localização ============ */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(212px,1fr));gap:10px;margin-top:30px}
+.cd{background:var(--papel);border:var(--borda);padding:26px 22px}
+.cd h4{font-family:var(--serif);font-size:1.18rem;margin-bottom:9px}
+.cd p{font-size:.9rem;color:var(--pedra);line-height:1.7}
+.mapa{width:100%;height:400px;border:var(--borda);filter:grayscale(1) contrast(1.04);margin-top:30px}
 
-/* ---------- aviso prévia ---------- */
-.aviso{background:#2a2724;color:rgba(255,255,255,.8);text-align:center;padding:13px 26px;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase}
+/* ============ cta final ============ */
+.cta{position:relative;overflow:hidden;min-height:440px;display:flex;align-items:center;justify-content:center;text-align:center}
+.cta-img{position:absolute;inset:-14% 0;background-size:cover;background-position:center;will-change:transform}
+.cta::after{content:"";position:absolute;inset:0;background:rgba(12,11,9,.6)}
+.cta-in{position:relative;z-index:2;color:#fff;padding:92px 22px;max-width:760px}
+.cta-in h2{font-size:clamp(1.9rem,5.4vw,3.3rem);margin-bottom:16px}
+.cta-in p{opacity:.88;line-height:1.7;margin-bottom:28px;font-size:1.02rem}
 
-/* ---------- lightbox ---------- */
-.lb{position:fixed;inset:0;background:rgba(14,13,12,.96);z-index:200;display:none;align-items:center;justify-content:center;padding:26px}
+/* ============ whatsapp ============ */
+.zap{position:fixed;right:17px;bottom:17px;z-index:118;display:flex;align-items:center;gap:10px;
+  background:var(--carvao);color:#fff;text-decoration:none;padding:15px 24px;border-radius:50px;
+  box-shadow:0 16px 38px -12px rgba(0,0,0,.55);font-size:12.5px;letter-spacing:.09em;
+  transition:transform .35s,opacity .35s,visibility .35s}
+.zap:hover{transform:translateY(-3px);background:var(--brasa)}
+.zap.escondido{opacity:0;visibility:hidden;transform:translateY(14px)}
+.zap svg{width:17px;height:17px;flex-shrink:0;fill:currentColor}
+@media(max-width:520px){.zap{right:13px;bottom:13px;padding:14px 20px;font-size:12px}}
+
+/* ============ rodapé ============ */
+footer{background:var(--carvao);color:rgba(255,255,255,.6);padding:66px 22px 30px;text-align:center}
+footer .fm{font-family:var(--serif);color:#fff;font-size:1.5rem;margin-bottom:10px}
+footer .fs{font-size:11.5px;letter-spacing:.17em;text-transform:uppercase}
+footer .fz{display:inline-flex;align-items:center;gap:9px;margin-top:26px;color:#fff;text-decoration:none;
+  border:1px solid rgba(255,255,255,.3);padding:13px 24px;border-radius:50px;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;transition:background .3s}
+footer .fz:hover{background:rgba(255,255,255,.12)}
+footer .cred{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,255,.13);font-size:11px;letter-spacing:.1em}
+.aviso{background:#0e0d0b;color:rgba(255,255,255,.74);text-align:center;padding:13px 22px;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase}
+
+/* ============ lightbox ============ */
+.lb{position:fixed;inset:0;background:rgba(10,9,8,.97);z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center}
 .lb.on{display:flex}
-.lb img{max-width:94%;max-height:88vh;object-fit:contain}
-.lb .x{position:absolute;top:22px;right:28px;color:#fff;font-size:30px;cursor:pointer;line-height:1;font-weight:200}
-.lb .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:34px;cursor:pointer;padding:18px;user-select:none;font-weight:200;opacity:.75}
-.lb .nav:hover{opacity:1}
-.lb .pv{left:8px}.lb .px{right:8px}
-.lb .cont{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.65);font-size:12.5px;letter-spacing:.15em}
+.lb-fig{flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding:52px 14px 10px;min-height:0}
+.lb-fig img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .x{position:absolute;top:14px;right:16px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.26);
+  background:rgba(255,255,255,.08);color:#fff;font-size:24px;cursor:pointer;line-height:1;display:flex;align-items:center;justify-content:center}
+.lb .nav{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.07);color:#fff;font-size:24px;cursor:pointer;
+  display:flex;align-items:center;justify-content:center;transition:background .3s}
+.lb .nav:hover{background:rgba(255,255,255,.2)}
+.lb .pv{left:12px}.lb .px{right:12px}
+.lb .cont{position:absolute;top:22px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.7);font-size:11.5px;letter-spacing:.2em}
+.minis{display:flex;gap:6px;overflow-x:auto;padding:12px 14px 16px;width:100%;max-width:980px;scrollbar-width:thin}
+.minis img{width:62px;height:44px;object-fit:cover;opacity:.42;cursor:pointer;flex-shrink:0;transition:opacity .3s,outline-color .3s;outline:2px solid transparent}
+.minis img.on{opacity:1;outline-color:#fff}
+@media(max-width:620px){.lb .nav{width:42px;height:42px;font-size:20px}.minis img{width:50px;height:36px}}
 
+/* ============ revelar ============ */
 .rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.3,1),transform 1s cubic-bezier(.2,.7,.3,1)}
 .rv.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.001ms!important;transition-duration:.001ms!important}
+  .rv{opacity:1;transform:none}
+  .capa-sl{animation:none}
+}
 </style>
 </head>
 <body>
 
-<div class="barra" id="barra">
-  <div class="marca"><b>Casa em Guarajuba</b></div>
-  <nav class="menu">
-    <a href="#casa">A casa</a>
-    <a href="#fotos">Fotos</a>
-    <a href="#planta">Planta 3D</a>
-    <a href="#valores">Valores</a>
-    <a href="#local">Localização</a>
-  </nav>
-</div>
-
-<section class="capa">
-  <div class="capa-img" id="cimg" style="background-image:url('https://img.olx.com.br/images/72/722609654870003.jpg')"></div>
-  <div class="capa-txt">
-    <span class="selo">Guarajuba · Camaçari · BA</span>
-    <h1>Casa em Guarajuba</h1>
-    <p>Condomínio de apenas 6 casas na praia de Guarajuba, com piscina, churrasqueira e segurança 24 horas</p>
+<!-- ===================== barra ===================== -->
+<header class="barra" id="barra">
+  <div class="barra-in">
+    <div class="marca"><b>Casa em Guarajuba</b><i>Condomínio Água</i></div>
+    <nav class="menu">
+      <a href="#casa">A casa</a>
+      <a href="#fotos">Fotos</a>
+      <a href="#planta">Planta 3D</a>
+      <a href="#valores">Valores</a>
+      <a href="#local">Guarajuba</a>
+    </nav>
+    <a class="btn-barra" href="https://wa.me/5531999131903?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Casa%20em%20Guarajuba%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Consultar datas</a>
+    <button class="hamb" id="hamb" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
+  <div class="prog" id="prog"></div>
+</header>
+
+<nav class="gaveta" id="gaveta">
+  <a href="#casa">A casa<small>Quartos, suítes e condomínio</small></a>
+  <a href="#fotos">Fotos<small>20 imagens da casa</small></a>
+  <a href="#planta">Planta 3D<small>Gire e veja a distribuição</small></a>
+  <a href="#valores">Valores<small>Diária e pacotes</small></a>
+  <a href="#local">Guarajuba<small>Onde fica</small></a>
+</nav>
+
+<!-- ===================== capa ===================== -->
+<section class="capa" id="topo">
+  <div class="capa-palco" id="palcoCapa"></div>
+  <div class="capa-txt">
+    <span class="selo"><i></i>Guarajuba · Camaçari · Bahia</span>
+    <h1>Uma casa de praia em <em>Guarajuba</em></h1>
+    <p class="sub">Condomínio de apenas seis casas, com piscina, churrasqueira e segurança 24 horas, a poucos minutos de uma das praias mais calmas do litoral norte da Bahia.</p>
+    <div class="tiras">
+      <span class="tira">3 quartos</span>
+      <span class="tira">2 suítes com varanda</span>
+      <span class="tira">Até 7 hóspedes</span>
+      <span class="tira">Piscina</span>
+      <span class="tira">2 vagas</span>
+    </div>
+    <div class="ctas">
+      <a class="bt bt-1" href="https://wa.me/5531999131903?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Casa%20em%20Guarajuba%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Consultar datas</a>
+      <button class="bt bt-2" id="verFotos">Ver as fotos</button>
+    </div>
+  </div>
+  <div class="pontos" id="pontos"></div>
   <div class="rolar"></div>
 </section>
 
+<!-- ===================== a casa ===================== -->
 <section class="bloco rv" id="casa">
-  <h2 class="titulo">Três quartos, duas suítes,<br>seis casas no condomínio</h2>
-  <div class="linha-fina"></div>
-  <p class="texto">Casa no Condomínio Água, na praia de Guarajuba, com 3 quartos, sendo 2 suítes com varanda, todos com cama de casal e ar-condicionado, e 3 banheiros no total. A cozinha vem equipada com geladeira de 440 litros, freezer, micro-ondas e todos os utensílios, de panelas a talheres. O condomínio tem apenas 6 casas, com piscina, churrasqueira, duas vagas de garagem, segurança 24 horas e câmeras de vigilância.</p>
-
-  <div class="destaques" style="margin-top:46px">
-    <div class="dest"><div class="n">3</div><div class="r">Quartos</div></div>
-    <div class="dest"><div class="n">2</div><div class="r">Suítes</div></div>
-    <div class="dest"><div class="n">7</div><div class="r">Hóspedes</div></div>
-    <div class="dest"><div class="n">2</div><div class="r">Vagas</div></div>
+  <div class="cab">
+    <div>
+      <span class="num">01 · A casa</span>
+      <h2 class="titulo">Três quartos, duas suítes<br>e a praia <em>logo ali</em></h2>
+    </div>
+  </div>
+  <p class="texto">Casa no <b>Condomínio Água</b>, na praia de Guarajuba, com <b>3 quartos</b> — sendo 2 suítes com varanda —, todos com cama de casal e ar-condicionado, e <b>3 banheiros</b> no total. A cozinha vem equipada com geladeira de 440 litros, freezer, micro-ondas e todos os utensílios, de panelas a talheres. O condomínio tem apenas <b>6 casas</b>, com piscina, churrasqueira, duas vagas de garagem, segurança 24 horas e câmeras de vigilância.</p>
+  <div class="destaques">
+    <div class="dest"><div class="n" data-n="3">0</div><div class="r">Quartos</div></div>
+    <div class="dest"><div class="n" data-n="2">0</div><div class="r">Suítes</div></div>
+    <div class="dest"><div class="n" data-n="3">0</div><div class="r">Banheiros</div></div>
+    <div class="dest"><div class="n" data-n="7">0</div><div class="r">Hóspedes</div></div>
+    <div class="dest"><div class="n" data-n="2">0</div><div class="r">Vagas</div></div>
   </div>
 </section>
 
+<!-- ===================== fotos ===================== -->
 <section class="bloco rv" id="fotos" style="padding-top:0">
-  <h2 class="titulo">A casa e o condomínio</h2>
-  <div class="linha-fina"></div>
+  <div class="cab">
+    <div>
+      <span class="num">02 · Fotos</span>
+      <h2 class="titulo">A casa e o <em>condomínio</em></h2>
+    </div>
+  </div>
   <div class="mosaico" id="mos"></div>
+  <div class="conta-fotos" id="contaFotos"></div>
 </section>
 
-<section class="bloco rv">
-  <h2 class="titulo">O que tem na casa</h2>
-  <div class="linha-fina"></div>
+<!-- ===================== comodidades ===================== -->
+<section class="bloco rv" style="padding-top:0">
+  <div class="cab">
+    <div>
+      <span class="num">03 · Comodidades</span>
+      <h2 class="titulo">O que tem <em>na casa</em></h2>
+    </div>
+  </div>
   <div class="coms">
     <div class="com"><i class="pt"></i><span>Piscina no condomínio</span></div>
     <div class="com"><i class="pt"></i><span>Churrasqueira</span></div>
-    <div class="com"><i class="pt"></i><span>Ar-condicionado em todos os quartos</span></div>
+    <div class="com"><i class="pt"></i><span>Ar-condicionado nos quartos</span></div>
     <div class="com"><i class="pt"></i><span>2 suítes com varanda</span></div>
     <div class="com"><i class="pt"></i><span>3 banheiros</span></div>
+    <div class="com"><i class="pt"></i><span>Camas de casal nos 3 quartos</span></div>
     <div class="com"><i class="pt"></i><span>Geladeira de 440 litros</span></div>
     <div class="com"><i class="pt"></i><span>Freezer</span></div>
     <div class="com"><i class="pt"></i><span>Micro-ondas</span></div>
@@ -184,135 +357,356 @@ footer .cred{margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,
     <div class="com"><i class="pt"></i><span>2 vagas de garagem</span></div>
     <div class="com"><i class="pt"></i><span>Segurança 24 horas</span></div>
     <div class="com"><i class="pt"></i><span>Câmeras de vigilância</span></div>
+    <div class="com"><i class="pt"></i><span>Condomínio de apenas 6 casas</span></div>
   </div>
 </section>
 
-<section class="bloco rv" id="planta">
-  <h2 class="titulo">Planta em 3D</h2>
-  <div class="linha-fina"></div>
-  <p class="texto">Arraste para girar e entender a distribuição da casa antes de reservar.</p>
-  <div class="palco" id="palco">
-    <div class="casa3d" id="casa3d">
-      <div class="piso">
-        <div class="comodo" style="left:0;top:0;width:34%;height:38%">Suíte 1</div>
-        <div class="comodo" style="left:34%;top:0;width:34%;height:38%">Suíte 2</div>
-        <div class="comodo" style="left:68%;top:0;width:32%;height:38%">Quarto 3</div>
-        <div class="comodo" style="left:0;top:38%;width:46%;height:36%">Sala</div>
-        <div class="comodo" style="left:46%;top:38%;width:30%;height:36%">Cozinha</div>
-        <div class="comodo" style="left:76%;top:38%;width:24%;height:36%">Banho</div>
-        <div class="comodo" style="left:0;top:74%;width:100%;height:26%">Varanda · Churrasqueira</div>
-        <div class="parede" style="left:0;top:0;width:330px;height:46px;transform:rotateX(-90deg)"></div>
-        <div class="parede" style="left:0;bottom:0;width:330px;height:46px;transform:rotateX(90deg);transform-origin:top"></div>
-        <div class="parede" style="left:0;top:0;width:46px;height:240px;transform:rotateY(90deg);transform-origin:left"></div>
-        <div class="parede" style="right:0;top:0;width:46px;height:240px;transform:rotateY(-90deg);transform-origin:right"></div>
-      </div>
+<!-- ===================== planta 3d ===================== -->
+<section class="bloco rv" id="planta" style="padding-top:0">
+  <div class="cab">
+    <div>
+      <span class="num">04 · Planta 3D</span>
+      <h2 class="titulo">Conheça a casa <em>por dentro</em></h2>
     </div>
-    <div class="dica">Arraste para girar</div>
   </div>
-  <p class="texto" style="margin-top:17px;font-size:.87rem;opacity:.75">Planta ilustrativa, feita a partir das fotos e da descrição do anúncio. Com a planta real da casa o modelo fica fiel ao imóvel.</p>
+  <p class="texto">Gire, aproxime e veja como a casa é distribuída antes de reservar. Dá para entender a posição dos quartos, da varanda com churrasqueira e da área da piscina em poucos segundos.</p>
+  <div class="planta-topo">
+    <button class="ct on" data-vista="perspectiva">Perspectiva</button>
+    <button class="ct" data-vista="cima">Vista de cima</button>
+    <button class="ct" data-vista="frente">De frente</button>
+    <button class="ct" id="btGira">Girar sozinho</button>
+    <button class="ct" id="btReset">Resetar</button>
+  </div>
+  <div class="palco" id="palco" aria-label="Planta 3D da casa, arraste para girar">
+    <div class="casa3d" id="casa3d">
+      <div class="terreno" id="terreno"></div>
+    </div>
+    <div class="dica" id="dica">Arraste para girar · role para aproximar</div>
+  </div>
+  <div class="legenda">
+    <span class="lg"><i class="q"></i>Áreas internas</span>
+    <span class="lg"><i class="v"></i>Varandas e garagem</span>
+    <span class="lg"><i class="b"></i>Banheiros</span>
+    <span class="lg"><i class="p"></i>Piscina do condomínio</span>
+  </div>
+  <p class="obs">Planta ilustrativa, feita a partir das fotos e da descrição do anúncio. Com a planta real da casa, o modelo 3D fica fiel ao imóvel.</p>
 </section>
 
-<section class="bloco rv" id="valores">
-  <h2 class="titulo">Valores</h2>
-  <div class="linha-fina"></div>
+<!-- ===================== valores ===================== -->
+<section class="bloco rv" id="valores" style="padding-top:0">
+  <div class="cab">
+    <div>
+      <span class="num">05 · Valores</span>
+      <h2 class="titulo">Diária e <em>pacotes</em></h2>
+    </div>
+  </div>
   <div class="tarifas">
     <div class="tar">
       <h4>Baixa estação</h4>
       <div class="v">R$ 400</div>
-      <div class="obs">por diária</div>
+      <div class="obs2">por diária</div>
+      <a href="https://wa.me/5531999131903?text=Ol%C3%A1!%20Queria%20consultar%20uma%20data%20de%20baixa%20esta%C3%A7%C3%A3o%20na%20Casa%20em%20Guarajuba." target="_blank" rel="noopener">Consultar datas →</a>
     </div>
     <div class="tar destaque">
       <h4>Réveillon</h4>
       <div class="v">R$ 8.000</div>
-      <div class="obs">pacote mínimo de 5 dias</div>
+      <div class="obs2">pacote mínimo de 5 dias</div>
+      <a href="https://wa.me/5531999131903?text=Ol%C3%A1!%20Queria%20saber%20sobre%20o%20pacote%20de%20R%C3%A9veillon%20na%20Casa%20em%20Guarajuba." target="_blank" rel="noopener">Falar sobre o Réveillon →</a>
+    </div>
+    <div class="tar">
+      <h4>Outras datas</h4>
+      <div class="v">Consulte</div>
+      <div class="obs2">feriados, alta estação e temporadas longas</div>
+      <a href="https://wa.me/5531999131903?text=Ol%C3%A1!%20Queria%20consultar%20disponibilidade%20e%20valores%20da%20Casa%20em%20Guarajuba." target="_blank" rel="noopener">Pedir uma cotação →</a>
     </div>
   </div>
 </section>
 
-<section class="bloco rv" id="local">
-  <h2 class="titulo">Onde fica</h2>
-  <div class="linha-fina"></div>
+<!-- ===================== como reservar ===================== -->
+<section class="bloco rv" style="padding-top:0">
+  <div class="cab">
+    <div>
+      <span class="num">06 · Reserva</span>
+      <h2 class="titulo">Como <em>reservar</em></h2>
+    </div>
+  </div>
+  <div class="passos">
+    <div class="pa"><div class="pn">1</div><h4>Chame no WhatsApp</h4><p>Mande as datas de entrada e saída e quantas pessoas vão ficar na casa.</p></div>
+    <div class="pa"><div class="pn">2</div><h4>Confirmação</h4><p>Você recebe a confirmação de disponibilidade e o valor fechado para o período.</p></div>
+    <div class="pa"><div class="pn">3</div><h4>Datas reservadas</h4><p>Com o acerto feito, as datas ficam reservadas no seu nome e combinamos a chegada.</p></div>
+  </div>
+</section>
+
+<!-- ===================== localização ===================== -->
+<section class="bloco rv" id="local" style="padding-top:0">
+  <div class="cab">
+    <div>
+      <span class="num">07 · Guarajuba</span>
+      <h2 class="titulo">Onde a casa <em>fica</em></h2>
+    </div>
+  </div>
   <p class="texto">Guarajuba, em Camaçari, no litoral norte da Bahia. Praia de águas calmas e piscinas naturais na maré baixa, a cerca de uma hora de Salvador.</p>
-  <iframe class="mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
+  <div class="cards">
+    <div class="cd"><h4>Mar calmo</h4><p>Praia conhecida pelas águas tranquilas, boa para quem viaja com crianças.</p></div>
+    <div class="cd"><h4>Piscinas naturais</h4><p>Na maré baixa, formam-se piscinas naturais ao longo da praia.</p></div>
+    <div class="cd"><h4>Cerca de 1h de Salvador</h4><p>Acesso pela Linha Verde, no litoral norte baiano.</p></div>
+    <div class="cd"><h4>Condomínio fechado</h4><p>Apenas 6 casas, com segurança 24 horas e câmeras de vigilância.</p></div>
+  </div>
+  <iframe class="mapa" title="Mapa de Guarajuba, Camaçari, BA" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
     src="https://www.google.com/maps?q=Guarajuba,%20Cama%C3%A7ari,%20BA&output=embed"></iframe>
 </section>
 
-<a class="zap" href="https://wa.me/5531999131903?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Casa%20em%20Guarajuba%20e%20queria%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Reservar no WhatsApp</a>
+<!-- ===================== cta ===================== -->
+<section class="cta">
+  <div class="cta-img" id="ctaImg"></div>
+  <div class="cta-in">
+    <h2>Sua próxima temporada <em>em Guarajuba</em></h2>
+    <p>Consulte as datas livres e garanta a casa para a sua família.</p>
+    <a class="bt bt-1" href="https://wa.me/5531999131903?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Casa%20em%20Guarajuba%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</section>
+
+<a class="zap" id="zap" href="https://wa.me/5531999131903?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Casa%20em%20Guarajuba%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.46 1.32 4.97L2 22l5.25-1.38c1.45.79 3.08 1.21 4.79 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2m0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.25-8.23 4.54 0 8.23 3.69 8.23 8.23 0 4.55-3.69 8.24-8.18 8.24m4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.17.25-.64.81-.79.98-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.31-.02-.43-.06-.12-.56-1.34-.76-1.84-.2-.48-.4-.42-.56-.43h-.48c-.17 0-.43.06-.66.31-.23.25-.87.85-.87 2.07 0 1.22.89 2.4 1.01 2.57.12.17 1.72 2.66 4.19 3.72.58.25 1.04.4 1.4.52.59.19 1.12.16 1.54.1.47-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29"/></svg>
+  Reservar no WhatsApp
+</a>
 
 <footer>
   <div class="fm">Casa em Guarajuba</div>
-  <div class="fs">Guarajuba · Camaçari · Bahia</div>
+  <div class="fs">Condomínio Água · Camaçari · Bahia</div>
+  <a class="fz" href="https://wa.me/5531999131903?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Casa%20em%20Guarajuba%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Falar no WhatsApp</a>
   <div class="cred">Site criado por João Gabriel Geo</div>
 </footer>
 
 <div class="aviso">Prévia de demonstração · não autorizada para uso comercial</div>
 
-<div class="lb" id="lb">
-  <span class="x" id="lbx">&times;</span>
-  <span class="nav pv" id="lbp">&#8249;</span>
-  <img id="lbi" alt="">
-  <span class="nav px" id="lbn">&#8250;</span>
+<!-- ===================== lightbox ===================== -->
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Galeria de fotos">
   <span class="cont" id="lbc"></span>
+  <button class="x" id="lbx" aria-label="Fechar galeria">&times;</button>
+  <button class="nav pv" id="lbp" aria-label="Foto anterior">&#8249;</button>
+  <div class="lb-fig"><img id="lbi" alt=""></div>
+  <button class="nav px" id="lbn" aria-label="Próxima foto">&#8250;</button>
+  <div class="minis" id="minis"></div>
 </div>
 
 <script>
-const FOTOS=["https://img.olx.com.br/images/72/722609654870003.jpg", "https://img.olx.com.br/images/74/742680058106370.jpg", "https://img.olx.com.br/images/76/761624054215015.jpg", "https://img.olx.com.br/images/77/774678176377070.jpg", "https://img.olx.com.br/images/79/795681293877552.jpg", "https://img.olx.com.br/images/80/807620656226602.jpg", "https://img.olx.com.br/images/81/812697530483668.jpg", "https://img.olx.com.br/images/83/835660296477800.jpg", "https://img.olx.com.br/images/84/848684419059797.jpg", "https://img.olx.com.br/images/86/860668173930954.jpg", "https://img.olx.com.br/images/87/875633892209204.jpg", "https://img.olx.com.br/images/88/880644891418472.jpg", "https://img.olx.com.br/images/89/892699296120540.jpg", "https://img.olx.com.br/images/90/909670538294308.jpg", "https://img.olx.com.br/images/91/914662894231170.jpg", "https://img.olx.com.br/images/92/929606418653264.jpg", "https://img.olx.com.br/images/94/946689291262588.jpg", "https://img.olx.com.br/images/95/959627051188622.jpg", "https://img.olx.com.br/images/97/976628771515534.jpg", "https://img.olx.com.br/images/10/106645539973918.jpg"];
-const CLS=["g1","","","g3","g2","","","g1","","","g3","g2","","","g1","","","","g2",""];
+/* ===================== fotos ===================== */
+const FOTOS=["https://img.olx.com.br/images/72/722609654870003.jpg","https://img.olx.com.br/images/74/742680058106370.jpg","https://img.olx.com.br/images/76/761624054215015.jpg","https://img.olx.com.br/images/77/774678176377070.jpg","https://img.olx.com.br/images/79/795681293877552.jpg","https://img.olx.com.br/images/80/807620656226602.jpg","https://img.olx.com.br/images/81/812697530483668.jpg","https://img.olx.com.br/images/83/835660296477800.jpg","https://img.olx.com.br/images/84/848684419059797.jpg","https://img.olx.com.br/images/86/860668173930954.jpg","https://img.olx.com.br/images/87/875633892209204.jpg","https://img.olx.com.br/images/88/880644891418472.jpg","https://img.olx.com.br/images/89/892699296120540.jpg","https://img.olx.com.br/images/90/909670538294308.jpg","https://img.olx.com.br/images/91/914662894231170.jpg","https://img.olx.com.br/images/92/929606418653264.jpg","https://img.olx.com.br/images/94/946689291262588.jpg","https://img.olx.com.br/images/95/959627051188622.jpg","https://img.olx.com.br/images/97/976628771515534.jpg","https://img.olx.com.br/images/10/106645539973918.jpg"];
+const SPAN={0:'g22',5:'g12',10:'g22',15:'g12'};
+
+/* ---- capa: slideshow + parallax ---- */
+const palcoCapa=document.getElementById('palcoCapa'),pontos=document.getElementById('pontos');
+const CAPA=[0,1,2,3].map(i=>FOTOS[i]);
+const slides=CAPA.map((u,i)=>{
+  const d=document.createElement('div');d.className='capa-sl'+(i===0?' on':'');
+  d.style.backgroundImage="url('"+u+"')";d.style.animationDelay=(i*2)+'s';
+  palcoCapa.appendChild(d);
+  const b=document.createElement('button');b.className='pt-c'+(i===0?' on':'');
+  b.type='button';b.setAttribute('aria-label','Foto de capa '+(i+1));
+  b.onclick=()=>mostra(i);pontos.appendChild(b);
+  return d;
+});
+let capaAt=0,capaTimer;
+function mostra(i){
+  capaAt=i;
+  slides.forEach((s,k)=>s.classList.toggle('on',k===i));
+  [...pontos.children].forEach((p,k)=>p.classList.toggle('on',k===i));
+  clearTimeout(capaTimer);capaTimer=setTimeout(()=>mostra((capaAt+1)%slides.length),6500);
+}
+capaTimer=setTimeout(()=>mostra(1),6500);
+
+/* ---- mosaico ---- */
 const mos=document.getElementById('mos');
 FOTOS.forEach((u,i)=>{
   const f=document.createElement('figure');
-  if(CLS[i])f.className=CLS[i];
+  if(SPAN[i])f.className=SPAN[i];
+  f.tabIndex=0;f.setAttribute('role','button');f.setAttribute('aria-label','Abrir foto '+(i+1));
   const im=document.createElement('img');
-  im.referrerPolicy='no-referrer';im.src=u;im.loading=i<4?'eager':'lazy';im.alt='Casa em Guarajuba, foto '+(i+1);
-  f.appendChild(im);f.addEventListener('click',()=>abre(i));mos.appendChild(f);
+  im.referrerPolicy='no-referrer';im.src=u;im.loading=i<6?'eager':'lazy';im.decoding='async';
+  im.alt='Casa em Guarajuba, foto '+(i+1);
+  const lp=document.createElement('span');lp.className='lupa';lp.textContent='+';
+  f.append(im,lp);
+  f.addEventListener('click',()=>abre(i));
+  f.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();abre(i)}});
+  mos.appendChild(f);
 });
+document.getElementById('contaFotos').textContent=FOTOS.length+' fotos · toque para ampliar';
 
-/* lightbox */
+/* ---- lightbox ---- */
 let at=0;
-const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
-function abre(i){at=i;lbi.referrerPolicy='no-referrer';lbi.src=FOTOS[i];lbc.textContent=(i+1)+' / '+FOTOS.length;lb.classList.add('on');document.body.style.overflow='hidden';}
-function fecha(){lb.classList.remove('on');document.body.style.overflow='';}
-function anda(d){at=(at+d+FOTOS.length)%FOTOS.length;lbi.src=FOTOS[at];lbc.textContent=(at+1)+' / '+FOTOS.length;}
+const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),
+      lbc=document.getElementById('lbc'),minis=document.getElementById('minis'),zap=document.getElementById('zap');
+FOTOS.forEach((u,i)=>{
+  const m=document.createElement('img');
+  m.referrerPolicy='no-referrer';m.loading='lazy';m.src=u;m.alt='Miniatura '+(i+1);
+  m.onclick=()=>pinta2(i);minis.appendChild(m);
+});
+function pinta2(i){
+  at=i;lbi.referrerPolicy='no-referrer';lbi.src=FOTOS[i];
+  lbi.alt='Casa em Guarajuba, foto '+(i+1);
+  lbc.textContent=(i+1)+' / '+FOTOS.length;
+  [...minis.children].forEach((m,k)=>m.classList.toggle('on',k===i));
+  const alvo=minis.children[i];
+  if(alvo)minis.scrollTo({left:alvo.offsetLeft-minis.clientWidth/2+alvo.clientWidth/2,behavior:'smooth'});
+}
+function abre(i){pinta2(i);lb.classList.add('on');zap.classList.add('escondido');document.body.style.overflow='hidden';document.getElementById('lbx').focus()}
+function fecha(){lb.classList.remove('on');zap.classList.remove('escondido');document.body.style.overflow=''}
+function anda(d){pinta2((at+d+FOTOS.length)%FOTOS.length)}
 document.getElementById('lbx').onclick=fecha;
 document.getElementById('lbp').onclick=e=>{e.stopPropagation();anda(-1)};
 document.getElementById('lbn').onclick=e=>{e.stopPropagation();anda(1)};
-lb.addEventListener('click',e=>{if(e.target===lb)fecha()});
-document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
- if(e.key==='Escape')fecha();if(e.key==='ArrowRight')anda(1);if(e.key==='ArrowLeft')anda(-1);});
+lb.addEventListener('click',e=>{if(e.target===lb||e.target.classList.contains('lb-fig'))fecha()});
+document.addEventListener('keydown',e=>{
+  if(gaveta.classList.contains('on')&&e.key==='Escape')fechaMenu();
+  if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')fecha();
+  if(e.key==='ArrowRight')anda(1);
+  if(e.key==='ArrowLeft')anda(-1);
+});
 let tx=0;
 lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
 lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>45)anda(d<0?1:-1)},{passive:true});
+document.getElementById('verFotos').onclick=()=>abre(0);
 
-/* parallax + barra */
-const cimg=document.getElementById('cimg'),barra=document.getElementById('barra');
-let ticking=false;
+/* ---- menu mobile ---- */
+const hamb=document.getElementById('hamb'),gaveta=document.getElementById('gaveta');
+function abreMenu(){gaveta.classList.add('on');hamb.classList.add('x');hamb.setAttribute('aria-expanded','true');document.body.style.overflow='hidden'}
+function fechaMenu(){gaveta.classList.remove('on');hamb.classList.remove('x');hamb.setAttribute('aria-expanded','false');document.body.style.overflow=''}
+hamb.onclick=()=>gaveta.classList.contains('on')?fechaMenu():abreMenu();
+gaveta.querySelectorAll('a').forEach(a=>a.onclick=fechaMenu);
+
+/* ---- barra, progresso, parallax ---- */
+const barra=document.getElementById('barra'),prog=document.getElementById('prog'),ctaImg=document.getElementById('ctaImg');
+ctaImg.style.backgroundImage="url('"+FOTOS[4]+"')";
+let tick=false;
+function naRolagem(){
+  const y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
+  palcoCapa.style.transform='translate3d(0,'+(y*.4)+'px,0)';
+  barra.classList.toggle('solida',y>80);
+  prog.style.width=(h>0?(y/h)*100:0)+'%';
+  const r=ctaImg.parentElement.getBoundingClientRect();
+  if(r.top<window.innerHeight&&r.bottom>0)ctaImg.style.transform='translate3d(0,'+((window.innerHeight-r.top)*-.07)+'px,0)';
+}
 window.addEventListener('scroll',()=>{
-  if(ticking)return;ticking=true;
-  requestAnimationFrame(()=>{
-    const y=window.scrollY;
-    cimg.style.transform='translate3d(0,'+(y*.42)+'px,0)';
-    barra.classList.toggle('solida',y>80);
-    ticking=false;
-  });
+  if(tick)return;tick=true;
+  requestAnimationFrame(()=>{naRolagem();tick=false});
 },{passive:true});
+naRolagem();
 
-/* planta 3d */
-const casa3d=document.getElementById('casa3d'),palco=document.getElementById('palco');
-let rx=58,ry=-26,arrasta=false,px=0,py=0;
-function pinta(){casa3d.style.transform='rotateX('+rx+'deg) rotateZ('+ry+'deg)';}
+/* ===================== planta 3d ===================== */
+const COMODOS=[
+ {n:'Varanda da suíte 1',x:0,y:0,w:112,h:34,alt:14,t:'varanda'},
+ {n:'Varanda da suíte 2',x:120,y:0,w:112,h:34,alt:14,t:'varanda'},
+ {n:'Suíte 1',x:0,y:34,w:112,h:94,alt:46},
+ {n:'Banho',x:0,y:34,w:40,h:30,alt:46,t:'banho',dentro:1},
+ {n:'Suíte 2',x:120,y:34,w:112,h:94,alt:46},
+ {n:'Banho',x:192,y:34,w:40,h:30,alt:46,t:'banho',dentro:1},
+ {n:'Quarto 3',x:240,y:34,w:96,h:94,alt:46},
+ {n:'Banho social',x:344,y:34,w:56,h:94,alt:46,t:'banho'},
+ {n:'Sala de estar',x:0,y:136,w:156,h:98,alt:46},
+ {n:'Cozinha',x:164,y:136,w:118,h:98,alt:46},
+ {n:'Circulação',x:290,y:136,w:110,h:98,alt:46,t:'circ'},
+ {n:'Varanda e churrasqueira',x:0,y:242,w:258,h:72,alt:14,t:'varanda'},
+ {n:'Garagem · 2 vagas',x:266,y:242,w:134,h:72,alt:14,t:'garagem'},
+ {n:'Piscina do condomínio',x:52,y:330,w:300,h:86,alt:8,t:'piscina'}
+];
+const MOVEIS=[
+ {x:30,y:56,w:54,h:64,z:16},{x:150,y:56,w:54,h:64,z:16},{x:262,y:56,w:52,h:62,z:16},
+ {x:16,y:160,w:96,h:30,z:14},{x:16,y:206,w:70,h:14,z:20},
+ {x:176,y:148,w:94,h:22,z:18},{x:176,y:206,w:60,h:22,z:14},
+ {x:20,y:258,w:92,h:30,z:12},{x:150,y:252,w:52,h:34,z:26},
+ {x:276,y:252,w:50,h:52,z:18},{x:336,y:252,w:50,h:52,z:18},
+ {x:72,y:346,w:260,h:54,z:4,agua:1}
+];
+const terreno=document.getElementById('terreno'),casa3d=document.getElementById('casa3d'),palco=document.getElementById('palco');
+const PL={w:400,h:424};
+terreno.style.width=PL.w+'px';terreno.style.height=PL.h+'px';
+function parede(p,estilo){const d=document.createElement('div');d.className='pr';d.style.cssText=estilo;p.appendChild(d)}
+COMODOS.forEach(c=>{
+  const d=document.createElement('div');
+  d.className='cm'+(c.t?' '+c.t:'');
+  d.style.cssText='left:'+c.x+'px;top:'+c.y+'px;width:'+c.w+'px;height:'+c.h+'px;'+(c.dentro?'z-index:2;transform:translateZ(1px);':'');
+  const r=document.createElement('div');r.className='rot';
+  const s=document.createElement('span');s.className='lb2';s.textContent=c.n;
+  r.appendChild(s);d.appendChild(r);
+  const a=c.alt;
+  parede(d,'left:0;top:0;width:'+c.w+'px;height:'+a+'px;transform-origin:top;transform:rotateX(-90deg)');
+  parede(d,'left:0;top:'+c.h+'px;width:'+c.w+'px;height:'+a+'px;transform-origin:top;transform:rotateX(-90deg)');
+  parede(d,'left:0;top:0;width:'+a+'px;height:'+c.h+'px;transform-origin:left;transform:rotateY(90deg)');
+  parede(d,'left:'+c.w+'px;top:0;width:'+a+'px;height:'+c.h+'px;transform-origin:left;transform:rotateY(90deg)');
+  terreno.appendChild(d);
+});
+MOVEIS.forEach(m=>{
+  const d=document.createElement('div');
+  d.className='mob'+(m.agua?' agua':'');
+  d.style.cssText='left:'+m.x+'px;top:'+m.y+'px;width:'+m.w+'px;height:'+m.h+'px;transform:translateZ('+m.z+'px)';
+  terreno.appendChild(d);
+});
+
+let rx=58,rz=-26,esc=1,arrasta=false,px=0,py=0,pz=0;
+const VISTAS={perspectiva:[58,-26],cima:[0,0],frente:[76,0]};
+function ajusta(){
+  const l=Math.min(palco.clientWidth/(PL.w+150),palco.clientHeight/(PL.h+120),1.05);
+  return l<.4?.4:l;
+}
+let base=ajusta();
+function pinta(){casa3d.style.transform='scale('+(base*esc)+') rotateX('+rx+'deg) rotateZ('+rz+'deg)'}
 pinta();
-function ini(x,y){arrasta=true;px=x;py=y;}
-function move(x,y){if(!arrasta)return;ry+=(x-px)*.52;rx-=(y-py)*.38;rx=Math.max(14,Math.min(86,rx));px=x;py=y;pinta();}
-function fim(){arrasta=false;}
+window.addEventListener('resize',()=>{base=ajusta();pinta()});
+function livre(v){casa3d.classList.toggle('livre',v)}
+function ini(x,y){arrasta=true;px=x;py=y;livre(true);paraGiro()}
+function move(x,y){if(!arrasta)return;rz+=(x-px)*.5;rx-=(y-py)*.38;rx=Math.max(0,Math.min(88,rx));px=x;py=y;pinta()}
+function fim(){if(!arrasta)return;arrasta=false;livre(false)}
 palco.addEventListener('mousedown',e=>{e.preventDefault();ini(e.clientX,e.clientY)});
-window.addEventListener('mousemove',e=>{if(arrasta)e.preventDefault();move(e.clientX,e.clientY)});
+window.addEventListener('mousemove',e=>move(e.clientX,e.clientY));
 window.addEventListener('mouseup',fim);
-palco.addEventListener('touchstart',e=>ini(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
-palco.addEventListener('touchmove',e=>{e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY)},{passive:false});
-palco.addEventListener('touchend',fim,{passive:true});
+palco.addEventListener('touchstart',e=>{if(e.touches.length===1)ini(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+palco.addEventListener('touchmove',e=>{
+  if(e.touches.length===1&&arrasta){e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY)}
+  else if(e.touches.length===2){
+    e.preventDefault();
+    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    if(pz)esc=Math.max(.6,Math.min(2.2,esc*(d/pz)));
+    pz=d;livre(true);pinta();
+  }
+},{passive:false});
+palco.addEventListener('touchend',e=>{if(e.touches.length===0){pz=0;fim()}},{passive:true});
+palco.addEventListener('wheel',e=>{
+  e.preventDefault();paraGiro();
+  esc=Math.max(.6,Math.min(2.2,esc*(e.deltaY>0?.92:1.08)));
+  livre(true);pinta();
+},{passive:false});
+document.querySelectorAll('.ct[data-vista]').forEach(b=>{
+  b.onclick=()=>{
+    paraGiro();livre(false);
+    const v=VISTAS[b.dataset.vista];rx=v[0];rz=v[1];pinta();
+    document.querySelectorAll('.ct[data-vista]').forEach(o=>o.classList.toggle('on',o===b));
+  };
+});
+const btGira=document.getElementById('btGira');
+let giroId=null;
+function paraGiro(){if(giroId){cancelAnimationFrame(giroId);giroId=null;btGira.classList.remove('on');btGira.textContent='Girar sozinho'}}
+btGira.onclick=()=>{
+  if(giroId){paraGiro();return}
+  btGira.classList.add('on');btGira.textContent='Parar o giro';livre(true);
+  (function loop(){rz-=.22;pinta();giroId=requestAnimationFrame(loop)})();
+};
+document.getElementById('btReset').onclick=()=>{
+  paraGiro();livre(false);rx=58;rz=-26;esc=1;base=ajusta();pinta();
+  document.querySelectorAll('.ct[data-vista]').forEach(o=>o.classList.toggle('on',o.dataset.vista==='perspectiva'));
+};
 
-/* revelar */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
+/* ===================== contadores + revelar ===================== */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('vis');
+  e.target.querySelectorAll('[data-n]').forEach(el=>{
+    const fim2=+el.dataset.n;let v=0;
+    const t=setInterval(()=>{v++;el.textContent=v;if(v>=fim2)clearInterval(t)},150);
+  });
+  io.unobserve(e.target);
+}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>
 </body>
