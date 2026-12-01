@@ -208,7 +208,7 @@ labelRenderer.setSize(innerWidth, innerHeight);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(CEU);
-scene.fog = new THREE.Fog(CEU, 150, 480);
+scene.fog = null;
 
 const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 900);
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -216,7 +216,7 @@ controls.enableDamping = true;
 controls.dampingFactor = .07;
 controls.minDistance = 5;
 controls.maxDistance = 72;
-controls.maxPolarAngle = Math.PI / 2 + .22;
+controls.maxPolarAngle = Math.PI / 2 + .16;
 
 /* ===================== LUZ ===================== */
 scene.add(new THREE.HemisphereLight('#eaf7ff', '#b6ab92', 1.0));
@@ -225,7 +225,7 @@ sol.position.set(-14, 26, 16);
 sol.castShadow = true;
 sol.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048);
 sol.shadow.camera.left = -16; sol.shadow.camera.right = 16;
-sol.shadow.camera.top = 22; sol.shadow.camera.bottom = -14;
+sol.shadow.camera.top = 20; sol.shadow.camera.bottom = -16;
 sol.shadow.camera.near = 1; sol.shadow.camera.far = 80;
 sol.shadow.bias = -0.0006;
 sol.shadow.normalBias = 0.04;
@@ -450,65 +450,32 @@ function escadaCaracol(g, cx, cz, y0, y1, raio = .76, passos = 15) {
   }
 }
 
-/* ===================== CONTEXTO: PREDIO, RUA E MAR ===================== */
+/* ===================== CONTEXTO: PEDESTAL DO PREDIO ===================== */
 (function contexto() {
   const g = G.contexto;
-  const SOLO = -8.8;
+  const BASE = -6.4;
 
-  /* chao da quadra */
-  const chao = new THREE.Mesh(new THREE.PlaneGeometry(420, 420), M.chao);
-  chao.rotation.x = -Math.PI / 2;
-  chao.position.set(3.8, SOLO, 2.7);
-  chao.receiveShadow = true;
-  g.add(chao);
-
-  /* faixa de areia e mar, no sentido da fachada (+z) */
-  caixa(g, 420, .12, 24, M.areia, 3.8, SOLO + .02, 40, false);
-  const mar = new THREE.Mesh(new THREE.PlaneGeometry(420, 240), M.mar);
-  mar.rotation.x = -Math.PI / 2;
-  mar.position.set(3.8, SOLO + .2, 172);
-  g.add(mar);
-
-  /* torre do predio, embaixo do apartamento */
+  /* torre do predio, como pedestal do apartamento */
   const T = { x0: -1.3, x1: 8.9, z0: -0.7, z1: 5.5 };
-  caixa(g, T.x1 - T.x0, 8.6, T.z1 - T.z0, M.fachada,
-        (T.x0 + T.x1) / 2, SOLO + .1, (T.z0 + T.z1) / 2);
+  caixa(g, T.x1 - T.x0, 6.2, T.z1 - T.z0, M.fachada,
+        (T.x0 + T.x1) / 2, BASE, (T.z0 + T.z1) / 2);
   /* faixas das sacadas dos andares de baixo */
   for (let k = 1; k <= 2; k++) {
-    const y = -0.22 - k * 2.95;
-    caixa(g, T.x1 - T.x0 + .5, .22, .5, M.fachada2, (T.x0 + T.x1) / 2, y, T.z1 + .2, false);
-    caixa(g, T.x1 - T.x0 + .5, .9, .1, M.fachada3, (T.x0 + T.x1) / 2, y + .24, T.z1 + .42, false);
+    const y = -0.22 - k * 2.55;
+    caixa(g, T.x1 - T.x0 + .5, .2, .5, M.fachada2, (T.x0 + T.x1) / 2, y, T.z1 + .2, false);
+    caixa(g, T.x1 - T.x0 + .5, .86, .1, M.fachada3, (T.x0 + T.x1) / 2, y + .22, T.z1 + .42, false);
   }
-  /* embasamento e portao */
-  caixa(g, T.x1 - T.x0 + 1.6, 1.3, T.z1 - T.z0 + 2.4, M.predio2,
-        (T.x0 + T.x1) / 2, SOLO + .08, (T.z0 + T.z1) / 2 + .5, false);
+  /* base que recebe a sombra */
+  const disco = new THREE.Mesh(new THREE.CylinderGeometry(13.5, 13.5, .5, 56), M.predio2);
+  disco.position.set(3.8, BASE - .25, 2.4);
+  disco.receiveShadow = true;
+  g.add(disco);
 
   /* corredor do predio, na entrada do apartamento */
   const C = { x0: 0.0, x1: 7.6, z0: -1.9, z1: 0.2 };
   caixa(g, C.x1 - C.x0, .22, C.z1 - C.z0, M.laje, (C.x0 + C.x1) / 2, -.22, (C.z0 + C.z1) / 2, false);
   caixa(g, C.x1 - C.x0, .95, .1, M.predio, (C.x0 + C.x1) / 2, 0, C.z0 + .06, false);
   caixa(g, C.x1 - C.x0, .07, .16, M.corrimao, (C.x0 + C.x1) / 2, .95, C.z0 + .06, false);
-
-  /* predios vizinhos, so pra dar escala */
-  const viz = [[-16, -9, 17, 9], [16, -6, 21, 7.5], [-13, 16, 15, 8], [19, 14, 19, 10], [-22, 9, 13, 11]];
-  viz.forEach(([x, z, h, w]) => {
-    caixa(g, w, h, w * .8, (x + z) % 2 ? M.predio : M.predio2, x, SOLO + .1, z, false);
-  });
-
-  /* coqueiros na calcada */
-  for (const [x, z] of [[-15, 21], [22, 23], [4, 27]]) {
-    const h = 8.5;
-    const tr = new THREE.Mesh(new THREE.CylinderGeometry(.18, .34, h, 7), M.tronco);
-    tr.position.set(x, SOLO + h / 2, z); g.add(tr);
-    for (let i = 0; i < 7; i++) {
-      const a = (i / 7) * Math.PI * 2;
-      const f = new THREE.Mesh(new THREE.SphereGeometry(1.7, 7, 5), M.folha);
-      f.scale.set(1, .16, .5);
-      f.position.set(x + Math.cos(a) * 1.4, SOLO + h - .2, z + Math.sin(a) * 1.4);
-      f.rotation.y = -a; f.rotation.z = -.3;
-      g.add(f);
-    }
-  }
 })();
 
 /* ===================== PAVIMENTO INFERIOR ===================== */
