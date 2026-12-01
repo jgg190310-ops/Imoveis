@@ -702,6 +702,15 @@ function irPara(pos, alvo, ms = 900) {
     if (k < 1) requestAnimationFrame(anima);
   })();
 }
+/* no celular a tela e estreita: afasta a camera mantendo o mesmo angulo */
+const RECUO = MOBILE ? 1.5 : 1;
+function longe(x, y, z, alvo) {
+  const a = alvo || new THREE.Vector3(0, 0, 0);
+  return new THREE.Vector3(
+    a.x + (x - a.x) * RECUO,
+    a.y + (y - a.y) * RECUO,
+    a.z + (z - a.z) * RECUO);
+}
 function reset() { irPara(VISTA_INICIAL.clone(), ALVO.clone()); }
 camera.position.copy(VISTA_INICIAL);
 controls.target.copy(ALVO);
@@ -740,17 +749,20 @@ seg('segCorte', 'data-n', v => {
   aberto = v === 'aberto';
   aplicar();
   if (aberto && foco === 'tudo') {
-    irPara(new THREE.Vector3(-8, 19.5, 10.5), new THREE.Vector3(0, 1.4, 0));
+    const al = new THREE.Vector3(0, 1.4, 0);
+    irPara(longe(-8, 19.5, 10.5, al), al);
   }
 });
 seg('segFoco', 'data-f', v => {
   foco = v;
   if (v === 'baixo') {
     aberto = true; marcar('#segCorte', 'data-n', 'aberto'); aplicar();
-    irPara(new THREE.Vector3(-4.8, 16.5, 7.0), new THREE.Vector3(0, .4, 0));
+    const al = new THREE.Vector3(0, .4, 0);
+    irPara(longe(-4.8, 16.5, 7.0, al), al);
   } else if (v === 'alto') {
     aberto = true; marcar('#segCorte', 'data-n', 'aberto'); aplicar();
-    irPara(new THREE.Vector3(-4.8, 20.0, 7.0), new THREE.Vector3(0, Y2 + .3, 0));
+    const al = new THREE.Vector3(0, Y2 + .3, 0);
+    irPara(longe(-4.8, 20.0, 7.0, al), al);
   } else { aplicar(); reset(); }
 });
 document.getElementById('btnReset').addEventListener('click', () => {
@@ -765,7 +777,7 @@ document.getElementById('btnVista').addEventListener('click', () => {
   if (emPlanta) {
     aberto = true; marcar('#segCorte', 'data-n', 'aberto'); aplicar();
     const alvoY = foco === 'alto' ? Y2 : 0;
-    irPara(new THREE.Vector3(0, alvoY + 15.5, .01), new THREE.Vector3(0, alvoY, 0));
+    irPara(new THREE.Vector3(0, alvoY + 15.5 * RECUO, .01), new THREE.Vector3(0, alvoY, 0));
   } else {
     aberto = false; marcar('#segCorte', 'data-n', 'fechado');
     aplicar(); reset();

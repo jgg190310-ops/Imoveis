@@ -134,7 +134,14 @@ h3{font-size:clamp(21px,2.4vw,27px);font-weight:500}
 #hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--deeper)}
 #heroimg{position:absolute;left:0;top:-13%;width:100%;height:126%;
   background:url("fotos/capa.webp") center 58%/cover no-repeat;will-change:transform}
-@media (max-aspect-ratio:3/4){#heroimg{background-position:58% 50%}}
+@media (max-width:760px){
+  #heroimg{top:-14%;height:80%;background-position:center 56%}
+  #scrim{background:linear-gradient(rgba(4,22,29,.44) 0%,rgba(4,22,29,.06) 16%,rgba(4,22,29,.34) 38%,rgba(4,22,29,.86) 56%,rgba(7,27,34,.99) 65%,var(--paper) 72%,var(--paper) 100%)}
+  .hero-eyebrow{font-size:11px;letter-spacing:.2em;text-wrap:balance}
+  .hero-tag i{display:none}
+  .hero-tag{gap:0;margin-top:14px;align-items:flex-start;line-height:1.45}
+  .hero-say{line-height:1.55}
+}
 #scrim{position:absolute;inset:0;z-index:3;background:
   linear-gradient(rgba(4,22,29,.56) 0%,rgba(4,22,29,.1) 24%,rgba(4,22,29,.42) 54%,rgba(4,22,29,.8) 78%,rgba(7,27,34,.98) 100%)}
 .hero-in{position:absolute;inset:0;z-index:6;display:flex;flex-direction:column;justify-content:flex-end;
