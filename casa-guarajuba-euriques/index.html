@@ -215,7 +215,13 @@ a{color:inherit}
 .zap:hover{transform:translateY(-3px);background:var(--brasa)}
 .zap.escondido{opacity:0;visibility:hidden;transform:translateY(14px)}
 .zap svg{width:17px;height:17px;flex-shrink:0;fill:currentColor}
-@media(max-width:520px){.zap{right:13px;bottom:13px;padding:14px 20px;font-size:12px}}
+@media(max-width:520px){
+  .zap{right:13px;bottom:13px;padding:14px 20px;font-size:12px}
+  .ctas{gap:8px}
+  .ctas .bt{flex:1 1 0;min-width:0;justify-content:center;padding:15px 12px;font-size:11px;letter-spacing:.1em}
+  .aviso{padding:16px 22px 78px}
+  .ct{padding:10px 14px;font-size:10px;letter-spacing:.1em}
+}
 
 /* ============ rodapé ============ */
 footer{background:var(--carvao);color:rgba(255,255,255,.6);padding:66px 22px 30px;text-align:center}
@@ -228,7 +234,7 @@ footer .cred{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,
 .aviso{background:#0e0d0b;color:rgba(255,255,255,.74);text-align:center;padding:13px 22px;font-size:10.5px;letter-spacing:.15em;text-transform:uppercase}
 
 /* ============ lightbox ============ */
-.lb{position:fixed;inset:0;background:rgba(10,9,8,.97);z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center}
+.lb{position:fixed;inset:0;background:#0b0a09;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center}
 .lb.on{display:flex}
 .lb-fig{flex:1;display:flex;align-items:center;justify-content:center;width:100%;padding:52px 14px 10px;min-height:0}
 .lb-fig img{max-width:100%;max-height:100%;object-fit:contain}
@@ -600,8 +606,8 @@ naRolagem();
 
 /* ===================== planta 3d ===================== */
 const COMODOS=[
- {n:'Varanda da suíte 1',x:0,y:0,w:112,h:34,alt:14,t:'varanda'},
- {n:'Varanda da suíte 2',x:120,y:0,w:112,h:34,alt:14,t:'varanda'},
+ {n:'Varanda',x:0,y:0,w:112,h:34,alt:14,t:'varanda'},
+ {n:'Varanda',x:120,y:0,w:112,h:34,alt:14,t:'varanda'},
  {n:'Suíte 1',x:0,y:34,w:112,h:94,alt:46},
  {n:'Banho',x:0,y:34,w:40,h:30,alt:46,t:'banho',dentro:1},
  {n:'Suíte 2',x:120,y:34,w:112,h:94,alt:46},
@@ -718,7 +724,7 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
     const t=setInterval(()=>{v++;el.textContent=v;if(v>=fim2)clearInterval(t)},150);
   });
   io.unobserve(e.target);
-}),{threshold:.12});
+}),{threshold:0,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
 </script>
 </body>
