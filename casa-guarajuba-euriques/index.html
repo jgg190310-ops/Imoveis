@@ -28,10 +28,24 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--brasa);outline-offset:3px}
 
 /* ============ barra de vidro ============ */
-.barra{position:fixed;top:0;left:0;right:0;z-index:120;background:rgba(246,242,236,.52);
-  backdrop-filter:blur(20px) saturate(1.7);-webkit-backdrop-filter:blur(20px) saturate(1.7);
-  border-bottom:1px solid rgba(255,255,255,.4);transition:background .45s ease,box-shadow .45s ease}
-.barra.solida{background:rgba(246,242,236,.93);box-shadow:0 10px 30px -22px rgba(20,19,15,.5)}
+.barra{position:fixed;top:0;left:0;right:0;z-index:120;
+  background:linear-gradient(180deg,rgba(10,9,7,.5) 0%,rgba(10,9,7,0) 100%);
+  border-bottom:1px solid transparent;transition:background .45s ease,box-shadow .45s ease}
+.barra .marca b{color:#fff;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+.barra .marca i{color:rgba(255,255,255,.78)}
+.barra .menu a{color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.barra .btn-barra{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px)}
+.barra .hamb{border-color:rgba(255,255,255,.5);background:rgba(255,255,255,.14)}
+.barra .hamb span{background:#fff}
+.barra.solida{background:rgba(246,242,236,.93);backdrop-filter:blur(20px) saturate(1.7);
+  -webkit-backdrop-filter:blur(20px) saturate(1.7);border-bottom-color:rgba(255,255,255,.4);
+  box-shadow:0 10px 30px -22px rgba(20,19,15,.5)}
+.barra.solida .marca b{color:var(--carvao);text-shadow:none}
+.barra.solida .marca i{color:var(--pedra)}
+.barra.solida .menu a{color:var(--grafite);text-shadow:none}
+.barra.solida .btn-barra{background:var(--carvao);border-color:var(--carvao)}
+.barra.solida .hamb{border-color:var(--linha);background:rgba(255,255,255,.5)}
+.barra.solida .hamb span{background:var(--carvao)}
 .barra-in{max-width:1240px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:18px;padding:13px 22px;transition:padding .45s ease}
 .barra.solida .barra-in{padding:9px 22px}
 .marca{display:flex;align-items:baseline;gap:9px;min-width:0}
@@ -67,24 +81,24 @@ a{color:inherit}
 .capa-sl.on{opacity:1}
 @keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.13)}}
 .capa::after{content:"";position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(180deg,rgba(10,9,7,.46) 0%,rgba(10,9,7,.06) 34%,rgba(10,9,7,.26) 62%,rgba(10,9,7,.84) 100%)}
+  background:linear-gradient(180deg,rgba(10,9,7,.5) 0%,rgba(10,9,7,.1) 26%,rgba(10,9,7,.5) 64%,rgba(10,9,7,.9) 100%)}
 .capa-txt{position:relative;z-index:3;padding:0 22px 44px;color:#fff;max-width:1240px;margin:0 auto;width:100%}
 .selo{display:inline-flex;align-items:center;gap:9px;font-size:10px;letter-spacing:.26em;text-transform:uppercase;
   border:1px solid rgba(255,255,255,.45);padding:7px 15px;border-radius:40px;margin-bottom:18px;backdrop-filter:blur(6px)}
 .selo i{width:5px;height:5px;border-radius:50%;background:var(--brasa);font-style:normal}
-.capa h1{font-size:clamp(2.7rem,9vw,6.1rem);line-height:.96;margin-bottom:16px;max-width:15ch}
+.capa h1{font-size:clamp(2.7rem,9vw,6.1rem);line-height:.96;margin-bottom:16px;max-width:15ch;text-shadow:0 2px 30px rgba(0,0,0,.45)}
 .capa h1 em{font-style:italic;font-weight:300}
-.capa .sub{font-size:clamp(.95rem,2.2vw,1.12rem);opacity:.92;max-width:50ch;line-height:1.6}
+.capa .sub{font-size:clamp(.95rem,2.2vw,1.12rem);opacity:.95;max-width:50ch;line-height:1.6;text-shadow:0 1px 16px rgba(0,0,0,.55)}
 .tiras{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0 26px}
-.tira{font-size:11px;letter-spacing:.11em;text-transform:uppercase;background:rgba(255,255,255,.13);
-  border:1px solid rgba(255,255,255,.26);backdrop-filter:blur(8px);padding:8px 14px;border-radius:40px}
+.tira{font-size:11px;letter-spacing:.11em;text-transform:uppercase;background:rgba(10,9,7,.34);
+  border:1px solid rgba(255,255,255,.34);backdrop-filter:blur(8px);padding:8px 14px;border-radius:40px}
 .ctas{display:flex;flex-wrap:wrap;gap:11px}
 .bt{display:inline-flex;align-items:center;gap:10px;text-decoration:none;padding:15px 27px;border-radius:50px;
   font-size:12px;letter-spacing:.14em;text-transform:uppercase;transition:transform .3s,background .3s,color .3s;cursor:pointer;border:0;font-family:var(--sans)}
 .bt-1{background:#fff;color:var(--carvao)}
 .bt-1:hover{transform:translateY(-3px);background:var(--brasa);color:#fff}
-.bt-2{background:rgba(255,255,255,.1);color:#fff;border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(8px)}
-.bt-2:hover{transform:translateY(-3px);background:rgba(255,255,255,.2)}
+.bt-2{background:rgba(10,9,7,.42);color:#fff;border:1px solid rgba(255,255,255,.5);backdrop-filter:blur(10px)}
+.bt-2:hover{transform:translateY(-3px);background:rgba(10,9,7,.62)}
 .pontos{position:absolute;right:22px;bottom:46px;z-index:3;display:flex;flex-direction:column;gap:9px}
 .pt-c{width:7px;height:7px;border-radius:50%;border:1px solid rgba(255,255,255,.65);background:transparent;cursor:pointer;padding:0;transition:background .3s,transform .3s}
 .pt-c.on{background:#fff;transform:scale(1.25)}
@@ -509,12 +523,12 @@ footer .cred{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,
 
 <script>
 /* ===================== fotos ===================== */
-const FOTOS=["https://img.olx.com.br/images/72/722609654870003.jpg","https://img.olx.com.br/images/74/742680058106370.jpg","https://img.olx.com.br/images/76/761624054215015.jpg","https://img.olx.com.br/images/77/774678176377070.jpg","https://img.olx.com.br/images/79/795681293877552.jpg","https://img.olx.com.br/images/80/807620656226602.jpg","https://img.olx.com.br/images/81/812697530483668.jpg","https://img.olx.com.br/images/83/835660296477800.jpg","https://img.olx.com.br/images/84/848684419059797.jpg","https://img.olx.com.br/images/86/860668173930954.jpg","https://img.olx.com.br/images/87/875633892209204.jpg","https://img.olx.com.br/images/88/880644891418472.jpg","https://img.olx.com.br/images/89/892699296120540.jpg","https://img.olx.com.br/images/90/909670538294308.jpg","https://img.olx.com.br/images/91/914662894231170.jpg","https://img.olx.com.br/images/92/929606418653264.jpg","https://img.olx.com.br/images/94/946689291262588.jpg","https://img.olx.com.br/images/95/959627051188622.jpg","https://img.olx.com.br/images/97/976628771515534.jpg","https://img.olx.com.br/images/10/106645539973918.jpg"];
+const FOTOS=["https://img.olx.com.br/images/79/795681293877552.jpg","https://img.olx.com.br/images/72/722609654870003.jpg","https://img.olx.com.br/images/76/761624054215015.jpg","https://img.olx.com.br/images/77/774678176377070.jpg","https://img.olx.com.br/images/92/929606418653264.jpg","https://img.olx.com.br/images/97/976628771515534.jpg","https://img.olx.com.br/images/90/909670538294308.jpg","https://img.olx.com.br/images/89/892699296120540.jpg","https://img.olx.com.br/images/91/914662894231170.jpg","https://img.olx.com.br/images/80/807620656226602.jpg","https://img.olx.com.br/images/81/812697530483668.jpg","https://img.olx.com.br/images/95/959627051188622.jpg","https://img.olx.com.br/images/74/742680058106370.jpg","https://img.olx.com.br/images/10/106645539973918.jpg","https://img.olx.com.br/images/83/835660296477800.jpg","https://img.olx.com.br/images/84/848684419059797.jpg","https://img.olx.com.br/images/94/946689291262588.jpg","https://img.olx.com.br/images/86/860668173930954.jpg","https://img.olx.com.br/images/87/875633892209204.jpg","https://img.olx.com.br/images/88/880644891418472.jpg"];
 const SPAN={0:'g22',5:'g12',10:'g22',15:'g12'};
 
 /* ---- capa: slideshow + parallax ---- */
 const palcoCapa=document.getElementById('palcoCapa'),pontos=document.getElementById('pontos');
-const CAPA=[0,1,2,3].map(i=>FOTOS[i]);
+const CAPA=[0,1,4,5].map(i=>FOTOS[i]);
 const slides=CAPA.map((u,i)=>{
   const d=document.createElement('div');d.className='capa-sl'+(i===0?' on':'');
   d.style.backgroundImage="url('"+u+"')";d.style.animationDelay=(i*2)+'s';
@@ -595,7 +609,7 @@ gaveta.querySelectorAll('a').forEach(a=>a.onclick=fechaMenu);
 
 /* ---- barra, progresso, parallax ---- */
 const barra=document.getElementById('barra'),prog=document.getElementById('prog'),ctaImg=document.getElementById('ctaImg');
-ctaImg.style.backgroundImage="url('"+FOTOS[4]+"')";
+ctaImg.style.backgroundImage="url('"+FOTOS[0]+"')";
 let tick=false;
 function naRolagem(){
   const y=window.scrollY,h=document.documentElement.scrollHeight-window.innerHeight;
@@ -740,6 +754,17 @@ const io=new IntersectionObserver(es=>es.forEach(e=>{
   io.unobserve(e.target);
 }),{threshold:0,rootMargin:'0px 0px -8% 0px'});
 document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+/* quem pula por link do menu ve a secao ja montada, sem piscar em branco */
+function revelaAlvo(hash){
+  if(!hash||hash.length<2)return;
+  const alvo=document.getElementById(hash.slice(1));
+  if(!alvo)return;
+  if(alvo.classList.contains('rv'))revela(alvo);
+  alvo.querySelectorAll('.rv').forEach(revela);
+}
+document.querySelectorAll('a[href^="#"]').forEach(a=>a.addEventListener('click',()=>revelaAlvo(a.getAttribute('href'))));
+revelaAlvo(location.hash);
+addEventListener('hashchange',()=>revelaAlvo(location.hash));
 /* rede de seguranca: nada pode ficar invisivel na tela do cliente */
 addEventListener('load',()=>setTimeout(()=>{
   document.querySelectorAll('.rv:not(.vis)').forEach(e=>{
