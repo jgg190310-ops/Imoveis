@@ -679,7 +679,7 @@ pinta();
 window.addEventListener('resize',()=>{base=ajusta();pinta()});
 function livre(v){casa3d.classList.toggle('livre',v)}
 function ini(x,y){arrasta=true;px=x;py=y;livre(true);paraGiro()}
-function move(x,y){if(!arrasta)return;rz+=(x-px)*.5;rx-=(y-py)*.38;rx=Math.max(0,Math.min(88,rx));px=x;py=y;pinta()}
+function move(x,y){if(!arrasta)return;rz+=(x-px)*.26;rx-=(y-py)*.2;rx=Math.max(10,Math.min(82,rx));px=x;py=y;pinta()}
 function fim(){if(!arrasta)return;arrasta=false;livre(false)}
 palco.addEventListener('mousedown',e=>{e.preventDefault();ini(e.clientX,e.clientY)});
 window.addEventListener('mousemove',e=>move(e.clientX,e.clientY));
