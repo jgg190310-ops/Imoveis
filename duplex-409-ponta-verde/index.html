@@ -235,8 +235,9 @@ h3{font-size:clamp(21px,2.4vw,27px);font-weight:500}
 #gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ez),opacity .5s}
 #gal button:hover img{transform:scale(1.05)}
 @media (max-width:700px){
-  #gal button,#gal button.g4,#gal button.g6,#gal button.g8{grid-column:span 6;aspect-ratio:1/1}
-  #gal button.g12{grid-column:span 12;aspect-ratio:4/3}
+  /* no celular so a primeira foto ocupa a linha inteira: assim nenhuma linha fica pela metade */
+  #gal button,#gal button.g4,#gal button.g6,#gal button.g8,#gal button.g12{grid-column:span 6;aspect-ratio:1/1}
+  #gal button:first-child{grid-column:span 12;aspect-ratio:4/3}
 }
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:900;background:rgba(3,14,18,.97);display:none;
