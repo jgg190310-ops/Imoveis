@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casa Araçagy · Casa de temporada com piscina em São José de Ribamar, MA</title>
+<meta name="description" content="Casa de temporada com 4 quartos, 5 banheiros, piscina de 7 metros com água mineral e garagem para 10 carros, a 2 km da praia, perto do condomínio Alphaville, no Araçagy (São José de Ribamar, MA).">
+<meta name="theme-color" content="#0a2229">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Casa Araçagy · Piscina, festa e conforto a 2 km da praia">
+<meta property="og:description" content="4 quartos, 5 banheiros, piscina de 7 m com água mineral e garagem para 10 carros. Veja a planta 3D.">
+<meta property="og:image" content="https://jgg190310-ops.github.io/Imoveis/casa-aracagy/img/fachada.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noite:#0a2229; --mar:#0e3b47; --mar2:#15505e; --mar3:#1d6676;
+  --ciano:#3fc1d4; --ciano2:#8fdce8;
+  --papel:#f6f2ea; --papel2:#ece5d8; --card:#fffdf8;
+  --tinta:#12222a; --tinta2:#4a5a60; --tinta3:#5e6b70;
+  --ouro:#b8925a; --ouro2:#d6b57e; --ouroD:#7a5a2b;
+  --linha:rgba(18,34,42,.12); --linhaL:rgba(246,242,234,.16);
+  --wa:#12813d; --wa2:#0e6b32;
+  --f:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --d:'Gloock',Georgia,'Times New Roman',serif;
+  --ez:cubic-bezier(.2,.7,.2,1); --r:16px; --rl:24px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 16.5px/1.65 var(--f);color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,video{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section{position:relative}
+.eyebrow{font:500 11.5px var(--f);letter-spacing:.26em;text-transform:uppercase;color:var(--ouro)}
+.dark .eyebrow,.hero .eyebrow{color:var(--ouro2)}
+h1,h2,h3{font-family:var(--d);font-weight:400;letter-spacing:-.01em;line-height:1.06}
+h2{font-size:clamp(32px,5vw,54px);margin:14px 0 18px}
+.lead{font-size:clamp(17px,2vw,19.5px);color:var(--tinta2);max-width:60ch}
+.dark .lead{color:rgba(246,242,234,.74)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;font:600 13.5px var(--f);
+  letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:transform .25s var(--ez),background .25s,box-shadow .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px)}
+.btn-wa{background:var(--wa);color:#fff;box-shadow:0 14px 30px -14px rgba(18,129,61,.8)}
+.btn-wa:hover{background:var(--wa2)}
+.btn-cian{background:var(--ciano);color:var(--noite)}
+.btn-cian:hover{background:var(--ciano2)}
+.btn-line{border:1px solid rgba(246,242,234,.5);color:#fff;background:rgba(255,255,255,.06);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.btn-line:hover{background:rgba(255,255,255,.16)}
+.btn-dark{background:var(--noite);color:#fff}
+.btn-dark:hover{background:var(--mar)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* ---------- barra de vidro ---------- */
+#bar{position:fixed;z-index:60;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+  width:min(1120px,100% - 24px);display:flex;align-items:center;gap:18px;padding:8px 8px 8px 20px;border-radius:999px;
+  background:rgba(10,34,41,.28);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);
+  border:1px solid rgba(246,242,234,.18);color:#fff;transition:background .4s,box-shadow .4s,border-color .4s}
+#bar.on{background:rgba(10,34,41,.62);box-shadow:0 18px 50px -24px rgba(0,0,0,.7);border-color:rgba(246,242,234,.12)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:400 17px var(--d);letter-spacing:.04em;white-space:nowrap}
+.logo svg{width:22px;height:22px;color:var(--ouro2)}
+.logo small{display:block;font:500 9px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--ouro2);margin-top:1px}
+.nav{display:flex;gap:4px;margin-left:auto}
+.nav a{text-decoration:none;font:500 13.5px var(--f);padding:9px 14px;border-radius:999px;color:rgba(255,255,255,.88);transition:background .2s}
+.nav a:hover{background:rgba(255,255,255,.12)}
+#bar .btn{padding:11px 20px;font-size:12px}
+.burger{display:none;width:42px;height:42px;border-radius:50%;background:rgba(255,255,255,.12);place-items:center}
+.burger i{display:block;width:18px;height:2px;background:#fff;border-radius:2px;position:relative;transition:.3s}
+.burger i::before,.burger i::after{content:"";position:absolute;left:0;width:18px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+.burger i::before{top:-6px}.burger i::after{top:6px}
+.burger.open i{background:transparent}.burger.open i::before{top:0;transform:rotate(45deg)}.burger.open i::after{top:0;transform:rotate(-45deg)}
+#menu{position:fixed;z-index:59;top:calc(max(12px,env(safe-area-inset-top)) + 68px);left:12px;right:12px;display:none;flex-direction:column;
+  padding:12px;border-radius:24px;background:rgba(10,34,41,.86);backdrop-filter:blur(22px) saturate(1.8);-webkit-backdrop-filter:blur(22px) saturate(1.8);
+  border:1px solid rgba(246,242,234,.16)}
+#menu.open{display:flex}
+#menu a{color:#fff;text-decoration:none;font:500 17px var(--f);padding:14px 16px;border-radius:14px}
+#menu a:hover{background:rgba(255,255,255,.1)}
+
+/* ---------- capa ---------- */
+.hero{min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--noite)}
+.hero-bg{position:absolute;inset:-8% 0 -2%;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,34,41,.55) 0%,rgba(10,34,41,.05) 28%,rgba(10,34,41,.25) 55%,rgba(10,34,41,.88) 100%)}
+.hero .wrap{position:relative;z-index:2;padding:130px 0 34px}
+.hero h1{font-size:clamp(44px,8vw,104px);max-width:13ch;margin:18px 0 22px;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+.hero h1 em{font-style:normal;color:var(--ouro2)}
+.hero p.sub{font-size:clamp(17px,2.2vw,21px);max-width:44ch;color:rgba(255,255,255,.88)}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 40px}
+.facts{display:grid;grid-template-columns:repeat(5,1fr);border-radius:var(--rl);padding:6px;
+  background:rgba(10,34,41,.34);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(246,242,234,.18)}
+.facts div{padding:16px 18px;border-left:1px solid rgba(246,242,234,.16)}
+.facts div:first-child{border-left:0}
+.facts b{display:block;font:400 clamp(26px,3.2vw,38px)/1 var(--d);color:#fff}
+.facts span{display:block;margin-top:6px;font:500 11px var(--f);letter-spacing:.14em;text-transform:uppercase;color:rgba(246,242,234,.7)}
+
+/* ---------- seções ---------- */
+.pad{padding:clamp(76px,11vw,140px) 0}
+.dark{background:var(--noite);color:#f6f2ea}
+.sea{background:linear-gradient(180deg,var(--mar) 0%,var(--noite) 100%);color:#f6f2ea}
+.split{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(30px,6vw,84px);align-items:center}
+.collage{position:relative;aspect-ratio:1/1.12}
+.collage figure{position:absolute;overflow:hidden;border-radius:var(--rl);box-shadow:0 30px 70px -34px rgba(10,34,41,.7)}
+.collage img{width:100%;height:100%;object-fit:cover}
+.collage .c1{inset:0 22% 26% 0}
+.collage .c2{inset:34% 0 0 38%;border:6px solid var(--papel)}
+.collage .c3{left:2%;bottom:2%;width:34%;aspect-ratio:3/4}
+.checks{list-style:none;margin-top:26px;display:grid;gap:12px}
+.checks li{display:flex;gap:12px;align-items:flex-start}
+.checks svg{flex:none;width:22px;height:22px;margin-top:3px;color:var(--ouro)}
+.grid6{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:46px}
+.feat{padding:30px 28px;border-radius:var(--rl);background:rgba(246,242,234,.06);border:1px solid var(--linhaL);transition:transform .4s var(--ez),background .4s}
+.feat:hover{transform:translateY(-4px);background:rgba(246,242,234,.1)}
+.feat svg{width:34px;height:34px;color:var(--ouro2);margin-bottom:18px}
+.feat h3{font-size:25px;margin-bottom:8px;color:#fff}
+.feat p{color:rgba(246,242,234,.7);font-size:15.5px;line-height:1.6}
+
+/* faixa de foto com parallax */
+.break{height:min(78vh,720px);overflow:hidden;color:#fff;display:grid;place-items:center;text-align:center}
+.break .px{position:absolute;inset:-14% 0;will-change:transform}
+.break .px img{width:100%;height:100%;object-fit:cover}
+.break::after{content:"";position:absolute;inset:0;background:rgba(10,34,41,.5)}
+.break blockquote{position:relative;z-index:2;max-width:20ch;font:400 clamp(34px,6vw,72px)/1.05 var(--d);padding:0 20px;text-shadow:0 6px 40px rgba(0,0,0,.4)}
+.break blockquote em{font-style:normal;color:var(--ouro2)}
+
+/* planta 3D */
+.v3d{position:relative;margin-top:44px;border-radius:var(--rl);overflow:hidden;aspect-ratio:16/9;min-height:420px;background:var(--mar);border:1px solid var(--linhaL);box-shadow:0 40px 90px -40px #000}
+.v3d img.poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:saturate(.8) brightness(.55)}
+.v3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#d6e8ec}
+.v3d .ov{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;z-index:2}
+.v3d .ov div{max-width:430px}
+.v3d .ov h3{font-size:clamp(26px,3.4vw,40px);margin-bottom:10px;color:#fff}
+.v3d .ov p{color:rgba(246,242,234,.82);margin-bottom:22px}
+.v3d.live .ov,.v3d.live .poster{display:none}
+.v3d .full{position:absolute;z-index:3;right:14px;bottom:14px;padding:10px 16px;border-radius:999px;font:600 11.5px var(--f);letter-spacing:.1em;text-transform:uppercase;text-decoration:none;
+  background:rgba(10,34,41,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--linhaL);color:#fff;display:none}
+.v3d.live .full{display:block}
+.nota{margin-top:16px;font-size:14px;color:rgba(246,242,234,.55)}
+
+/* vídeos */
+.videos{display:flex;gap:22px;justify-content:center;flex-wrap:wrap;margin-top:44px}
+.vid{position:relative;width:min(300px,100%);aspect-ratio:9/16;border-radius:var(--rl);overflow:hidden;background:var(--noite);box-shadow:0 30px 70px -34px rgba(10,34,41,.8);cursor:pointer}
+.vid video{width:100%;height:100%;object-fit:cover}
+.vid .pl{position:absolute;inset:0;display:grid;place-items:center;background:linear-gradient(180deg,rgba(10,34,41,0) 50%,rgba(10,34,41,.6));transition:opacity .3s}
+.vid .pl i{width:68px;height:68px;border-radius:50%;display:grid;place-items:center;background:rgba(10,34,41,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.4)}
+.vid .pl svg{width:26px;height:26px;fill:#fff;margin-left:3px}
+.vid.on .pl{opacity:0}
+.vid figcaption{position:absolute;left:18px;bottom:14px;right:18px;z-index:2;color:#fff;font:500 13px var(--f);letter-spacing:.08em;text-transform:uppercase;pointer-events:none;text-shadow:0 2px 10px rgba(0,0,0,.6);transition:opacity .3s}
+.vid.on figcaption{opacity:0}
+
+/* galeria */
+.chipsg{display:flex;gap:8px;flex-wrap:wrap;margin:30px 0 28px}
+.chipsg button{padding:10px 18px;border-radius:999px;font:500 13.5px var(--f);border:1px solid var(--linha);background:var(--card);transition:.25s}
+.chipsg button:hover{border-color:var(--ouro)}
+.chipsg button.on{background:var(--noite);color:#fff;border-color:var(--noite)}
+.gal{columns:3;column-gap:14px}
+.gal button{display:block;width:100%;margin:0 0 14px;border-radius:var(--r);overflow:hidden;position:relative;break-inside:avoid;background:var(--papel2)}
+.gal img{width:100%;height:auto;transition:transform .7s var(--ez)}
+.gal button:hover img{transform:scale(1.05)}
+.gal button span{position:absolute;left:0;right:0;bottom:0;padding:34px 14px 12px;text-align:left;color:#fff;font:500 13px var(--f);background:linear-gradient(0deg,rgba(10,34,41,.78),transparent);opacity:0;transition:opacity .3s}
+.gal button:hover span,.gal button:focus-visible span{opacity:1}
+#lb{position:fixed;inset:0;z-index:9999;background:rgba(6,18,22,.97);display:none;align-items:center;justify-content:center;flex-direction:column;padding:60px 14px 70px}
+#lb.on{display:flex}
+#lb img{max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;user-select:none;-webkit-user-drag:none}
+#lb .cap{position:absolute;left:0;right:0;bottom:20px;text-align:center;color:rgba(246,242,234,.85);font:400 14px var(--f);padding:0 70px}
+#lb button{position:absolute;width:48px;height:48px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:26px;display:grid;place-items:center;transition:background .2s}
+#lb button:hover{background:rgba(255,255,255,.22)}
+#lb .x{top:14px;right:14px}#lb .pv{left:12px;top:50%;transform:translateY(-50%)}#lb .nx{right:12px;top:50%;transform:translateY(-50%)}
+#lb .ct{position:absolute;top:24px;left:20px;color:rgba(246,242,234,.6);font:500 13px var(--f);letter-spacing:.14em}
+
+/* local */
+.mapa{border-radius:var(--rl);overflow:hidden;box-shadow:0 30px 70px -40px rgba(10,34,41,.6);border:1px solid var(--linha);background:var(--papel2)}
+.mapa iframe{display:block;width:100%;height:clamp(320px,50vh,480px);border:0}
+.dist{display:grid;gap:0;margin-top:26px;border-top:1px solid var(--linha)}
+.dist div{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid var(--linha)}
+.dist b{font:500 16px var(--f)}
+.dist span{color:var(--tinta2);text-align:right}
+
+/* valores */
+.valor{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,70px);align-items:center}
+.preco{padding:clamp(30px,4vw,48px);border-radius:var(--rl);background:rgba(246,242,234,.07);border:1px solid var(--linhaL);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.preco small{font:500 11.5px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--ouro2)}
+.preco .n{font:400 clamp(52px,8vw,88px)/1 var(--d);margin:10px 0 4px;color:#fff}
+.preco .n sup{font-size:.32em;vertical-align:top;margin-right:6px;position:relative;top:.55em}
+.preco p{color:rgba(246,242,234,.72);margin-bottom:24px}
+.preco ul{list-style:none;display:grid;gap:10px;margin:0 0 28px}
+.preco li{display:flex;gap:10px;color:rgba(246,242,234,.9)}
+.preco li svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--ouro2)}
+
+/* faq */
+.faq{max-width:820px;margin:40px auto 0}
+.faq details{border-bottom:1px solid var(--linha);padding:4px 0}
+.faq summary{list-style:none;cursor:pointer;padding:20px 40px 20px 0;font:400 22px/1.25 var(--d);position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:50%;transform:translateY(-50%);font:300 30px var(--f);color:var(--ouro);transition:transform .3s}
+.faq details[open] summary::after{transform:translateY(-50%) rotate(45deg)}
+.faq p{padding:0 0 22px;color:var(--tinta2);max-width:62ch}
+
+footer{background:var(--noite);color:rgba(246,242,234,.72);padding:64px 0 120px;font-size:15px}
+footer .row{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;align-items:flex-start}
+footer .lg{font:400 30px var(--d);color:#fff}
+footer .lg small{display:block;font:500 10px var(--f);letter-spacing:.26em;text-transform:uppercase;color:var(--ouro2);margin-top:6px}
+footer a{color:var(--ouro2)}
+.credit{margin-top:44px;padding-top:24px;border-top:1px solid var(--linhaL);font-size:14px}
+
+#float{position:fixed;z-index:55;right:18px;bottom:max(18px,env(safe-area-inset-bottom));transform:translateY(130%);transition:transform .5s var(--ez)}
+#float.on{transform:none}
+
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(34px);transition:opacity .9s var(--ez),transform .9s var(--ez)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}
+
+@media (max-width:980px){
+  .nav,#bar>.btn{display:none}
+  .burger{display:grid;margin-left:auto}
+  .split,.valor{grid-template-columns:1fr}
+  .grid6{grid-template-columns:1fr 1fr}
+  .gal{columns:2}
+  .facts{grid-template-columns:repeat(3,1fr)}
+  .facts div:nth-child(4){border-left:0}
+  .facts div:nth-child(n+4){border-top:1px solid rgba(246,242,234,.16)}
+  .collage{max-width:560px;margin:0 auto;width:100%}
+}
+@media (max-width:620px){
+  .grid6{grid-template-columns:1fr}
+  .gal{columns:2;column-gap:10px}.gal button{margin-bottom:10px}
+  .hero .wrap{padding-top:110px}
+  .hero .cta .btn{flex:1 1 100%;justify-content:center}
+  .facts{grid-template-columns:repeat(2,1fr)}
+  .facts div:nth-child(n){border-left:0;border-top:1px solid rgba(246,242,234,.16)}
+  .facts div:nth-child(-n+2){border-top:0}
+  .facts div:nth-child(even){border-left:1px solid rgba(246,242,234,.16)}
+  .facts div:last-child{grid-column:1/-1;border-left:0}
+  .v3d{aspect-ratio:auto;height:78svh;min-height:480px}
+  #float{left:14px;right:14px}#float .btn{width:100%;justify-content:center}
+  .logo small{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .hero-bg,.break .px{transform:none!important}
+}
+</style>
+</head>
+<body>
+
+<header id="bar">
+  <a class="logo" href="#topo" aria-label="Casa Araçagy, início">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M9 21v-5h6v5"/><path d="M2 14c2 0 2-1.4 4-1.4s2 1.4 4 1.4 2-1.4 4-1.4 2 1.4 4 1.4" /></svg>
+    <span>Casa Araçagy<small>Temporada · São José de Ribamar</small></span>
+  </a>
+  <nav class="nav" aria-label="Seções">
+    <a href="#casa">A casa</a>
+    <a href="#planta">Planta 3D</a>
+    <a href="#fotos">Fotos</a>
+    <a href="#local">Localização</a>
+    <a href="#valores">Valores</a>
+  </nav>
+  <a class="btn btn-wa" href="#valores">Reservar</a>
+  <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i></button>
+</header>
+<nav id="menu" aria-label="Menu">
+  <a href="#casa">A casa</a><a href="#planta">Planta 3D</a><a href="#fotos">Fotos</a><a href="#local">Localização</a><a href="#valores">Valores</a>
+</nav>
+
+<main id="topo">
+
+<section class="hero" aria-label="Casa Araçagy">
+  <div class="hero-bg" data-px="0.28"><img src="img/fachada.webp" alt="Fachada da casa de dois andares com a piscina em primeiro plano" fetchpriority="high"></div>
+  <div class="wrap">
+    <span class="eyebrow">Casa de temporada · Araçagy, São José de Ribamar</span>
+    <h1>Piscina, festa e conforto <em>a 2 km da praia.</em></h1>
+    <p class="sub">Casa com 4 quartos, piscina de 7 metros com água mineral e garagem para 10 carros, perto do condomínio Alphaville.</p>
+    <div class="cta">
+      <a class="btn btn-wa" href="#valores">Ver valores e reservar</a>
+      <a class="btn btn-line" href="#planta">Ver a planta 3D</a>
+    </div>
+    <div class="facts" aria-label="Resumo da casa">
+      <div><b>4</b><span>Quartos</span></div>
+      <div><b>5</b><span>Banheiros</span></div>
+      <div><b>13</b><span>Hóspedes</span></div>
+      <div><b>7 m</b><span>Piscina</span></div>
+      <div><b>10</b><span>Carros</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="casa">
+  <div class="wrap split">
+    <div class="collage rv" aria-hidden="false">
+      <figure class="c1" data-px="-0.05"><img src="img/piscina-escorregador-m.webp" alt="Piscina azul com escorregador" loading="lazy"></figure>
+      <figure class="c2" data-px="0.06"><img src="img/area-gourmet-m.webp" alt="Área gourmet coberta com bancada, mesas e bancos" loading="lazy"></figure>
+      <figure class="c3" data-px="-0.08"><img src="img/sala-jantar-m.webp" alt="Sala de jantar com mesa de oito lugares" loading="lazy"></figure>
+    </div>
+    <div>
+      <span class="eyebrow rv">A casa</span>
+      <h2 class="rv d1">Espaço de sobra pra família, amigos e comemorações.</h2>
+      <p class="lead rv d2">Sobrado com 4 quartos e 5 banheiros, quintal inteiro de pedra, piscina de 7 metros com água mineral, área gourmet coberta e churrasqueira. Tudo murado, com portão e cerca de proteção.</p>
+      <ul class="checks rv d3">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Ar-condicionado, ventilador e TV</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Cozinha equipada com geladeira side by side</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Varandas, terraço, Wi-Fi e TV a cabo</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span>Sem problemas com som alto</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="pad sea dark" id="destaques">
+  <div class="wrap">
+    <span class="eyebrow">Destaques</span>
+    <h2>O que faz esta casa diferente.</h2>
+    <div class="grid6">
+      <article class="feat rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M2 13c2 0 2-1.5 4-1.5s2 1.5 4 1.5 2-1.5 4-1.5 2 1.5 4 1.5 2-1.5 4-1.5"/><path d="M8 11V4a2 2 0 0 1 4 0"/><path d="M14 11V4a2 2 0 0 1 4 0"/></svg><h3>Piscina de 7 metros</h3><p>Com água mineral, escorregador e deck em volta para as cadeiras de madeira.</p></article>
+      <article class="feat rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18"/><path d="M5 21V8l7-4 7 4v13"/><path d="M9 21v-6h6v6"/><path d="M5 11h14"/></svg><h3>Área gourmet coberta</h3><p>Bancada com pia, churrasqueira, mesas e uma mesa longa para o grupo inteiro sentar junto.</p></article>
+      <article class="feat rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17l1.5-6h9L18 17"/><circle cx="8" cy="18" r="1.6"/><circle cx="16" cy="18" r="1.6"/><path d="M9 11 10 8h4l1 3"/></svg><h3>Garagem para 10 carros</h3><p>Pátio todo murado, com garagem coberta sob a varanda do andar de cima.</p></article>
+      <article class="feat rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg><h3>Som liberado</h3><p>Casa sem problemas com som alto, pensada para aniversários, confraternizações e encontros.</p></article>
+      <article class="feat rv d1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.2 8 8 9 4.8-1 8-4.5 8-9V6z"/><path d="m9 12 2 2 4-4"/></svg><h3>Casa segura</h3><p>Muros altos, portão e cerca de proteção em todo o terreno.</p></article>
+      <article class="feat rv d2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c1 0 1-1 2-1s1 1 2 1 1-1 2-1 1 1 2 1 1-1 2-1 1 1 2 1 1-1 2-1 1 1 2 1"/><path d="M3 20h18M12 3v6M8 6l4 3 4-3"/></svg><h3>A 2 km da praia</h3><p>Perto do condomínio Alphaville, no Araçagy, com acesso pela rodovia MA-203.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="break" aria-label="Piscina à noite">
+  <div class="px" data-px="0.22"><img src="img/piscina-noite.webp" alt="Piscina iluminada à noite" loading="lazy"></div>
+  <blockquote class="rv">Água mineral, <em>7 metros</em> de piscina e escorregador.</blockquote>
+</section>
+
+<section class="pad dark" id="planta">
+  <div class="wrap">
+    <span class="eyebrow">Planta 3D</span>
+    <h2>Entre na casa antes de reservar.</h2>
+    <p class="lead">Um modelo em 3D da casa e do terreno. Gire com o dedo, tire o telhado e toque em cada ambiente para ver a foto real.</p>
+    <div class="v3d" id="v3d">
+      <img class="poster" src="img/fachada-noite.webp" alt="" loading="lazy">
+      <div class="ov"><div>
+        <h3>Gire, aproxime e entre.</h3>
+        <p>Sobrado, garagem, piscina, área gourmet e quartos em 3D.</p>
+        <button class="btn btn-cian" id="abre3d" type="button">Explorar em 3D</button>
+      </div></div>
+      <a class="full" href="planta/">Tela cheia</a>
+    </div>
+    <p class="nota">Ilustração feita a partir das fotos e do anúncio. Medidas e divisões são aproximadas.</p>
+  </div>
+</section>
+
+<section class="pad" id="videos">
+  <div class="wrap" style="text-align:center">
+    <span class="eyebrow">Em vídeo</span>
+    <h2 style="margin-inline:auto">Veja a casa por dentro e por fora.</h2>
+    <p class="lead" style="margin-inline:auto">Toque no vídeo para assistir.</p>
+    <div class="videos">
+      <figure class="vid" data-vid><video src="vid/piscina.mp4" poster="vid/piscina.jpg" muted playsinline loop preload="metadata"></video><div class="pl"><i><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg></i></div><figcaption>Piscina e área coberta</figcaption></figure>
+      <figure class="vid" data-vid><video src="vid/patio.mp4" poster="vid/patio.jpg" muted playsinline loop preload="metadata"></video><div class="pl"><i><svg viewBox="0 0 24 24"><path d="M6 4v16l14-8z"/></svg></i></div><figcaption>Pátio e mesa longa</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="fotos" style="padding-top:0">
+  <div class="wrap">
+    <span class="eyebrow">Fotos</span>
+    <h2>Cada canto da casa.</h2>
+    <div class="chipsg" id="chipsg" role="tablist"></div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section class="pad dark" id="local">
+  <div class="wrap split">
+    <div>
+      <span class="eyebrow">Localização</span>
+      <h2>No Araçagy, perto do Alphaville e a 2 km da praia.</h2>
+      <p class="lead">Casa na rodovia MA-203, no Recreio do Araçagy, em São José de Ribamar, na região de São Luís. O endereço completo é passado na reserva.</p>
+      <div class="dist" style="border-color:var(--linhaL)">
+        <div style="border-color:var(--linhaL)"><b>Praia</b><span style="color:rgba(246,242,234,.7)">2 km</span></div>
+        <div style="border-color:var(--linhaL)"><b>Condomínio Alphaville</b><span style="color:rgba(246,242,234,.7)">Próximo</span></div>
+        <div style="border-color:var(--linhaL)"><b>Acesso</b><span style="color:rgba(246,242,234,.7)">Rodovia MA-203</span></div>
+      </div>
+    </div>
+    <div class="mapa"><iframe title="Mapa do Recreio do Araçagy, São José de Ribamar, MA" src="https://www.google.com/maps?q=Recreio%20do%20Ara%C3%A7agy%2C%20S%C3%A3o%20Jos%C3%A9%20de%20Ribamar%20-%20MA&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe></div>
+  </div>
+</section>
+
+<section class="pad sea dark" id="valores">
+  <div class="wrap valor">
+    <div>
+      <span class="eyebrow">Valores</span>
+      <h2>Reserve a sua data.</h2>
+      <p class="lead">Fale direto com o proprietário para confirmar disponibilidade, feriados e fim de ano.</p>
+    </div>
+    <div class="preco rv">
+      <small>Diária a partir de</small>
+      <div class="n"><sup>R$</sup>699</div>
+      <p>Valor do anúncio. Consulte datas especiais e pacotes.</p>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Acomoda até 13 pessoas</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>4 quartos e 5 banheiros</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Piscina, área gourmet e garagem</li>
+      </ul>
+      <a class="btn btn-wa" href="https://ma.olx.com.br/regiao-de-sao-luis/temporada/casa-por-temporada-a-2-km-da-praia-1518824444" target="_blank" rel="noopener">Reservar</a>
+    </div>
+  </div>
+</section>
+
+<section class="pad">
+  <div class="wrap">
+    <div style="text-align:center"><span class="eyebrow">Dúvidas</span><h2>Perguntas frequentes.</h2></div>
+    <div class="faq">
+      <details><summary>Quantas pessoas a casa acomoda?</summary><p>Até 13 pessoas, com 4 quartos e 5 banheiros.</p></details>
+      <details><summary>Pode som alto?</summary><p>Sim. A casa não tem problemas com som alto.</p></details>
+      <details><summary>Tem garagem?</summary><p>Tem. A casa comporta até 10 carros, com garagem coberta e pátio murado.</p></details>
+      <details><summary>A casa é perto da praia?</summary><p>Fica a 2 km da praia, perto do condomínio Alphaville, no Araçagy.</p></details>
+      <details><summary>A casa é segura?</summary><p>Sim. O terreno é todo murado, com portão e cerca de proteção.</p></details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <div class="lg">Casa Araçagy<small>Casa de temporada · São José de Ribamar, MA</small></div>
+      <div><a href="#casa">A casa</a> · <a href="#planta">Planta 3D</a> · <a href="#fotos">Fotos</a> · <a href="#local">Localização</a> · <a href="#valores">Valores</a></div>
+    </div>
+    <div class="credit">Site criado por João Gabriel Geo &mdash; <a href="https://wa.me/5531999131903" target="_blank" rel="noopener">(31) 99913-1903</a></div>
+  </div>
+</footer>
+
+<div id="float"><a class="btn btn-wa" href="#valores">Reservar</a></div>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Galeria de fotos">
+  <span class="ct" id="lbct"></span>
+  <button class="x" id="lbx" aria-label="Fechar">&times;</button>
+  <button class="pv" id="lbp" aria-label="Foto anterior">&#8249;</button>
+  <button class="nx" id="lbn" aria-label="Próxima foto">&#8250;</button>
+  <img id="lbi" alt="">
+  <div class="cap" id="lbc"></div>
+</div>
+
+<script>
+(function(){
+  /* ---- barra de vidro, menu e botão fixo ---- */
+  var bar=document.getElementById('bar'),fl=document.getElementById('float'),bg=document.getElementById('burger'),mn=document.getElementById('menu');
+  bg.addEventListener('click',function(){var o=mn.classList.toggle('open');bg.classList.toggle('open',o);bg.setAttribute('aria-expanded',o)});
+  mn.addEventListener('click',function(e){if(e.target.tagName==='A'){mn.classList.remove('open');bg.classList.remove('open')}});
+
+  /* ---- parallax ---- */
+  var px=[].slice.call(document.querySelectorAll('[data-px]')),reduz=matchMedia('(prefers-reduced-motion:reduce)').matches,tick=false;
+  function frame(){
+    tick=false;var y=scrollY,h=innerHeight;
+    bar.classList.toggle('on',y>50);fl.classList.toggle('on',y>h*.7);
+    if(reduz)return;
+    px.forEach(function(el){
+      var r=el.parentNode.getBoundingClientRect();
+      if(r.bottom<-200||r.top>h+200)return;
+      var k=parseFloat(el.getAttribute('data-px'));
+      var off=(r.top+r.height/2-h/2)*-k;
+      if(el.classList.contains('hero-bg'))off=y*k;
+      el.style.transform='translate3d(0,'+off.toFixed(1)+'px,0)';
+    });
+  }
+  function req(){if(!tick){tick=true;requestAnimationFrame(frame)}}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);frame();
+
+  /* ---- revelar ---- */
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  [].forEach.call(document.querySelectorAll('.rv'),function(el){io.observe(el)});
+
+  /* ---- planta 3D ---- */
+  var v3=document.getElementById('v3d');
+  document.getElementById('abre3d').addEventListener('click',function(){
+    var f=document.createElement('iframe');f.src='planta/';f.title='Planta 3D da Casa Araçagy';f.allow='fullscreen';
+    v3.insertBefore(f,v3.firstChild);v3.classList.add('live');
+  });
+
+  /* ---- vídeos ---- */
+  [].forEach.call(document.querySelectorAll('[data-vid]'),function(box){
+    var v=box.querySelector('video');
+    box.addEventListener('click',function(){
+      if(v.paused){
+        [].forEach.call(document.querySelectorAll('[data-vid]'),function(o){if(o!==box){o.querySelector('video').pause();o.classList.remove('on')}});
+        v.play().then(function(){box.classList.add('on')}).catch(function(){});
+      }else{v.pause();box.classList.remove('on')}
+    });
+  });
+
+  /* ---- galeria ---- */
+  var FOTOS=[
+    ['piscina-escorregador','Piscina de 7 m com escorregador','piscina'],
+    ['piscina-cadeiras','Piscina e cadeiras de madeira','piscina'],
+    ['fachada','Fachada da casa e piscina','piscina'],
+    ['piscina-noite','Piscina à noite','piscina'],
+    ['fachada-noite','Fachada e piscina à noite','piscina'],
+    ['patio-noite','Pátio e piscina','piscina'],
+    ['churrasqueira','Churrasqueira e chuveiro','piscina'],
+    ['area-gourmet','Área gourmet coberta','gourmet'],
+    ['mesa-longa','Mesa longa na área coberta','gourmet'],
+    ['mesa-longa-2','Mesa longa e jardim','gourmet'],
+    ['garagem','Garagem coberta','gourmet'],
+    ['entrada-sala','Entrada da sala','gourmet'],
+    ['sala-jantar','Sala de jantar','casa'],
+    ['sala-jantar-2','Sala de jantar e lustres','casa'],
+    ['escada','Escada para o andar de cima','casa'],
+    ['mezanino','Sala vista de cima','casa'],
+    ['cozinha','Cozinha','casa'],
+    ['geladeira','Geladeira side by side','casa'],
+    ['suite-tv','Quarto com TV e ar-condicionado','quartos'],
+    ['suite-lustre','Quarto com lustre e varanda','quartos'],
+    ['quarto-vermelho','Quarto de casal','quartos'],
+    ['quarto-varanda','Quarto com varanda para a piscina','quartos'],
+    ['armario','Quarto com armário embutido','quartos'],
+    ['banheiro','Banheiro com box','quartos']
+  ];
+  var CATS=[['todas','Todas'],['piscina','Piscina'],['gourmet','Área gourmet'],['casa','Casa'],['quartos','Quartos']];
+  var gal=document.getElementById('gal'),chips=document.getElementById('chipsg'),atual=[],idx=0;
+  CATS.forEach(function(c,i){
+    var b=document.createElement('button');b.textContent=c[1];b.setAttribute('role','tab');if(i===0)b.className='on';
+    b.addEventListener('click',function(){[].forEach.call(chips.children,function(x){x.classList.remove('on')});b.classList.add('on');mostrar(c[0])});
+    chips.appendChild(b);
+  });
+  function mostrar(cat){
+    gal.innerHTML='';atual=FOTOS.filter(function(f){return cat==='todas'||f[2]===cat});
+    atual.forEach(function(f,i){
+      var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Abrir foto: '+f[1]);
+      b.innerHTML='<img src="img/'+f[0]+'-m.webp" alt="'+f[1]+'" loading="lazy"><span>'+f[1]+'</span>';
+      b.addEventListener('click',function(){abrir(i)});gal.appendChild(b);
+    });
+  }
+  mostrar('todas');
+
+  var lb=document.getElementById('lb'),li=document.getElementById('lbi'),lc=document.getElementById('lbc'),lt=document.getElementById('lbct');
+  function mostraFoto(){var f=atual[idx];li.src='img/'+f[0]+'.webp';li.alt=f[1];lc.textContent=f[1];lt.textContent=(idx+1)+' / '+atual.length}
+  function abrir(i){idx=i;mostraFoto();lb.classList.add('on');document.body.style.overflow='hidden'}
+  function fechar(){lb.classList.remove('on');document.body.style.overflow=''}
+  function mover(d){idx=(idx+d+atual.length)%atual.length;mostraFoto()}
+  document.getElementById('lbx').onclick=fechar;document.getElementById('lbp').onclick=function(){mover(-1)};document.getElementById('lbn').onclick=function(){mover(1)};
+  lb.addEventListener('click',function(e){if(e.target===lb)fechar()});
+  addEventListener('keydown',function(e){if(!lb.classList.contains('on'))return;if(e.key==='Escape')fechar();if(e.key==='ArrowLeft')mover(-1);if(e.key==='ArrowRight')mover(1)});
+  var tx=0;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+  lb.addEventListener('touchend',function(e){var dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>50)mover(dx<0?1:-1)},{passive:true});
+})();
+</script>
+</body>
+</html>
