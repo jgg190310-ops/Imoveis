@@ -1224,12 +1224,24 @@ lb.addEventListener('touchend', function(e){
 }, {passive:true});
 
 /* ---------- revelar ao rolar ---------- */
-var obs = new IntersectionObserver(function(ents){
-  ents.forEach(function(en){
-    if (en.isIntersecting){ en.target.classList.add('on'); obs.unobserve(en.target); }
-  });
-}, {rootMargin:'0px 0px -8% 0px', threshold:.08});
-document.querySelectorAll('.rv').forEach(function(el){ obs.observe(el); });
+function revela(el){ el.classList.add('on'); }
+if (!('IntersectionObserver' in window)){
+  document.querySelectorAll('.rv').forEach(revela);
+} else {
+  var obs = new IntersectionObserver(function(ents){
+    ents.forEach(function(en){
+      if (en.isIntersecting){ revela(en.target); obs.unobserve(en.target); }
+    });
+  }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+  document.querySelectorAll('.rv').forEach(function(el){ obs.observe(el); });
+  /* rede de seguranca: nada pode ficar invisivel na tela do cliente */
+  addEventListener('load', function(){ setTimeout(function(){
+    document.querySelectorAll('.rv:not(.on)').forEach(function(e){
+      var r = e.getBoundingClientRect();
+      if (r.top < innerHeight && r.bottom > 0) revela(e);
+    });
+  }, 1200); });
+}
 </script>
 </body>
 </html>
