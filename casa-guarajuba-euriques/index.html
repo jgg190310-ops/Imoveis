@@ -143,7 +143,7 @@ a{color:inherit}
 .palco{height:min(62vh,520px);background:
    radial-gradient(130% 90% at 50% 8%,#fbf8f3 0%,#ece5db 55%,#ddd4c7 100%);
   border:var(--borda);display:flex;align-items:center;justify-content:center;perspective:1500px;
-  touch-action:none;cursor:grab;margin-top:12px;position:relative;overflow:hidden}
+  touch-action:pan-y;cursor:grab;margin-top:12px;position:relative;overflow:hidden}
 .palco:active{cursor:grabbing}
 .palco,.palco *{user-select:none;-webkit-user-select:none}
 .casa3d{transform-style:preserve-3d;transition:transform .5s cubic-bezier(.2,.7,.3,1)}
@@ -375,13 +375,15 @@ footer .cred{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,
     <button class="ct" data-vista="cima">Vista de cima</button>
     <button class="ct" data-vista="frente">De frente</button>
     <button class="ct" id="btGira">Girar sozinho</button>
+    <button class="ct" id="btMais" aria-label="Aproximar">+ Aproximar</button>
+    <button class="ct" id="btMenos" aria-label="Afastar">− Afastar</button>
     <button class="ct" id="btReset">Resetar</button>
   </div>
   <div class="palco" id="palco" aria-label="Planta 3D da casa, arraste para girar">
     <div class="casa3d" id="casa3d">
       <div class="terreno" id="terreno"></div>
     </div>
-    <div class="dica" id="dica">Arraste para girar · role para aproximar</div>
+    <div class="dica" id="dica">Arraste para girar · use + e − para aproximar</div>
   </div>
   <div class="legenda">
     <span class="lg"><i class="q"></i>Áreas internas</span>
@@ -663,7 +665,7 @@ window.addEventListener('mousemove',e=>move(e.clientX,e.clientY));
 window.addEventListener('mouseup',fim);
 palco.addEventListener('touchstart',e=>{if(e.touches.length===1)ini(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
 palco.addEventListener('touchmove',e=>{
-  if(e.touches.length===1&&arrasta){e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY)}
+  if(e.touches.length===1&&arrasta){move(e.touches[0].clientX,py)}
   else if(e.touches.length===2){
     e.preventDefault();
     const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
@@ -673,10 +675,13 @@ palco.addEventListener('touchmove',e=>{
 },{passive:false});
 palco.addEventListener('touchend',e=>{if(e.touches.length===0){pz=0;fim()}},{passive:true});
 palco.addEventListener('wheel',e=>{
+  if(!(e.ctrlKey||e.metaKey))return;
   e.preventDefault();paraGiro();
-  esc=Math.max(.6,Math.min(2.2,esc*(e.deltaY>0?.92:1.08)));
-  livre(true);pinta();
+  zoom(e.deltaY>0?.92:1.08);
 },{passive:false});
+function zoom(f){esc=Math.max(.6,Math.min(2.2,esc*f));livre(true);pinta()}
+document.getElementById('btMais').onclick=()=>zoom(1.16);
+document.getElementById('btMenos').onclick=()=>zoom(.86);
 document.querySelectorAll('.ct[data-vista]').forEach(b=>{
   b.onclick=()=>{
     paraGiro();livre(false);
