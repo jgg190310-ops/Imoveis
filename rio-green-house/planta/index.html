@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>Planta 3D · Rio Green House · Guaratiba, Rio de Janeiro</title>
+<meta name="description" content="Planta 3D interativa do Rio Green House, em Guaratiba, Rio de Janeiro: 6 quartos, varandão de 100 m², piscina com raia, hidro spa, quadra de areia e campo de futebol.">
+<meta name="theme-color" content="#06211a">
+<meta property="og:title" content="Planta 3D · Rio Green House · Guaratiba">
+<meta property="og:description" content="Gire o sítio com o dedo, tire a cobertura e entre em cada ambiente.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mar:#06211a; --mar-2:#0a3326; --mar-3:#176b4e; --mar-4:#7ee3a8;
+  --terra:#1f7a56; --terra-3:#14543b;
+  --dourado:#d9b877; --dourado-2:#f0dcae;
+  --areia:#efe7d8; --suave:#9aa7a2;
+  --sans:'Jost',system-ui,-apple-system,sans-serif;
+  --display:'Fraunces',Georgia,serif;
+  --borda:rgba(217,184,119,.3);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#cfe4d4;
+  font:300 15px/1.6 var(--sans);color:var(--mar);
+  -webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font-family:var(--sans);color:inherit;cursor:pointer;border:0;background:none}
+#cena{position:fixed;inset:0;touch-action:none}
+#cena canvas{display:block}
+#rotulos{position:fixed;inset:0;pointer-events:none;z-index:5}
+
+.topo{position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top));left:50%;
+  transform:translateX(-50%);display:flex;align-items:center;gap:13px;
+  padding:6px 6px 6px 16px;border-radius:999px;
+  background:rgba(6,33,26,.7);backdrop-filter:blur(16px) saturate(1.35);
+  -webkit-backdrop-filter:blur(16px) saturate(1.35);
+  border:1px solid var(--borda);color:var(--areia);white-space:nowrap;
+  box-shadow:0 14px 44px -20px rgba(0,0,0,.6);max-width:calc(100vw - 20px)}
+.topo .marca{font:600 12px var(--display);letter-spacing:.12em;
+  display:flex;align-items:center;gap:9px;overflow:hidden;text-overflow:ellipsis}
+.topo .marca svg{width:20px;height:20px;flex:none;color:var(--dourado)}
+.topo a{color:#fff;text-decoration:none;font:500 11.5px var(--sans);letter-spacing:.1em;
+  text-transform:uppercase;padding:10px 16px;border-radius:999px;background:var(--terra);
+  transition:background .2s}
+.topo a:hover{background:var(--terra-3)}
+
+.titulo{position:fixed;z-index:15;left:max(16px,env(safe-area-inset-left));top:78px;max-width:330px;
+  padding:20px 22px;border-radius:18px;background:rgba(6,33,26,.9);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--borda);box-shadow:0 22px 54px -30px rgba(0,0,0,.8);
+  transition:opacity .35s,transform .35s;color:rgba(239,231,216,.8)}
+.titulo.fechado{opacity:0;transform:translateY(-10px);pointer-events:none}
+.titulo small{display:block;font:500 9.5px var(--sans);letter-spacing:.28em;
+  text-transform:uppercase;color:var(--dourado);margin-bottom:9px}
+.titulo h1{font:300 26px/1.05 var(--display);color:#fff;letter-spacing:-.02em}
+.titulo h1 em{display:block;font-style:normal;font-weight:700;color:var(--dourado-2)}
+.titulo p{font-size:13.4px;line-height:1.6;margin-top:11px}
+.titulo .fecha{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;
+  font-size:20px;line-height:1;color:var(--suave);display:grid;place-items:center}
+.titulo .fecha:hover{background:rgba(239,231,216,.12)}
+
+.amb{position:fixed;z-index:15;right:max(13px,env(safe-area-inset-right));top:78px;
+  width:214px;max-height:calc(100vh - 200px);overflow:auto;
+  padding:11px;border-radius:18px;background:rgba(6,33,26,.88);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--borda);box-shadow:0 22px 54px -32px rgba(0,0,0,.8);
+  scrollbar-width:thin;color:rgba(239,231,216,.86)}
+.amb h4{font:500 9px var(--sans);letter-spacing:.24em;text-transform:uppercase;
+  color:var(--dourado);padding:9px 8px 5px}
+.amb button{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:8px;
+  padding:8px 10px;border-radius:9px;font-size:13.4px;text-align:left;transition:background .18s}
+.amb button:hover{background:rgba(239,231,216,.1)}
+.amb button.on{background:var(--dourado);color:var(--mar);font-weight:500}
+
+.ctrl{position:fixed;z-index:20;left:50%;transform:translateX(-50%);
+  bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;
+  padding:8px;border-radius:999px;background:rgba(6,33,26,.74);
+  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border:1px solid var(--borda);box-shadow:0 16px 44px -22px rgba(0,0,0,.8);
+  max-width:calc(100vw - 20px);overflow:auto;scrollbar-width:none}
+.ctrl::-webkit-scrollbar{display:none}
+.seg{display:flex;background:rgba(239,231,216,.12);border-radius:999px;padding:3px;flex:none}
+.seg button{padding:8px 15px;border-radius:999px;font:400 12.5px var(--sans);
+  color:rgba(239,231,216,.82);white-space:nowrap;transition:background .2s,color .2s}
+.seg button.on{background:var(--dourado);color:var(--mar);font-weight:500}
+.ctrl .ic{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:rgba(239,231,216,.12);color:var(--areia);transition:background .2s}
+.ctrl .ic:hover{background:rgba(217,184,119,.34)}
+.ctrl .ic svg{width:18px;height:18px}
+
+.rot{font:400 11.8px var(--sans);color:#fff;white-space:nowrap;
+  padding:4px 10px;border-radius:999px;background:rgba(6,33,26,.84);
+  border:1px solid rgba(217,184,119,.34);transition:opacity .25s;
+  text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.rot.off{opacity:0}
+.rot b{font-weight:500}
+
+.dica{position:fixed;z-index:18;left:50%;transform:translateX(-50%);
+  bottom:calc(max(16px,env(safe-area-inset-bottom)) + 62px);
+  padding:8px 16px;border-radius:999px;background:rgba(6,33,26,.74);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--borda);color:rgba(239,231,216,.9);
+  font:400 12.4px var(--sans);white-space:nowrap;transition:opacity .6s}
+.dica.off{opacity:0;pointer-events:none}
+
+#carregando{position:fixed;inset:0;z-index:95;display:grid;place-items:center;
+  background:#cfe4d4;transition:opacity .5s}
+#carregando.off{opacity:0;pointer-events:none}
+#carregando div{display:grid;place-items:center;gap:14px}
+#carregando b{font:600 20px var(--display);letter-spacing:-.02em;color:var(--mar)}
+#carregando i{display:block;width:44px;height:44px;border-radius:50%;
+  border:3px solid rgba(6,33,26,.18);border-top-color:var(--terra);
+  animation:gira .9s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+@media (max-width:900px){
+  .amb{display:none}
+  .titulo{max-width:min(300px,calc(100vw - 32px));top:72px;padding:16px 18px}
+  .titulo h1{font-size:21px}
+  .titulo p{font-size:12.6px}
+  .topo{gap:9px;padding:5px 5px 5px 13px}
+  .topo .marca{font-size:10.5px;letter-spacing:.08em}
+  .topo a{font-size:10.5px;padding:9px 13px}
+  .dica{font-size:11.6px;white-space:normal;max-width:calc(100vw - 28px);text-align:center}
+  .ctrl{flex-wrap:wrap;justify-content:center;border-radius:26px;overflow:visible;
+    gap:7px;padding:7px;max-width:calc(100vw - 22px)}
+  .seg button{padding:8px 13px;font-size:12px}
+  .ctrl .ic{width:34px;height:34px}
+}
+</style>
+</head>
+<body>
+
+<div id="cena"></div>
+<div id="rotulos"></div>
+
+<div class="topo">
+  <span class="marca">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/>
+    </svg>
+    Rio Green House · Guaratiba
+  </span>
+  <a href="../">Voltar ao site</a>
+</div>
+
+<div class="titulo" id="titulo">
+  <button class="fecha" id="fechaTitulo" aria-label="Fechar">&times;</button>
+  <small>Planta 3D</small>
+  <h1>Rio Green House<em>Ilha de Guaratiba · RJ</em></h1>
+  <p>Gire com o dedo, tire a cobertura e entre em cada ambiente. Modelo montado a partir das fotos e da descrição do imóvel — medidas aproximadas.</p>
+</div>
+
+<div class="amb" id="amb"></div>
+
+<div class="ctrl">
+  <div class="seg" id="segCorte">
+    <button data-n="fechado" class="on">Fechada</button>
+    <button data-n="cima">Piso de cima</button>
+    <button data-n="terreo">Térreo</button>
+  </div>
+  <div class="seg" id="segFoco">
+    <button data-f="tudo" class="on">Tudo</button>
+    <button data-f="casa">A casa</button>
+    <button data-f="lazer">Lazer</button>
+  </div>
+  <button class="ic" id="btnVista" title="Ver de cima" aria-label="Ver de cima">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+    </svg>
+  </button>
+  <button class="ic" id="btnReset" title="Vista inicial" aria-label="Vista inicial">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/>
+    </svg>
+  </button>
+</div>
+
+<div class="dica" id="dica">Arraste para girar · dois dedos para mover · pinça para aproximar</div>
+
+<div id="carregando"><div><i></i><b>Montando o sítio</b></div></div>
+
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+import { OrbitControls } from './vendor/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from './vendor/CSS2DRenderer.js';
+
+/* ===================== BASE ===================== */
+const host = document.getElementById('cena');
+const MOBILE = innerWidth < 900 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+const renderer = new THREE.WebGLRenderer({ antialias: !MOBILE, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.14;
+host.appendChild(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer({ element: document.getElementById('rotulos') });
+labelRenderer.setSize(innerWidth, innerHeight);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#cfe4d4');
+scene.fog = new THREE.Fog('#cfe4d4', 110, 330);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 1400);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = .07;
+controls.minDistance = 8;
+controls.maxDistance = 150;
+controls.maxPolarAngle = Math.PI / 2 - .03;
+
+/* ===================== LUZ ===================== */
+scene.add(new THREE.HemisphereLight('#eef8ff', '#c0b391', .95));
+const sol = new THREE.DirectionalLight('#fff6e4', 2.8);
+sol.position.set(-46, 74, 26);
+sol.castShadow = true;
+sol.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048);
+sol.shadow.camera.left = -58; sol.shadow.camera.right = 58;
+sol.shadow.camera.top = 66; sol.shadow.camera.bottom = -60;
+sol.shadow.camera.near = 1; sol.shadow.camera.far = 230;
+sol.shadow.bias = -0.0006;
+sol.shadow.normalBias = 0.05;
+scene.add(sol);
+scene.add(new THREE.DirectionalLight('#dceeff', .36).translateX(26).translateY(18).translateZ(-26));
+
+/* ===================== MEDIDAS =====================
+   Sítio de temporada e eventos na Ilha de Guaratiba, Rio de Janeiro.
+   Terreno aproximado de 58 m de largura (X) por 74 m de fundo (Z).
+   Z = 0 na entrada. Na frente ficam o portão e o estacionamento; no meio,
+   a casa de dois pisos com o varandão de 100 m² virado para a piscina;
+   ao fundo, o deck, a piscina com raia, a piscininha, o hidro spa,
+   a quadra de areia e o campinho gramado de futebol.
+   Medidas aproximadas, montadas a partir das fotos e da descrição.         */
+const LOTE = { x0: 0, x1: 58, z0: 0, z1: 74 };
+const ESP = .16;
+const PD  = 3.0;      /* pé-direito do térreo */
+const PD1 = 2.8;      /* pé-direito do piso de cima */
+const Y0  = .35;      /* piso térreo */
+const LAJE = .25;
+const Y1  = Y0 + PD + LAJE;   /* piso de cima */
+
+const CASA = { x0: 6, x1: 28, z0: 30, z1: 46 };
+
+/* --- térreo --- */
+const T = {
+  estar:    { x0: 6,    x1: 15,   z0: 30,   z1: 38.5, n: 'Sala de estar' },
+  jantar:   { x0: 15,   x1: 22,   z0: 30,   z1: 38.5, n: 'Sala de jantar' },
+  cozinha:  { x0: 22,   x1: 28,   z0: 30,   z1: 36,   n: 'Cozinha' },
+  despensa: { x0: 22,   x1: 28,   z0: 36,   z1: 38.5, n: 'Despensa' },
+  circ0:    { x0: 6,    x1: 22,   z0: 38.5, z1: 40.5, n: 'Circulação' },
+  quarto1:  { x0: 6,    x1: 13,   z0: 40.5, z1: 46,   n: 'Quarto 1 · suíte' },
+  quarto2:  { x0: 13,   x1: 19.5, z0: 40.5, z1: 46,   n: 'Quarto 2' },
+  banho0:   { x0: 19.5, x1: 22,   z0: 40.5, z1: 46,   n: 'Banheiro' },
+  servico:  { x0: 22,   x1: 28,   z0: 38.5, z1: 46,   n: 'Lavanderia' }
+};
+/* --- piso de cima --- */
+const S = {
+  home:     { x0: 6,    x1: 15,   z0: 30,   z1: 38.5, n: 'Estar · home theater' },
+  quarto3:  { x0: 15,   x1: 21.5, z0: 30,   z1: 36,   n: 'Quarto 3 · suíte' },
+  quarto4:  { x0: 21.5, x1: 28,   z0: 30,   z1: 36,   n: 'Quarto 4' },
+  circ1:    { x0: 15,   x1: 28,   z0: 36,   z1: 40.5, n: 'Circulação' },
+  quarto5:  { x0: 6,    x1: 13,   z0: 40.5, z1: 46,   n: 'Quarto 5' },
+  quarto6:  { x0: 13,   x1: 19.5, z0: 40.5, z1: 46,   n: 'Quarto 6' },
+  banho1:   { x0: 19.5, x1: 22,   z0: 40.5, z1: 46,   n: 'Banheiro' },
+  varanda1: { x0: 22,   x1: 28,   z0: 40.5, z1: 46,   n: 'Varanda de cima' }
+};
+const QUARTOS_T = [T.quarto1, T.quarto2];
+const QUARTOS_S = [S.quarto3, S.quarto4, S.quarto5, S.quarto6];
+
+const EXT = {
+  varandao:  { x0: 6,    x1: 26,   z0: 46,   z1: 51,   n: 'Varandão · 100 m²' },
+  deck:      { x0: 3,    x1: 32,   z0: 51,   z1: 66,   n: 'Deck da piscina' },
+  piscina:   { x0: 7,    x1: 21,   z0: 54,   z1: 61.5, n: 'Piscina com raia' },
+  piscinin:  { x0: 22.6, x1: 25.8, z0: 54,   z1: 57,   n: 'Piscininha' },
+  spa:       { x0: 22.6, x1: 26.2, z0: 58.4, z1: 61.6, n: 'Hidro spa · 12 pessoas' },
+  gourmet:   { x0: 30,   x1: 38,   z0: 45,   z1: 52,   n: 'Área gourmet' },
+  quadra:    { x0: 34,   x1: 50,   z0: 56,   z1: 70,   n: 'Quadra de areia' },
+  campo:     { x0: 32,   x1: 55,   z0: 18,   z1: 42,   n: 'Campo de futebol' },
+  garagem:   { x0: 6,    x1: 21,   z0: 4,    z1: 13,   n: 'Estacionamento' }
+};
+/* ===================== MATERIAIS ===================== */
+const std = o => new THREE.MeshStandardMaterial(Object.assign({ roughness: .9, metalness: 0 }, o));
+const M = {
+  paredeExt:  std({ color: '#f4f0e6', roughness: .95 }),
+  paredeInt:  std({ color: '#f0ece2' }),
+  tijolo:     std({ color: '#a5603c', roughness: .98 }),
+  tijoloEsc:  std({ color: '#8b4b2d', roughness: .98 }),
+  piso:       std({ color: '#e7dfd1', roughness: .5 }),
+  pisoMolh:   std({ color: '#d9d3c5', roughness: .44 }),
+  pisoExt:    std({ color: '#ddd3bd', roughness: .86 }),
+  pedra:      std({ color: '#cfc3ab', roughness: .95 }),
+  concreto:   std({ color: '#d1ccc1', roughness: .99 }),
+  telha:      std({ color: '#b1593a', roughness: .92 }),
+  telhaBorda: std({ color: '#8a442c', roughness: .92 }),
+  madeira:    std({ color: '#8a5a2f', roughness: .66 }),
+  madClara:   std({ color: '#b08248', roughness: .78 }),
+  madEscura:  std({ color: '#5d3a1f', roughness: .62 }),
+  granito:    std({ color: '#35322c', roughness: .3, metalness: .16 }),
+  granitoCl:  std({ color: '#b2ada1', roughness: .35, metalness: .1 }),
+  branco:     std({ color: '#f8f7f3', roughness: .55 }),
+  inox:       std({ color: '#b5bab9', roughness: .32, metalness: .55 }),
+  cama:       std({ color: '#f1ece0', roughness: .95 }),
+  colcha:     std({ color: '#c7d6cf', roughness: .96 }),
+  sofa:       std({ color: '#efe8d8', roughness: .95 }),
+  sofa2:      std({ color: '#b96f46', roughness: .95 }),
+  cadeira:    std({ color: '#3d3935', roughness: .6 }),
+  grama:      std({ color: '#7fa052', roughness: 1 }),
+  gramaEsc:   std({ color: '#6b8c44', roughness: 1 }),
+  areia:      std({ color: '#ddcba4', roughness: 1 }),
+  agua:       new THREE.MeshStandardMaterial({ color: '#17b6d6', roughness: .08, metalness: .18, transparent: true, opacity: .95, emissive: '#0a5a72', emissiveIntensity: .3 }),
+  borda:      std({ color: '#efe7d5', roughness: .7 }),
+  vidro:      new THREE.MeshPhysicalMaterial({ color: '#cfe2e6', roughness: .06, metalness: 0, transparent: true, opacity: .26, transmission: .5 }),
+  esquadria:  std({ color: '#3a332c', roughness: .5 }),
+  folha:      std({ color: '#4e7a3c', roughness: 1 }),
+  folhaEsc:   std({ color: '#3b6330', roughness: 1 }),
+  folhaClara: std({ color: '#6a9b49', roughness: 1 }),
+  tronco:     std({ color: '#7a6244', roughness: 1 }),
+  asfalto:    std({ color: '#9a9b9d', roughness: 1 }),
+  flor:       std({ color: '#d2503f', roughness: .95 }),
+  lona:       std({ color: '#f0e9d8', roughness: .94 }),
+  espreg:     std({ color: '#5f5d58', roughness: .8 }),
+  carro:      std({ color: '#2a2d31', roughness: .42, metalness: .3 }),
+  carro2:     std({ color: '#b9bec4', roughness: .4, metalness: .35 }),
+  vidroCarro: new THREE.MeshPhysicalMaterial({ color: '#7f8b92', roughness: .12, metalness: .2, transparent: true, opacity: .7 }),
+  /* --- específicos do Rio Green House --- */
+  aguaSpa:    new THREE.MeshStandardMaterial({ color: '#8b4fd4', roughness: .1, metalness: .15, transparent: true, opacity: .93, emissive: '#5a1f9e', emissiveIntensity: .55 }),
+  raia:       std({ color: '#2b6fb0', roughness: .4 }),
+  areiaQd:    std({ color: '#e3cda2', roughness: 1 }),
+  campo:      std({ color: '#6f9748', roughness: 1 }),
+  linha:      std({ color: '#f2f2ea', roughness: .9 }),
+  rede:       std({ color: '#e6e2d6', roughness: .95 }),
+  trave:      std({ color: '#f4f2ec', roughness: .6 }),
+  feltro:     std({ color: '#1f6b43', roughness: .95 }),
+  lonaVerde:  std({ color: '#2f6f4e', roughness: .92 }),
+  tv:         std({ color: '#141617', roughness: .35, metalness: .25 })
+};
+
+/* ===================== GRUPOS ===================== */
+const TETOS = [];
+const G = {
+  terreno:   new THREE.Group(),
+  casa:      new THREE.Group(),   /* térreo */
+  mob:       new THREE.Group(),   /* mobília do térreo */
+  casaS:     new THREE.Group(),   /* piso de cima */
+  mobS:      new THREE.Group(),   /* mobília do piso de cima */
+  cobertura: new THREE.Group(),
+  lazer:     new THREE.Group()
+};
+Object.values(G).forEach(g => scene.add(g));
+const CX = (LOTE.x0 + LOTE.x1) / 2, CZ = (LOTE.z0 + LOTE.z1) / 2;
+Object.values(G).forEach(g => g.position.set(-CX, 0, -CZ));
+
+/* ===================== AJUDANTES ===================== */
+function caixa(g, w, h, d, mat, x, y, z, sombra = true) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y + h / 2, z);
+  m.castShadow = sombra; m.receiveShadow = true;
+  g.add(m);
+  return m;
+}
+function cil(g, r1, r2, h, mat, x, y, z, seg = 14, sombra = true) {
+  const m = new THREE.Mesh(new THREE.CylinderGeometry(r1, r2, h, seg), mat);
+  m.position.set(x, y + h / 2, z);
+  m.castShadow = sombra; m.receiveShadow = true;
+  g.add(m);
+  return m;
+}
+function esfera(g, r, mat, x, y, z, seg = 12) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, seg, seg), mat);
+  m.position.set(x, y, z);
+  m.castShadow = true; m.receiveShadow = true;
+  g.add(m);
+  return m;
+}
+function piso(g, r, mat, y = 0, esp = .07) {
+  return caixa(g, r.x1 - r.x0, esp, r.z1 - r.z0, mat,
+    (r.x0 + r.x1) / 2, y - esp, (r.z0 + r.z1) / 2, false);
+}
+function parede(g, eixo, fixo, a0, a1, y, alt, mat, vaos = []) {
+  const segs = [];
+  let cur = a0;
+  const ord = vaos.slice().sort((p, q) => p.a - q.a);
+  for (const v of ord) {
+    const va = Math.max(a0, v.a), vb = Math.min(a1, v.b);
+    if (vb <= va) continue;
+    if (va > cur) segs.push([cur, va, y, alt]);
+    const vy0 = v.y0 ?? 0, vy1 = v.y1 ?? alt;
+    if (vy0 > 0) segs.push([va, vb, y, vy0]);
+    if (vy1 < alt) segs.push([va, vb, y + vy1, alt - vy1]);
+    cur = Math.max(cur, vb);
+  }
+  if (cur < a1) segs.push([cur, a1, y, alt]);
+  for (const [s0, s1, sy, sh] of segs) {
+    if (s1 - s0 < .005 || sh < .005) continue;
+    if (eixo === 'x') caixa(g, s1 - s0, sh, ESP, mat, (s0 + s1) / 2, sy, fixo);
+    else caixa(g, ESP, sh, s1 - s0, mat, fixo, sy, (s0 + s1) / 2);
+  }
+  for (const v of ord) {
+    if (!v.vidro) continue;
+    const vy0 = v.y0 ?? 0, vy1 = v.y1 ?? alt;
+    const w = v.b - v.a, h = vy1 - vy0;
+    if (w <= 0 || h <= 0) continue;
+    if (eixo === 'x') {
+      caixa(g, w, h, .04, M.vidro, (v.a + v.b) / 2, y + vy0, fixo, false);
+      caixa(g, w, .07, .09, M.esquadria, (v.a + v.b) / 2, y + vy0, fixo, false);
+      caixa(g, w, .07, .09, M.esquadria, (v.a + v.b) / 2, y + vy1 - .07, fixo, false);
+    } else {
+      caixa(g, .04, h, w, M.vidro, fixo, y + vy0, (v.a + v.b) / 2, false);
+      caixa(g, .09, .07, w, M.esquadria, fixo, y + vy0, (v.a + v.b) / 2, false);
+      caixa(g, .09, .07, w, M.esquadria, fixo, y + vy1 - .07, (v.a + v.b) / 2, false);
+    }
+  }
+}
+/* telhado de quatro águas, de telha cerâmica */
+function telhadoHip(g, r, yBase, altura, beiral = .9) {
+  const x0 = r.x0 - beiral, x1 = r.x1 + beiral;
+  const z0 = r.z0 - beiral, z1 = r.z1 + beiral;
+  const w = x1 - x0, d = z1 - z0;
+  const cx = (x0 + x1) / 2, cz = (z0 + z1) / 2;
+  const cume = Math.max(0, Math.abs(w - d));
+  const geo = new THREE.BufferGeometry();
+  const h = altura;
+  let a, b;
+  if (w >= d) { a = new THREE.Vector3(cx - cume / 2, h, cz); b = new THREE.Vector3(cx + cume / 2, h, cz); }
+  else { a = new THREE.Vector3(cx, h, cz - cume / 2); b = new THREE.Vector3(cx, h, cz + cume / 2); }
+  const p = [
+    new THREE.Vector3(x0, 0, z0), new THREE.Vector3(x1, 0, z0),
+    new THREE.Vector3(x1, 0, z1), new THREE.Vector3(x0, 0, z1)
+  ];
+  const verts = [];
+  const face = (v1, v2, v3) => { verts.push(v1.x, v1.y, v1.z, v2.x, v2.y, v2.z, v3.x, v3.y, v3.z); };
+  if (w >= d) {
+    face(p[0], p[1], b); face(p[0], b, a);
+    face(p[2], p[3], a); face(p[2], a, b);
+    face(p[3], p[0], a);
+    face(p[1], p[2], b);
+  } else {
+    face(p[0], p[1], a); face(p[1], b, a);
+    face(p[2], p[3], b); face(p[3], a, b);
+    face(p[3], p[0], a);
+    face(p[1], p[2], b);
+  }
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#b1593a', roughness: .92, side: THREE.DoubleSide }));
+  m.position.y = yBase;
+  m.castShadow = true; m.receiveShadow = true;
+  g.add(m);
+  const borda = caixa(g, w + .14, .16, d + .14, M.telhaBorda, cx, yBase - .14, cz, false);
+  return [m, borda];
+}
+/* telhado de uma água só, como o da varanda e o da garagem */
+function telhadoAgua(g, r, yBaixo, yAlto, beiral = .8, paraZ = true) {
+  const x0 = r.x0 - beiral, x1 = r.x1 + beiral;
+  const z0 = r.z0 - beiral, z1 = r.z1 + beiral;
+  const geo = new THREE.BufferGeometry();
+  const p = paraZ
+    ? [[x0, yAlto, z1], [x1, yAlto, z1], [x1, yBaixo, z0], [x0, yBaixo, z0]]
+    : [[x0, yAlto, z0], [x0, yAlto, z1], [x1, yBaixo, z1], [x1, yBaixo, z0]];
+  const v = [];
+  const f = (a, b, c) => { v.push(...p[a], ...p[b], ...p[c]); };
+  f(0, 1, 2); f(0, 2, 3);
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(v, 3));
+  geo.computeVertexNormals();
+  const m = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ color: '#b1593a', roughness: .92, side: THREE.DoubleSide }));
+  m.castShadow = true; m.receiveShadow = true;
+  g.add(m);
+  return m;
+}
+function arvore(g, x, z, h = 6, r = 3) {
+  cil(g, .24, .34, h * .5, M.tronco, x, 0, z, 8);
+  esfera(g, r, M.folha, x, h * .5 + r * .55, z);
+  esfera(g, r * .62, M.folhaEsc, x + r * .5, h * .5 + r * .25, z - r * .4);
+  esfera(g, r * .55, M.folhaClara, x - r * .45, h * .5 + r * .35, z + r * .35);
+}
+function coqueiro(g, x, z, h = 8) {
+  cil(g, .17, .27, h, M.tronco, x, 0, z, 8);
+  esfera(g, .42, M.folhaEsc, x, h + .1, z, 8);
+  for (let i = 0; i < 9; i++) {
+    const ang = i * Math.PI * 2 / 9;
+    const comp = 2.3 + (i % 2) * .4;
+    const f = caixa(g, comp, .09, .52, i % 2 ? M.folha : M.folhaEsc,
+      x + Math.cos(ang) * comp * .45, h - .25, z + Math.sin(ang) * comp * .45);
+    f.rotation.y = -ang;
+    f.rotation.z = .42;
+  }
+}
+function arbusto(g, x, z, r = .7, mat = M.folha) {
+  esfera(g, r, mat, x, r * .8, z, 9);
+}
+function canteiro(g, x0, x1, z, largura = 1) {
+  caixa(g, x1 - x0, .24, largura, M.tijolo, (x0 + x1) / 2, 0, z, false);
+  for (let x = x0 + .7; x < x1; x += 1.5) {
+    arbusto(g, x, z, .45, M.folhaEsc);
+    esfera(g, .2, M.flor, x, .95, z, 7);
+  }
+}
+function carro(g, x, z, mat, giro = 0) {
+  const p = new THREE.Group();
+  p.position.set(x, 0, z); p.rotation.y = giro; g.add(p);
+  caixa(p, 1.86, .62, 4.4, mat, 0, .42, 0);
+  caixa(p, 1.66, .56, 2.3, M.vidroCarro, 0, 1.02, -.15, false);
+  caixa(p, 1.74, .18, 2.2, mat, 0, 1.5, -.15);
+  [[-.86, 1.5], [.86, 1.5], [-.86, -1.5], [.86, -1.5]].forEach(([dx, dz]) =>
+    cil(p, .33, .33, .22, M.carro, dx, .22, dz, 10).rotateZ(Math.PI / 2));
+}
+function cama(g, x, z, larg = 1.6, comp = 2.0, giro = 0, y = 0) {
+  const p = new THREE.Group();
+  p.position.set(x, y, z); p.rotation.y = giro; g.add(p);
+  caixa(p, larg, .34, comp, M.madEscura, 0, .1, 0);
+  caixa(p, larg - .1, .24, comp - .18, M.cama, 0, .44, .04, false);
+  caixa(p, larg - .2, .1, .52, M.colcha, 0, .5, -comp / 2 + .42, false);
+  caixa(p, larg, 1.0, .12, M.madEscura, 0, 0, -comp / 2 - .02);
+}
+function banheiro(g, r, y, naFrente) {
+  const zb = naFrente ? r.z0 + .95 : r.z1 - .95;
+  const x = r.x0 + .9;
+  caixa(g, 1.3, 1.0, 1.3, M.vidro, x, y, zb, false);
+  caixa(g, 1.3, .08, 1.3, M.pisoMolh, x, y, zb, false);
+  caixa(g, .42, .42, .58, M.branco, x + 1.4, y, zb, false);
+  caixa(g, 1.0, .08, .5, M.granitoCl, x + 2.4, y + .86, zb, false);
+  caixa(g, .38, .06, .28, M.branco, x + 2.4, y + .9, zb, false);
+}
+function peitoril(g, eixo, fixo, a0, a1, y, mat = M.tijolo) {
+  if (eixo === 'x') caixa(g, a1 - a0, .95, .24, mat, (a0 + a1) / 2, y, fixo);
+  else caixa(g, .24, .95, a1 - a0, mat, fixo, y, (a0 + a1) / 2);
+}
+/* pilar de tijolo aparente, como os da varanda e da garagem */
+function pilar(g, x, z, alt, lado = .38, y = 0) {
+  caixa(g, lado, alt, lado, M.tijolo, x, y, z);
+  caixa(g, lado + .12, .14, lado + .12, M.tijoloEsc, x, y + alt - .14, z, false);
+}
+
+/* ===================== TERRENO ===================== */
+(function terreno() {
+  const g = G.terreno;
+  /* base de grama do sítio inteiro */
+  piso(g, LOTE, M.grama, 0, .3);
+
+  /* mata fechada no entorno */
+  const mata = [
+    [2, 18], [2, 26], [2, 34], [2, 44], [2, 54], [2, 64], [3.5, 70],
+    [56, 10], [56, 20], [56, 30], [56, 46], [56, 58], [56, 68], [54, 72],
+    [10, 72], [18, 72], [26, 72], [30, 70], [46, 73], [52, 71],
+    [34, 8], [42, 6], [50, 8], [26, 6], [30, 14]
+  ];
+  mata.forEach(([x, z], i) => arvore(g, x, z, 7 + (i % 3) * 1.6, 3.2 + (i % 4) * .5));
+  [[5, 48], [5, 58], [30, 60], [31, 36], [52, 40], [52, 52], [28, 20]].forEach(([x, z], i) =>
+    coqueiro(g, x, z, 8 + (i % 3)));
+
+  /* acesso e estacionamento */
+  piso(g, { x0: 20, x1: 25, z0: 0, z1: 30 }, M.asfalto, .02);
+  piso(g, EXT.garagem, M.concreto, .03);
+  pilar(g, 19.5, .6, 2.4, .5);
+  pilar(g, 25.5, .6, 2.4, .5);
+  caixa(g, 6.6, .4, .5, M.tijoloEsc, 22.5, 2.4, .6, false);
+  carro(G.lazer, 9, 7, M.carro);
+  carro(G.lazer, 12.4, 7, M.carro2);
+  carro(G.lazer, 15.8, 7, M.carro, Math.PI);
+  carro(G.lazer, 19.2, 7, M.carro2, Math.PI);
+
+  /* caminho da garagem até a casa */
+  piso(g, { x0: 15.5, x1: 18.5, z0: 13, z1: 30 }, M.pedra, .04);
+
+  /* ---- campinho gramado de futebol ---- */
+  const c = EXT.campo;
+  piso(g, c, M.campo, .05);
+  const lin = (x0, x1, z0, z1) => caixa(g, x1 - x0, .03, z1 - z0, M.linha, (x0 + x1) / 2, .05, (z0 + z1) / 2, false);
+  lin(c.x0 + .8, c.x1 - .8, c.z0 + .8, c.z0 + 1);
+  lin(c.x0 + .8, c.x1 - .8, c.z1 - 1, c.z1 - .8);
+  lin(c.x0 + .8, c.x0 + 1, c.z0 + .8, c.z1 - .8);
+  lin(c.x1 - 1, c.x1 - .8, c.z0 + .8, c.z1 - .8);
+  lin(c.x0 + .8, c.x1 - .8, (c.z0 + c.z1) / 2 - .1, (c.z0 + c.z1) / 2 + .1);
+  const anel = new THREE.Mesh(new THREE.RingGeometry(3.2, 3.4, 40), M.linha);
+  anel.rotation.x = -Math.PI / 2;
+  anel.position.set((c.x0 + c.x1) / 2 - CX, .06, (c.z0 + c.z1) / 2 - CZ);
+  g.add(anel);
+  /* traves */
+  function trave(x, z, giro) {
+    const p = new THREE.Group();
+    p.position.set(x - CX, 0, z - CZ); p.rotation.y = giro; g.add(p);
+    caixa(p, .14, 2.2, .14, M.trave, -2.6, .05, 0);
+    caixa(p, .14, 2.2, .14, M.trave, 2.6, .05, 0);
+    caixa(p, 5.3, .14, .14, M.trave, 0, 2.25, 0);
+    const r = caixa(p, 5.2, 2.1, .08, M.rede, 0, .05, -.7, false);
+    r.material.transparent = true; r.material.opacity = .32;
+  }
+  trave((c.x0 + c.x1) / 2, c.z0 + 1.4, 0);
+  trave((c.x0 + c.x1) / 2, c.z1 - 1.4, 0);
+
+  /* ---- quadra de areia ---- */
+  const q = EXT.quadra;
+  piso(g, q, M.areiaQd, .06);
+  caixa(g, q.x1 - q.x0 + .5, .3, .25, M.madClara, (q.x0 + q.x1) / 2, 0, q.z0, false);
+  caixa(g, q.x1 - q.x0 + .5, .3, .25, M.madClara, (q.x0 + q.x1) / 2, 0, q.z1, false);
+  caixa(g, .25, .3, q.z1 - q.z0, M.madClara, q.x0, 0, (q.z0 + q.z1) / 2, false);
+  caixa(g, .25, .3, q.z1 - q.z0, M.madClara, q.x1, 0, (q.z0 + q.z1) / 2, false);
+  const qz = (q.z0 + q.z1) / 2;
+  cil(g, .07, .07, 2.6, M.trave, q.x0 + 1.2, .06, qz, 8);
+  cil(g, .07, .07, 2.6, M.trave, q.x1 - 1.2, .06, qz, 8);
+  const net = caixa(g, q.x1 - q.x0 - 2.4, 1.0, .06, M.rede, (q.x0 + q.x1) / 2, 1.55, qz, false);
+  net.material.transparent = true; net.material.opacity = .4;
+})();
+
+/* ===================== CASA ===================== */
+const TODOS_T = Object.values(T);
+const TODOS_S = Object.values(S);
+
+(function casa() {
+  const g = G.casa;
+
+  const gs = G.casaS;
+
+  /* lajes */
+  piso(g, CASA, M.piso, Y0);
+  piso(gs, CASA, M.concreto, Y1, .22);
+  TODOS_S.forEach(r => piso(gs, r, M.piso, Y1, .06));
+
+  /* base / embasamento */
+  caixa(g, CASA.x1 - CASA.x0 + .5, Y0, CASA.z1 - CASA.z0 + .5, M.concreto,
+        (CASA.x0 + CASA.x1) / 2, 0, (CASA.z0 + CASA.z1) / 2, false);
+
+  const jan = (a, b) => ({ a, b, y0: 1.0, y1: 2.3, vidro: true });
+  const porta = (a, b) => ({ a, b, y0: 0, y1: 2.15 });
+  const portao = (a, b) => ({ a, b, y0: 0, y1: 2.4, vidro: true });
+
+  /* ---------- TÉRREO: perímetro ---------- */
+  /* frente (z = 30) */
+  parede(g, 'x', CASA.z0, CASA.x0, CASA.x1, Y0, PD, M.paredeExt,
+    [jan(7.5, 10.5), portao(11.5, 14), jan(16, 19), jan(23, 26.5)]);
+  /* fundo, virado para a piscina (z = 46) */
+  parede(g, 'x', CASA.z1, CASA.x0, CASA.x1, Y0, PD, M.paredeExt,
+    [jan(7, 10), jan(14.5, 18), portao(19.8, 21.8), portao(23.5, 26.5)]);
+  /* laterais */
+  parede(g, 'z', CASA.x0, CASA.z0, CASA.z1, Y0, PD, M.paredeExt,
+    [jan(32, 36), jan(41.5, 44.5)]);
+  parede(g, 'z', CASA.x1, CASA.z0, CASA.z1, Y0, PD, M.paredeExt,
+    [jan(31.5, 34.5), jan(39.5, 41.5), jan(43, 45)]);
+
+  /* ---------- TÉRREO: divisórias ---------- */
+  parede(g, 'z', 15, 30, 38.5, Y0, PD, M.paredeInt, [porta(33, 35.4)]);
+  parede(g, 'z', 22, 30, 46,   Y0, PD, M.paredeInt, [porta(32, 34.2), porta(41, 43)]);
+  parede(g, 'x', 36,   22, 28, Y0, PD, M.paredeInt, [porta(23.4, 25.4)]);
+  parede(g, 'x', 38.5, 6,  22, Y0, PD, M.paredeInt, [porta(10, 12), porta(17.6, 19.6)]);
+  parede(g, 'x', 38.5, 22, 28, Y0, PD, M.paredeInt, [porta(23.4, 25.4)]);
+  parede(g, 'x', 40.5, 6,  22, Y0, PD, M.paredeInt, [porta(9, 11), porta(15, 17), porta(20.1, 21.5)]);
+  parede(g, 'z', 13,   40.5, 46, Y0, PD, M.paredeInt);
+  parede(g, 'z', 19.5, 40.5, 46, Y0, PD, M.paredeInt);
+
+  /* ---------- PISO DE CIMA: perímetro ---------- */
+  parede(gs, 'x', CASA.z0, CASA.x0, CASA.x1, Y1, PD1, M.paredeExt,
+    [jan(7.5, 10.5), jan(11.8, 14), jan(16.5, 19.5), jan(23, 26.5)]);
+  parede(gs, 'x', CASA.z1, CASA.x0, CASA.x1, Y1, PD1, M.paredeExt,
+    [jan(7, 10), jan(14.5, 17.5), portao(22.6, 27.4)]);
+  parede(gs, 'z', CASA.x0, CASA.z0, CASA.z1, Y1, PD1, M.paredeExt,
+    [jan(32, 36), jan(41.5, 44.5)]);
+  parede(gs, 'z', CASA.x1, CASA.z0, CASA.z1, Y1, PD1, M.paredeExt,
+    [jan(31.5, 34.5), jan(37, 39.5)]);
+
+  /* ---------- PISO DE CIMA: divisórias ---------- */
+  parede(gs, 'z', 15,   30, 40.5, Y1, PD1, M.paredeInt, [porta(37, 39)]);
+  parede(gs, 'z', 21.5, 30, 36,   Y1, PD1, M.paredeInt);
+  parede(gs, 'x', 36,   15, 28,   Y1, PD1, M.paredeInt, [porta(17.5, 19.5), porta(23.5, 25.5)]);
+  parede(gs, 'x', 40.5, 6,  22,   Y1, PD1, M.paredeInt, [porta(9, 11), porta(15, 17), porta(20.1, 21.5)]);
+  parede(gs, 'z', 13,   40.5, 46, Y1, PD1, M.paredeInt);
+  parede(gs, 'z', 19.5, 40.5, 46, Y1, PD1, M.paredeInt);
+  parede(gs, 'z', 22,   40.5, 46, Y1, PD1, M.paredeInt, [porta(42, 44)]);
+  /* guarda-corpo da varanda de cima */
+  peitoril(gs, 'x', 46, 22, 28, Y1, M.paredeExt);
+  peitoril(gs, 'z', 28, 40.5, 46, Y1, M.paredeExt);
+
+  /* ---------- ESCADA ---------- */
+  (function escada() {
+    const x0 = 19.9, larg = 1.9, z0 = 38.6, degraus = 15;
+    const alt = (Y1 - Y0) / degraus, prof = 3.4 / degraus;
+    for (let i = 0; i < degraus; i++)
+      caixa(g, larg, alt, prof, M.madClara, x0 + larg / 2, Y0 + i * alt, z0 + prof * (i + .5), false);
+  })();
+
+  /* ---------- BANHEIROS DAS SUÍTES ---------- */
+  banheiro(g, T.quarto1, Y0, false);
+  banheiro(gs, S.quarto3, Y1, true);
+})();
+
+/* ===================== COBERTURA ===================== */
+(function cobertura() {
+  const g = G.cobertura;
+  const topo = Y1 + PD1;
+  TETOS.push(...telhadoHip(g, CASA, topo, 3.2, 1.0));
+
+  /* laje do varandão, com pilares de tijolo */
+  const v = EXT.varandao;
+  const altV = 3.2;
+  TETOS.push(telhadoAgua(g, v, altV + .1, altV + .9, .9, false));
+  for (let x = v.x0 + .4; x <= v.x1; x += 4.9) pilar(G.casa, x, v.z1 - .4, altV, .42);
+
+  /* cobertura da área gourmet */
+  const gm = EXT.gourmet;
+  TETOS.push(telhadoAgua(g, gm, 2.9, 3.6, .8, true));
+  [[gm.x0 + .4, gm.z0 + .4], [gm.x1 - .4, gm.z0 + .4], [gm.x0 + .4, gm.z1 - .4], [gm.x1 - .4, gm.z1 - .4]]
+    .forEach(([x, z]) => pilar(G.casa, x, z, 2.9, .38));
+})();
+
+/* ===================== MOBÍLIA ===================== */
+(function mobilia() {
+  const g = G.mob, gs = G.mobS;
+
+  function mobiliaQuarto(g, r, y, duasCamas) {
+    const cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2;
+    if (duasCamas) {
+      cama(g, r.x0 + 1.5, cz, 1.0, 1.95, 0, y);
+      cama(g, r.x1 - 1.5, cz, 1.0, 1.95, 0, y);
+      caixa(g, .6, .5, .6, M.madClara, cx, y, r.z0 + .9, false);
+    } else {
+      cama(g, cx, cz + .3, 1.65, 2.05, 0, y);
+      caixa(g, .5, .5, .5, M.madClara, cx - 1.2, y, cz - .9, false);
+      caixa(g, .5, .5, .5, M.madClara, cx + 1.2, y, cz - .9, false);
+      caixa(g, 1.4, 1.9, .55, M.madEscura, r.x1 - .5, y, cz + 1.2, false).rotateY(Math.PI / 2);
+    }
+    caixa(g, .9, .05, .35, M.tv, cx, y + 1.5, r.z1 - .3, false);
+  }
+  mobiliaQuarto(g, T.quarto1, Y0, false);
+  mobiliaQuarto(g, T.quarto2, Y0, true);
+  mobiliaQuarto(gs, S.quarto3, Y1, false);
+  mobiliaQuarto(gs, S.quarto4, Y1, true);
+  mobiliaQuarto(gs, S.quarto5, Y1, true);
+  mobiliaQuarto(gs, S.quarto6, Y1, true);
+
+  /* sala de estar térrea */
+  caixa(g, 3.4, .78, .95, M.sofa, 9.6, Y0, 33.4, false);
+  caixa(g, .95, .78, 2.4, M.sofa2, 7.3, Y0, 35.6, false);
+  caixa(g, 1.5, .4, .9, M.madEscura, 10.2, Y0, 35.4, false);
+  caixa(g, 1.6, .05, .45, M.tv, 13.6, Y0 + 1.25, 35.2, false).rotateY(Math.PI / 2);
+
+  /* sala de jantar, dois ambientes */
+  caixa(g, 1.4, .76, 3.4, M.madEscura, 18, Y0, 33, false);
+  for (let z = 31.6; z <= 34.6; z += 1.0) {
+    caixa(g, .46, .9, .46, M.cadeira, 16.9, Y0, z, false);
+    caixa(g, .46, .9, .46, M.cadeira, 19.1, Y0, z, false);
+  }
+  cil(g, 1.0, 1.0, .74, M.madEscura, 18.6, Y0, 37, 18);
+  for (let i = 0; i < 5; i++) {
+    const a = i * Math.PI * 2 / 5;
+    caixa(g, .44, .86, .44, M.cadeira, 18.6 + Math.cos(a) * 1.45, Y0, 37 + Math.sin(a) * 1.45, false);
+  }
+
+  /* cozinha e despensa */
+  caixa(g, 5.4, .9, .64, M.granito, 25, Y0, 30.6, false);
+  caixa(g, .64, .9, 4.6, M.granito, 27.4, Y0, 33, false);
+  caixa(g, .7, .88, .66, M.inox, 22.7, Y0, 30.6, false);
+  caixa(g, .8, 1.85, .72, M.branco, 22.6, Y0, 34.6, false);
+  caixa(g, 2.6, 1.9, .5, M.madClara, 25, Y0, 37.4, false);
+
+  /* lavanderia */
+  caixa(g, .7, .88, .7, M.branco, 23, Y0, 39.4, false);
+  caixa(g, .7, .88, .7, M.inox, 24, Y0, 39.4, false);
+  caixa(g, 3.4, .9, .6, M.granitoCl, 25.6, Y0, 45.4, false);
+
+  /* home theater no piso de cima */
+  caixa(gs, 4.0, .8, 1.0, M.sofa, 10.2, Y1, 36.6, false);
+  caixa(gs, 4.0, .8, 1.0, M.sofa2, 10.2, Y1, 34.8, false);
+  caixa(gs, 2.6, .06, .5, M.tv, 10.2, Y1 + 1.2, 30.6, false);
+  caixa(gs, 2.9, .5, .45, M.madEscura, 10.2, Y1, 31.0, false);
+  caixa(gs, 1.1, .38, .9, M.madClara, 13.2, Y1, 35.6, false);
+
+  /* varanda de cima */
+  caixa(gs, .9, .72, 2.0, M.espreg, 23.4, Y1, 43, false);
+  caixa(gs, .9, .72, 2.0, M.espreg, 25, Y1, 43, false);
+})();
+
+/* ===================== LAZER ===================== */
+(function lazer() {
+  const g = G.lazer;
+
+  /* piso do varandão e do deck */
+  piso(g, EXT.varandao, M.pisoExt, Y0);
+  piso(g, EXT.deck, M.madClara, .18);
+  piso(g, EXT.gourmet, M.pisoExt, .16);
+
+  /* ---------- PISCINA COM RAIA ---------- */
+  const p = EXT.piscina;
+  piso(g, { x0: p.x0 - .7, x1: p.x1 + .7, z0: p.z0 - .7, z1: p.z1 + .7 }, M.borda, .2);
+  caixa(g, p.x1 - p.x0, 1.45, p.z1 - p.z0, M.agua,
+        (p.x0 + p.x1) / 2, -1.3, (p.z0 + p.z1) / 2, false);
+  /* raias pintadas no fundo */
+  for (let z = p.z0 + 1.9; z < p.z1 - .5; z += 1.9)
+    caixa(g, p.x1 - p.x0 - .6, .04, .16, M.raia, (p.x0 + p.x1) / 2, -1.28, z, false);
+
+  /* piscininha */
+  const pq = EXT.piscinin;
+  piso(g, { x0: pq.x0 - .5, x1: pq.x1 + .5, z0: pq.z0 - .5, z1: pq.z1 + .5 }, M.borda, .2);
+  caixa(g, pq.x1 - pq.x0, .55, pq.z1 - pq.z0, M.agua,
+        (pq.x0 + pq.x1) / 2, -.4, (pq.z0 + pq.z1) / 2, false);
+
+  /* ---------- HIDRO SPA COM CROMOTERAPIA ---------- */
+  const sp = EXT.spa;
+  caixa(g, sp.x1 - sp.x0 + .9, .75, sp.z1 - sp.z0 + .9, M.borda,
+        (sp.x0 + sp.x1) / 2, .18, (sp.z0 + sp.z1) / 2);
+  caixa(g, sp.x1 - sp.x0, .62, sp.z1 - sp.z0, M.aguaSpa,
+        (sp.x0 + sp.x1) / 2, .28, (sp.z0 + sp.z1) / 2, false);
+  const luz = new THREE.PointLight('#a855f7', 9, 14, 2);
+  luz.position.set((sp.x0 + sp.x1) / 2 - CX, .9, (sp.z0 + sp.z1) / 2 - CZ);
+  G.lazer.add(luz);
+
+  /* espreguiçadeiras e guarda-sóis no deck */
+  [[5.2, 56], [5.2, 58.4], [5.2, 60.8]].forEach(([x, z]) => {
+    const e = caixa(g, .78, .42, 2.0, M.espreg, x, .2, z, false);
+    e.rotation.y = Math.PI / 2;
+  });
+  [[28.6, 63.4], [10, 64.2], [17.5, 64.2]].forEach(([x, z]) => {
+    cil(g, .07, .07, 2.4, M.madeira, x, .2, z, 8);
+    const gs = new THREE.Mesh(new THREE.ConeGeometry(1.9, .55, 10), M.lonaVerde);
+    gs.position.set(x - CX, 2.75, z - CZ);
+    gs.castShadow = true;
+    g.add(gs);
+  });
+
+  /* ---------- VARANDÃO: sinuca, redes e mesas ---------- */
+  /* mesa de sinuca */
+  caixa(g, 2.9, .72, 1.55, M.madEscura, 9.5, Y0, 48.4);
+  caixa(g, 2.74, .06, 1.4, M.feltro, 9.5, Y0 + .72, 48.4, false);
+  [[8.2, 47.8], [8.2, 49], [10.8, 47.8], [10.8, 49]].forEach(([x, z]) =>
+    caixa(g, .18, .72, .18, M.madEscura, x, Y0, z, false));
+
+  /* mesas de refeição do varandão */
+  [14.8, 19.4].forEach(x => {
+    caixa(g, 1.2, .74, 2.6, M.madeira, x, Y0, 48.6, false);
+    for (let z = 47.6; z <= 49.6; z += 1.0) {
+      caixa(g, .44, .86, .44, M.cadeira, x - 1.0, Y0, z, false);
+      caixa(g, .44, .86, .44, M.cadeira, x + 1.0, Y0, z, false);
+    }
+  });
+
+  /* redes penduradas */
+  [[23, 47.6], [23, 49.6]].forEach(([x, z]) => {
+    const r = caixa(g, 2.4, .18, .7, M.lona, x, Y0 + 1.0, z, false);
+    r.rotation.z = .02;
+    cil(g, .05, .05, 1.1, M.madeira, x - 1.3, Y0 + 1.1, z, 6, false);
+    cil(g, .05, .05, 1.1, M.madeira, x + 1.3, Y0 + 1.1, z, 6, false);
+  });
+
+  /* sofá de descanso do varandão */
+  caixa(g, 2.6, .8, .95, M.sofa, 24.2, Y0, 50.2, false);
+
+  /* ---------- ÁREA GOURMET ---------- */
+  const gm = EXT.gourmet;
+  caixa(g, 3.2, 1.05, .8, M.tijolo, gm.x0 + 2.4, .16, gm.z0 + .8);
+  caixa(g, 3.4, .22, 1.0, M.granito, gm.x0 + 2.4, 1.21, gm.z0 + .8, false);
+  caixa(g, 1.5, 1.6, .9, M.tijoloEsc, gm.x0 + 5.6, .16, gm.z0 + .8);
+  caixa(g, 1.2, .1, .7, M.inox, gm.x0 + 5.6, 1.1, gm.z0 + .8, false);
+  caixa(g, 3.6, .9, .7, M.granitoCl, gm.x0 + 4, .16, gm.z1 - 1.4, false);
+  caixa(g, .8, .05, .35, M.tv, gm.x0 + 4, 2.1, gm.z0 + .5, false);
+  for (let x = gm.x0 + 2.4; x <= gm.x0 + 5.6; x += 1.1)
+    caixa(g, .44, .86, .44, M.cadeira, x, .16, gm.z1 - 2.5, false);
+
+  /* canteiros e arbustos em volta do deck */
+  canteiro(g, 4, 12, 52.4, 1.0);
+  canteiro(g, 20, 28, 52.4, 1.0);
+  [[3.6, 54], [3.6, 62], [31, 54], [31, 59], [33, 50]].forEach(([x, z]) => arbusto(g, x, z, .9, M.folhaEsc));
+})();
+/* ===================== RÓTULOS ===================== */
+const rotulos = [];
+function rotulo(r, grupo, y) {
+  const el = document.createElement('div');
+  el.className = 'rot';
+  el.innerHTML = '<b>' + r.n + '</b>';
+  const o = new CSS2DObject(el);
+  o.position.set((r.x0 + r.x1) / 2 - CX, y, (r.z0 + r.z1) / 2 - CZ);
+  scene.add(o);
+  rotulos.push({ o, el, piso: grupo });
+  return o;
+}
+TODOS_T.forEach(r => rotulo(r, 'terreo', Y0 + 1.85));
+TODOS_S.forEach(r => rotulo(r, 'cima', Y1 + 1.75));
+[EXT.varandao, EXT.piscina, EXT.piscinin, EXT.spa, EXT.deck, EXT.gourmet, EXT.quadra, EXT.campo, EXT.garagem]
+  .forEach(r => rotulo(r, 'ext', 1.6));
+
+/* ===================== CÂMERA E ESTADO ===================== */
+const ALVO = new THREE.Vector3(0, 1.4, 4);
+const VISTA_INICIAL = MOBILE ? new THREE.Vector3(-44, 86, -104) : new THREE.Vector3(-50, 62, -78);
+
+function irPara(pos, alvo, ms = 900) {
+  const p0 = camera.position.clone(), a0 = controls.target.clone();
+  const t0 = performance.now();
+  (function anima() {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    camera.position.lerpVectors(p0, pos, e);
+    controls.target.lerpVectors(a0, alvo, e);
+    controls.update();
+    if (k < 1) requestAnimationFrame(anima);
+  })();
+}
+function reset() { irPara(VISTA_INICIAL.clone(), ALVO.clone()); }
+camera.position.copy(VISTA_INICIAL);
+controls.target.copy(ALVO);
+controls.update();
+
+let corte = 'fechado', foco = 'tudo', emPlanta = false;
+
+function aplicar() {
+  const temCasa = foco !== 'lazer';
+  const verCima  = temCasa && corte !== 'terreo';
+  const verDentro = corte !== 'fechado';
+
+  G.casa.visible  = G.mob.visible  = temCasa;
+  G.casaS.visible = G.mobS.visible = verCima;
+  G.lazer.visible = foco !== 'casa';
+  G.cobertura.visible = corte === 'fechado';
+  TETOS.forEach(t => { t.visible = corte === 'fechado'; });
+
+  rotulos.forEach(r => {
+    let ok = false;
+    if (r.piso === 'terreo') ok = corte === 'terreo' && temCasa;
+    if (r.piso === 'cima')   ok = corte === 'cima' && temCasa;
+    if (r.piso === 'ext')    ok = foco !== 'casa';
+    r.el.classList.toggle('off', !ok);
+  });
+}
+aplicar();
+
+/* leva o corte para o piso onde está o ambiente escolhido */
+function abrirPiso(nome) {
+  corte = nome;
+  document.querySelectorAll('#segCorte button').forEach(b => b.classList.toggle('on', b.dataset.n === nome));
+}
+
+/* ===================== CONTROLES ===================== */
+function seg(id, attr, fn) {
+  const box = document.getElementById(id);
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    [...box.children].forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    fn(b.getAttribute(attr));
+  });
+}
+seg('segCorte', 'data-n', v => { corte = v; aplicar(); });
+seg('segFoco', 'data-f', v => {
+  foco = v;
+  if (v === 'casa') {
+    abrirPiso('cima');
+    aplicar();
+    irPara(new THREE.Vector3(-34, 44, -16), new THREE.Vector3(-12, 3.5, 1));
+  } else if (v === 'lazer') {
+    aplicar();
+    irPara(new THREE.Vector3(-26, 36, -52), new THREE.Vector3(-14, .5, -22));
+  } else { aplicar(); reset(); }
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  foco = 'tudo'; emPlanta = false;
+  abrirPiso('fechado');
+  document.querySelectorAll('#segFoco button').forEach(b => b.classList.toggle('on', b.dataset.f === 'tudo'));
+  aplicar(); reset();
+});
+document.getElementById('btnVista').addEventListener('click', () => {
+  emPlanta = !emPlanta;
+  if (emPlanta) {
+    abrirPiso('cima');
+    aplicar();
+    irPara(new THREE.Vector3(0, 132, .01), new THREE.Vector3(0, 0, 0));
+  } else {
+    abrirPiso('fechado');
+    aplicar(); reset();
+  }
+});
+document.getElementById('fechaTitulo').addEventListener('click', () =>
+  document.getElementById('titulo').classList.add('fechado'));
+
+/* lista de ambientes */
+const ambBox = document.getElementById('amb');
+const GRUPOS = [
+  ['Térreo', [T.estar, T.jantar, T.cozinha, T.despensa, T.quarto1, T.quarto2, T.servico], 'terreo'],
+  ['Piso de cima', [S.home, S.quarto3, S.quarto4, S.quarto5, S.quarto6, S.varanda1], 'cima'],
+  ['Área externa', [EXT.varandao, EXT.piscina, EXT.piscinin, EXT.spa, EXT.deck, EXT.gourmet, EXT.quadra, EXT.campo, EXT.garagem], 'ext']
+];
+let botaoAtivo = null;
+GRUPOS.forEach(([titulo, itens, piso]) => {
+  const h = document.createElement('h4'); h.textContent = titulo; ambBox.appendChild(h);
+  itens.forEach(r => {
+    const b = document.createElement('button');
+    b.innerHTML = '<span>' + r.n + '</span>';
+    b.addEventListener('click', () => {
+      if (botaoAtivo) botaoAtivo.classList.remove('on');
+      b.classList.add('on'); botaoAtivo = b;
+      abrirPiso(piso === 'ext' ? 'cima' : piso);
+      foco = 'tudo';
+      document.querySelectorAll('#segFoco button').forEach(x => x.classList.toggle('on', x.dataset.f === 'tudo'));
+      aplicar();
+      const cx = (r.x0 + r.x1) / 2 - CX, cz = (r.z0 + r.z1) / 2 - CZ;
+      const yb = piso === 'cima' ? Y1 : (piso === 'terreo' ? Y0 : .5);
+      const maior = Math.max(r.x1 - r.x0, r.z1 - r.z0);
+      const raio = Math.max(15, maior * (MOBILE ? 1.9 : 1.6));
+      irPara(new THREE.Vector3(cx - raio * .6, yb + raio * .9, cz + raio * .6),
+             new THREE.Vector3(cx, yb, cz));
+    });
+    ambBox.appendChild(b);
+  });
+});
+
+/* ===================== LOOP ===================== */
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  labelRenderer.setSize(innerWidth, innerHeight);
+}, { passive: true });
+
+let primeiroQuadro = true;
+(function loop() {
+  requestAnimationFrame(loop);
+  controls.update();
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
+  if (primeiroQuadro) {
+    primeiroQuadro = false;
+    setTimeout(() => document.getElementById('carregando').classList.add('off'), 280);
+  }
+})();
+
+setTimeout(() => document.getElementById('dica').classList.add('off'), 5400);
+setTimeout(() => document.getElementById('titulo').classList.add('fechado'), MOBILE ? 6800 : 9500);
+</script>
+</body>
+</html>
