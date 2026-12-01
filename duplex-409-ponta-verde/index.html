@@ -133,7 +133,7 @@ h3{font-size:clamp(21px,2.4vw,27px);font-weight:500}
 /* ============ HERO COM PARALLAX ============ */
 #hero{position:relative;height:100svh;min-height:600px;overflow:hidden;background:var(--deeper)}
 #heroimg{position:absolute;left:0;top:-13%;width:100%;height:126%;
-  background:url("fotos/capa.webp") center 46%/cover no-repeat;will-change:transform}
+  background:url("fotos/capa.webp") center 58%/cover no-repeat;will-change:transform}
 @media (max-aspect-ratio:3/4){#heroimg{background-position:58% 50%}}
 #scrim{position:absolute;inset:0;z-index:3;background:
   linear-gradient(rgba(4,22,29,.56) 0%,rgba(4,22,29,.1) 24%,rgba(4,22,29,.42) 54%,rgba(4,22,29,.8) 78%,rgba(7,27,34,.98) 100%)}
@@ -219,15 +219,15 @@ h3{font-size:clamp(21px,2.4vw,27px);font-weight:500}
 #gal{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(9px,1.2vw,14px);margin-top:clamp(28px,4vh,44px)}
 #gal button{grid-column:span 6;border-radius:15px;overflow:hidden;background:var(--panel);
   aspect-ratio:4/3;position:relative;display:block}
-#gal button:nth-child(6n+1){grid-column:span 12;aspect-ratio:16/9}
-#gal button:nth-child(6n+4){grid-column:span 4}
-#gal button:nth-child(6n+5){grid-column:span 4}
-#gal button:nth-child(6n+6){grid-column:span 4}
+#gal button.g12{grid-column:span 12;aspect-ratio:16/9}
+#gal button.g8{grid-column:span 8;aspect-ratio:16/10}
+#gal button.g6{grid-column:span 6;aspect-ratio:4/3}
+#gal button.g4{grid-column:span 4;aspect-ratio:4/3}
 #gal img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ez),opacity .5s}
 #gal button:hover img{transform:scale(1.05)}
 @media (max-width:700px){
-  #gal button,#gal button:nth-child(6n+4),#gal button:nth-child(6n+5),#gal button:nth-child(6n+6){grid-column:span 6;aspect-ratio:1/1}
-  #gal button:nth-child(6n+1){grid-column:span 12;aspect-ratio:4/3}
+  #gal button,#gal button.g4,#gal button.g6,#gal button.g8{grid-column:span 6;aspect-ratio:1/1}
+  #gal button.g12{grid-column:span 12;aspect-ratio:4/3}
 }
 /* lightbox */
 #lb{position:fixed;inset:0;z-index:900;background:rgba(3,14,18,.97);display:none;
@@ -644,12 +644,20 @@ var FOTOS=[
   ['fotos/quarto-02.webp','Quarto com duas camas de solteiro e bancada'],
   ['fotos/cozinha-02.webp','Painel de televisão e saída para a varanda'],
   ['fotos/sala-04.webp','Mesa de granito e sala de estar'],
-  ['fotos/predio.webp','Fachada do prédio, na Ponta Verde'],
-  ['fotos/sala-03.webp','Sala vista de outro ângulo']
+  ['fotos/predio.webp','Fachada do prédio, na Ponta Verde']
 ];
 var gal=document.getElementById('gal');
+/* larguras do mosaico: o ciclo e 12/6/6/4/4/4 e a sobra vai pro ultimo bloco */
+var PADRAO=[12,6,6,4,4,4],col=0,larg=[];
+FOTOS.forEach(function(f,i){
+  var sp=PADRAO[i%6];
+  if(sp>12-col)sp=12-col;
+  larg.push(sp); col=(col+sp)%12;
+});
+if(col!==0)larg[larg.length-1]+=12-col;
 FOTOS.forEach(function(f,i){
   var b=document.createElement('button');
+  b.className='g'+larg[i];
   b.type='button';
   b.setAttribute('aria-label','Ampliar foto: '+f[1]);
   var im=document.createElement('img');
