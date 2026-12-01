@@ -1,0 +1,863 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<title>Planta 3D · Duplex 409 · Ponta Verde, Maceió-AL</title>
+<meta name="description" content="Planta 3D interativa do Duplex 409, na Ponta Verde, Maceió: dois pavimentos, escada caracol, duas suítes, três banheiros e varanda com vista para o mar.">
+<meta name="theme-color" content="#071b22">
+<meta property="og:title" content="Planta 3D · Duplex 409 Ponta Verde">
+<meta property="og:description" content="Gire o apartamento com o dedo, tire a laje e suba a escada caracol.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300..600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#071b22; --panel:#0D2831;
+  --mar:#2FB3CC; --mar-2:#64CDDE;
+  --brass:#D6B57E; --brass-d:#B8925A;
+  --creme:#F1EFE8; --suave:#8EA3A9;
+  --f:'Jost',system-ui,-apple-system,sans-serif;
+  --s:'Newsreader',Georgia,serif;
+  --borda:rgba(214,181,126,.3);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#bfdfe8;
+  font:300 15px/1.6 var(--f);color:var(--deep);
+  -webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{font-family:var(--f);color:inherit;cursor:pointer;border:0;background:none}
+#cena{position:fixed;inset:0;touch-action:none}
+#cena canvas{display:block}
+#rotulos{position:fixed;inset:0;pointer-events:none;z-index:5}
+
+.topo{position:fixed;z-index:30;top:max(12px,env(safe-area-inset-top));left:50%;
+  transform:translateX(-50%);display:flex;align-items:center;gap:13px;
+  padding:6px 6px 6px 16px;border-radius:999px;
+  background:rgba(7,27,34,.7);backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border:1px solid var(--borda);color:var(--creme);white-space:nowrap;
+  box-shadow:0 14px 44px -20px rgba(0,0,0,.6);max-width:calc(100vw - 20px)}
+.topo .marca{font:400 12.5px var(--f);letter-spacing:.16em;text-transform:uppercase;
+  display:flex;align-items:center;gap:9px;overflow:hidden;text-overflow:ellipsis}
+.topo .marca svg{width:19px;height:19px;flex:none;color:var(--mar-2)}
+.topo a{color:#14212a;text-decoration:none;font:500 12px var(--f);letter-spacing:.08em;
+  text-transform:uppercase;padding:10px 17px;border-radius:999px;background:var(--brass);
+  transition:background .2s}
+.topo a:hover{background:#E3C691}
+
+.titulo{position:fixed;z-index:15;left:max(16px,env(safe-area-inset-left));top:80px;max-width:330px;
+  padding:20px 22px;border-radius:18px;background:rgba(7,27,34,.92);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--borda);box-shadow:0 22px 54px -30px rgba(0,0,0,.8);
+  transition:opacity .35s,transform .35s;color:rgba(241,239,232,.8)}
+.titulo.fechado{opacity:0;transform:translateY(-10px);pointer-events:none}
+.titulo small{display:block;font:400 10px var(--f);letter-spacing:.3em;
+  text-transform:uppercase;color:var(--mar-2);margin-bottom:9px}
+.titulo h1{font:600 30px/1 var(--s);color:#fff;letter-spacing:-.02em}
+.titulo h1 em{display:block;font-style:italic;font-weight:400;color:var(--brass);font-size:.74em;margin-top:5px}
+.titulo p{font-size:13.4px;line-height:1.6;margin-top:12px}
+.titulo .fecha{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:50%;
+  font-size:21px;line-height:1;color:var(--suave);display:grid;place-items:center}
+.titulo .fecha:hover{background:rgba(241,239,232,.12)}
+
+.amb{position:fixed;z-index:15;right:max(13px,env(safe-area-inset-right));top:80px;
+  width:224px;max-height:calc(100vh - 210px);overflow:auto;
+  padding:11px;border-radius:18px;background:rgba(7,27,34,.9);
+  backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  border:1px solid var(--borda);box-shadow:0 22px 54px -32px rgba(0,0,0,.8);
+  scrollbar-width:thin;color:rgba(241,239,232,.86)}
+.amb h4{font:500 9.5px var(--f);letter-spacing:.26em;text-transform:uppercase;
+  color:var(--mar-2);padding:9px 8px 5px}
+.amb button{display:flex;width:100%;justify-content:space-between;align-items:baseline;gap:8px;
+  padding:9px 10px;border-radius:9px;font-size:13.6px;text-align:left;transition:background .18s}
+.amb button:hover{background:rgba(241,239,232,.1)}
+.amb button.on{background:var(--brass);color:var(--deep);font-weight:500}
+.amb button i{font-style:normal;font-size:11.5px;opacity:.6}
+.amb button.on i{opacity:.75}
+
+.ctrl{position:fixed;z-index:20;left:50%;transform:translateX(-50%);
+  bottom:max(16px,env(safe-area-inset-bottom));display:flex;align-items:center;gap:9px;
+  padding:8px;border-radius:999px;background:rgba(7,27,34,.76);
+  backdrop-filter:blur(16px) saturate(1.3);-webkit-backdrop-filter:blur(16px) saturate(1.3);
+  border:1px solid var(--borda);box-shadow:0 16px 44px -22px rgba(0,0,0,.8);
+  max-width:calc(100vw - 20px);overflow:auto;scrollbar-width:none}
+.ctrl::-webkit-scrollbar{display:none}
+.seg{display:flex;background:rgba(241,239,232,.12);border-radius:999px;padding:3px;flex:none}
+.seg button{padding:8px 15px;border-radius:999px;font:300 12.5px var(--f);
+  color:rgba(241,239,232,.82);white-space:nowrap;transition:background .2s,color .2s}
+.seg button.on{background:var(--brass);color:var(--deep);font-weight:500}
+.ctrl .ic{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;
+  background:rgba(241,239,232,.12);color:var(--creme);transition:background .2s}
+.ctrl .ic:hover{background:rgba(214,181,126,.36)}
+.ctrl .ic svg{width:18px;height:18px}
+
+.rot{font:400 11.8px var(--f);color:#fff;white-space:nowrap;
+  padding:4px 11px;border-radius:999px;background:rgba(7,27,34,.86);
+  border:1px solid rgba(214,181,126,.36);transition:opacity .25s;
+  text-shadow:0 1px 3px rgba(0,0,0,.5)}
+.rot.off{opacity:0}
+.rot b{font-weight:400}
+.rot i{font-style:normal;opacity:.62;margin-left:5px}
+
+.dica{position:fixed;z-index:18;left:50%;transform:translateX(-50%);
+  bottom:calc(max(16px,env(safe-area-inset-bottom)) + 62px);
+  padding:8px 16px;border-radius:999px;background:rgba(7,27,34,.76);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border:1px solid var(--borda);color:rgba(241,239,232,.9);
+  font:300 12.4px var(--f);white-space:nowrap;transition:opacity .6s}
+.dica.off{opacity:0;pointer-events:none}
+
+#carregando{position:fixed;inset:0;z-index:95;display:grid;place-items:center;
+  background:#bfdfe8;transition:opacity .5s}
+#carregando.off{opacity:0;pointer-events:none}
+#carregando div{display:grid;place-items:center;gap:14px}
+#carregando b{font:600 21px var(--s);letter-spacing:-.02em;color:var(--deep)}
+#carregando i{display:block;width:44px;height:44px;border-radius:50%;
+  border:3px solid rgba(7,27,34,.16);border-top-color:var(--mar);
+  animation:gira .9s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+
+@media (max-width:900px){
+  .amb{display:none}
+  .titulo{max-width:min(300px,calc(100vw - 32px));top:74px;padding:16px 18px}
+  .titulo h1{font-size:24px}
+  .titulo p{font-size:12.6px}
+  .topo{gap:9px;padding:5px 5px 5px 13px}
+  .topo .marca{font-size:10.5px;letter-spacing:.12em}
+  .topo a{font-size:10.5px;padding:9px 13px}
+  .dica{font-size:11.6px;white-space:normal;max-width:calc(100vw - 28px);text-align:center}
+  .ctrl{flex-wrap:wrap;justify-content:center;border-radius:26px;overflow:visible;
+    gap:7px;padding:7px;max-width:calc(100vw - 22px)}
+  .seg button{padding:8px 13px;font-size:12px}
+  .ctrl .ic{width:34px;height:34px}
+}
+</style>
+</head>
+<body>
+
+<div id="cena"></div>
+<div id="rotulos"></div>
+
+<div class="topo">
+  <span class="marca">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 21h18"/><path d="M5 21V7l7-4 7 4v14"/><path d="M9 21v-5h6v5"/><path d="M9 11h6"/>
+    </svg>
+    Duplex 409
+  </span>
+  <a href="../">Voltar ao site</a>
+</div>
+
+<div class="titulo" id="titulo">
+  <button class="fecha" id="fechaTitulo" aria-label="Fechar">&times;</button>
+  <small>Planta 3D</small>
+  <h1>Duplex 409<em>Ponta Verde</em></h1>
+  <p>Gire com o dedo, tire a laje e suba a escada caracol. Modelo montado a partir das fotos do anúncio — as medidas são aproximadas.</p>
+</div>
+
+<div class="amb" id="amb"></div>
+
+<div class="ctrl">
+  <div class="seg" id="segCorte">
+    <button data-n="fechado" class="on">Fechado</button>
+    <button data-n="aberto">Sem a laje</button>
+  </div>
+  <div class="seg" id="segFoco">
+    <button data-f="tudo" class="on">Tudo</button>
+    <button data-f="baixo">Térreo</button>
+    <button data-f="alto">Suítes</button>
+  </div>
+  <button class="ic" id="btnVista" title="Ver de cima" aria-label="Ver de cima">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/>
+    </svg>
+  </button>
+  <button class="ic" id="btnReset" title="Vista inicial" aria-label="Vista inicial">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 12a9 9 0 1 0 2.6-6.4"/><path d="M3 4v5h5"/>
+    </svg>
+  </button>
+</div>
+
+<div class="dica" id="dica">Arraste para girar · dois dedos para mover · pinça para aproximar</div>
+
+<div id="carregando"><div><i></i><b>Montando o duplex</b></div></div>
+
+<script type="module">
+import * as THREE from './vendor/three.module.min.js';
+import { OrbitControls } from './vendor/OrbitControls.js';
+import { CSS2DRenderer, CSS2DObject } from './vendor/CSS2DRenderer.js';
+
+/* ===================== BASE ===================== */
+const host = document.getElementById('cena');
+const MOBILE = innerWidth < 900 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+const CEU = '#bfdfe8';
+
+const renderer = new THREE.WebGLRenderer({ antialias: !MOBILE, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.1;
+host.appendChild(renderer.domElement);
+
+const labelRenderer = new CSS2DRenderer({ element: document.getElementById('rotulos') });
+labelRenderer.setSize(innerWidth, innerHeight);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(CEU);
+scene.fog = new THREE.Fog(CEU, 70, 260);
+
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 900);
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true;
+controls.dampingFactor = .07;
+controls.minDistance = 5;
+controls.maxDistance = 72;
+controls.maxPolarAngle = Math.PI / 2 + .22;
+
+/* ===================== LUZ ===================== */
+scene.add(new THREE.HemisphereLight('#eaf7ff', '#b6ab92', 1.0));
+const sol = new THREE.DirectionalLight('#fff4e2', 2.7);
+sol.position.set(-14, 26, 16);
+sol.castShadow = true;
+sol.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048);
+sol.shadow.camera.left = -16; sol.shadow.camera.right = 16;
+sol.shadow.camera.top = 22; sol.shadow.camera.bottom = -14;
+sol.shadow.camera.near = 1; sol.shadow.camera.far = 80;
+sol.shadow.bias = -0.0006;
+sol.shadow.normalBias = 0.04;
+scene.add(sol);
+const luz2 = new THREE.DirectionalLight('#d8eeff', .46);
+luz2.position.set(16, 12, -18);
+scene.add(luz2);
+
+/* =====================================================================
+   MEDIDAS
+   X = largura do apartamento (0.2 a 7.4)
+   Z = profundidade: 0.2 = corredor do predio, 5.2 = fachada / mar
+   Pavimento inferior: sala, cozinha americana, servico, lavabo, varanda
+   Pavimento superior: duas suites, dois banheiros, hall da escada
+   ===================================================================== */
+const EXT = { x0: 0.2, x1: 7.4, z0: 0.2, z1: 5.2 };
+const ESP  = .14;
+const PD   = 2.75;
+const LAJE = .22;
+const Y2   = PD + LAJE;
+const PDS  = 2.60;
+const TOPO = Y2 + PDS;
+
+const BAIXO = {
+  sala:    { x0: 2.6, x1: 7.4, z0: 0.2, z1: 3.7, n: 'Sala de estar' },
+  cozinha: { x0: 0.2, x1: 2.6, z0: 0.2, z1: 2.8, n: 'Cozinha americana' },
+  servico: { x0: 0.2, x1: 2.6, z0: 2.8, z1: 4.2, n: 'Área de serviço' },
+  lavabo:  { x0: 0.2, x1: 2.6, z0: 4.2, z1: 5.2, n: 'Lavabo' },
+  escada:  { x0: 2.6, x1: 4.1, z0: 3.7, z1: 5.2, n: 'Escada caracol' },
+  varanda: { x0: 4.1, x1: 7.4, z0: 3.7, z1: 5.2, n: 'Varanda' }
+};
+const ALTO = {
+  suite1: { x0: 0.2, x1: 4.1, z0: 0.2, z1: 2.9, n: 'Suíte 1 · casal' },
+  wc1:    { x0: 0.2, x1: 2.6, z0: 2.9, z1: 5.2, n: 'Banheiro da suíte 1' },
+  hall:   { x0: 2.6, x1: 4.1, z0: 2.9, z1: 5.2, n: 'Hall da escada' },
+  suite2: { x0: 4.1, x1: 7.4, z0: 0.2, z1: 3.8, n: 'Suíte 2 · solteiros' },
+  wc2:    { x0: 4.1, x1: 7.4, z0: 3.8, z1: 5.2, n: 'Banheiro da suíte 2' }
+};
+
+/* vazio da escada na laje intermediaria */
+const VAZIO = { x0: 2.70, x1: 4.05, z0: 3.80, z1: 5.2 };
+
+/* ===================== MATERIAIS ===================== */
+const std = o => new THREE.MeshStandardMaterial(Object.assign({ roughness: .9, metalness: 0 }, o));
+const M = {
+  paredeExt:  std({ color: '#efe9dd', roughness: .95 }),
+  paredeInt:  std({ color: '#f4f1ea' }),
+  pared3d:    std({ color: '#f7f5ef', roughness: .86 }),
+  piso:       std({ color: '#f2f0ea', roughness: .36 }),
+  pisoVar:    std({ color: '#e6e1d4', roughness: .62 }),
+  pisoBox:    std({ color: '#dedbd2', roughness: .4 }),
+  laje:       std({ color: '#d6d1c6', roughness: .95 }),
+  lajeBorda:  std({ color: '#b9b2a4', roughness: .96 }),
+  granito:    std({ color: '#b5a88c', roughness: .3, metalness: .12 }),
+  granitoEsc: std({ color: '#8d8168', roughness: .34, metalness: .1 }),
+  movel:      std({ color: '#f6f4ee', roughness: .54 }),
+  madClara:   std({ color: '#b99a6e', roughness: .74 }),
+  inox:       std({ color: '#b2b7b6', roughness: .3, metalness: .6 }),
+  preto:      std({ color: '#23201d', roughness: .46 }),
+  grafite:    std({ color: '#3a3733', roughness: .54 }),
+  sofa:       std({ color: '#e0d8c6', roughness: .95 }),
+  almofada:   std({ color: '#d2c8b2', roughness: .96 }),
+  colcha:     std({ color: '#cfd8dc', roughness: .95 }),
+  colcha2:    std({ color: '#d9cdb4', roughness: .95 }),
+  cama:       std({ color: '#f3efe6', roughness: .92 }),
+  branco:     std({ color: '#fafaf7', roughness: .5 }),
+  vidro:      new THREE.MeshPhysicalMaterial({ color: '#cfe3e8', roughness: .06, transparent: true, opacity: .24, transmission: .5 }),
+  esquadria:  std({ color: '#2e2a26', roughness: .5 }),
+  tela:       new THREE.MeshStandardMaterial({ color: '#8d9aa0', roughness: .9, transparent: true, opacity: .2 }),
+  corrimao:   std({ color: '#2b2824', roughness: .4, metalness: .4 }),
+  degrau:     std({ color: '#b5a88c', roughness: .36, metalness: .1 }),
+  fachada:    std({ color: '#c0a98c', roughness: .95 }),
+  fachada2:   std({ color: '#8d6f52', roughness: .96 }),
+  fachada3:   std({ color: '#d7cbb6', roughness: .95 }),
+  mar:        std({ color: '#2aa7c6', roughness: .22, metalness: .1 }),
+  areia:      std({ color: '#e5d7b6', roughness: 1 }),
+  chao:       std({ color: '#cfc9bc', roughness: 1 }),
+  predio:     std({ color: '#cdc6ba', roughness: .97 }),
+  predio2:    std({ color: '#b6ada0', roughness: .97 }),
+  folha:      std({ color: '#5e8248', roughness: 1 }),
+  tronco:     std({ color: '#7c6448', roughness: 1 }),
+  arte1:      std({ color: '#d9442f', roughness: .8 }),
+  arte2:      std({ color: '#e7a92c', roughness: .8 }),
+  arte3:      std({ color: '#2f7fa8', roughness: .8 }),
+  arte4:      std({ color: '#3f8c4e', roughness: .8 }),
+  agua:       new THREE.MeshStandardMaterial({ color: '#2fb3cc', roughness: .1, metalness: .15 })
+};
+
+/* ===================== GRUPOS ===================== */
+const G = {
+  contexto: new THREE.Group(),  /* predio, mar, entorno */
+  t:        new THREE.Group(),  /* paredes do terreo */
+  tm:       new THREE.Group(),  /* moveis do terreo */
+  lajeI:    new THREE.Group(),  /* laje intermediaria */
+  s:        new THREE.Group(),  /* paredes do superior */
+  sm:       new THREE.Group(),  /* moveis do superior */
+  cob:      new THREE.Group()   /* laje de cobertura */
+};
+Object.values(G).forEach(g => scene.add(g));
+const CX = (EXT.x0 + EXT.x1) / 2, CZ = (EXT.z0 + EXT.z1) / 2;
+Object.values(G).forEach(g => g.position.set(-CX, 0, -CZ));
+
+/* ===================== AJUDANTES ===================== */
+function caixa(g, w, h, d, mat, x, y, z, sombra = true) {
+  const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  m.position.set(x, y + h / 2, z);
+  m.castShadow = sombra; m.receiveShadow = true;
+  g.add(m);
+  return m;
+}
+function piso(g, r, mat, y = 0, esp = .06) {
+  return caixa(g, r.x1 - r.x0, esp, r.z1 - r.z0, mat,
+    (r.x0 + r.x1) / 2, y - esp, (r.z0 + r.z1) / 2, false);
+}
+/* parede com vaos: eixo 'x' corre em X (fixo = Z) ; eixo 'z' corre em Z (fixo = X) */
+function parede(g, eixo, fixo, a0, a1, y, alt, mat, vaos = []) {
+  const segs = [];
+  let cur = a0;
+  const ord = vaos.slice().sort((p, q) => p.a - q.a);
+  for (const v of ord) {
+    const va = Math.max(a0, v.a), vb = Math.min(a1, v.b);
+    if (vb <= va) continue;
+    if (va > cur) segs.push([cur, va, y, alt]);
+    const vy0 = v.y0 ?? 0, vy1 = v.y1 ?? alt;
+    if (vy0 > 0) segs.push([va, vb, y, vy0]);
+    if (vy1 < alt) segs.push([va, vb, y + vy1, alt - vy1]);
+    cur = Math.max(cur, vb);
+  }
+  if (cur < a1) segs.push([cur, a1, y, alt]);
+  for (const [s0, s1, sy, sh] of segs) {
+    if (s1 - s0 < .005 || sh < .005) continue;
+    if (eixo === 'x') caixa(g, s1 - s0, sh, ESP, mat, (s0 + s1) / 2, sy, fixo);
+    else caixa(g, ESP, sh, s1 - s0, mat, fixo, sy, (s0 + s1) / 2);
+  }
+  for (const v of ord) {
+    if (!v.vidro && !v.telado) continue;
+    const mt = v.telado ? M.tela : M.vidro;
+    const vy0 = v.y0 ?? 0, vy1 = v.y1 ?? alt;
+    const w = v.b - v.a, h = vy1 - vy0;
+    if (w <= 0 || h <= 0) continue;
+    if (eixo === 'x') {
+      caixa(g, w, h, .03, mt, (v.a + v.b) / 2, y + vy0, fixo, false);
+      if (!v.telado) {
+        caixa(g, w, .06, .08, M.esquadria, (v.a + v.b) / 2, y + vy0, fixo, false);
+        caixa(g, w, .06, .08, M.esquadria, (v.a + v.b) / 2, y + vy1 - .06, fixo, false);
+      }
+    } else {
+      caixa(g, .03, h, w, mt, fixo, y + vy0, (v.a + v.b) / 2, false);
+      if (!v.telado) {
+        caixa(g, .08, .06, w, M.esquadria, fixo, y + vy0, (v.a + v.b) / 2, false);
+        caixa(g, .08, .06, w, M.esquadria, fixo, y + vy1 - .06, (v.a + v.b) / 2, false);
+      }
+    }
+  }
+}
+function cama(g, x, z, y, largura, girada = false) {
+  const w = girada ? 2.0 : largura, d = girada ? largura : 2.0;
+  caixa(g, w, .32, d, M.grafite, x, y, z);
+  caixa(g, w - .05, .22, d - .05, largura > 1.2 ? M.colcha : M.colcha2, x, y + .32, z);
+  const nt = largura > 1.2 ? 2 : 1;
+  for (let i = 0; i < nt; i++) {
+    const off = nt === 1 ? 0 : (i ? .3 : -.3);
+    if (girada) caixa(g, .3, .11, .46, M.cama, x - w / 2 + .28, y + .55, z + off, false);
+    else caixa(g, .46, .11, .3, M.cama, x + off, y + .55, z - d / 2 + .28, false);
+  }
+}
+function split(g, x, y, z, eixoX = true) {
+  if (eixoX) caixa(g, .8, .26, .2, M.branco, x, y, z, false);
+  else caixa(g, .2, .26, .8, M.branco, x, y, z, false);
+}
+function tv(g, x, y, z, eixoX = true, larg = .95) {
+  if (eixoX) caixa(g, larg, .56, .06, M.preto, x, y, z, false);
+  else caixa(g, .06, .56, larg, M.preto, x, y, z, false);
+}
+function quadro(g, x, y, z, eixoX, larg, mats) {
+  const n = mats.length, w = larg / n;
+  for (let i = 0; i < n; i++) {
+    const off = -larg / 2 + w / 2 + i * w;
+    if (eixoX) caixa(g, w * .9, .38, .04, mats[i], x + off, y, z, false);
+    else caixa(g, .04, .38, w * .9, mats[i], x, y, z + off, false);
+  }
+}
+function banheiro(g, r, y, eixoBox = 'x') {
+  const cx = (r.x0 + r.x1) / 2, cz = (r.z0 + r.z1) / 2;
+  /* bancada com cuba */
+  caixa(g, .92, .78, .5, M.movel, r.x0 + .72, y, r.z0 + .46);
+  caixa(g, 1.0, .07, .56, M.granito, r.x0 + .72, y + .78, r.z0 + .46);
+  caixa(g, .34, .1, .26, M.branco, r.x0 + .68, y + .82, r.z0 + .46, false);
+  /* espelho */
+  caixa(g, .86, .72, .03, M.vidro, r.x0 + .72, y + 1.08, r.z0 + .2, false);
+  /* vaso */
+  caixa(g, .38, .4, .54, M.branco, r.x1 - .46, y, r.z0 + .5);
+  caixa(g, .4, .24, .18, M.branco, r.x1 - .46, y + .4, r.z0 + .3, false);
+  /* box de vidro */
+  const bx = { x0: r.x0 + .25, x1: r.x1 - .25, z0: r.z1 - 1.05, z1: r.z1 - .18 };
+  caixa(g, bx.x1 - bx.x0, .03, bx.z1 - bx.z0, M.pisoBox, (bx.x0 + bx.x1) / 2, y + .01, (bx.z0 + bx.z1) / 2, false);
+  caixa(g, bx.x1 - bx.x0, 1.9, .03, M.vidro, (bx.x0 + bx.x1) / 2, y + .02, bx.z0, false);
+  caixa(g, .03, 1.9, bx.z1 - bx.z0, M.vidro, bx.x0, y + .02, (bx.z0 + bx.z1) / 2, false);
+  caixa(g, .1, .08, .1, M.inox, (bx.x0 + bx.x1) / 2, y + 1.98, (bx.z0 + bx.z1) / 2, false);
+}
+/* ===================== ESCADA CARACOL ===================== */
+function escadaCaracol(g, cx, cz, y0, y1, raio = .76, passos = 15) {
+  const alt = y1 - y0, h = alt / passos;
+  /* poste central */
+  const p = new THREE.Mesh(new THREE.CylinderGeometry(.09, .09, alt + .95, 14), M.corrimao);
+  p.position.set(cx, y0 + (alt + .95) / 2, cz);
+  p.castShadow = true; g.add(p);
+  for (let i = 0; i < passos; i++) {
+    const a = (i / passos) * Math.PI * 1.65 + .5;
+    const d = new THREE.Mesh(new THREE.BoxGeometry(raio, .055, .34), M.degrau);
+    d.position.set(cx + Math.cos(a) * raio / 2, y0 + (i + 1) * h, cz + Math.sin(a) * raio / 2);
+    d.rotation.y = -a;
+    d.castShadow = true; d.receiveShadow = true;
+    g.add(d);
+    /* balaustre + corrimao */
+    const b = new THREE.Mesh(new THREE.CylinderGeometry(.018, .018, .92, 6), M.corrimao);
+    b.position.set(cx + Math.cos(a) * raio, y0 + (i + 1) * h + .46, cz + Math.sin(a) * raio);
+    g.add(b);
+    const c = new THREE.Mesh(new THREE.SphereGeometry(.045, 7, 6), M.corrimao);
+    c.position.set(cx + Math.cos(a) * raio, y0 + (i + 1) * h + .92, cz + Math.sin(a) * raio);
+    g.add(c);
+  }
+}
+
+/* ===================== CONTEXTO: PREDIO, RUA E MAR ===================== */
+(function contexto() {
+  const g = G.contexto;
+  const SOLO = -13.2;
+
+  /* chao da quadra */
+  const chao = new THREE.Mesh(new THREE.PlaneGeometry(420, 420), M.chao);
+  chao.rotation.x = -Math.PI / 2;
+  chao.position.set(3.8, SOLO, 2.7);
+  chao.receiveShadow = true;
+  g.add(chao);
+
+  /* faixa de areia e mar, no sentido da fachada (+z) */
+  caixa(g, 420, .12, 26, M.areia, 3.8, SOLO + .02, 54, false);
+  const mar = new THREE.Mesh(new THREE.PlaneGeometry(420, 240), M.mar);
+  mar.rotation.x = -Math.PI / 2;
+  mar.position.set(3.8, SOLO + .2, 188);
+  g.add(mar);
+
+  /* torre do predio, embaixo do apartamento */
+  const T = { x0: -1.3, x1: 8.9, z0: -0.7, z1: 5.5 };
+  caixa(g, T.x1 - T.x0, 13.0, T.z1 - T.z0, M.fachada,
+        (T.x0 + T.x1) / 2, SOLO + .1, (T.z0 + T.z1) / 2);
+  /* faixas das sacadas dos andares de baixo */
+  for (let k = 1; k <= 4; k++) {
+    const y = -0.22 - k * 2.95;
+    caixa(g, T.x1 - T.x0 + .5, .22, .5, M.fachada2, (T.x0 + T.x1) / 2, y, T.z1 + .2, false);
+    caixa(g, T.x1 - T.x0 + .5, .9, .1, M.fachada3, (T.x0 + T.x1) / 2, y + .24, T.z1 + .42, false);
+  }
+  /* embasamento e portao */
+  caixa(g, T.x1 - T.x0 + 1.6, 1.3, T.z1 - T.z0 + 2.4, M.predio2,
+        (T.x0 + T.x1) / 2, SOLO + .08, (T.z0 + T.z1) / 2 + .5, false);
+
+  /* corredor do predio, na entrada do apartamento */
+  const C = { x0: 0.0, x1: 7.6, z0: -1.9, z1: 0.2 };
+  caixa(g, C.x1 - C.x0, .22, C.z1 - C.z0, M.laje, (C.x0 + C.x1) / 2, -.22, (C.z0 + C.z1) / 2, false);
+  caixa(g, C.x1 - C.x0, .95, .1, M.predio, (C.x0 + C.x1) / 2, 0, C.z0 + .06, false);
+  caixa(g, C.x1 - C.x0, .07, .16, M.corrimao, (C.x0 + C.x1) / 2, .95, C.z0 + .06, false);
+
+  /* predios vizinhos, so pra dar escala */
+  const viz = [[-16, -9, 17, 9], [16, -6, 21, 7.5], [-13, 16, 15, 8], [19, 14, 19, 10], [-22, 9, 13, 11]];
+  viz.forEach(([x, z, h, w]) => {
+    caixa(g, w, h, w * .8, (x + z) % 2 ? M.predio : M.predio2, x, SOLO + .1, z, false);
+  });
+
+  /* coqueiros na calcada */
+  for (const [x, z] of [[-6, 9.5], [11, 10.5], [2, 11.5]]) {
+    const h = 8.5;
+    const tr = new THREE.Mesh(new THREE.CylinderGeometry(.18, .34, h, 7), M.tronco);
+    tr.position.set(x, SOLO + h / 2, z); g.add(tr);
+    for (let i = 0; i < 7; i++) {
+      const a = (i / 7) * Math.PI * 2;
+      const f = new THREE.Mesh(new THREE.SphereGeometry(1.7, 7, 5), M.folha);
+      f.scale.set(1, .16, .5);
+      f.position.set(x + Math.cos(a) * 1.4, SOLO + h - .2, z + Math.sin(a) * 1.4);
+      f.rotation.y = -a; f.rotation.z = -.3;
+      g.add(f);
+    }
+  }
+})();
+
+/* ===================== PAVIMENTO INFERIOR ===================== */
+(function terreo() {
+  const g = G.t, m = G.tm;
+  const PORTA = { y0: 0, y1: 2.10 };
+  const JAN   = { y0: 1.05, y1: 2.15, vidro: true };
+
+  /* pisos */
+  piso(g, { x0: EXT.x0, x1: EXT.x1, z0: EXT.z0, z1: EXT.z1 }, M.piso, 0, .22);
+  piso(g, BAIXO.varanda, M.pisoVar, .005, .02);
+  piso(g, BAIXO.lavabo,  M.pisoBox, .005, .02);
+
+  /* --- envelope --- */
+  /* corredor (z0): porta de entrada */
+  parede(g, 'x', EXT.z0, EXT.x0, EXT.x1, 0, PD, M.paredeExt, [{ a: 3.0, b: 3.9, ...PORTA }]);
+  /* lateral esquerda (x0): janela da cozinha e do lavabo */
+  parede(g, 'z', EXT.x0, EXT.z0, EXT.z1, 0, PD, M.paredeExt,
+    [{ a: 0.8, b: 2.0, ...JAN }, { a: 4.4, b: 5.0, y0: 1.5, y1: 2.2, vidro: true }]);
+  /* lateral direita (x1): janelao da sala */
+  parede(g, 'z', EXT.x1, EXT.z0, EXT.z1, 0, PD, M.paredeExt,
+    [{ a: 0.8, b: 3.2, y0: 0.95, y1: 2.2, vidro: true }]);
+  /* fachada (z1): escada fechada, varanda com mureta e tela */
+  parede(g, 'x', EXT.z1, EXT.x0, 4.1, 0, PD, M.paredeExt,
+    [{ a: 0.7, b: 1.6, y0: 1.5, y1: 2.2, vidro: true }]);
+  parede(g, 'x', EXT.z1, 4.1, EXT.x1, 0, PD, M.paredeExt,
+    [{ a: 4.2, b: 7.3, y0: 1.05, y1: PD, telado: true }]);
+
+  /* --- internas --- */
+  /* cozinha americana: parede x=2.6 com grande vao */
+  parede(g, 'z', 2.6, EXT.z0, EXT.z1, 0, PD, M.paredeInt,
+    [{ a: 1.0, b: 2.6, y0: 0, y1: 2.35 }]);
+  /* cozinha / area de servico */
+  parede(g, 'x', 2.8, EXT.x0, 2.6, 0, PD, M.paredeInt, [{ a: 1.5, b: 2.3, ...PORTA }]);
+  /* servico / lavabo */
+  parede(g, 'x', 4.2, EXT.x0, 2.6, 0, PD, M.paredeInt, [{ a: 0.5, b: 1.3, ...PORTA }]);
+  /* sala / escada + varanda */
+  parede(g, 'x', 3.7, 2.6, EXT.x1, 0, PD, M.paredeInt,
+    [{ a: 2.7, b: 4.05, y0: 0, y1: PD }, { a: 4.8, b: 6.6, y0: 0, y1: 2.25, vidro: true }]);
+
+  /* mureta da varanda */
+  caixa(g, 3.3, 1.05, .16, M.paredeExt, 5.75, 0, EXT.z1 - .05);
+
+  /* ================= MOVEIS ================= */
+  /* cozinha: bancada em L + bancada de granito que vira peninsula */
+  caixa(m, 2.1, .84, .58, M.movel, 1.35, 0, 0.55);
+  caixa(m, 2.24, .07, .64, M.granito, 1.35, .84, 0.55);
+  caixa(m, .48, .05, .34, M.inox, 1.1, .88, 0.55, false);
+  caixa(m, .62, .88, .6, M.inox, 2.2, 0, 1.6);              /* fogao */
+  caixa(m, .66, 1.75, .66, M.grafite, .62, 0, 2.3);         /* geladeira */
+  caixa(m, 1.9, .62, .34, M.movel, 1.35, 1.52, .42, false); /* armario aereo */
+  /* peninsula de granito, na divisa com a sala */
+  caixa(m, .22, .9, 1.5, M.movel, 2.55, 0, 1.85);
+  caixa(m, .9, .07, 1.7, M.granito, 2.9, .9, 1.85);
+  const pen = new THREE.Mesh(new THREE.CylinderGeometry(.72, .72, .07, 28), M.granito);
+  pen.position.set(3.25, .935, 2.62); pen.castShadow = true; pen.receiveShadow = true; m.add(pen);
+  /* banquetas */
+  for (const [bx, bz] of [[3.55, 1.95], [4.0, 2.62], [3.3, 3.35]]) {
+    caixa(m, .42, .46, .42, M.preto, bx, 0, bz, false);
+    caixa(m, .42, .5, .06, M.preto, bx, .46, bz - .18, false);
+  }
+
+  /* area de servico: maquina de lavar e tanque */
+  caixa(m, .62, .88, .62, M.branco, .62, 0, 3.2);
+  caixa(m, .6, .18, .6, M.branco, .62, .88, 3.2, false);
+  caixa(m, .56, .8, .5, M.movel, 1.9, 0, 3.15);
+  caixa(m, .6, .06, .54, M.granitoEsc, 1.9, .8, 3.15, false);
+
+  /* lavabo */
+  caixa(m, .78, .76, .46, M.movel, .72, 0, 4.58);
+  caixa(m, .86, .07, .52, M.granito, .72, .76, 4.58);
+  caixa(m, .3, .1, .24, M.branco, .68, .8, 4.58, false);
+  caixa(m, .36, .38, .5, M.branco, 1.95, 0, 4.62);
+  caixa(m, .38, .22, .17, M.branco, 1.95, .38, 4.45, false);
+  caixa(m, .72, .62, .03, M.vidro, .72, 1.02, 4.32, false);
+
+  /* sala: dois sofas, painel de tv, parede 3d e quadros */
+  caixa(m, 2.3, .42, .88, M.sofa, 6.1, 0, .72);             /* sofa junto a parede z0 */
+  caixa(m, 2.3, .46, .26, M.sofa, 6.1, .42, .42, false);
+  for (const ax of [5.3, 6.1, 6.9]) caixa(m, .4, .34, .18, M.almofada, ax, .5, .62, false);
+  caixa(m, .88, .42, 2.0, M.sofa, 7.0, 0, 2.3);             /* sofa junto a parede x1 */
+  caixa(m, .26, .46, 2.0, M.sofa, 7.3, .42, 2.3, false);
+  for (const az of [1.8, 2.8]) caixa(m, .18, .34, .4, M.almofada, 7.1, .5, az, false);
+  /* painel da tv na parede da cozinha */
+  caixa(m, .1, 1.9, 1.3, M.madClara, 2.72, .5, 2.9, false);
+  tv(m, 2.82, 1.25, 2.9, false, 1.0);
+  /* mesa redonda de granito na sala */
+  const mesa = new THREE.Mesh(new THREE.CylinderGeometry(.62, .62, .07, 26), M.granito);
+  mesa.position.set(4.6, .76, 1.0); mesa.castShadow = true; m.add(mesa);
+  caixa(m, .24, .76, .24, M.granitoEsc, 4.6, 0, 1.0, false);
+  for (const [cx2, cz2] of [[4.6, .25], [4.6, 1.75], [3.9, 1.0]]) {
+    caixa(m, .42, .44, .42, M.preto, cx2, 0, cz2, false);
+    caixa(m, .42, .48, .06, M.preto, cx2, .44, cz2 + (cz2 < 1 ? -.18 : .18), false);
+  }
+  /* parede 3d com os quadros coloridos */
+  caixa(m, 4.6, 2.0, .05, M.pared3d, 5.3, .5, .3, false);
+  quadro(m, 4.6, 1.72, .36, true, 1.5, [M.arte1, M.arte2, M.arte3]);
+  quadro(m, 6.6, 1.72, .36, true, 1.5, [M.arte4, M.arte1, M.arte2]);
+  split(m, 5.9, 2.25, .34, true);
+
+  /* varanda: mesa alta e banquetas */
+  const mv = new THREE.Mesh(new THREE.CylinderGeometry(.42, .42, .06, 22), M.branco);
+  mv.position.set(5.2, .73, 4.6); mv.castShadow = true; m.add(mv);
+  caixa(m, .16, .73, .16, M.branco, 5.2, 0, 4.6, false);
+  for (const [bx, bz] of [[4.65, 4.35], [5.75, 4.85]]) caixa(m, .34, .44, .34, M.grafite, bx, 0, bz, false);
+  caixa(m, .5, .5, .5, M.folha, 6.9, .02, 4.4, false);
+
+  /* escada caracol, do terreo ao superior */
+  escadaCaracol(G.tm, 3.35, 4.48, 0, Y2);
+})();
+
+/* ===================== LAJE INTERMEDIARIA ===================== */
+(function lajeIntermediaria() {
+  const g = G.lajeI;
+  const partes = [
+    { x0: EXT.x0, x1: VAZIO.x0, z0: EXT.z0, z1: EXT.z1 },
+    { x0: VAZIO.x1, x1: EXT.x1, z0: EXT.z0, z1: EXT.z1 },
+    { x0: VAZIO.x0, x1: VAZIO.x1, z0: EXT.z0, z1: VAZIO.z0 }
+  ];
+  partes.forEach(r => {
+    caixa(g, r.x1 - r.x0, LAJE, r.z1 - r.z0, M.laje,
+      (r.x0 + r.x1) / 2, PD, (r.z0 + r.z1) / 2);
+  });
+  /* guarda-corpo em volta do vazio da escada */
+  caixa(g, VAZIO.x1 - VAZIO.x0, .92, .07, M.corrimao,
+    (VAZIO.x0 + VAZIO.x1) / 2, Y2, VAZIO.z0 + .03, false);
+  caixa(g, .07, .92, VAZIO.z1 - VAZIO.z0 - .4, M.corrimao,
+    VAZIO.x0 + .03, Y2, (VAZIO.z0 + VAZIO.z1) / 2 + .2, false);
+  caixa(g, .07, .92, VAZIO.z1 - VAZIO.z0 - .4, M.corrimao,
+    VAZIO.x1 - .03, Y2, (VAZIO.z0 + VAZIO.z1) / 2 + .2, false);
+})();
+
+/* ===================== PAVIMENTO SUPERIOR ===================== */
+(function superior() {
+  const g = G.s, m = G.sm;
+  const Y = Y2;
+  const PORTA = { y0: 0, y1: 2.10 };
+  const JAN   = { y0: 1.0, y1: 2.1, vidro: true };
+  const JANB  = { y0: 1.5, y1: 2.2, vidro: true };
+
+  /* pisos */
+  piso(g, ALTO.wc1, M.pisoBox, Y + .02, .02);
+  piso(g, ALTO.wc2, M.pisoBox, Y + .02, .02);
+
+  /* --- envelope --- */
+  parede(g, 'x', EXT.z0, EXT.x0, EXT.x1, Y, PDS, M.paredeExt);
+  parede(g, 'z', EXT.x0, EXT.z0, EXT.z1, Y, PDS, M.paredeExt,
+    [{ a: 0.8, b: 2.2, ...JAN }, { a: 3.3, b: 4.1, ...JANB }]);
+  parede(g, 'z', EXT.x1, EXT.z0, EXT.z1, Y, PDS, M.paredeExt,
+    [{ a: 1.0, b: 2.8, ...JAN }]);
+  parede(g, 'x', EXT.z1, EXT.x0, EXT.x1, Y, PDS, M.paredeExt,
+    [{ a: 0.7, b: 1.5, ...JANB }, { a: 2.9, b: 3.8, ...JANB }, { a: 5.6, b: 6.6, ...JANB }]);
+
+  /* --- internas --- */
+  parede(g, 'x', 2.9, EXT.x0, 4.1, Y, PDS, M.paredeInt,
+    [{ a: 0.6, b: 1.4, ...PORTA }, { a: 2.9, b: 3.7, ...PORTA }]);
+  parede(g, 'z', 2.6, 2.9, EXT.z1, Y, PDS, M.paredeInt);
+  parede(g, 'z', 4.1, EXT.z0, EXT.z1, Y, PDS, M.paredeInt, [{ a: 3.0, b: 3.7, ...PORTA }]);
+  parede(g, 'x', 3.8, 4.1, EXT.x1, Y, PDS, M.paredeInt, [{ a: 4.6, b: 5.4, ...PORTA }]);
+
+  /* ================= SUITE 1 · casal ================= */
+  cama(m, 2.15, 1.45, Y, 1.6);
+  caixa(m, .46, .52, .42, M.movel, 3.25, Y, 1.45, false);          /* criado-mudo */
+  caixa(m, .9, 2.2, .58, M.movel, 0.7, Y, 0.62);                   /* armario */
+  caixa(m, 1.3, 1.5, .05, M.vidro, 3.9, Y + .55, 2.3, false);      /* espelho */
+  tv(m, 3.98, Y + 1.35, 0.95, false, .9);
+  split(m, 2.15, Y + 2.05, 0.35, true);
+  caixa(m, .9, .06, .5, M.madClara, 1.3, Y + .74, 2.55, false);    /* bancada */
+
+  /* ================= SUITE 2 · solteiros ================= */
+  cama(m, 4.85, 1.5, Y, 1.0);
+  cama(m, 6.25, 1.5, Y, 1.0);
+  caixa(m, 2.3, .06, .52, M.movel, 5.6, Y + .72, 0.52, false);     /* bancada sob a janela */
+  caixa(m, .5, .72, .5, M.movel, 6.6, Y, 0.52, false);
+  caixa(m, 2.0, .68, .56, M.movel, 5.4, Y + 1.72, 3.45, false);    /* armario aereo */
+  tv(m, 4.22, Y + 1.35, 2.6, false, .85);
+  split(m, 7.25, Y + 2.05, 1.5, false);
+  caixa(m, .34, .3, .3, M.branco, 6.9, Y + .78, 0.52, false);      /* ventilador */
+
+  /* ================= BANHEIROS ================= */
+  banheiro(m, ALTO.wc1, Y);
+  banheiro(m, ALTO.wc2, Y);
+})();
+
+/* ===================== LAJE DE COBERTURA ===================== */
+(function cobertura() {
+  const g = G.cob;
+  caixa(g, EXT.x1 - EXT.x0 + .3, LAJE, EXT.z1 - EXT.z0 + .3, M.laje,
+    (EXT.x0 + EXT.x1) / 2, TOPO, (EXT.z0 + EXT.z1) / 2);
+  caixa(g, EXT.x1 - EXT.x0 + .4, .1, .14, M.lajeBorda,
+    (EXT.x0 + EXT.x1) / 2, TOPO - .04, EXT.z1 + .18, false);
+  caixa(g, EXT.x1 - EXT.x0 + .4, .1, .14, M.lajeBorda,
+    (EXT.x0 + EXT.x1) / 2, TOPO - .04, EXT.z0 - .18, false);
+})();
+
+/* ===================== ROTULOS ===================== */
+const rotulos = [];
+function area(r) { return ((r.x1 - r.x0) * (r.z1 - r.z0)).toFixed(1).replace('.', ',') + ' m²'; }
+function rotulo(r, andar, y) {
+  const el = document.createElement('div');
+  el.className = 'rot';
+  el.innerHTML = '<b>' + r.n + '</b><i>' + area(r) + '</i>';
+  const o = new CSS2DObject(el);
+  o.position.set((r.x0 + r.x1) / 2 - CX, y, (r.z0 + r.z1) / 2 - CZ);
+  scene.add(o);
+  rotulos.push({ o, el, andar });
+}
+Object.values(BAIXO).forEach(r => rotulo(r, 'baixo', 1.75));
+Object.values(ALTO).forEach(r => rotulo(r, 'alto', Y2 + 1.7));
+
+/* ===================== CAMERA E ESTADO ===================== */
+const ALVO = new THREE.Vector3(0, 1.5, 0);
+const VISTA_INICIAL = MOBILE ? new THREE.Vector3(-13, 13.5, 17.5) : new THREE.Vector3(-11, 10.5, 14);
+
+function irPara(pos, alvo, ms = 900) {
+  const p0 = camera.position.clone(), a0 = controls.target.clone();
+  const t0 = performance.now();
+  (function anima() {
+    const k = Math.min(1, (performance.now() - t0) / ms);
+    const e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+    camera.position.lerpVectors(p0, pos, e);
+    controls.target.lerpVectors(a0, alvo, e);
+    controls.update();
+    if (k < 1) requestAnimationFrame(anima);
+  })();
+}
+function reset() { irPara(VISTA_INICIAL.clone(), ALVO.clone()); }
+camera.position.copy(VISTA_INICIAL);
+controls.target.copy(ALVO);
+controls.update();
+
+let aberto = false, foco = 'tudo', emPlanta = false;
+
+function aplicar() {
+  const soBaixo = foco === 'baixo', soAlto = foco === 'alto';
+  G.t.visible = G.tm.visible = !soAlto;
+  G.s.visible = G.sm.visible = !soBaixo;
+  G.lajeI.visible = !soBaixo;
+  G.cob.visible = !aberto && !soBaixo && !soAlto;
+  rotulos.forEach(r => {
+    let ok = false;
+    if (r.andar === 'baixo') ok = (aberto || soBaixo) && !soAlto;
+    if (r.andar === 'alto')  ok = (aberto || soAlto) && !soBaixo;
+    r.el.classList.toggle('off', !ok);
+  });
+}
+aplicar();
+
+/* ===================== CONTROLES ===================== */
+function marcar(sel, attr, valor) {
+  document.querySelectorAll(sel + ' button').forEach(b =>
+    b.classList.toggle('on', b.getAttribute(attr) === valor));
+}
+function seg(id, attr, fn) {
+  const box = document.getElementById(id);
+  box.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b) return;
+    [...box.children].forEach(x => x.classList.remove('on'));
+    b.classList.add('on');
+    fn(b.getAttribute(attr));
+  });
+}
+seg('segCorte', 'data-n', v => { aberto = v === 'aberto'; aplicar(); });
+seg('segFoco', 'data-f', v => {
+  foco = v;
+  if (v === 'baixo') {
+    aberto = true; marcar('#segCorte', 'data-n', 'aberto'); aplicar();
+    irPara(new THREE.Vector3(-7.5, 9.5, 9.5), new THREE.Vector3(0, .6, 0));
+  } else if (v === 'alto') {
+    aberto = true; marcar('#segCorte', 'data-n', 'aberto'); aplicar();
+    irPara(new THREE.Vector3(-7.5, 12.2, 9.5), new THREE.Vector3(0, Y2 + .5, 0));
+  } else { aplicar(); reset(); }
+});
+document.getElementById('btnReset').addEventListener('click', () => {
+  aberto = false; foco = 'tudo'; emPlanta = false;
+  if (botaoAtivo) { botaoAtivo.classList.remove('on'); botaoAtivo = null; }
+  marcar('#segCorte', 'data-n', 'fechado');
+  marcar('#segFoco', 'data-f', 'tudo');
+  aplicar(); reset();
+});
+document.getElementById('btnVista').addEventListener('click', () => {
+  emPlanta = !emPlanta;
+  if (emPlanta) {
+    aberto = true; marcar('#segCorte', 'data-n', 'aberto'); aplicar();
+    const alvoY = foco === 'alto' ? Y2 : 0;
+    irPara(new THREE.Vector3(0, alvoY + 15.5, .01), new THREE.Vector3(0, alvoY, 0));
+  } else {
+    aberto = false; marcar('#segCorte', 'data-n', 'fechado');
+    aplicar(); reset();
+  }
+});
+document.getElementById('fechaTitulo').addEventListener('click', () =>
+  document.getElementById('titulo').classList.add('fechado'));
+
+/* ===================== LISTA DE AMBIENTES ===================== */
+const ambBox = document.getElementById('amb');
+const GRUPOS = [
+  ['Pavimento inferior', Object.values(BAIXO), 'baixo'],
+  ['Pavimento superior', Object.values(ALTO), 'alto']
+];
+let botaoAtivo = null;
+GRUPOS.forEach(([titulo, itens, andar]) => {
+  const h = document.createElement('h4'); h.textContent = titulo; ambBox.appendChild(h);
+  itens.forEach(r => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = '<span>' + r.n + '</span><i>' + area(r) + '</i>';
+    b.addEventListener('click', () => {
+      if (botaoAtivo) botaoAtivo.classList.remove('on');
+      b.classList.add('on'); botaoAtivo = b;
+      aberto = true; emPlanta = false;
+      marcar('#segCorte', 'data-n', 'aberto');
+      foco = andar;
+      marcar('#segFoco', 'data-f', andar);
+      aplicar();
+      const cx = (r.x0 + r.x1) / 2 - CX, cz = (r.z0 + r.z1) / 2 - CZ;
+      const maior = Math.max(r.x1 - r.x0, r.z1 - r.z0);
+      const raio = Math.max(6.4, maior * (MOBILE ? 2.1 : 1.8));
+      const base = andar === 'alto' ? Y2 + .7 : .7;
+      irPara(new THREE.Vector3(cx - raio * .55, base + raio * .9, cz + raio * .8),
+             new THREE.Vector3(cx, base, cz));
+    });
+    ambBox.appendChild(b);
+  });
+});
+
+/* ===================== LOOP ===================== */
+addEventListener('resize', () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+  labelRenderer.setSize(innerWidth, innerHeight);
+}, { passive: true });
+
+let primeiroQuadro = true;
+(function loop() {
+  requestAnimationFrame(loop);
+  controls.update();
+  renderer.render(scene, camera);
+  labelRenderer.render(scene, camera);
+  if (primeiroQuadro) {
+    primeiroQuadro = false;
+    setTimeout(() => document.getElementById('carregando').classList.add('off'), 280);
+  }
+})();
+/* rede de seguranca: a tela de carregamento nunca pode travar a pagina */
+setTimeout(() => document.getElementById('carregando').classList.add('off'), 6000);
+setTimeout(() => document.getElementById('dica').classList.add('off'), 5400);
+setTimeout(() => document.getElementById('titulo').classList.add('fechado'), MOBILE ? 7000 : 9500);
+</script>
+</body>
+</html>
