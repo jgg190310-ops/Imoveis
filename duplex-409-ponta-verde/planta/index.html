@@ -119,6 +119,8 @@ button{font-family:var(--f);color:inherit;cursor:pointer;border:0;background:non
 
 @media (max-width:900px){
   .amb{display:none}
+  .rot{font-size:11px;padding:3px 9px}
+  .rot i{display:none}
   .titulo{max-width:min(300px,calc(100vw - 32px));top:74px;padding:16px 18px}
   .titulo h1{font-size:24px}
   .titulo p{font-size:12.6px}
@@ -703,7 +705,7 @@ function irPara(pos, alvo, ms = 900) {
   })();
 }
 /* no celular a tela e estreita: afasta a camera mantendo o mesmo angulo */
-const RECUO = MOBILE ? 1.5 : 1;
+const RECUO = MOBILE ? 1.28 : 1;
 function longe(x, y, z, alvo) {
   const a = alvo || new THREE.Vector3(0, 0, 0);
   return new THREE.Vector3(
