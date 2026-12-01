@@ -759,6 +759,22 @@ footer{background:var(--verde-900);border-top:var(--borda);padding:3.4rem 0 2.4r
     revs.forEach(function(el){ el.classList.add('in'); });
   }
 
+  /* rede de segurança: se o observer não disparar (aba em segundo plano,
+     navegador antigo), o conteúdo nunca pode ficar invisível */
+  setTimeout(function(){
+    if(document.querySelectorAll('.rev.in').length < 3){
+      revs.forEach(function(el){ el.style.transitionDelay='0ms'; el.classList.add('in'); });
+    }
+  }, 4000);
+  window.addEventListener('pageshow', function(){
+    setTimeout(function(){
+      revs.forEach(function(el){
+        var r = el.getBoundingClientRect();
+        if(r.top < innerHeight && r.bottom > 0) el.classList.add('in');
+      });
+    }, 300);
+  });
+
   /* ---- filtros da galeria ---- */
   var figs = [].slice.call(document.querySelectorAll('#mosaico figure'));
   var btns = [].slice.call(document.querySelectorAll('#filtros button'));
