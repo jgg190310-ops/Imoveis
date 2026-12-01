@@ -140,7 +140,7 @@ a{color:inherit}
   letter-spacing:.13em;text-transform:uppercase;cursor:pointer;font-family:var(--sans);color:var(--grafite);transition:all .3s}
 .ct:hover{border-color:var(--brasa);color:var(--brasa)}
 .ct.on{background:var(--carvao);color:#fff;border-color:var(--carvao)}
-.palco{height:min(62vh,520px);background:
+.palco{height:min(56vh,480px);background:
    radial-gradient(130% 90% at 50% 8%,#fbf8f3 0%,#ece5db 55%,#ddd4c7 100%);
   border:var(--borda);display:flex;align-items:center;justify-content:center;perspective:1500px;
   touch-action:pan-y;cursor:grab;margin-top:12px;position:relative;overflow:hidden}
@@ -262,6 +262,7 @@ footer .cred{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,
 
 /* ---------- ajustes finais de celular (ficam por ultimo de proposito) ---------- */
 @media(max-width:520px){
+  .palco{height:min(48vh,400px)}
   .aviso{padding:16px 22px 80px}
   .capa-txt{padding-bottom:96px}
   footer{padding-bottom:16px}
