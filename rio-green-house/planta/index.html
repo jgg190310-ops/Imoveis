@@ -207,7 +207,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color('#cfe4d4');
 scene.fog = new THREE.Fog('#cfe4d4', 190, 560);
 
-const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 1400);
+const camera = new THREE.PerspectiveCamera(MOBILE ? 56 : 42, innerWidth / innerHeight, 0.1, 1400);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = .07;
@@ -900,7 +900,7 @@ TODOS_S.forEach(r => rotulo(r, 'cima', Y1 + 1.75));
 
 /* ===================== CÂMERA E ESTADO ===================== */
 const ALVO = new THREE.Vector3(-2, 1.4, 8);
-const VISTA_INICIAL = MOBILE ? new THREE.Vector3(-40, 80, 104) : new THREE.Vector3(-44, 62, 80);
+const VISTA_INICIAL = MOBILE ? new THREE.Vector3(-48, 78, 100) : new THREE.Vector3(-44, 62, 80);
 
 function irPara(pos, alvo, ms = 900) {
   const p0 = camera.position.clone(), a0 = controls.target.clone();
@@ -981,7 +981,7 @@ document.getElementById('btnVista').addEventListener('click', () => {
   if (emPlanta) {
     abrirPiso('cima');
     aplicar();
-    irPara(new THREE.Vector3(0, 152, .01), new THREE.Vector3(0, 0, 0));
+    irPara(new THREE.Vector3(0, MOBILE ? 126 : 152, .01), new THREE.Vector3(0, 0, 0));
   } else {
     abrirPiso('fechado');
     aplicar(); reset();
