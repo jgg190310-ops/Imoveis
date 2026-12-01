@@ -389,7 +389,6 @@ footer .cred{margin-top:34px;padding-top:22px;border-top:1px solid rgba(255,255,
   <div class="planta-topo">
     <button class="ct on" data-vista="perspectiva">Perspectiva</button>
     <button class="ct" data-vista="cima">Vista de cima</button>
-    <button class="ct" data-vista="frente">De frente</button>
     <button class="ct" id="btGira">Girar sozinho</button>
     <button class="ct" id="btMais" aria-label="Aproximar">+ Aproximar</button>
     <button class="ct" id="btMenos" aria-label="Afastar">− Afastar</button>
@@ -663,7 +662,7 @@ MOVEIS.forEach(m=>{
 });
 
 let rx=58,rz=-26,esc=1,arrasta=false,px=0,py=0,pz=0;
-const VISTAS={perspectiva:[58,-26],cima:[0,0],frente:[76,0]};
+const VISTAS={perspectiva:[58,-26],cima:[0,0]};
 function ajusta(){
   const inc=Math.max(Math.cos(rx*Math.PI/180),.34);
   const l=Math.min(palco.clientWidth/(PL.w+110),palco.clientHeight/(PL.h*inc+150),1.5);
