@@ -1,324 +1,1411 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
 <meta name="referrer" content="no-referrer">
-<title>Casa em Geribá · Armação dos Búzios</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casa em Geribá · Armação dos Búzios · Condomínio com piscinas, quadra e sauna</title>
+<meta name="description" content="Casa de temporada em Geribá, Armação dos Búzios: 2 quartos para até 6 pessoas, toda mobiliada, com churrasqueira no quintal, dentro de condomínio com portaria 24 horas, piscinas, quadra, sauna e sala de jogos, a poucos minutos da praia.">
+<meta name="theme-color" content="#0a4039">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Casa em Geribá · Armação dos Búzios">
+<meta property="og:description" content="2 quartos, até 6 pessoas, churrasqueira no quintal e condomínio com piscinas, quadra e sauna, a poucos minutos de Geribá.">
+<meta property="og:image" content="https://img.olx.com.br/images/81/818671568214279.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..900&family=Jost:wght@300..600&display=swap" rel="stylesheet">
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
 :root{
---areia:#f4efe8;--carvao:#1c1b19;--brasa:#b4743f;--pedra:#6f6a63;--linha:rgba(28,27,25,.12);
+  --mar:#0a4039; --mar-2:#0f6054; --mar-3:#2a9d8a; --mar-4:#7ed0bd;
+  --terra:#c4623a; --terra-2:#e08d60; --terra-3:#994523;
+  --dourado:#d9a441; --dourado-2:#f1d08c;
+  --areia:#f8f3ea; --areia-2:#efe7d7; --areia-3:#fdfbf5;
+  --tinta:#16241f; --texto:#4d5f59; --suave:#8a9a94;
+  --sans:'Jost',system-ui,-apple-system,Segoe UI,sans-serif;
+  --display:'Fraunces',Georgia,serif;
+  --borda:rgba(22,36,31,.12);
+  --sombra:0 26px 64px -34px rgba(10,64,57,.5);
 }
-html{scroll-behavior:smooth}
-body{font-family:'Helvetica Neue',Helvetica,Arial,sans-serif;background:var(--areia);color:var(--carvao);-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3{font-weight:300;letter-spacing:-.02em;line-height:1.1}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{background:var(--areia);color:var(--texto);font:400 16px/1.72 var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+::selection{background:var(--mar-3);color:#fff}
+
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.olho{display:inline-block;font:600 10.5px var(--sans);letter-spacing:.3em;
+  text-transform:uppercase;color:var(--terra)}
+h2{font:600 clamp(31px,5.2vw,56px)/1.06 var(--display);color:var(--tinta);letter-spacing:-.02em;
+  font-variation-settings:'opsz' 60}
+h3{font:600 19px var(--display);color:var(--tinta)}
+.lead{font-size:clamp(15.5px,1.8vw,18px);line-height:1.8;color:var(--texto);max-width:62ch}
+
+/* ---------- recorte das fotos (tira a interface do celular) ---------- */
+.cut{position:relative;overflow:hidden;width:100%;aspect-ratio:var(--ar,1.3333);
+  background:var(--areia-2)}
+.cut img{position:absolute;left:0;top:0;width:100%;height:auto;
+  transform:translateY(calc(-1 * var(--ty,0%)));transition:transform .6s}
+.cover{position:relative;overflow:hidden}
+.cover>.cut{position:absolute;top:50%;left:50%;height:100%;width:auto;min-width:100%;
+  transform:translate(-50%,-50%)}
+
+/* marca d'agua de previa */
+#wm{position:fixed;inset:-50%;z-index:9998;pointer-events:none;transform:rotate(-28deg);opacity:.5;
+background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='700' height='210'%3E%3Ctext x='10' y='70' font-family='Georgia,serif' font-size='21' letter-spacing='4' fill='rgba(255,255,255,0.15)'%3EPR%C3%89VIA %C2%B7 N%C3%83O AUTORIZADO%3C/text%3E%3Ctext x='10' y='104' font-family='Georgia,serif' font-size='14' letter-spacing='2' fill='rgba(255,255,255,0.12)'%3ESite por Jo%C3%A3o Gabriel Geo %C2%B7 (31) 99913-1903%3C/text%3E%3Ctext x='10' y='134' font-family='Georgia,serif' font-size='11' fill='rgba(255,255,255,0.1)'%3EProtegido pela Lei 9.610/98%3C/text%3E%3C/svg%3E");background-repeat:repeat}
 
 /* ---------- barra de vidro ---------- */
-.barra{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;
-padding:14px 26px;background:rgba(244,239,232,.6);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
-border-bottom:1px solid rgba(255,255,255,.35);transition:background .4s,padding .4s}
-.barra.solida{background:rgba(244,239,232,.92);padding:10px 26px}
-.marca{font-size:14px;letter-spacing:.22em;text-transform:uppercase}
-.marca b{font-weight:500}
-.menu{display:flex;gap:26px}
-.menu a{color:var(--carvao);text-decoration:none;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;opacity:.75;transition:opacity .3s}
-.menu a:hover{opacity:1}
-@media(max-width:760px){.menu{display:none}}
+#bar{position:fixed;z-index:60;top:0;left:0;right:0;padding:15px 0;
+  transition:background .4s,backdrop-filter .4s,padding .4s,border-color .4s,box-shadow .4s;
+  border-bottom:1px solid transparent}
+#bar.on{background:rgba(248,243,234,.76);backdrop-filter:blur(18px) saturate(1.5);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);padding:9px 0;
+  border-bottom-color:var(--borda);box-shadow:0 10px 30px -24px rgba(10,64,57,.6)}
+#bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap}
+.marca{display:flex;align-items:center;gap:10px;flex:none;min-width:0}
+.marca svg{width:28px;height:28px;color:var(--mar-4);flex:none;transition:color .4s}
+.marca b{display:block;font:600 17px/1.1 var(--display);color:#fff;letter-spacing:-.01em;
+  white-space:nowrap;transition:color .4s}
+.marca i{display:block;font:500 8px var(--sans);letter-spacing:.26em;text-transform:uppercase;
+  color:var(--dourado-2);font-style:normal;margin-top:3px;transition:color .4s}
+#bar.on .marca b{color:var(--tinta)}
+#bar.on .marca i{color:var(--terra)}
+#bar.on .marca svg{color:var(--mar-2)}
+#nav{display:flex;align-items:center;gap:clamp(14px,1.9vw,28px);min-width:0;flex-shrink:1}
+#nav a{font:400 13.5px var(--sans);letter-spacing:.04em;color:rgba(255,255,255,.92);white-space:nowrap;
+  position:relative;padding:4px 0;transition:color .3s}
+#bar.on #nav a{color:var(--texto)}
+#nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;
+  background:var(--terra);transition:right .3s}
+#nav a:hover::after{right:0}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:12px 22px;border-radius:999px;font:500 12px var(--sans);
+  letter-spacing:.12em;text-transform:uppercase;transition:transform .25s,background .25s,box-shadow .25s}
+.btn svg{width:15px;height:15px;flex:none}
+.btn-mar{background:var(--mar);color:var(--dourado-2)}
+.btn-mar:hover{background:var(--mar-2);transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(10,64,57,.85)}
+.btn-terra{background:var(--terra);color:#fff}
+.btn-terra:hover{background:var(--terra-3);transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(153,69,35,.8)}
+.btn-linha{border:1.5px solid rgba(255,255,255,.55);color:#fff}
+.btn-linha:hover{background:rgba(255,255,255,.14);border-color:#fff;transform:translateY(-2px)}
+#burger{display:none;width:42px;height:42px;place-items:center;color:#fff;transition:color .4s}
+#bar.on #burger{color:var(--tinta)}
+#burger svg{width:24px;height:24px}
 
-/* ---------- capa parallax ---------- */
-.capa{position:relative;height:100svh;min-height:540px;overflow:hidden;display:flex;align-items:flex-end}
-.capa-img{position:absolute;inset:-12% 0 -12% 0;background-size:cover;background-position:center;will-change:transform}
-.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 38%,rgba(0,0,0,.72) 100%)}
-.capa-txt{position:relative;z-index:2;padding:0 26px 58px;color:#fff;max-width:1180px;margin:0 auto;width:100%}
-.selo{display:inline-block;font-size:10.5px;letter-spacing:.26em;text-transform:uppercase;border:1px solid rgba(255,255,255,.5);
-padding:6px 13px;border-radius:40px;margin-bottom:20px;backdrop-filter:blur(6px)}
-.capa h1{font-size:clamp(2.6rem,8vw,5.4rem);margin-bottom:12px}
-.capa p{font-size:clamp(.95rem,2.2vw,1.15rem);opacity:.9;font-weight:300;letter-spacing:.04em}
-.rolar{position:absolute;bottom:22px;left:50%;transform:translateX(-50%);z-index:3;width:1px;height:46px;background:rgba(255,255,255,.5);overflow:hidden}
-.rolar::after{content:"";position:absolute;top:-46px;left:0;width:1px;height:46px;background:#fff;animation:desce 2.1s infinite}
-@keyframes desce{to{top:46px}}
+/* menu mobile */
+#menu{position:fixed;inset:0;z-index:70;background:var(--mar);display:none;
+  flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  padding:72px 32px 40px;overflow-y:auto;-webkit-overflow-scrolling:touch}
+#menu.aberto{display:flex}
+#menu a{font:600 clamp(21px,5.4vw,32px)/1.45 var(--display);color:var(--areia);letter-spacing:-.01em}
+#menu a:active{color:var(--dourado)}
+#menu .fecha{position:absolute;top:20px;right:20px;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(248,243,234,.14);color:var(--areia);font-size:26px;line-height:1}
+#menu .zap{margin-top:22px}
 
-/* ---------- blocos ---------- */
-.bloco{max-width:1180px;margin:0 auto;padding:clamp(60px,9vw,118px) 26px}
-.titulo{font-size:clamp(1.7rem,4.4vw,2.9rem);margin-bottom:14px}
-.linha-fina{width:52px;height:1px;background:var(--brasa);margin-bottom:30px}
-.texto{font-size:1.02rem;line-height:1.85;color:var(--pedra);max-width:640px;font-weight:300}
+/* ---------- capa com parallax ---------- */
+#hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;
+  overflow:hidden;background:var(--mar)}
+#herofoto{position:absolute;inset:-12% 0 -12%;will-change:transform}
+#herofoto .cut img{filter:saturate(1.08) contrast(1.04)}
+#hero .veu{position:absolute;inset:0;
+  background:linear-gradient(170deg,rgba(10,64,57,.52) 0%,rgba(15,96,84,.2) 32%,rgba(10,64,57,.5) 64%,rgba(7,38,34,.93) 100%)}
+#hero .bola{position:absolute;top:-16vh;right:-14vw;width:62vw;height:62vw;max-width:720px;max-height:720px;
+  border-radius:50%;background:radial-gradient(circle,rgba(241,208,140,.22) 0%,rgba(42,157,138,.16) 46%,rgba(42,157,138,0) 72%);
+  pointer-events:none}
+#hero .wrap{position:relative;z-index:2;padding:132px 0 clamp(40px,7vh,76px)}
+.selo{display:inline-flex;align-items:center;gap:9px;padding:8px 17px;margin-bottom:24px;
+  border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(10,64,57,.34);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.selo i{width:7px;height:7px;border-radius:50%;background:var(--dourado);font-style:normal;
+  box-shadow:0 0 0 4px rgba(217,164,65,.26)}
+.selo span{font:500 10.5px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:#fff}
+#hero h1{font:300 clamp(40px,9vw,98px)/.96 var(--display);color:#fff;
+  letter-spacing:-.035em;text-shadow:0 10px 40px rgba(3,24,21,.45);font-variation-settings:'opsz' 120}
+#hero h1 em{display:block;font-style:normal;font-weight:700;color:var(--dourado-2)}
+#hero .local{margin-top:22px;font:500 clamp(11px,1.7vw,13.5px) var(--sans);
+  letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.92)}
+#hero .sub{margin-top:14px;font-size:clamp(15px,1.9vw,18px);color:rgba(255,255,255,.9);max-width:48ch}
+#hero .acoes{margin-top:30px;display:flex;flex-wrap:wrap;gap:12px}
+.rolar{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);
+  display:grid;place-items:center;gap:7px;color:rgba(255,255,255,.8)}
+.rolar span{font:500 9px var(--sans);letter-spacing:.26em;text-transform:uppercase}
+.rolar i{display:block;width:2px;height:34px;border-radius:2px;
+  background:linear-gradient(var(--dourado),transparent);animation:desce 2.1s infinite}
+@keyframes desce{0%{opacity:0;transform:scaleY(.2);transform-origin:top}
+  50%{opacity:1;transform:scaleY(1);transform-origin:top}
+  100%{opacity:0;transform:scaleY(1);transform-origin:bottom}}
 
-/* ---------- destaques ---------- */
-.destaques{display:grid;grid-template-columns:repeat(auto-fit,minmax(144px,1fr));gap:1px;background:var(--linha);border:1px solid var(--linha)}
-.dest{background:var(--areia);padding:30px 18px;text-align:center}
-.dest .n{font-size:2.1rem;font-weight:200;color:var(--brasa);line-height:1}
-.dest .r{font-size:11px;letter-spacing:.17em;text-transform:uppercase;color:var(--pedra);margin-top:9px}
+/* ---------- faixa ---------- */
+#faixa{background:var(--mar);color:var(--dourado-2);position:relative;z-index:3}
+#faixa .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;
+  gap:10px 26px;padding:17px 0}
+#faixa b{font:500 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:9px}
+#faixa b svg{width:16px;height:16px;color:var(--mar-4);flex:none}
 
-/* ---------- mosaico ---------- */
-.mosaico{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:min(21vw,230px);gap:9px}
-.mosaico figure{overflow:hidden;position:relative;background:#ddd6cc;cursor:pointer}
-.mosaico img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 1.05s cubic-bezier(.2,.7,.3,1)}
-.mosaico figure:hover img{transform:scale(1.07)}
-.g1{grid-column:span 2;grid-row:span 2}
-.g2{grid-column:span 2}
-.g3{grid-row:span 2}
-@media(max-width:860px){.mosaico{grid-template-columns:repeat(2,1fr);grid-auto-rows:40vw}
-.g1{grid-column:span 2;grid-row:span 1}.g2{grid-column:span 2}.g3{grid-row:span 1}}
+/* ---------- números ---------- */
+#numeros{background:var(--areia-2);border-bottom:1px solid var(--borda)}
+#numeros .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.num{padding:clamp(26px,4vw,40px) 10px;text-align:center;border-right:1px solid var(--borda);min-width:0}
+.num:last-child{border-right:0}
+.num b{display:block;font:700 clamp(26px,4.2vw,46px)/1 var(--display);color:var(--mar-2);letter-spacing:-.03em;
+  max-width:100%;overflow-wrap:anywhere}
+.num.texto b{font-size:clamp(19px,2.9vw,32px);letter-spacing:-.01em}
+.num span{display:block;margin-top:8px;font:500 9.5px var(--sans);letter-spacing:.2em;
+  text-transform:uppercase;color:var(--suave)}
 
-/* ---------- comodidades ---------- */
-.coms{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:13px;margin-top:34px}
-.com{display:flex;align-items:center;gap:13px;padding:17px 19px;background:#fff;border:1px solid var(--linha)}
-.com span{font-size:.93rem;color:var(--carvao);font-weight:300}
-.pt{width:5px;height:5px;background:var(--brasa);border-radius:50%;flex-shrink:0}
+/* ---------- seções ---------- */
+section{padding:clamp(64px,10vh,118px) 0}
+.cab{max-width:66ch;margin-bottom:clamp(32px,5vh,54px)}
+.cab .olho{margin-bottom:14px}
+.cab h2+p{margin-top:18px}
 
-/* ---------- tarifas ---------- */
-.tarifas{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:13px;margin-top:34px}
-.tar{background:#fff;border:1px solid var(--linha);padding:30px 26px;position:relative;overflow:hidden}
-.tar.destaque{background:var(--carvao);color:#fff;border-color:var(--carvao)}
-.tar h4{font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--pedra);font-weight:400;margin-bottom:13px}
-.tar.destaque h4{color:rgba(255,255,255,.62)}
-.tar .v{font-size:2.05rem;font-weight:200;letter-spacing:-.02em}
-.tar .obs{font-size:.83rem;color:var(--pedra);margin-top:7px;font-weight:300}
-.tar.destaque .obs{color:rgba(255,255,255,.6)}
+/* a casa */
+#acasa .duo{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,5vw,64px);align-items:center}
+#acasa .fig{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
+#acasa .fig .tag{position:absolute;left:16px;bottom:16px;padding:9px 16px;border-radius:999px;
+  background:var(--dourado);color:var(--mar);font:500 10px var(--sans);
+  letter-spacing:.2em;text-transform:uppercase;z-index:2}
+
+/* cards */
+.cards{margin-top:clamp(34px,5vh,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{position:relative;border-radius:20px;overflow:hidden;height:330px;display:flex;
+  align-items:flex-end;padding:22px;color:#fff;box-shadow:var(--sombra)}
+.card>.cover{position:absolute;inset:0;z-index:0}
+.card .cor{position:absolute;inset:0;z-index:1}
+.card.c1 .cor{background:linear-gradient(to top,rgba(7,45,40,.95) 0%,rgba(15,96,84,.58) 36%,rgba(42,157,138,.12) 68%,rgba(42,157,138,0) 100%)}
+.card.c2 .cor{background:linear-gradient(to top,rgba(153,69,35,.95) 0%,rgba(196,98,58,.56) 36%,rgba(224,141,96,.12) 68%,rgba(224,141,96,0) 100%)}
+.card.c3 .cor{background:linear-gradient(to top,rgba(58,46,26,.95) 0%,rgba(118,92,45,.56) 36%,rgba(217,164,65,.12) 68%,rgba(217,164,65,0) 100%)}
+.card .txt{position:relative;z-index:2}
+.card h3{color:#fff;font-size:22px;text-shadow:0 2px 12px rgba(0,0,0,.45)}
+.card p{margin-top:6px;font-size:14.2px;line-height:1.62;color:rgba(255,255,255,.95);text-shadow:0 1px 10px rgba(0,0,0,.45)}
+
+/* galeria em mosaico */
+#galeria{background:var(--areia-2)}
+.grade{columns:3;column-gap:14px}
+.ft{display:block;width:100%;break-inside:avoid;margin:0 0 14px;padding:0;border-radius:14px;
+  overflow:hidden;cursor:zoom-in;background:var(--areia);
+  transition:transform .35s,box-shadow .35s;box-shadow:0 10px 26px -22px rgba(10,64,57,.7)}
+.ft:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+.ft:hover .cut img{transform:translateY(calc(-1 * var(--ty,0%))) scale(1.06)}
+.maisft{margin-top:10px;text-align:center}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:9999;background:rgba(6,20,18,.985);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;
+  align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)}
+#lb.aberto{display:flex}
+#lbBox{position:relative;overflow:hidden;border-radius:10px;
+  width:min(100%,calc(82vh * var(--ar,1.3333)));aspect-ratio:var(--ar,1.3333);
+  box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+#lbBox img{position:absolute;left:0;top:0;width:100%;height:auto;
+  transform:translateY(calc(-1 * var(--ty,0%)))}
+#lb .fechalb{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;
+  border-radius:50%;background:rgba(248,243,234,.16);color:#fff;font-size:26px;line-height:1;
+  display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);z-index:3}
+#lb .seta{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;
+  background:rgba(248,243,234,.16);color:#fff;display:grid;place-items:center;z-index:3;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#lb .seta svg{width:22px;height:22px}
+#lb .ant{left:max(10px,env(safe-area-inset-left))}
+#lb .prox{right:max(10px,env(safe-area-inset-right))}
+#lb .cont{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  font:500 11px var(--sans);letter-spacing:.2em;color:rgba(255,255,255,.85);
+  background:rgba(6,20,18,.65);padding:8px 16px;border-radius:999px;z-index:3;text-align:center;max-width:86vw}
+
+/* estrutura */
+.listas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,4vw,52px)}
+.bloco{background:#fff;border:1px solid var(--borda);border-radius:20px;padding:clamp(22px,3vw,32px);
+  box-shadow:0 18px 44px -38px rgba(10,64,57,.5)}
+.bloco h3{margin-bottom:16px;padding-bottom:14px;border-bottom:2px solid var(--dourado);
+  letter-spacing:-.01em;font-size:17px}
+.bloco ul{list-style:none;display:grid;gap:11px}
+.bloco li{display:flex;align-items:flex-start;gap:11px;font-size:15.2px;line-height:1.58}
+.bloco li svg{width:17px;height:17px;flex:none;margin-top:4px;color:var(--mar-3)}
+.bloco li b{color:var(--tinta);font-weight:500}
+
+/* planta 3d */
+#planta3d{background:var(--mar);color:var(--areia)}
+#planta3d h2{color:#fff}
+#planta3d .lead{color:rgba(248,243,234,.82)}
+#planta3d .olho{color:var(--dourado)}
+#planta3d .caixa{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,60px);align-items:center}
+.plantafig{position:relative;border-radius:20px;padding:clamp(20px,3vw,34px);
+  background:rgba(248,243,234,.07);border:1px solid rgba(248,243,234,.16);display:grid;place-items:center}
+.plantafig svg{width:100%;max-width:400px;height:auto}
+.plantafig .tag{position:absolute;right:14px;top:14px;padding:7px 14px;border-radius:999px;
+  background:var(--dourado);color:var(--mar);font:500 9.5px var(--sans);
+  letter-spacing:.2em;text-transform:uppercase}
+#planta3d .aviso{margin-top:18px;font-size:13.4px;color:rgba(248,243,234,.6);max-width:52ch}
+
+/* localização */
+.mapa{border-radius:20px;overflow:hidden;border:1px solid var(--borda);box-shadow:var(--sombra);
+  background:var(--areia-2)}
+.mapa iframe{display:block;width:100%;height:clamp(300px,48vh,460px);border:0}
+.perto{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.perto div{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:18px 20px}
+.perto b{display:block;font:700 22px var(--display);color:var(--terra);letter-spacing:-.02em}
+.perto span{display:block;margin-top:4px;font-size:14px;color:var(--suave)}
+
+/* valores */
+#valores{background:var(--areia-3)}
+.preco{background:var(--mar);border-radius:24px;padding:clamp(28px,4.5vw,46px);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:24px;
+  box-shadow:0 30px 70px -40px rgba(10,64,57,.85)}
+.preco .v small{display:block;font:500 10px var(--sans);letter-spacing:.24em;
+  text-transform:uppercase;color:var(--mar-4)}
+.preco .v b{display:block;margin-top:8px;font:700 clamp(38px,6.5vw,64px)/1 var(--display);
+  color:var(--dourado-2);letter-spacing:-.035em}
+.preco .v span{display:block;margin-top:8px;font-size:14.5px;color:rgba(248,243,234,.78)}
+.preco .acao{display:grid;gap:10px}
+.preco .acao .btn{padding:16px 30px;font-size:13px}
+.obs{margin-top:22px;font-size:14px;color:var(--suave);max-width:70ch}
+
+/* rodapé */
+footer{background:var(--tinta);color:rgba(248,243,234,.68);padding:clamp(44px,7vh,76px) 0 calc(32px + 76px)}
+footer .topo{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;
+  padding-bottom:28px;border-bottom:1px solid rgba(248,243,234,.14)}
+footer .marca b{color:var(--areia);font-size:21px}
+footer .marca i{color:var(--dourado)}
+footer .marca svg{color:var(--dourado)}
+footer .cont{display:grid;gap:8px;font-size:14.6px}
+footer .cont a{display:inline-flex;align-items:center;gap:9px;transition:color .25s}
+footer .cont a:hover{color:var(--dourado-2)}
+footer .cont svg{width:16px;height:16px;flex:none;color:var(--mar-3)}
+footer .fim{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;
+  font-size:12.6px;color:rgba(248,243,234,.5)}
+footer .fim a{color:var(--dourado-2)}
+footer .credito{margin-top:18px;font-size:12.6px;line-height:1.7;color:rgba(248,243,234,.42)}
+footer .credito a{color:var(--dourado-2)}
+
+/* botão fixo */
+#zap{position:fixed;z-index:50;right:max(16px,env(safe-area-inset-right));
+  bottom:max(16px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:10px;
+  padding:14px 22px;border-radius:999px;background:var(--terra);color:#fff;
+  font:500 12.5px var(--sans);letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 18px 40px -18px rgba(153,69,35,.85);transition:transform .25s,box-shadow .25s}
+#zap svg{width:19px;height:19px;flex:none}
+#zap:hover{transform:translateY(-3px);box-shadow:0 24px 50px -20px rgba(153,69,35,.9)}
+
+/* revelar */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,.9,.3,1),transform .8s cubic-bezier(.22,.9,.3,1)}
+.rv.on{opacity:1;transform:none}
+
+@media (max-width:1150px){
+  #nav{display:none}
+  #bar .btn{display:none}
+  #burger{display:grid}
+  #acasa .duo,#planta3d .caixa{grid-template-columns:minmax(0,1fr)}
+  .cards{grid-template-columns:1fr}
+  .card{height:250px}
+  .listas{grid-template-columns:1fr}
+  .grade{columns:2;column-gap:12px}
+  .ft{margin-bottom:12px}
+  #numeros .wrap{grid-template-columns:repeat(2,1fr)}
+  .num:nth-child(2){border-right:0}
+  .num:nth-child(1),.num:nth-child(2){border-bottom:1px solid var(--borda)}
+  .perto{grid-template-columns:1fr}
+  #faixa .wrap{justify-content:flex-start}
+  #zap{padding:13px 18px;font-size:11.5px}
+  #hero .wrap{padding-top:112px}
+}
+@media (max-width:520px){
+  #faixa b{font-size:10px;letter-spacing:.14em}
+  #hero .local{letter-spacing:.14em}
+  .preco{flex-direction:column;align-items:stretch}
+  .preco .acao .btn{width:100%}
+  .grade{columns:1}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+
+/* ================= VÍDEO ================= */
+#video{background:var(--areia-3);padding:clamp(56px,9vh,104px) 0}
+#video .duo{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);
+  gap:clamp(28px,5vw,64px);align-items:center}
+#video .player{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--sombra);
+  background:var(--mar);aspect-ratio:9/12;max-height:72vh;margin-inline:auto;width:100%}
+#video .player video{width:100%;height:100%;object-fit:cover;display:block;background:var(--mar)}
+#video .player .play{position:absolute;inset:0;display:grid;place-items:center;
+  background:linear-gradient(180deg,rgba(10,64,57,.18),rgba(10,64,57,.55));
+  transition:opacity .35s;cursor:pointer}
+#video .player.rodando .play{opacity:0;pointer-events:none}
+#video .play i{width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
+  background:rgba(248,243,234,.92);box-shadow:0 18px 44px -18px rgba(0,0,0,.6);
+  transition:transform .3s;font-style:normal}
+#video .play:hover i{transform:scale(1.07)}
+#video .play svg{width:26px;height:26px;color:var(--mar);margin-left:4px}
+#video .play b{position:absolute;bottom:22px;left:0;right:0;text-align:center;
+  font:500 11px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.9)}
+#video .cab{text-align:center;max-width:720px;margin:0 auto clamp(34px,5vh,56px)}
+#video .cab .lead{margin:18px auto 0}
+#video .cab .olho{justify-content:center}
+#video .cab .olho::after{content:"";width:26px;height:1px;background:currentColor;opacity:.55;flex:none}
+#video .player.aereo{aspect-ratio:16/9;max-height:none;border-radius:3px;
+  margin:0 auto clamp(40px,6vh,76px);box-shadow:0 36px 84px -48px rgba(10,64,57,.85)}
+#video .player.aereo::after{content:"";position:absolute;inset:14px;z-index:2;pointer-events:none;
+  border:1px solid rgba(248,243,234,.3);transition:opacity .35s}
+#video .player.aereo.rodando::after{opacity:0}
+#video .tit{font:400 clamp(25px,3.4vw,38px)/1.08 var(--display);color:var(--tinta);
+  letter-spacing:-.025em;margin:14px 0 0;font-variation-settings:'opsz' 60}
+#video .tit em{font-style:italic;color:var(--terra);font-weight:400}
+#video .player{border-radius:3px}
+#video .notas{display:grid;gap:14px;margin-top:26px}
+#video .notas div{display:flex;gap:12px;align-items:flex-start;font-size:15px;color:var(--texto)}
+#video .notas svg{width:18px;height:18px;flex:none;margin-top:4px;color:var(--terra)}
+#video .aviso{margin-top:22px;font-size:13.2px;color:var(--suave);max-width:50ch}
+
+/* ================= AMBIENTES ================= */
+#ambientes{background:var(--areia);padding:clamp(60px,10vh,120px) 0}
+#ambientes .cab{text-align:center;max-width:720px;margin:0 auto clamp(40px,6vh,72px)}
+#ambientes .cab .lead{margin:16px auto 0}
+.amb{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:clamp(26px,4.5vw,60px);align-items:center;margin-bottom:clamp(44px,7vh,88px)}
+.amb:last-child{margin-bottom:0}
+.amb.inv .fotos{order:2}
+.amb .fotos{display:grid;gap:14px}
+.amb .fotos.dupla{grid-template-columns:1.25fr .75fr}
+.amb .fotos .q{position:relative;border-radius:20px;overflow:hidden;box-shadow:var(--sombra)}
+.amb .fotos .q img{width:100%;height:100%;object-fit:cover;display:block;
+  transition:transform .8s cubic-bezier(.2,.7,.3,1)}
+.amb .fotos .q:hover img{transform:scale(1.045)}
+.amb .fotos.dupla .q:first-child{aspect-ratio:4/3}
+.amb .fotos.dupla .q:last-child{aspect-ratio:3/4}
+.amb .fotos.solo .q{aspect-ratio:4/3}
+.amb .fotos.solo .q img{object-position:50% 62%}
+.amb .texto h3{font-size:clamp(25px,3.4vw,36px);line-height:1.12;letter-spacing:-.02em;
+  font-variation-settings:'opsz' 48;margin:12px 0 16px}
+.amb .texto p{font-size:clamp(15px,1.7vw,17px);line-height:1.8;max-width:50ch}
+.amb .marcas{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.amb .marcas span{padding:7px 14px;border-radius:999px;background:var(--areia-2);
+  border:1px solid var(--borda);font:500 12px var(--sans);letter-spacing:.06em;color:var(--mar-2)}
+
+/* ================= FILTROS DA GALERIA ================= */
+#galeria .filtros{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 26px}
+#galeria .filtros button{padding:9px 18px;border-radius:999px;border:1px solid var(--borda);
+  background:transparent;font:500 12.5px var(--sans);letter-spacing:.05em;color:var(--texto);
+  transition:background .25s,color .25s,border-color .25s}
+#galeria .filtros button:hover{border-color:var(--mar-3);color:var(--mar-2)}
+#galeria .filtros button.on{background:var(--mar);border-color:var(--mar);color:var(--dourado-2)}
+
+/* ================= A PRAIA ================= */
+#condo{background:var(--mar-2);color:var(--areia);padding:clamp(60px,10vh,120px) 0;
+  position:relative;overflow:hidden}
+#condo::before{content:"";position:absolute;inset:auto -10% -40% -10%;height:70%;
+  background:radial-gradient(60% 100% at 50% 100%,rgba(126,208,189,.22),transparent 70%)}
+#condo .wrap{position:relative}
+#condo h2{color:#fff}
+#condo .olho{color:var(--dourado)}
+#condo .lead{color:rgba(248,243,234,.84)}
+#condo .duo{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);
+  gap:clamp(28px,5vw,64px);align-items:center}
+#condo .fotos{display:grid;grid-template-columns:1.3fr .7fr;gap:14px}
+#condo .fotos.uma{grid-template-columns:1fr}
+#condo .fotos.uma .q{aspect-ratio:4/3}
+#condo .fotos .q{border-radius:20px;overflow:hidden;box-shadow:0 30px 70px -36px rgba(0,0,0,.75);
+  position:relative}
+#condo .fotos .q img{width:100%;height:100%;object-fit:cover;display:block}
+#condo .fotos .q:first-child{aspect-ratio:4/3}
+#condo .fotos .q:last-child{aspect-ratio:3/4}
+#condo .fotos .q .leg{position:absolute;left:10px;right:10px;bottom:10px;padding:7px 12px;
+  border-radius:12px;background:rgba(10,64,57,.68);backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);font:500 11px var(--sans);letter-spacing:.1em;
+  text-transform:uppercase;color:var(--dourado-2);text-align:center}
+#condo .itens{display:grid;gap:16px;margin-top:28px}
+#condo .itens>div{display:flex;gap:14px;align-items:flex-start}
+#condo .itens svg{width:20px;height:20px;flex:none;margin-top:3px;color:var(--mar-4)}
+#condo .itens b{display:block;color:#fff;font:600 16px var(--display);margin-bottom:2px}
+#condo .itens p{font-size:14.6px;line-height:1.7;color:rgba(248,243,234,.76);max-width:46ch}
+
+/* ================= COMO RESERVAR ================= */
+#reservar{background:var(--areia-2);padding:clamp(56px,9vh,104px) 0}
+#reservar .cab{text-align:center;max-width:680px;margin:0 auto clamp(38px,6vh,64px)}
+#reservar .passos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,28px)}
+#reservar .p{background:var(--areia-3);border:1px solid var(--borda);border-radius:20px;
+  padding:clamp(22px,3vw,30px);position:relative;overflow:hidden;
+  transition:transform .35s,box-shadow .35s}
+#reservar .p:hover{transform:translateY(-5px);box-shadow:var(--sombra)}
+#reservar .p b.n{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;
+  background:var(--mar);color:var(--dourado-2);font:600 17px var(--display);margin-bottom:18px}
+#reservar .p h3{margin-bottom:9px}
+#reservar .p p{font-size:14.6px;line-height:1.72}
+#reservar .p::after{content:"";position:absolute;right:-28px;top:-28px;width:92px;height:92px;
+  border-radius:50%;background:var(--terra);opacity:.07}
+#reservar .fecho{margin-top:clamp(30px,5vh,48px);text-align:center}
+#reservar .fecho .btn{margin:0 6px 10px}
+
+/* ================= FAQ ================= */
+#faq{background:var(--areia-3);padding:clamp(56px,9vh,104px) 0}
+#faq .caixa{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  gap:clamp(28px,5vw,64px);align-items:start}
+#faq .lista{display:grid;gap:10px}
+#faq details{border:1px solid var(--borda);border-radius:16px;background:var(--areia);
+  overflow:hidden;transition:border-color .3s,box-shadow .3s}
+#faq details[open]{border-color:rgba(42,157,138,.4);box-shadow:0 18px 44px -32px rgba(10,64,57,.6)}
+#faq summary{list-style:none;cursor:pointer;padding:17px 54px 17px 20px;position:relative;
+  font:600 16px var(--display);color:var(--tinta);line-height:1.4}
+#faq summary::-webkit-details-marker{display:none}
+#faq summary::after{content:"";position:absolute;right:21px;top:50%;width:11px;height:11px;
+  margin-top:-7px;border-right:2px solid var(--terra);border-bottom:2px solid var(--terra);
+  transform:rotate(45deg);transition:transform .3s}
+#faq details[open] summary::after{transform:rotate(-135deg);margin-top:-3px}
+#faq .resp{padding:0 20px 19px;font-size:15px;line-height:1.78;color:var(--texto)}
+#faq .apoio{position:sticky;top:96px}
+#faq .apoio .cartao{margin-top:24px;background:var(--mar);color:var(--areia);border-radius:20px;
+  padding:clamp(22px,3vw,30px)}
+#faq .apoio .cartao h3{color:#fff;margin-bottom:8px}
+#faq .apoio .cartao p{font-size:14.6px;line-height:1.7;color:rgba(248,243,234,.78);margin-bottom:18px}
+
+/* ================= AJUSTES RESPONSIVOS DAS SEÇÕES NOVAS ================= */
+@media (max-width:980px){
+  #video .duo,#condo .duo,#faq .caixa{grid-template-columns:1fr}
+  #video .player{max-width:420px;aspect-ratio:9/13}
+  #video .player.aereo{max-width:none;aspect-ratio:16/9}
+  #reservar .passos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .amb{grid-template-columns:1fr;gap:24px}
+  .amb.inv .fotos{order:0}
+  #faq .apoio{position:static}
+}
+@media (max-width:600px){
+  #reservar .passos{grid-template-columns:1fr}
+  .amb .fotos.dupla{grid-template-columns:1fr}
+  .amb .fotos.dupla .q:last-child{aspect-ratio:4/3}
+  #condo .fotos{grid-template-columns:1fr}
+  #condo .fotos .q:last-child{aspect-ratio:4/3}
+}
+
+/* ================================================================
+   REFINAMENTO VISUAL
+   ================================================================ */
+
+/* ---------- textura de papel nas seções claras ---------- */
+#acasa,#ambientes,#galeria,#estrutura,#local,#valores,#reservar,#faq,#video,#numeros{
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.86' numOctaves='3'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='.045'/%3E%3C/svg%3E")}
+
+/* ---------- barra de progresso de leitura ---------- */
+#prog{position:fixed;z-index:65;top:0;left:0;height:2px;width:0;
+  background:linear-gradient(90deg,var(--dourado),var(--terra-2));
+  box-shadow:0 0 12px rgba(217,164,65,.6);transition:width .12s linear}
+
+/* ---------- olho com régua ---------- */
+.olho{display:inline-flex;align-items:center;gap:11px}
+.olho::before{content:"";width:26px;height:1px;background:currentColor;opacity:.55;flex:none}
+#ambientes .cab .olho,#reservar .cab .olho{justify-content:center}
+#ambientes .cab .olho::after,#reservar .cab .olho::after{
+  content:"";width:26px;height:1px;background:currentColor;opacity:.55;flex:none}
+
+/* ---------- títulos com ênfase editorial ---------- */
+h2 em{font-style:italic;font-weight:400;color:var(--terra);font-variation-settings:'opsz' 72}
+#condo h2 em,#planta3d h2 em{color:var(--dourado-2)}
+h2{line-height:1.02;letter-spacing:-.028em}
+.cab h2+p,.cab h2+.lead{margin-top:20px}
+
+/* ---------- capa ---------- */
+#capavid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
+  opacity:0;transition:opacity 1.4s ease;pointer-events:none}
+#capavid.on{opacity:1}
+#hero.comvideo .veu{background:
+  linear-gradient(180deg,rgba(4,22,20,.46) 0%,rgba(4,22,20,.08) 26%,rgba(4,22,20,.34) 58%,rgba(4,22,20,.93) 100%),
+  linear-gradient(90deg,rgba(4,22,20,.58) 0%,rgba(4,22,20,.1) 56%,rgba(4,22,20,0) 100%)}
+#hero.comvideo .bola{opacity:.45}
+@media (prefers-reduced-motion:reduce){#capavid{display:none}}
+#hero h1{font-weight:200;letter-spacing:-.045em}
+#hero h1 em{font-weight:600;font-style:italic;letter-spacing:-.035em;
+  background:linear-gradient(100deg,#fbeec9 0%,var(--dourado-2) 42%,var(--dourado) 100%);
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+#hero .veu{background:
+  linear-gradient(170deg,rgba(10,64,57,.46) 0%,rgba(15,96,84,.12) 30%,rgba(10,64,57,.46) 62%,rgba(5,30,27,.95) 100%),
+  linear-gradient(90deg,rgba(5,30,27,.62) 0%,rgba(5,30,27,.12) 56%,rgba(5,30,27,0) 100%)}
+#hero .local{position:relative;padding-left:0}
+#hero .acoes{margin-top:34px;gap:14px}
+#hero .wrap{padding-bottom:clamp(96px,14vh,150px)}
+
+/* painel de vidro com os destaques */
+.painel{position:absolute;z-index:3;right:max(4vw,calc((100vw - 1180px)/2));bottom:clamp(96px,14vh,150px);
+  display:grid;grid-template-columns:repeat(3,auto);gap:0;
+  border:1px solid rgba(255,255,255,.26);border-radius:18px;overflow:hidden;
+  background:rgba(8,46,41,.4);backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  box-shadow:0 26px 60px -34px rgba(0,0,0,.8)}
+.painel div{padding:18px 26px;text-align:center;border-right:1px solid rgba(255,255,255,.16)}
+.painel div:last-child{border-right:0}
+.painel b{display:block;font:600 26px/1 var(--display);color:#fff;letter-spacing:-.02em}
+.painel span{display:block;margin-top:7px;font:500 9px var(--sans);letter-spacing:.22em;
+  text-transform:uppercase;color:var(--dourado-2)}
+
+.rolar{bottom:26px;gap:10px;opacity:.85}
+.rolar i{height:44px;width:1px;background:linear-gradient(var(--dourado-2),transparent)}
+
+/* ---------- faixa com losangos ---------- */
+#faixa .wrap{gap:clamp(16px,2.6vw,34px);padding-block:clamp(15px,2.4vh,22px)}
+#faixa b{gap:10px;letter-spacing:.17em;position:relative}
+#faixa b+b::before{content:"";position:absolute;left:clamp(-18px,-1.3vw,-10px);top:50%;
+  width:4px;height:4px;margin-top:-2px;transform:rotate(45deg);background:var(--dourado);opacity:.65}
+#faixa b svg{color:var(--mar-4);opacity:.9}
+
+/* ---------- números ---------- */
+#numeros .wrap{border-left:1px solid var(--borda);border-right:1px solid var(--borda)}
+.num{position:relative;transition:background .35s}
+.num:hover{background:rgba(217,164,65,.07)}
+.num b{font-weight:300;letter-spacing:-.045em}
+.num::after{content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(16px,2.4vw,26px);
+  width:22px;height:1px;background:var(--dourado);opacity:0;transition:opacity .35s,width .35s}
+.num:hover::after{opacity:.9;width:38px}
+
+/* ---------- a casa: moldura deslocada ---------- */
+#acasa .fig{border-radius:4px;box-shadow:0 36px 80px -44px rgba(10,64,57,.75)}
+#acasa .duo>.rv:first-child{position:relative}
+#acasa .fig::after{content:"";position:absolute;inset:14px;border:1px solid rgba(248,243,234,.42);
+  border-radius:2px;pointer-events:none;z-index:3}
+#acasa .fig .tag{left:0;bottom:0;border-radius:0 12px 0 0;padding:11px 20px}
+
+/* ---------- cards ---------- */
+.card{height:380px;border-radius:4px;padding:26px}
+.card .txt{position:relative;padding-top:16px}
+.card .txt::before{content:"";position:absolute;top:0;left:0;width:34px;height:1px;
+  background:var(--dourado-2);transition:width .45s}
+.card:hover .txt::before{width:72px}
+.card .cut img{transition:transform .9s cubic-bezier(.2,.7,.3,1)}
+.card:hover .cut img{transform:translateY(calc(-1 * var(--ty,0%))) scale(1.07)}
+.card h3{font-weight:500;letter-spacing:-.01em}
+
+/* ---------- ambientes ---------- */
+.amb{position:relative;align-items:center}
+.amb .texto{position:relative}
+.amb .texto::before{content:attr(data-n);position:absolute;top:-30px;left:-6px;
+  font:300 clamp(70px,9vw,124px)/1 var(--display);color:var(--terra);opacity:.1;
+  letter-spacing:-.05em;pointer-events:none;z-index:0}
+.amb .texto>*{position:relative;z-index:1}
+.amb .texto h3{font-weight:400;letter-spacing:-.025em}
+.amb .fotos .q{border-radius:3px;box-shadow:0 30px 70px -42px rgba(10,64,57,.8)}
+.amb .fotos.dupla{grid-template-columns:1.18fr .82fr;gap:18px;align-items:center}
+.amb .fotos.dupla .q:last-child{box-shadow:0 36px 76px -40px rgba(10,64,57,.9)}
+.amb .fotos.solo .q{border-radius:3px}
+.amb .marcas span{border-radius:2px;background:transparent;border-color:rgba(22,36,31,.18);
+  letter-spacing:.09em;text-transform:uppercase;font-size:10.5px;padding:8px 13px}
+
+/* ---------- galeria ---------- */
+#galeria .filtros{gap:8px;margin-bottom:30px}
+#galeria .filtros button{border-radius:2px;text-transform:uppercase;letter-spacing:.14em;
+  font-size:10.5px;padding:11px 18px}
+.grade{column-gap:18px}
+.ft{border-radius:3px;margin-bottom:18px;position:relative;
+  box-shadow:0 14px 34px -26px rgba(10,64,57,.8)}
+.ft::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(to top,rgba(5,30,27,.5),rgba(5,30,27,0) 42%);
+  opacity:0;transition:opacity .4s}
+.ft:hover::after{opacity:1}
+.ft .leg{position:absolute;z-index:2;left:16px;right:16px;bottom:14px;text-align:left;
+  font:500 10px var(--sans);letter-spacing:.18em;text-transform:uppercase;color:#fff;
+  opacity:0;transform:translateY(8px);transition:opacity .4s,transform .4s;pointer-events:none}
+.ft:hover .leg{opacity:1;transform:none}
+.ft:hover{transform:none;box-shadow:0 26px 54px -30px rgba(10,64,57,.85)}
+
+/* ---------- estrutura ---------- */
+.bloco{border-radius:3px;background:var(--areia-3)}
+.bloco h3{border-bottom-width:1px;text-transform:uppercase;letter-spacing:.15em;
+  font-family:var(--sans);font-size:11px;font-weight:600;color:var(--terra);padding-bottom:12px}
 
 /* ---------- planta 3d ---------- */
-.palco{height:440px;background:linear-gradient(170deg,#efe9e1,#e2dbd1);border:1px solid var(--linha);
-display:flex;align-items:center;justify-content:center;perspective:1300px;touch-action:none;cursor:grab;margin-top:34px;position:relative;overflow:hidden}
-.palco:active{cursor:grabbing}
-.palco,.palco *{user-select:none;-webkit-user-select:none;-ms-user-select:none}
-.casa3d{transform-style:preserve-3d;transition:transform .08s linear}
-.piso{position:relative;width:330px;height:240px;transform-style:preserve-3d;background:rgba(255,255,255,.5);
-border:1px solid rgba(28,27,25,.2);box-shadow:0 44px 60px -32px rgba(0,0,0,.42)}
-.comodo{position:absolute;border:1px solid rgba(28,27,25,.26);background:rgba(255,255,255,.72);
-font-size:8.5px;letter-spacing:.09em;text-transform:uppercase;color:#4a453f;display:flex;align-items:center;justify-content:center;text-align:center;padding:3px}
-.parede{position:absolute;background:rgba(180,116,63,.2);border:1px solid rgba(180,116,63,.42);transform-origin:bottom}
-.dica{position:absolute;bottom:13px;left:50%;transform:translateX(-50%);font-size:10.5px;letter-spacing:.15em;
-text-transform:uppercase;color:var(--pedra);background:rgba(255,255,255,.72);padding:6px 14px;border-radius:30px;pointer-events:none}
+#planta3d{position:relative;overflow:hidden}
+#planta3d::after{content:"";position:absolute;left:-12%;top:-30%;width:60vw;height:60vw;
+  max-width:760px;max-height:760px;border-radius:50%;pointer-events:none;
+  background:radial-gradient(circle,rgba(217,164,65,.14),transparent 68%)}
+#planta3d .wrap{position:relative;z-index:1}
+.plantafig{border-radius:3px}
 
-/* ---------- mapa ---------- */
-.mapa{width:100%;height:400px;border:1px solid var(--linha);filter:grayscale(1) contrast(1.05);margin-top:34px}
+/* ---------- praia ---------- */
+#condo .fotos .q{border-radius:3px}
+#condo .fotos .q::after{content:"";position:absolute;inset:12px;border:1px solid rgba(248,243,234,.3);
+  pointer-events:none;z-index:1}
+#condo .fotos .q .leg{left:12px;right:12px;bottom:12px;border-radius:0;background:rgba(5,30,27,.72);
+  letter-spacing:.18em;font-size:9.5px;z-index:2}
+#condo .itens b{font-weight:500;letter-spacing:-.01em}
 
-/* ---------- whatsapp ---------- */
-.zap{position:fixed;right:20px;bottom:20px;z-index:110;display:flex;align-items:center;gap:11px;
-background:var(--carvao);color:#fff;text-decoration:none;padding:15px 25px;border-radius:50px;
-box-shadow:0 14px 34px -10px rgba(0,0,0,.5);font-size:13.5px;letter-spacing:.08em;transition:transform .3s}
-.zap:hover{transform:translateY(-3px)}
+/* ---------- como reservar ---------- */
+#reservar .passos{position:relative}
+#reservar .passos::before{content:"";position:absolute;top:clamp(42px,5vw,51px);left:12%;right:12%;
+  height:1px;background:repeating-linear-gradient(90deg,var(--borda) 0 6px,transparent 6px 12px);z-index:0}
+#reservar .p{border-radius:3px;background:var(--areia-3);z-index:1}
+#reservar .p b.n{border-radius:0;background:transparent;border:1px solid var(--dourado);
+  color:var(--terra);font-weight:400;font-size:19px;width:48px;height:48px;
+  transition:background .35s,color .35s}
+#reservar .p:hover b.n{background:var(--mar);border-color:var(--mar);color:var(--dourado-2)}
+#reservar .p::after{display:none}
+#reservar .p h3{font-weight:500;letter-spacing:-.01em}
+
+/* ---------- faq ---------- */
+#faq details{border-radius:3px;background:var(--areia-3)}
+#faq summary{font-weight:500;letter-spacing:-.01em}
+#faq .apoio .cartao{border-radius:3px;position:relative;overflow:hidden}
+#faq .apoio .cartao::before{content:"";position:absolute;right:-40px;bottom:-40px;width:150px;height:150px;
+  border-radius:50%;background:radial-gradient(circle,rgba(217,164,65,.22),transparent 70%)}
+#faq .apoio .cartao>*{position:relative}
+
+/* ---------- valores ---------- */
+.preco{border-radius:4px;position:relative;overflow:hidden}
+.preco::before{content:"";position:absolute;inset:14px;border:1px solid rgba(248,243,234,.18);
+  pointer-events:none}
+.preco::after{content:"";position:absolute;right:-60px;top:-60px;width:240px;height:240px;border-radius:50%;
+  background:radial-gradient(circle,rgba(217,164,65,.2),transparent 70%);pointer-events:none}
+.preco>*{position:relative;z-index:1}
+.preco .v b{font-weight:300;letter-spacing:-.05em}
+.preco .acao .btn{border-radius:2px}
+.mapa{border-radius:3px}
+.perto div{border-radius:3px;background:var(--areia-3);transition:border-color .35s,transform .35s}
+.perto div:hover{border-color:var(--dourado);transform:translateY(-3px)}
+.perto b{font-weight:400;letter-spacing:-.03em}
+
+/* ---------- botões ---------- */
+.btn{border-radius:2px;letter-spacing:.17em;font-size:11px;padding:14px 26px}
+#bar .btn{padding:12px 22px}
+#zap{border-radius:2px;letter-spacing:.16em;font-size:11px;padding:15px 24px}
 
 /* ---------- rodapé ---------- */
-footer{background:var(--carvao);color:rgba(255,255,255,.62);padding:62px 26px 92px;text-align:center}
-footer .fm{color:#fff;font-size:1.25rem;font-weight:300;margin-bottom:11px;letter-spacing:-.01em}
-footer .fs{font-size:12.5px;letter-spacing:.12em;text-transform:uppercase}
-footer .cred{margin-top:34px;padding-top:24px;border-top:1px solid rgba(255,255,255,.14);font-size:11.5px;letter-spacing:.1em}
+footer .topo{padding-bottom:34px}
+footer .marca b{font-weight:400;letter-spacing:-.01em}
+footer .cont a{letter-spacing:.01em}
 
-/* ---------- aviso prévia ---------- */
-.aviso{background:#2a2724;color:rgba(255,255,255,.8);text-align:center;padding:13px 26px;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase}
+/* ---------- responsivo do refino ---------- */
+@media (max-width:1150px){
+  .painel{display:none}
+  #hero .wrap{padding-bottom:clamp(64px,9vh,96px)}
+  .card{height:300px}
+  .amb .texto::before{top:-40px;font-size:clamp(70px,16vw,110px)}
+  #reservar .passos::before{display:none}
+}
+@media (max-width:1150px){
+  #zap{padding:12px 18px;font-size:10.5px}
+}
+@media (max-width:600px){
+  .amb .fotos.dupla{grid-template-columns:1fr;gap:14px}
+  .amb .fotos.dupla .q:last-child{aspect-ratio:4/3}
+  #condo .fotos .q:last-child{aspect-ratio:4/3}
+}
+@media (max-width:520px){
+  #faixa b+b::before{display:none}
+  .btn{font-size:10.5px;padding:13px 20px}
+  .amb .texto::before{opacity:.035}
+  .grade{column-gap:0}
+}
 
-/* ---------- lightbox ---------- */
-.lb{position:fixed;inset:0;background:rgba(14,13,12,.96);z-index:200;display:none;align-items:center;justify-content:center;padding:26px}
-.lb.on{display:flex}
-.lb img{max-width:94%;max-height:88vh;object-fit:contain}
-.lb .x{position:absolute;top:22px;right:28px;color:#fff;font-size:30px;cursor:pointer;line-height:1;font-weight:200}
-.lb .nav{position:absolute;top:50%;transform:translateY(-50%);color:#fff;font-size:34px;cursor:pointer;padding:18px;user-select:none;font-weight:200;opacity:.75}
-.lb .nav:hover{opacity:1}
-.lb .pv{left:8px}.lb .px{right:8px}
-.lb .cont{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);color:rgba(255,255,255,.65);font-size:12.5px;letter-spacing:.15em}
-
-.rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.3,1),transform 1s cubic-bezier(.2,.7,.3,1)}
-.rv.vis{opacity:1;transform:none}
+/* ---------- três faixas de preço ---------- */
+.precos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:26px}
+.pcard{background:#fff;border:1px solid var(--borda);border-radius:3px;padding:clamp(22px,3vw,30px);
+  position:relative;overflow:hidden;transition:transform .35s,box-shadow .35s,border-color .35s}
+.pcard:hover{transform:translateY(-4px);box-shadow:var(--sombra);border-color:var(--dourado)}
+.pcard small{display:block;font:600 10px var(--sans);letter-spacing:.22em;text-transform:uppercase;color:var(--terra)}
+.pcard b{display:block;margin-top:12px;font:300 clamp(30px,4.6vw,44px)/1 var(--display);
+  color:var(--mar-2);letter-spacing:-.04em}
+.pcard span{display:block;margin-top:10px;font-size:14.2px;line-height:1.6;color:var(--suave)}
+.pcard.destaque{background:var(--mar);border-color:var(--mar)}
+.pcard.destaque small{color:var(--dourado)}
+.pcard.destaque b{color:var(--dourado-2)}
+.pcard.destaque span{color:rgba(248,243,234,.78)}
+@media (max-width:900px){.precos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 
-<div class="barra" id="barra">
-  <div class="marca"><b>Casa em Geribá</b></div>
-  <nav class="menu">
-    <a href="#casa">A casa</a>
-    <a href="#fotos">Fotos</a>
-    <a href="#planta">Planta 3D</a>
-    <a href="#valores">Valores</a>
-    <a href="#local">Localização</a>
-  </nav>
+<div id="prog" aria-hidden="true"></div>
+<div id="wm" aria-hidden="true"></div>
+
+<!-- ================= BARRA ================= -->
+<header id="bar">
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Casa em Geribá, Armação dos Búzios">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/>
+      </svg>
+      <span><b>Casa em Geribá</b><i>Armação dos Búzios · RJ</i></span>
+    </a>
+    <nav id="nav">
+      <a href="#acasa">A casa</a>
+      <a href="#ambientes">Ambientes</a>
+      <a href="#galeria">Fotos</a>
+      <a href="#planta3d">Planta 3D</a>
+      <a href="#condo">Condomínio</a>
+      <a href="#valores">Valores</a>
+    </nav>
+    <a class="btn btn-terra" href="https://wa.me/5521987229098?text=Ol%C3%A1%20Leoncio%2C%20vi%20o%20site%20da%20casa%20em%20Gerib%C3%A1%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Reservar</a>
+    <button id="burger" aria-label="Abrir menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path d="M3 7h18M3 12h18M3 17h18"/>
+      </svg>
+    </button>
+  </div>
+</header>
+
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="fecha" id="fechaMenu" aria-label="Fechar menu">&times;</button>
+  <a href="#acasa">A casa</a>
+  <a href="#ambientes">Ambientes</a>
+  <a href="#galeria">Fotos</a>
+  <a href="#estrutura">Estrutura</a>
+  <a href="#planta3d">Planta 3D</a>
+  <a href="#condo">O condomínio</a>
+  <a href="#local">Onde fica</a>
+  <a href="#reservar">Reservar</a>
+  <a href="#valores">Valores</a>
+  <a href="#faq">Dúvidas</a>
+  <a class="btn btn-terra zap" href="https://wa.me/5521987229098?text=Ol%C3%A1%20Leoncio%2C%20vi%20o%20site%20da%20casa%20em%20Gerib%C3%A1%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Consultar datas</a>
 </div>
 
-<section class="capa">
-  <div class="capa-img" id="cimg" style="background-image:url('https://img.olx.com.br/images/19/190699562875293.jpg')"></div>
-  <div class="capa-txt">
-    <span class="selo">Armação dos Búzios · RJ</span>
-    <h1>Casa em Geribá</h1>
-    <p>Condomínio com portaria 24 horas, piscinas, quadra e sauna, a poucos minutos da praia</p>
-  </div>
-  <div class="rolar"></div>
-</section>
-
-<section class="bloco rv" id="casa">
-  <h2 class="titulo">Conforto de condomínio,<br>liberdade de casa</h2>
-  <div class="linha-fina"></div>
-  <p class="texto">Uma casa toda mobiliada no lado direito de Geribá, dentro de um condomínio com segurança total e portaria 24 horas. Além da casa, os hóspedes têm quadra esportiva, sauna, piscinas e sala de jogos. A cozinha vem completa, com utensílios de cozinha e de churrasco, para quem quer passar o dia sem sair do condomínio.</p>
-
-  <div class="destaques" style="margin-top:46px">
-    <div class="dest"><div class="n">2</div><div class="r">Quartos</div></div>
-    <div class="dest"><div class="n">6</div><div class="r">Hóspedes</div></div>
-    <div class="dest"><div class="n">1</div><div class="r">Vaga</div></div>
-    <div class="dest"><div class="n">24h</div><div class="r">Portaria</div></div>
-  </div>
-</section>
-
-<section class="bloco rv" id="fotos" style="padding-top:0">
-  <h2 class="titulo">A casa e o condomínio</h2>
-  <div class="linha-fina"></div>
-  <div class="mosaico" id="mos"></div>
-</section>
-
-<section class="bloco rv">
-  <h2 class="titulo">O que tem na casa</h2>
-  <div class="linha-fina"></div>
-  <div class="coms">
-    <div class="com"><i class="pt"></i><span>Piscina</span></div>
-    <div class="com"><i class="pt"></i><span>Churrasqueira</span></div>
-    <div class="com"><i class="pt"></i><span>Ar-condicionado</span></div>
-    <div class="com"><i class="pt"></i><span>Ventilador</span></div>
-    <div class="com"><i class="pt"></i><span>Varanda / terraço</span></div>
-    <div class="com"><i class="pt"></i><span>Internet</span></div>
-    <div class="com"><i class="pt"></i><span>TV a cabo</span></div>
-    <div class="com"><i class="pt"></i><span>Fogão</span></div>
-    <div class="com"><i class="pt"></i><span>Geladeira</span></div>
-    <div class="com"><i class="pt"></i><span>Estacionamento</span></div>
-    <div class="com"><i class="pt"></i><span>Quadra esportiva</span></div>
-    <div class="com"><i class="pt"></i><span>Sauna</span></div>
-    <div class="com"><i class="pt"></i><span>Sala de jogos</span></div>
-    <div class="com"><i class="pt"></i><span>Portaria 24 horas</span></div>
-  </div>
-</section>
-
-<section class="bloco rv" id="planta">
-  <h2 class="titulo">Planta em 3D</h2>
-  <div class="linha-fina"></div>
-  <p class="texto">Arraste para girar e entender a distribuição da casa antes de reservar.</p>
-  <div class="palco" id="palco">
-    <div class="casa3d" id="casa3d">
-      <div class="piso">
-        <div class="comodo" style="left:0;top:0;width:44%;height:40%">Quarto 1</div>
-        <div class="comodo" style="left:44%;top:0;width:36%;height:40%">Quarto 2</div>
-        <div class="comodo" style="left:80%;top:0;width:20%;height:40%">Banho</div>
-        <div class="comodo" style="left:0;top:40%;width:52%;height:34%">Sala</div>
-        <div class="comodo" style="left:52%;top:40%;width:28%;height:34%">Cozinha</div>
-        <div class="comodo" style="left:80%;top:40%;width:20%;height:34%">Área</div>
-        <div class="comodo" style="left:0;top:74%;width:100%;height:26%">Varanda · Churrasqueira</div>
-        <div class="parede" style="left:0;top:0;width:330px;height:46px;transform:rotateX(-90deg)"></div>
-        <div class="parede" style="left:0;bottom:0;width:330px;height:46px;transform:rotateX(90deg);transform-origin:top"></div>
-        <div class="parede" style="left:0;top:0;width:46px;height:240px;transform:rotateY(90deg);transform-origin:left"></div>
-        <div class="parede" style="right:0;top:0;width:46px;height:240px;transform:rotateY(-90deg);transform-origin:right"></div>
+<!-- ================= CAPA ================= -->
+<section id="hero" aria-label="Casa em Geribá, Armação dos Búzios">
+  <span id="topo" style="position:absolute;top:0"></span>
+  <div id="herofoto">
+    <div class="cover" style="position:absolute;inset:0">
+      <div class="cut" style="--ar:1.3333;--ty:0%">
+        <img src="https://img.olx.com.br/images/81/818671568214279.jpg" alt="Piscina do condomínio com espreguiçadeiras, guarda-sóis e o gramado em volta" fetchpriority="high">
       </div>
     </div>
-    <div class="dica">Arraste para girar</div>
   </div>
-  <p class="texto" style="margin-top:17px;font-size:.87rem;opacity:.75">Planta ilustrativa, feita a partir das fotos e da descrição do anúncio. Com a planta real da casa o modelo fica fiel ao imóvel.</p>
-</section>
-
-<section class="bloco rv" id="valores">
-  <h2 class="titulo">Valores</h2>
-  <div class="linha-fina"></div>
-  <div class="tarifas">
-    <div class="tar">
-      <h4>Baixa temporada</h4>
-      <div class="v">R$ 700</div>
-      <div class="obs">por diária · mínimo de 3 diárias</div>
-    </div>
-    <div class="tar">
-      <h4>Alta temporada</h4>
-      <div class="v">R$ 1.100</div>
-      <div class="obs">por diária · mínimo de 4 diárias</div>
-    </div>
-    <div class="tar destaque">
-      <h4>Réveillon</h4>
-      <div class="v">R$ 7.500</div>
-      <div class="obs">pacote de 5 diárias</div>
+  <div class="veu"></div>
+  <div class="bola"></div>
+  <div class="wrap">
+    <div class="selo"><i></i><span>Geribá · Armação dos Búzios</span></div>
+    <h1>Casa em<em>Geribá</em></h1>
+    <p class="local">Lado direito de Geribá · Búzios · RJ</p>
+    <p class="sub">Casa toda mobiliada para até seis pessoas, com churrasqueira no quintal, dentro de um condomínio com portaria 24 horas, piscinas, quadra, sauna e sala de jogos.</p>
+    <div class="acoes">
+      <a class="btn btn-mar" href="https://wa.me/5521987229098?text=Ol%C3%A1%20Leoncio%2C%20vi%20o%20site%20da%20casa%20em%20Gerib%C3%A1%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Consultar datas</a>
+      <a class="btn btn-linha" href="#galeria">Ver as fotos</a>
     </div>
   </div>
+  <div class="painel" aria-hidden="true">
+    <div><b>2</b><span>Quartos</span></div>
+    <div><b>6</b><span>Hóspedes</span></div>
+    <div><b>24h</b><span>Portaria</span></div>
+  </div>
+  <div class="rolar"><span>Role</span><i></i></div>
 </section>
 
-<section class="bloco rv" id="local">
-  <h2 class="titulo">Onde fica</h2>
-  <div class="linha-fina"></div>
-  <p class="texto">Geribá, Armação dos Búzios. Uma das praias mais procuradas da região, com quiosques, bares e restaurantes ao longo da orla.</p>
-  <iframe class="mapa" loading="lazy" referrerpolicy="no-referrer-when-downgrade"
-    src="https://www.google.com/maps?q=Gerib%C3%A1,%20Arma%C3%A7%C3%A3o%20dos%20B%C3%BAzios,%20RJ&output=embed"></iframe>
-</section>
-
-<a class="zap" href="https://wa.me/5531999131903?text=Ol%C3%A1!%20Vi%20o%20site%20da%20Casa%20em%20Gerib%C3%A1%20e%20queria%20mais%20informa%C3%A7%C3%B5es." target="_blank" rel="noopener">Reservar no WhatsApp</a>
-
-<footer>
-  <div class="fm">Casa em Geribá</div>
-  <div class="fs">Armação dos Búzios · Rio de Janeiro</div>
-  <div class="cred">Site criado por João Gabriel Geo</div>
-</footer>
-
-<div class="aviso">Prévia de demonstração · não autorizada para uso comercial</div>
-
-<div class="lb" id="lb">
-  <span class="x" id="lbx">&times;</span>
-  <span class="nav pv" id="lbp">&#8249;</span>
-  <img id="lbi" alt="">
-  <span class="nav px" id="lbn">&#8250;</span>
-  <span class="cont" id="lbc"></span>
+<!-- ================= FAIXA ================= -->
+<div id="faixa">
+  <div class="wrap">
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 16c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M2 11c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M6 8V5a2 2 0 1 1 4 0"/></svg>Piscinas no condomínio</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18"/><path d="M7 10V7h10v3"/></svg>2 quartos · 6 pessoas</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c1.5 2 .5 3.2 0 4-.6 1 .3 2 1 2.6"/><path d="M4 13h16"/><path d="M6 13v4a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4v-4"/></svg>Churrasqueira no quintal</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12.5a10 10 0 0 1 14 0"/><path d="M8.5 15.8a5.5 5.5 0 0 1 7 0"/><path d="M2 9a15 15 0 0 1 20 0"/><circle cx="12" cy="19" r="1" fill="currentColor"/></svg>Internet e TV a cabo</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3 4 7v6c0 4.4 3.4 7.6 8 8.5 4.6-.9 8-4.1 8-8.5V7l-8-4Z"/></svg>Portaria 24 horas</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/></svg>Planta 3D</b>
+  </div>
 </div>
 
+<!-- ================= NÚMEROS ================= -->
+<div id="numeros">
+  <div class="wrap">
+    <div class="num"><b>6</b><span>Hóspedes</span></div>
+    <div class="num"><b>2</b><span>Quartos</span></div>
+    <div class="num"><b>1</b><span>Vaga</span></div>
+    <div class="num texto"><b>Geribá</b><span>Armação dos Búzios</span></div>
+  </div>
+</div>
+
+<!-- ================= A CASA ================= -->
+<section id="acasa">
+  <div class="wrap">
+    <div class="duo">
+      <div class="rv">
+        <span class="olho">A casa</span>
+        <h2>Conforto de condomínio,<br><em>liberdade de casa</em></h2>
+        <p class="lead" style="margin-top:18px">Uma casa inteira para você, no lado direito de Geribá, dentro de um condomínio fechado com portaria 24 horas. São dois quartos com ar-condicionado, banheiro, sala de estar e de jantar, cozinha americana e um quintal nos fundos com churrasqueira.</p>
+        <p class="lead" style="margin-top:14px">A casa vem toda mobiliada e equipada: fogão, geladeira, utensílios de cozinha e de churrasco, roupa de cama, internet e TV a cabo. É chegar com a mala, fazer as compras e ficar.</p>
+        <p class="lead" style="margin-top:14px">E fora da porta você ainda tem o condomínio inteiro: duas piscinas, quadra esportiva, sauna, sala de jogos e salão coberto. Dá para passar o dia sem tirar o carro da vaga.</p>
+        <p style="margin-top:26px"><a class="btn btn-terra" href="#estrutura">Ver a estrutura completa</a></p>
+      </div>
+      <div class="fig rv">
+        <div class="cut" style="--ar:1.7181;--ty:0%">
+          <img src="https://img.olx.com.br/images/21/215690920202024.jpg" alt="Fachada branca da casa, com a porta de madeira, o telhado de telha e o jardim na frente" loading="lazy">
+        </div>
+        <span class="tag">A casa</span>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card c1 rv">
+        <div class="cover"><div class="cut" style="--ar:1.3333;--ty:0%">
+          <img src="https://img.olx.com.br/images/77/779628687188474.jpg" alt="As duas piscinas do condomínio vistas do alto, com o deck e as espreguiçadeiras" loading="lazy">
+        </div></div>
+        <span class="cor"></span>
+        <div class="txt">
+          <h3>Duas piscinas</h3>
+          <p>Área de piscinas do condomínio, com deck, espreguiçadeiras e guarda-sóis, a poucos passos da casa.</p>
+        </div>
+      </article>
+      <article class="card c2 rv">
+        <div class="cover"><div class="cut" style="--ar:1.3333;--ty:0%">
+          <img src="https://img.olx.com.br/images/32/326696562686254.jpg" alt="Quintal da casa com churrasqueira de tijolo, geladeira e ducha" loading="lazy">
+        </div></div>
+        <span class="cor"></span>
+        <div class="txt">
+          <h3>Churrasqueira própria</h3>
+          <p>No quintal da casa, com bancada, geladeira extra e ducha para tirar a areia na volta da praia.</p>
+        </div>
+      </article>
+      <article class="card c3 rv">
+        <div class="cover"><div class="cut" style="--ar:1.3333;--ty:0%">
+          <img src="https://img.olx.com.br/images/83/832695565862672.jpg" alt="Sala de jogos do condomínio com mesa de sinuca e teto de madeira" loading="lazy">
+        </div></div>
+        <span class="cor"></span>
+        <div class="txt">
+          <h3>Sala de jogos</h3>
+          <p>Sinuca, quadra esportiva e sauna no condomínio, para o dia que o mar não colaborar.</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= AMBIENTES ================= -->
+<section id="ambientes">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Por dentro</span>
+      <h2>Ambiente <em>por ambiente</em></h2>
+      <p class="lead">Casa de praia de verdade: piso frio, teto de madeira, parede de tijolo na sala de jantar e tudo aberto da sala para a cozinha. Simples de limpar, fresca o dia inteiro.</p>
+    </div>
+
+    <article class="amb rv">
+      <div class="fotos dupla">
+        <div class="q"><img src="https://img.olx.com.br/images/23/235696329665000.jpg" alt="Sala de estar com sofás de madeira e almofadas vermelhas, televisão e ventilador de teto" loading="lazy"></div>
+        <div class="q"><img src="https://img.olx.com.br/images/30/300667689583411.jpg" alt="Outro ângulo da sala, com os sofás, a televisão e a porta de vidro para o quintal" loading="lazy"></div>
+      </div>
+      <div class="texto" data-n="01">
+        <span class="olho">Sala de estar</span>
+        <h3>A sala que liga a casa toda</h3>
+        <p>Dois sofás de madeira com almofadas vermelhas, televisão, ventilador de teto e quadros de praia nas paredes. De um lado a sala abre para a cozinha americana, do outro a porta de vidro dá para o quintal. É onde todo mundo acaba sentando depois da praia.</p>
+        <div class="marcas"><span>TV a cabo</span><span>Ventilador de teto</span><span>Aberta para a cozinha</span><span>Saída para o quintal</span></div>
+      </div>
+    </article>
+
+    <article class="amb inv rv">
+      <div class="fotos dupla">
+        <div class="q"><img src="https://img.olx.com.br/images/25/251675328257963.jpg" alt="Cozinha americana vista da sala, com balcão, banquetas e armários de madeira" loading="lazy"></div>
+        <div class="q"><img src="https://img.olx.com.br/images/22/220604209757576.jpg" alt="Cozinha com geladeira, fogão de seis bocas e bancada de granito" loading="lazy"></div>
+      </div>
+      <div class="texto" data-n="02">
+        <span class="olho">Cozinha</span>
+        <h3>Cozinha americana, equipada</h3>
+        <p>Balcão com banquetas separando a cozinha da sala, armários de madeira, geladeira, fogão e bancada de granito. Vem com os utensílios de cozinha e os de churrasco, então dá para cozinhar de verdade em vez de comer fora todos os dias.</p>
+        <div class="marcas"><span>Fogão e geladeira</span><span>Utensílios inclusos</span><span>Balcão com banquetas</span></div>
+      </div>
+    </article>
+
+    <article class="amb rv">
+      <div class="fotos dupla">
+        <div class="q"><img src="https://img.olx.com.br/images/24/240683200362884.jpg" alt="Sala de jantar com mesa de vidro, cadeiras de madeira e parede de tijolo aparente" loading="lazy"></div>
+        <div class="q"><img src="https://img.olx.com.br/images/26/268650564991501.jpg" alt="Entrada coberta da casa, com pergolado de telha e porta de madeira" loading="lazy"></div>
+      </div>
+      <div class="texto" data-n="03">
+        <span class="olho">Jantar e entrada</span>
+        <h3>Mesa posta embaixo do telhado de madeira</h3>
+        <p>A sala de jantar tem mesa de vidro para seis, cadeiras de madeira e uma parede inteira de tijolo aparente, com o forro de madeira por cima. Logo antes dela, a entrada da casa é coberta por um pergolado de telha, com a porta de madeira que abre em duas partes.</p>
+        <div class="marcas"><span>Mesa para 6</span><span>Tijolo aparente</span><span>Entrada coberta</span></div>
+      </div>
+    </article>
+
+    <article class="amb inv rv">
+      <div class="fotos dupla">
+        <div class="q"><img src="https://img.olx.com.br/images/27/273667809552977.jpg" alt="Quarto de casal com cama de madeira, ar-condicionado split e ventilador de teto" loading="lazy"></div>
+        <div class="q"><img src="https://img.olx.com.br/images/28/285667680780965.jpg" alt="Segundo quarto, com duas camas, armário de madeira e ar-condicionado" loading="lazy"></div>
+      </div>
+      <div class="texto" data-n="04">
+        <span class="olho">Quartos</span>
+        <h3>Dois quartos, até seis pessoas</h3>
+        <p>O primeiro quarto é de casal, com cama de madeira, ar-condicionado split, ventilador de teto e o banheiro ao lado. O segundo tem duas camas e armário de madeira embutido, também com ar-condicionado. Juntos acomodam até seis pessoas, e a roupa de cama já vem com a casa.</p>
+        <div class="marcas"><span>Ar-condicionado</span><span>Até 6 pessoas</span><span>Roupa de cama inclusa</span><span>Armários</span></div>
+      </div>
+    </article>
+
+    <article class="amb rv">
+      <div class="fotos dupla">
+        <div class="q"><img src="https://img.olx.com.br/images/32/326696562686254.jpg" alt="Quintal com churrasqueira de tijolo, geladeira, ducha e piso de cerâmica" loading="lazy"></div>
+        <div class="q"><img src="https://img.olx.com.br/images/33/333662084308996.jpg" alt="Quintal com mesa, cadeiras e guarda-sol, ao lado das janelas da casa" loading="lazy"></div>
+      </div>
+      <div class="texto" data-n="05">
+        <span class="olho">Quintal</span>
+        <h3>Churrasqueira, mesa e ducha nos fundos</h3>
+        <p>O quintal dos fundos é o quintal da casa, só de quem está hospedado. Tem churrasqueira de tijolo com bancada, uma geladeira extra para a bebida, mesa com cadeiras e guarda-sol e um chuveiro externo para tirar a areia antes de entrar.</p>
+        <div class="marcas"><span>Churrasqueira</span><span>Ducha externa</span><span>Mesa e guarda-sol</span><span>Área privativa</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ================= GALERIA ================= -->
+<section id="galeria">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Fotos</span>
+      <h2>A casa inteira,<br><em>canto por canto</em></h2>
+      <p class="lead">Toque em qualquer foto para ver em tamanho grande.</p>
+    </div>
+    <div class="filtros rv" id="filtros">
+      <button type="button" class="on" data-f="tudo">Tudo</button>
+      <button type="button" data-f="social">Sala e cozinha</button>
+      <button type="button" data-f="quartos">Quartos</button>
+      <button type="button" data-f="quintal">Quintal e fachada</button>
+      <button type="button" data-f="condominio">Condomínio</button>
+    </div>
+    <div class="grade rv" id="grade"></div>
+    <div class="maisft"><button class="btn btn-mar" id="maisFt">Ver todas as fotos</button></div>
+  </div>
+</section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="fechalb" id="fechaLb" aria-label="Fechar">&times;</button>
+  <button class="seta ant" id="lbAnt" aria-label="Foto anterior">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg>
+  </button>
+  <div id="lbBox"><img id="lbImg" src="" alt=""></div>
+  <button class="seta prox" id="lbProx" aria-label="Próxima foto">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+  </button>
+  <span class="cont" id="lbCont"></span>
+</div>
+
+<!-- ================= ESTRUTURA ================= -->
+<section id="estrutura">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Estrutura</span>
+      <h2>O que tem <em>na casa</em></h2>
+    </div>
+    <div class="listas">
+      <div class="bloco rv">
+        <h3>Quartos e acomodação</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>2 quartos</b>, um de casal e um com duas camas</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Capacidade para <b>até 6 pessoas</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Casa <b>toda mobiliada</b>, com roupa de cama</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Ar-condicionado</b> e ventilador</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Sala de estar e de jantar</span></li>
+        </ul>
+      </div>
+      <div class="bloco rv">
+        <h3>Área externa da casa</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Churrasqueira</b> no quintal</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Mesa, cadeiras e <b>guarda-sol</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Ducha externa</b> para tirar a areia</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Varanda e terraço</b> na entrada</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>1 vaga</b> de estacionamento</span></li>
+        </ul>
+      </div>
+      <div class="bloco rv">
+        <h3>Cozinha e comodidades</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Fogão</b> e <b>geladeira</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Utensílios de <b>cozinha e de churrasco</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Internet</b> e <b>TV a cabo</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Banheiro com box e bancada de granito</span></li>
+        </ul>
+      </div>
+      <div class="bloco rv">
+        <h3>No condomínio</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Portaria 24 horas</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Duas piscinas</b> com área de descanso</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Quadra esportiva</b> e <b>sala de jogos</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Sauna</b> e salão coberto</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PLANTA 3D ================= -->
+<section id="planta3d">
+  <div class="wrap">
+    <div class="caixa">
+      <div class="rv">
+        <span class="olho">Planta 3D</span>
+        <h2 style="margin:14px 0 18px">Passeie pela casa<br><em>antes de reservar</em></h2>
+        <p class="lead">Um modelo tridimensional da casa que você gira com o dedo, tira o telhado e entra em cada ambiente. É o jeito mais rápido de entender o tamanho e a distribuição dos cômodos sem receber foto por foto no WhatsApp.</p>
+        <p style="margin-top:24px"><a class="btn btn-terra" href="planta/">Abrir a planta 3D</a></p>
+        <p class="aviso">O modelo foi montado a partir das fotos e da descrição do anúncio, para dar a noção da distribuição dos ambientes. As medidas são aproximadas.</p>
+      </div>
+      <div class="plantafig rv">
+        <svg viewBox="0 0 400 300" fill="none" stroke="#f1d08c" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+          <rect x="22" y="22" width="356" height="256" stroke-opacity=".28" stroke-dasharray="6 6"/>
+          <rect x="58" y="52" width="284" height="196" stroke-opacity=".9"/>
+          <path d="M58 150h284" stroke-opacity=".45"/>
+          <path d="M198 52v98" stroke-opacity=".45"/>
+          <path d="M198 96h144" stroke-opacity=".35"/>
+          <path d="M158 150v98" stroke-opacity=".55"/>
+          <path d="M248 150v98" stroke-opacity=".55"/>
+          <path d="M158 202h90" stroke-opacity=".3"/>
+          <rect x="58" y="30" width="284" height="22" stroke-opacity=".5"/>
+          <path d="M96 30v22M134 30v22M172 30v22M210 30v22M248 30v22M286 30v22" stroke-opacity=".22"/>
+          <rect x="262" y="256" width="64" height="30" stroke-opacity=".6"/>
+          <path d="M262 256h64" stroke-opacity=".35"/>
+          <circle cx="92" cy="270" r="9" stroke-opacity=".3"/>
+          <circle cx="128" cy="272" r="7" stroke-opacity=".25"/>
+          <path d="M22 290h356" stroke-opacity=".22"/>
+        </svg>
+        <span class="tag">Modelo 3D</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= O CONDOMÍNIO ================= -->
+<section id="condo">
+  <div class="wrap">
+    <div class="duo">
+      <div class="rv">
+        <span class="olho">O condomínio</span>
+        <h2>A casa é sua,<br><em>o lazer é do condomínio</em></h2>
+        <p class="lead" style="margin-top:18px">A casa fica dentro de um condomínio fechado em Geribá, com portaria 24 horas, ruas de pedra portuguesa e muita árvore. Quem está hospedado usa tudo: as duas piscinas, a quadra, a sauna, a sala de jogos e o salão coberto. Para quem viaja com criança, é a diferença entre vigiar o tempo todo e deixar brincar.</p>
+        <div class="itens">
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 16c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M2 11c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/></svg>
+            <div><b>Duas piscinas</b><p>Uma maior e uma menor, lado a lado, com deck, espreguiçadeiras e guarda-sóis no gramado em volta.</p></div>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 2.5 15.4 0 18M12 3c-2.5 2.6-2.5 15.4 0 18"/></svg>
+            <div><b>Quadra esportiva</b><p>Quadra de areia fechada com alambrado, dentro do condomínio, para bater uma bola no fim da tarde.</p></div>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="12" width="18" height="9" rx="1.5"/><path d="M7 12V9a5 5 0 0 1 10 0v3"/></svg>
+            <div><b>Sala de jogos e sauna</b><p>Salão com mesa de sinuca e teto de madeira, mais a sauna e um salão coberto com mesas para reunir a turma.</p></div>
+          </div>
+          <div>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 7v6c0 4.4 3.4 7.6 8 8.5 4.6-.9 8-4.1 8-8.5V7l-8-4Z"/></svg>
+            <div><b>Portaria 24 horas</b><p>Entrada controlada o tempo todo, com guarita na frente e o carro guardado dentro do condomínio.</p></div>
+          </div>
+        </div>
+      </div>
+      <div class="fotos rv">
+        <div class="q"><img src="https://img.olx.com.br/images/77/779628687188474.jpg" alt="As duas piscinas do condomínio vistas do alto, com espreguiçadeiras e as casas ao fundo" loading="lazy"><span class="leg">As duas piscinas</span></div>
+        <div class="q"><img src="https://img.olx.com.br/images/86/863623200224030.jpg" alt="Quadra de areia do condomínio, fechada com alambrado" loading="lazy"><span class="leg">A quadra</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= LOCAL ================= -->
+<section id="local">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Onde fica</span>
+      <h2>Geribá,<br><em>a praia mais movimentada de Búzios</em></h2>
+      <p class="lead">Geribá é a praia mais procurada de Armação dos Búzios: uma faixa de areia longa, com mar aberto, quiosques, bares e restaurantes ao longo da orla, e ponto de encontro de quem surfa. A casa fica do lado direito de Geribá, a poucos minutos da areia, e o centro de Búzios com a Rua das Pedras está a cerca de dez minutos de carro.</p>
+    </div>
+    <div class="mapa rv">
+      <iframe title="Mapa de Geribá, Armação dos Búzios - RJ" src="https://www.google.com/maps?q=Praia%20de%20Gerib%C3%A1%2C%20Arma%C3%A7%C3%A3o%20dos%20B%C3%BAzios%2C%20RJ&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <div class="perto rv">
+      <div><b>Geribá</b><span>A praia a poucos minutos da casa</span></div>
+      <div><b>10 min</b><span>De carro até a Rua das Pedras</span></div>
+      <div><b>2h30</b><span>Do Rio de Janeiro, cerca de 180 km</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMO RESERVAR ================= -->
+<section id="reservar">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Passo a passo</span>
+      <h2>Como <em>reservar</em> a casa</h2>
+      <p class="lead" style="margin:16px auto 0">Sem cadastro, sem taxa de plataforma e sem intermediário: a conversa é direta com o proprietário, pelo WhatsApp.</p>
+    </div>
+    <div class="passos">
+      <div class="p rv"><b class="n">1</b><h3>Escolha as datas</h3><p>Veja quantos dias você quer ficar e quantas pessoas vão. A casa é alugada inteira, para até seis pessoas.</p></div>
+      <div class="p rv"><b class="n">2</b><h3>Chame no WhatsApp</h3><p>Mande as datas pelo botão do site. O proprietário confirma na hora se o período está livre.</p></div>
+      <div class="p rv"><b class="n">3</b><h3>Confirme o valor</h3><p>Ele passa o valor fechado do período, a forma de pagamento e as condições de entrada e saída.</p></div>
+      <div class="p rv"><b class="n">4</b><h3>É só chegar</h3><p>Na data combinada você recebe o endereço e as orientações da portaria, e entra direto na casa.</p></div>
+    </div>
+    <div class="fecho rv">
+      <a class="btn btn-terra" href="https://wa.me/5521987229098?text=Ol%C3%A1%20Leoncio%2C%20vi%20o%20site%20da%20casa%20em%20Gerib%C3%A1%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Consultar datas no WhatsApp</a>
+      <a class="btn btn-mar" href="planta/">Ver a planta 3D</a>
+    </div>
+  </div>
+</section>
+
+<!-- ================= VALORES ================= -->
+<section id="valores">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Valores</span>
+      <h2>Reserve a <em>sua data</em></h2>
+    </div>
+    <div class="precos rv">
+      <div class="pcard">
+        <small>Baixa temporada</small>
+        <b>R$ 700</b>
+        <span>Por diária · mínimo de 3 diárias</span>
+      </div>
+      <div class="pcard">
+        <small>Alta temporada</small>
+        <b>R$ 1.100</b>
+        <span>Por diária · mínimo de 4 diárias</span>
+      </div>
+      <div class="pcard destaque">
+        <small>Réveillon</small>
+        <b>R$ 7.500</b>
+        <span>Pacote fechado de 5 diárias</span>
+      </div>
+    </div>
+    <div class="preco rv">
+      <div class="v">
+        <small>A casa inteira</small>
+        <b>Até 6 pessoas</b>
+        <span>2 quartos, churrasqueira no quintal e o lazer do condomínio incluído</span>
+      </div>
+      <div class="acao">
+        <a class="btn btn-terra" href="https://wa.me/5521987229098?text=Ol%C3%A1%20Leoncio%2C%20vi%20o%20site%20da%20casa%20em%20Gerib%C3%A1%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Consultar datas</a>
+        <a class="btn btn-linha" style="border-color:rgba(248,243,234,.5)" href="#galeria">Ver as fotos</a>
+      </div>
+    </div>
+    <p class="obs">Para feriados, estadias mais longas e pacotes de fim de ano, fale direto com o proprietário para confirmar o valor, a disponibilidade e as condições de reserva.</p>
+  </div>
+</section>
+
+<!-- ================= DÚVIDAS ================= -->
+<section id="faq">
+  <div class="wrap">
+    <div class="caixa">
+      <div class="apoio rv">
+        <span class="olho">Dúvidas</span>
+        <h2>Perguntas<br><em>frequentes</em></h2>
+        <div class="cartao">
+          <h3>Ficou alguma dúvida?</h3>
+          <p>Qualquer coisa que não esteja aqui, é só perguntar direto para o proprietário. A resposta vem pelo WhatsApp.</p>
+          <a class="btn btn-terra" href="https://wa.me/5521987229098?text=Ol%C3%A1%20Leoncio%2C%20vi%20o%20site%20da%20casa%20em%20Gerib%C3%A1%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">Falar agora</a>
+        </div>
+      </div>
+      <div class="lista rv">
+        <details open><summary>Quantas pessoas a casa acomoda?</summary><div class="resp">Até seis pessoas. São dois quartos, um de casal e outro com duas camas, e a casa é alugada sempre inteira, nunca por quarto.</div></details>
+        <details><summary>A casa fica dentro do condomínio mesmo?</summary><div class="resp">Fica. É uma casa dentro de um condomínio fechado em Geribá, com portaria 24 horas. Quem está hospedado usa as piscinas, a quadra, a sauna e a sala de jogos do condomínio.</div></details>
+        <details><summary>Quanto tempo até a praia de Geribá?</summary><div class="resp">A casa fica no lado direito de Geribá, a poucos minutos da praia. O centro de Búzios, com a Rua das Pedras, fica a cerca de dez minutos de carro.</div></details>
+        <details><summary>Tem estacionamento?</summary><div class="resp">Tem uma vaga de estacionamento, dentro do condomínio. O carro fica guardado atrás da portaria.</div></details>
+        <details><summary>A casa é mobiliada? Preciso levar o quê?</summary><div class="resp">A casa é toda mobiliada e equipada: fogão, geladeira, utensílios de cozinha e de churrasco, roupa de cama, ar-condicionado, ventilador, internet e TV a cabo. Você leva a comida, a bebida e a roupa.</div></details>
+        <details><summary>Tem churrasqueira?</summary><div class="resp">Tem, no quintal da casa, com bancada e geladeira extra. Os utensílios de churrasco já ficam na casa. No quintal ainda tem mesa com cadeiras, guarda-sol e um chuveiro externo.</div></details>
+        <details><summary>Quais são os valores e o mínimo de diárias?</summary><div class="resp">Na baixa temporada a diária é de R$ 700, com mínimo de três diárias. Na alta temporada é de R$ 1.100, com mínimo de quatro. O Réveillon é um pacote fechado de cinco diárias por R$ 7.500.</div></details>
+        <details><summary>Como funciona a reserva e o pagamento?</summary><div class="resp">A reserva é feita direto com o proprietário, pelo WhatsApp, sem taxa de plataforma. Ele confirma a data, passa o valor do período e combina com você a forma de pagamento e os horários de entrada e saída.</div></details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= RODAPÉ ================= -->
+<footer>
+  <div class="wrap">
+    <div class="topo">
+      <div class="marca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/>
+        </svg>
+        <span><b>Casa em Geribá</b><i>Armação dos Búzios · RJ</i></span>
+      </div>
+      <div class="cont">
+        <a href="https://wa.me/5521987229098?text=Ol%C3%A1%20Leoncio%2C%20vi%20o%20site%20da%20casa%20em%20Gerib%C3%A1%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H7l-3 3V4Z"/></svg>
+          Falar com o proprietário
+        </a>
+        <a href="#galeria">Ver as fotos da casa</a>
+        <a href="#condo">Conhecer o condomínio</a>
+        <a href="planta/">Abrir a planta 3D</a>
+      </div>
+    </div>
+    <div class="fim">
+      <span>Casa de temporada em Geribá · Armação dos Búzios · Rio de Janeiro</span>
+      <span>Site criado por <a href="https://jgg190310-ops.github.io/Imoveis/portfolio/" target="_blank" rel="noopener">João Gabriel Geo</a></span>
+    </div>
+    <p class="credito">Prévia não autorizada, protegida pela Lei 9.610/98.<br>
+      Site criado por <a href="https://wa.me/5531999131903" target="_blank" rel="noopener">João Gabriel Geo</a> · (31) 99913-1903</p>
+  </div>
+</footer>
+
+<a id="zap" href="https://wa.me/5521987229098?text=Ol%C3%A1%20Leoncio%2C%20vi%20o%20site%20da%20casa%20em%20Gerib%C3%A1%20e%20queria%20consultar%20as%20datas." target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16v12H7l-3 3V4Z"/></svg>
+  Reservar
+</a>
+
 <script>
-const FOTOS=["https://img.olx.com.br/images/19/190699562875293.jpg","https://img.olx.com.br/images/77/779628687188474.jpg","https://img.olx.com.br/images/78/783665321643403.jpg","https://img.olx.com.br/images/80/807626081550902.jpg","https://img.olx.com.br/images/81/818671568214279.jpg","https://img.olx.com.br/images/83/832695565862672.jpg","https://img.olx.com.br/images/85/858677203990040.jpg","https://img.olx.com.br/images/86/863623200224030.jpg","https://img.olx.com.br/images/21/215690920202024.jpg","https://img.olx.com.br/images/22/220604209757576.jpg","https://img.olx.com.br/images/23/235696329665000.jpg","https://img.olx.com.br/images/24/240683200362884.jpg","https://img.olx.com.br/images/25/251675328257963.jpg","https://img.olx.com.br/images/26/268650564991501.jpg","https://img.olx.com.br/images/27/273667809552977.jpg","https://img.olx.com.br/images/28/285667680780965.jpg","https://img.olx.com.br/images/30/300667689583411.jpg","https://img.olx.com.br/images/31/314646800332818.jpg","https://img.olx.com.br/images/32/326696562686254.jpg","https://img.olx.com.br/images/33/333662084308996.jpg"];
-const CLS=["g1","","","g3","g2","","","g1","","","g3","g2","","","g1","","","","g2",""];
-const mos=document.getElementById('mos');
-FOTOS.forEach((u,i)=>{
-  const f=document.createElement('figure');
-  if(CLS[i])f.className=CLS[i];
-  const im=document.createElement('img');
-  im.referrerPolicy='no-referrer';im.src=u;im.loading=i<4?'eager':'lazy';im.alt='Casa em Geribá, foto '+(i+1);
-  f.appendChild(im);f.addEventListener('click',()=>abre(i));mos.appendChild(f);
+/* ---------- barra de progresso de leitura ---------- */
+var prog = document.getElementById('prog');
+function progresso(){
+  var alt = document.documentElement.scrollHeight - innerHeight;
+  prog.style.width = (alt > 0 ? Math.min(100, scrollY / alt * 100) : 0) + '%';
+}
+addEventListener('scroll', progresso, {passive:true});
+addEventListener('resize', progresso, {passive:true});
+progresso();
+
+/* ---------- barra de vidro ---------- */
+var bar = document.getElementById('bar');
+function barra(){ bar.classList.toggle('on', scrollY > 40); }
+addEventListener('scroll', barra, {passive:true});
+barra();
+
+/* ---------- parallax da capa ---------- */
+var heroFoto = document.getElementById('herofoto');
+var animando = false;
+function parallax(){
+  animando = false;
+  var y = scrollY;
+  if (y > innerHeight * 1.2) return;
+  heroFoto.style.transform = 'translate3d(0,' + (y * 0.32) + 'px,0)';
+}
+addEventListener('scroll', function(){
+  if (!animando){ animando = true; requestAnimationFrame(parallax); }
+}, {passive:true});
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) heroFoto.style.transform = '';
+
+/* ---------- menu mobile ---------- */
+var menu = document.getElementById('menu'), burger = document.getElementById('burger');
+function abreMenu(){ menu.classList.add('aberto'); burger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+function fechaMenu(){ menu.classList.remove('aberto'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+burger.addEventListener('click', abreMenu);
+document.getElementById('fechaMenu').addEventListener('click', fechaMenu);
+menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', fechaMenu); });
+
+/* ---------- galeria com filtros ----------
+   [endereco, descricao, corte do topo, proporcao, categoria]        */
+var B = 'https://img.olx.com.br/images/';
+var FOTOS = [
+  [B+'23/235696329665000.jpg','Sala de estar com sofás de madeira e almofadas vermelhas, televisão e ventilador de teto','0%',1.3333,'social'],
+  [B+'81/818671568214279.jpg','Piscina do condomínio com espreguiçadeiras, guarda-sóis e o gramado em volta','0%',1.3333,'condominio'],
+  [B+'27/273667809552977.jpg','Quarto de casal com cama de madeira, ar-condicionado split e ventilador de teto','0%',0.75,'quartos'],
+  [B+'25/251675328257963.jpg','Cozinha americana vista da sala, com balcão, banquetas e armários de madeira','0%',1.3333,'social'],
+  [B+'32/326696562686254.jpg','Quintal com churrasqueira de tijolo, geladeira, ducha e piso de cerâmica','0%',1.3333,'quintal'],
+  [B+'77/779628687188474.jpg','As duas piscinas do condomínio vistas do alto, com o deck e as espreguiçadeiras','0%',1.3333,'condominio'],
+  [B+'30/300667689583411.jpg','Outro ângulo da sala, com os sofás, a televisão e a porta de vidro para o quintal','0%',1.3333,'social'],
+  [B+'28/285667680780965.jpg','Segundo quarto, com duas camas, armário de madeira e ar-condicionado','0%',1.3333,'quartos'],
+  [B+'24/240683200362884.jpg','Sala de jantar com mesa de vidro, cadeiras de madeira e parede de tijolo aparente','0%',0.707,'social'],
+  [B+'22/220604209757576.jpg','Cozinha com geladeira, fogão de seis bocas e bancada de granito','0%',1.3333,'social'],
+  [B+'31/314646800332818.jpg','Banheiro com box de vidro, bancada de granito e espelho','0%',0.75,'quartos'],
+  [B+'33/333662084308996.jpg','Quintal com mesa, cadeiras e guarda-sol, ao lado das janelas da casa','0%',1.3333,'quintal'],
+  [B+'26/268650564991501.jpg','Entrada coberta da casa, com pergolado de telha e porta de madeira','0%',0.75,'quintal'],
+  [B+'21/215690920202024.jpg','Fachada branca da casa, com a porta de madeira e o jardim na frente','0%',1.7181,'quintal'],
+  [B+'83/832695565862672.jpg','Sala de jogos do condomínio, com mesa de sinuca e teto de madeira','0%',1.3333,'condominio'],
+  [B+'85/858677203990040.jpg','Salão coberto do condomínio, com mesas e cadeiras e a piscina ao lado','0%',1.3333,'condominio'],
+  [B+'86/863623200224030.jpg','Quadra de areia do condomínio, fechada com alambrado','0%',1.3333,'condominio'],
+  [B+'78/783665321643403.jpg','As casas do condomínio, com telhado de telha e rua de pedra portuguesa','0%',2.2222,'condominio'],
+  [B+'80/807626081550902.jpg','Rua interna do condomínio, arborizada, com palmeiras dos dois lados','0%',1.3333,'condominio'],
+  [B+'19/190699562875293.jpg','Portaria do condomínio, com a guarita coberta de telha e o jardim na entrada','0%',1.3333,'condominio']
+];
+var MOSTRA = 6;
+var grade = document.getElementById('grade');
+var maisFt = document.getElementById('maisFt');
+var filtros = document.getElementById('filtros');
+var filtro = 'tudo';
+var LISTA = [];
+var visiveis = 0;
+
+function filtra(){
+  LISTA = [];
+  for (var i = 0; i < FOTOS.length; i++){
+    if (filtro === 'tudo' || FOTOS[i][4] === filtro) LISTA.push(i);
+  }
+}
+function pinta(ate){
+  for (var k = visiveis; k < ate && k < LISTA.length; k++){
+    var i = LISTA[k];
+    var fig = document.createElement('button');
+    fig.className = 'ft';
+    fig.type = 'button';
+    fig.setAttribute('data-k', k);
+    fig.setAttribute('aria-label', 'Ampliar foto: ' + FOTOS[i][1]);
+    var cut = document.createElement('div');
+    cut.className = 'cut';
+    cut.style.setProperty('--ty', FOTOS[i][2]);
+    cut.style.setProperty('--ar', FOTOS[i][3]);
+    var im = document.createElement('img');
+    im.src = FOTOS[i][0];
+    im.alt = FOTOS[i][1];
+    im.loading = 'lazy';
+    cut.appendChild(im);
+    fig.appendChild(cut);
+    var leg = document.createElement('span');
+    leg.className = 'leg';
+    leg.textContent = FOTOS[i][1];
+    fig.appendChild(leg);
+    grade.appendChild(fig);
+  }
+  visiveis = Math.min(ate, LISTA.length);
+  maisFt.style.display = visiveis >= LISTA.length ? 'none' : '';
+}
+function recarrega(limite){
+  grade.innerHTML = '';
+  visiveis = 0;
+  filtra();
+  pinta(limite);
+}
+recarrega(MOSTRA);
+maisFt.addEventListener('click', function(){ pinta(LISTA.length); });
+filtros.addEventListener('click', function(e){
+  var b = e.target.closest('button[data-f]');
+  if (!b || b.getAttribute('data-f') === filtro) return;
+  filtros.querySelectorAll('button').forEach(function(x){ x.classList.remove('on'); });
+  b.classList.add('on');
+  filtro = b.getAttribute('data-f');
+  recarrega(filtro === 'tudo' ? MOSTRA : 99);
 });
 
-/* lightbox */
-let at=0;
-const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lbc=document.getElementById('lbc');
-function abre(i){at=i;lbi.referrerPolicy='no-referrer';lbi.src=FOTOS[i];lbc.textContent=(i+1)+' / '+FOTOS.length;lb.classList.add('on');document.body.style.overflow='hidden';}
-function fecha(){lb.classList.remove('on');document.body.style.overflow='';}
-function anda(d){at=(at+d+FOTOS.length)%FOTOS.length;lbi.src=FOTOS[at];lbc.textContent=(at+1)+' / '+FOTOS.length;}
-document.getElementById('lbx').onclick=fecha;
-document.getElementById('lbp').onclick=e=>{e.stopPropagation();anda(-1)};
-document.getElementById('lbn').onclick=e=>{e.stopPropagation();anda(1)};
-lb.addEventListener('click',e=>{if(e.target===lb)fecha()});
-document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;
- if(e.key==='Escape')fecha();if(e.key==='ArrowRight')anda(1);if(e.key==='ArrowLeft')anda(-1);});
-let tx=0;
-lb.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});
-lb.addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>45)anda(d<0?1:-1)},{passive:true});
+/* ---------- lightbox ---------- */
+var lb = document.getElementById('lb'),
+    lbBox = document.getElementById('lbBox'),
+    lbImg = document.getElementById('lbImg'),
+    lbCont = document.getElementById('lbCont'),
+    atual = 0;
 
-/* parallax + barra */
-const cimg=document.getElementById('cimg'),barra=document.getElementById('barra');
-let ticking=false;
-window.addEventListener('scroll',()=>{
-  if(ticking)return;ticking=true;
-  requestAnimationFrame(()=>{
-    const y=window.scrollY;
-    cimg.style.transform='translate3d(0,'+(y*.42)+'px,0)';
-    barra.classList.toggle('solida',y>80);
-    ticking=false;
+function mostra(k){
+  atual = (k + LISTA.length) % LISTA.length;
+  var f = FOTOS[LISTA[atual]];
+  lbBox.style.setProperty('--ty', f[2]);
+  lbBox.style.setProperty('--ar', f[3]);
+  lbImg.src = f[0];
+  lbImg.alt = f[1];
+  lbCont.textContent = (atual + 1) + ' / ' + LISTA.length;
+}
+function abreLb(k){
+  mostra(k);
+  lb.classList.add('aberto');
+  document.body.style.overflow = 'hidden';
+}
+function fechaLb(){
+  lb.classList.remove('aberto');
+  document.body.style.overflow = '';
+}
+grade.addEventListener('click', function(e){
+  var b = e.target.closest('.ft');
+  if (b) abreLb(parseInt(b.getAttribute('data-k'), 10));
+});
+document.getElementById('fechaLb').addEventListener('click', fechaLb);
+document.getElementById('lbAnt').addEventListener('click', function(e){ e.stopPropagation(); mostra(atual - 1); });
+document.getElementById('lbProx').addEventListener('click', function(e){ e.stopPropagation(); mostra(atual + 1); });
+lb.addEventListener('click', function(e){ if (e.target === lb) fechaLb(); });
+addEventListener('keydown', function(e){
+  if (!lb.classList.contains('aberto')) return;
+  if (e.key === 'Escape') fechaLb();
+  if (e.key === 'ArrowLeft') mostra(atual - 1);
+  if (e.key === 'ArrowRight') mostra(atual + 1);
+});
+/* arrastar no celular */
+var tx = 0;
+lb.addEventListener('touchstart', function(e){ tx = e.changedTouches[0].clientX; }, {passive:true});
+lb.addEventListener('touchend', function(e){
+  var d = e.changedTouches[0].clientX - tx;
+  if (Math.abs(d) > 50) mostra(atual + (d < 0 ? 1 : -1));
+}, {passive:true});
+
+/* ---------- revelar ao rolar ---------- */
+var obs = new IntersectionObserver(function(ents){
+  ents.forEach(function(en){
+    if (en.isIntersecting){ en.target.classList.add('on'); obs.unobserve(en.target); }
   });
-},{passive:true});
-
-/* planta 3d */
-const casa3d=document.getElementById('casa3d'),palco=document.getElementById('palco');
-let rx=58,ry=-26,arrasta=false,px=0,py=0;
-function pinta(){casa3d.style.transform='rotateX('+rx+'deg) rotateZ('+ry+'deg)';}
-pinta();
-function ini(x,y){arrasta=true;px=x;py=y;}
-function move(x,y){if(!arrasta)return;ry+=(x-px)*.52;rx-=(y-py)*.38;rx=Math.max(14,Math.min(86,rx));px=x;py=y;pinta();}
-function fim(){arrasta=false;}
-palco.addEventListener('mousedown',e=>{e.preventDefault();ini(e.clientX,e.clientY)});
-window.addEventListener('mousemove',e=>{if(arrasta)e.preventDefault();move(e.clientX,e.clientY)});
-window.addEventListener('mouseup',fim);
-palco.addEventListener('touchstart',e=>ini(e.touches[0].clientX,e.touches[0].clientY),{passive:true});
-palco.addEventListener('touchmove',e=>{e.preventDefault();move(e.touches[0].clientX,e.touches[0].clientY)},{passive:false});
-palco.addEventListener('touchend',fim,{passive:true});
-
-/* revelar */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+}, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+document.querySelectorAll('.rv').forEach(function(el){ obs.observe(el); });
 </script>
 </body>
 </html>
