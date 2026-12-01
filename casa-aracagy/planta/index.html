@@ -588,7 +588,6 @@ function forma(x0, z0, x1, z1, r) {
   arvore(g, -5, 6, 8, 3.6);
   arvore(g, -6, 24, 7, 3.2);
   arvore(g, 24, 28, 8, 3.8);
-  arvore(g, 25, 3, 7, 3.3);
   coqueiro(g, 22, 14, 8);
   coqueiro(g, -4, 14, 7);
   conifera(g, 2.4, 18.4); conifera(g, 5.5, 18.4);
@@ -868,7 +867,7 @@ function rotulo(r, grupo, y, texto) {
 [T.sala, T.cozinha, T.garagem].forEach(r => rotulo(r, 'terreo', Y0 + 1.9));
 [A.q1, A.q2, A.q3, A.q4].forEach(r => rotulo(r, 'alto', Y2 + 1.9));
 rotulo(A.terr, 'topo', Y2 + PDS + 4.7);
-[EXT.piscina, EXT.gourmet, EXT.churras, EXT.patio].forEach(r => rotulo(r, 'ext', 1.6));
+[EXT.piscina, EXT.gourmet, EXT.churras].forEach(r => rotulo(r, 'ext', 1.6));
 rotulo(EXT.mesa, 'ext', 2.6, 'Mesa longa');
 
 /* ===================== CÂMERA E ESTADO ===================== */
@@ -892,7 +891,7 @@ camera.position.copy(VISTA_INICIAL);
 controls.target.copy(ALVO);
 controls.update();
 
-let aberto = false, foco = 'tudo', emPlanta = false, soTerreo = false;
+let aberto = false, foco = 'tudo', emPlanta = false, soTerreo = false, modoExt = false;
 
 function aplicar() {
   const temCasa = foco !== 'lazer';
@@ -903,10 +902,10 @@ function aplicar() {
   TETOS.forEach(t => { t.visible = !aberto; });
   rotulos.forEach(r => {
     let ok = false;
-    if (r.piso === 'terreo') ok = aberto && temCasa;
-    if (r.piso === 'alto') ok = aberto && temCasa && !soTerreo;
+    if (r.piso === 'terreo') ok = aberto && temCasa && !modoExt;
+    if (r.piso === 'alto') ok = aberto && temCasa && !soTerreo && !modoExt;
     if (r.piso === 'topo') ok = !aberto && temCasa && !soTerreo;
-    if (r.piso === 'ext') ok = foco !== 'casa';
+    if (r.piso === 'ext') ok = foco !== 'casa' && (!aberto || modoExt || foco === 'lazer');
     r.el.classList.toggle('off', !ok);
   });
 }
@@ -924,9 +923,9 @@ function seg(id, attr, fn) {
     fn(b.getAttribute(attr));
   });
 }
-seg('segCorte', 'data-n', v => { aberto = v === 'aberto'; if (!aberto) soTerreo = false; aplicar(); });
+seg('segCorte', 'data-n', v => { aberto = v === 'aberto'; modoExt = false; if (!aberto) soTerreo = false; aplicar(); });
 seg('segFoco', 'data-f', v => {
-  foco = v; soTerreo = false; esconderCard();
+  foco = v; soTerreo = false; modoExt = false; esconderCard();
   if (v === 'casa') {
     aberto = true; marcar('segCorte', 'data-n', 'aberto'); aplicar();
     irPara(new THREE.Vector3(-14, 24, -2), new THREE.Vector3(-0.4, 3, 14));
@@ -935,7 +934,7 @@ seg('segFoco', 'data-f', v => {
   } else { aplicar(); reset(); }
 });
 document.getElementById('btnReset').addEventListener('click', () => {
-  aberto = false; foco = 'tudo'; emPlanta = false; soTerreo = false;
+  aberto = false; foco = 'tudo'; emPlanta = false; soTerreo = false; modoExt = false;
   marcar('segCorte', 'data-n', 'fechado'); marcar('segFoco', 'data-f', 'tudo');
   document.querySelectorAll('.amb button.on,.chips button.on').forEach(b => b.classList.remove('on'));
   esconderCard(); aplicar(); reset();
@@ -943,7 +942,7 @@ document.getElementById('btnReset').addEventListener('click', () => {
 document.getElementById('btnVista').addEventListener('click', () => {
   emPlanta = !emPlanta;
   if (emPlanta) {
-    aberto = true; soTerreo = false; marcar('segCorte', 'data-n', 'aberto'); aplicar();
+    aberto = true; soTerreo = false; modoExt = false; marcar('segCorte', 'data-n', 'aberto'); aplicar();
     irPara(new THREE.Vector3(0, 62, .01), new THREE.Vector3(0, 0, 0));
   } else {
     aberto = false; marcar('segCorte', 'data-n', 'fechado'); aplicar(); reset();
@@ -980,6 +979,7 @@ function irAmbiente(r, btns) {
   const noAlto = Object.values(A).indexOf(r) > -1 && !noTopo;
   aberto = !noTopo; marcar('segCorte', 'data-n', aberto ? 'aberto' : 'fechado');
   soTerreo = Object.values(T).indexOf(r) > -1;
+  modoExt = Object.values(EXT).indexOf(r) > -1;
   aplicar(); mostrarCard(r);
   const cx = (r.x0 + r.x1) / 2 - CX, cz = (r.z0 + r.z1) / 2 - CZ;
   const maior = Math.max(r.x1 - r.x0, r.z1 - r.z0);
