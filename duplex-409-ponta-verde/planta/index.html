@@ -740,17 +740,17 @@ seg('segCorte', 'data-n', v => {
   aberto = v === 'aberto';
   aplicar();
   if (aberto && foco === 'tudo') {
-    irPara(new THREE.Vector3(-10, 17.5, 13), new THREE.Vector3(0, 1.4, 0));
+    irPara(new THREE.Vector3(-8, 19.5, 10.5), new THREE.Vector3(0, 1.4, 0));
   }
 });
 seg('segFoco', 'data-f', v => {
   foco = v;
   if (v === 'baixo') {
     aberto = true; marcar('#segCorte', 'data-n', 'aberto'); aplicar();
-    irPara(new THREE.Vector3(-6.5, 14.5, 9.0), new THREE.Vector3(0, .5, 0));
+    irPara(new THREE.Vector3(-4.8, 16.5, 7.0), new THREE.Vector3(0, .4, 0));
   } else if (v === 'alto') {
     aberto = true; marcar('#segCorte', 'data-n', 'aberto'); aplicar();
-    irPara(new THREE.Vector3(-6.5, 18.0, 9.0), new THREE.Vector3(0, Y2 + .4, 0));
+    irPara(new THREE.Vector3(-4.8, 20.0, 7.0), new THREE.Vector3(0, Y2 + .3, 0));
   } else { aplicar(); reset(); }
 });
 document.getElementById('btnReset').addEventListener('click', () => {
@@ -799,7 +799,7 @@ GRUPOS.forEach(([titulo, itens, andar]) => {
       const maior = Math.max(r.x1 - r.x0, r.z1 - r.z0);
       const raio = Math.max(6.4, maior * (MOBILE ? 2.1 : 1.8));
       const base = andar === 'alto' ? Y2 + .7 : .7;
-      irPara(new THREE.Vector3(cx - raio * .55, base + raio * .9, cz + raio * .8),
+      irPara(new THREE.Vector3(cx - raio * .4, base + raio * 1.25, cz + raio * .6),
              new THREE.Vector3(cx, base, cz));
     });
     ambBox.appendChild(b);
