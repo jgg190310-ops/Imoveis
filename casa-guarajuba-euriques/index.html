@@ -151,8 +151,10 @@ a{color:inherit}
 .terreno{position:relative;transform-style:preserve-3d;background:rgba(255,255,255,.32);
   border:1px solid rgba(20,19,15,.13);box-shadow:0 60px 80px -40px rgba(0,0,0,.45)}
 .cm{position:absolute;transform-style:preserve-3d;background:rgba(255,255,255,.8);border:1px solid rgba(20,19,15,.2)}
-.cm>.rot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px}
-.cm .lb2{font-size:8px;letter-spacing:.08em;text-transform:uppercase;color:#45403a;line-height:1.25}
+.cm>.rot{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:2px;
+  transform-style:preserve-3d;transform:translateZ(3px) rotateZ(calc(-1*var(--rz,-26deg))) rotateX(calc(-1*var(--rx,58deg)))}
+.cm .lb2{font-size:9.5px;letter-spacing:.07em;text-transform:uppercase;color:#332f2a;line-height:1.3;
+  background:rgba(255,253,250,.9);padding:3px 7px;border-radius:30px;white-space:nowrap;box-shadow:0 2px 8px -3px rgba(0,0,0,.35)}
 .cm.varanda{background:rgba(180,116,63,.14)}
 .cm.banho{background:rgba(63,127,134,.13)}
 .cm.circ{background:rgba(20,19,15,.055)}
@@ -160,7 +162,7 @@ a{color:inherit}
 .cm.piscina{background:linear-gradient(160deg,rgba(63,127,134,.5),rgba(63,127,134,.28));border-color:rgba(63,127,134,.5)}
 .pr{position:absolute;background:rgba(255,255,255,.5);border:1px solid rgba(20,19,15,.17);backface-visibility:visible}
 .cm.varanda .pr,.cm.garagem .pr,.cm.piscina .pr{background:rgba(180,116,63,.1);border-color:rgba(180,116,63,.3)}
-.mob{position:absolute;background:rgba(20,19,15,.17);border:1px solid rgba(20,19,15,.2);transform-style:preserve-3d}
+.mob{position:absolute;background:rgba(20,19,15,.11);border:1px solid rgba(20,19,15,.16);border-radius:3px;transform-style:preserve-3d}
 .mob.agua{background:rgba(63,127,134,.3);border-color:rgba(63,127,134,.4)}
 .dica{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);font-size:10px;letter-spacing:.15em;
   text-transform:uppercase;color:var(--pedra);background:rgba(255,255,255,.8);padding:6px 15px;border-radius:30px;pointer-events:none;white-space:nowrap}
@@ -649,11 +651,16 @@ MOVEIS.forEach(m=>{
 let rx=58,rz=-26,esc=1,arrasta=false,px=0,py=0,pz=0;
 const VISTAS={perspectiva:[58,-26],cima:[0,0],frente:[76,0]};
 function ajusta(){
-  const l=Math.min(palco.clientWidth/(PL.w+150),palco.clientHeight/(PL.h+120),1.05);
+  const inc=Math.max(Math.cos(rx*Math.PI/180),.34);
+  const l=Math.min(palco.clientWidth/(PL.w+110),palco.clientHeight/(PL.h*inc+150),1.5);
   return l<.4?.4:l;
 }
 let base=ajusta();
-function pinta(){casa3d.style.transform='scale('+(base*esc)+') rotateX('+rx+'deg) rotateZ('+rz+'deg)'}
+function pinta(){
+  casa3d.style.transform='scale('+(base*esc)+') rotateX('+rx+'deg) rotateZ('+rz+'deg)';
+  casa3d.style.setProperty('--rx',rx+'deg');
+  casa3d.style.setProperty('--rz',rz+'deg');
+}
 pinta();
 window.addEventListener('resize',()=>{base=ajusta();pinta()});
 function livre(v){casa3d.classList.toggle('livre',v)}
@@ -685,7 +692,7 @@ document.getElementById('btMenos').onclick=()=>zoom(.86);
 document.querySelectorAll('.ct[data-vista]').forEach(b=>{
   b.onclick=()=>{
     paraGiro();livre(false);
-    const v=VISTAS[b.dataset.vista];rx=v[0];rz=v[1];pinta();
+    const v=VISTAS[b.dataset.vista];rx=v[0];rz=v[1];base=ajusta();pinta();
     document.querySelectorAll('.ct[data-vista]').forEach(o=>o.classList.toggle('on',o===b));
   };
 });
