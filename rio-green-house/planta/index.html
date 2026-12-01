@@ -544,14 +544,17 @@ function pilar(g, x, z, alt, lado = .38, y = 0) {
   piso(g, LOTE, M.grama, 0, .3);
 
   /* mata fechada no entorno */
+  /* a mata fica nas bordas, longe da linha de visão do deck e da piscina */
   const mata = [
-    [2, 18], [2, 26], [2, 34], [2, 44], [2, 54], [2, 64], [3.5, 70],
-    [56, 10], [56, 20], [56, 30], [56, 46], [56, 58], [56, 68], [54, 72],
-    [10, 72], [18, 72], [26, 72], [30, 70], [46, 73], [52, 71],
-    [34, 8], [42, 6], [50, 8], [26, 6], [30, 14]
+    [1.6, 16], [1.6, 24], [1.6, 32], [1.6, 41],
+    [56.4, 12], [56.4, 22], [56.4, 32], [56.4, 44], [56.4, 56], [56.4, 66],
+    [46, 73.5], [52, 72], [34, 7], [42, 5.5], [50, 8], [26, 5.5], [30, 13]
   ];
   mata.forEach(([x, z], i) => arvore(g, x, z, 7 + (i % 3) * 1.6, 3.2 + (i % 4) * .5));
-  [[5, 48], [5, 58], [30, 60], [31, 36], [52, 40], [52, 52], [28, 20]].forEach(([x, z], i) =>
+  /* arvoredo mais baixo perto da área de lazer, para não tapar a vista */
+  [[1.8, 50], [1.8, 58], [1.8, 66], [33, 72], [25, 72.5], [14, 72.5]]
+    .forEach(([x, z], i) => arvore(g, x, z, 5 + (i % 2), 2.4 + (i % 3) * .35));
+  [[31, 62], [31, 36], [52, 40], [52, 52], [28, 19], [6, 71]].forEach(([x, z], i) =>
     coqueiro(g, x, z, 8 + (i % 3)));
 
   /* acesso e estacionamento */
@@ -897,7 +900,7 @@ TODOS_S.forEach(r => rotulo(r, 'cima', Y1 + 1.75));
 
 /* ===================== CÂMERA E ESTADO ===================== */
 const ALVO = new THREE.Vector3(-2, 1.4, 8);
-const VISTA_INICIAL = MOBILE ? new THREE.Vector3(-40, 80, 104) : new THREE.Vector3(-46, 58, 82);
+const VISTA_INICIAL = MOBILE ? new THREE.Vector3(-40, 80, 104) : new THREE.Vector3(-44, 62, 80);
 
 function irPara(pos, alvo, ms = 900) {
   const p0 = camera.position.clone(), a0 = controls.target.clone();
