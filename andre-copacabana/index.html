@@ -167,6 +167,11 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:300;l
 footer{position:relative;z-index:2;background:var(--deep);border-top:1px solid var(--hair);padding:28px clamp(20px,5vw,56px) 34px;text-align:center;font-family:var(--sans);font-size:13.5px;color:var(--ink-2)}
 footer b{color:var(--ink);font-weight:600}
 
+.wa-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:700;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:#eef2f1;color:#2a7f94;box-shadow:0 10px 30px -8px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.6) inset;transition:transform .25s,background .25s,color .25s}
+.wa-fab:hover{transform:translateY(-3px) scale(1.04);background:#fff;color:#1f6f82}
+.wa-fab svg{width:30px;height:30px}
+
 /* ---------- visualizador 3D ---------- */
 #viewer{position:fixed;inset:0;z-index:1200;display:none;background:radial-gradient(120% 90% at 50% 30%,#17414d 0%,#0a2029 55%,#050f13 100%);overscroll-behavior:contain}
 #viewer.on{display:block}
@@ -440,6 +445,8 @@ footer b{color:var(--ink);font-weight:600}
 <footer>
   Site criado por <b>João Gabriel Geo</b>
 </footer>
+
+<a class="wa-fab wa" href="#contato" aria-label="Falar com o André no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.5-.1 1.1z"/></svg></a>
 
 <div id="viewer" role="dialog" aria-modal="true" aria-label="Planta 3D do apartamento">
   <div id="vHost"></div>
