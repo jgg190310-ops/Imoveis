@@ -3,833 +3,637 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Rio Green House · Guaratiba, Rio de Janeiro · Hospedagem, Festas e Eventos</title>
-<meta name="description" content="Sítio em Guaratiba, Rio de Janeiro. Hospeda até 30 pessoas e recebe até 70 em eventos. 6 quartos, varandão de 100m², piscina com raia, hidro spa com cromoterapia, quadra de areia e campo de futebol.">
-<meta name="theme-color" content="#06211a">
+<title>Rio Green House · Ilha de Guaratiba, Rio de Janeiro</title>
+<meta name="description" content="Sítio em Guaratiba, Rio de Janeiro. 7 cômodos para hóspedes, piscina de alvenaria com raia, hidro spa com cromoterapia para 12 pessoas, varandão de 100 m², quadra de areia e campo de futebol. Sem vizinhos, a 15 minutos do Recreio.">
+<meta name="theme-color" content="#ffffff">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Rio Green House · Guaratiba, Rio de Janeiro">
-<meta property="og:description" content="Hospedagem, festas e eventos em pleno Rio de Janeiro. Até 30 hóspedes, 70 pessoas no total.">
+<meta property="og:title" content="Rio Green House · Ilha de Guaratiba, Rio de Janeiro">
+<meta property="og:description" content="Hospedagem, festas e eventos. Até 30 hóspedes, 70 pessoas no total.">
 <meta property="og:image" content="https://jgg190310-ops.github.io/Imoveis/rio-green-house/fotos/01-casa-piscina.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=Outfit:wght@200..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..500;1,6..72,300..400&display=swap" rel="stylesheet">
 <style>
 :root{
-  --verde-900:#04170f;
-  --verde-800:#06211a;
-  --verde-700:#0a3326;
-  --verde-600:#0f4433;
-  --verde-500:#176b4e;
-  --lima:#7ee3a8;
-  --ouro:#d9b877;
-  --ouro-claro:#f0dcae;
-  --areia:#efe7d8;
-  --areia-sub:#bfb6a4;
-  --branco:#fbf9f5;
-  --sombra:0 24px 70px -24px rgba(0,0,0,.65);
-  --borda:1px solid rgba(239,231,216,.14);
-  --r:20px;
-  --max:1240px;
+  --tinta:#0b0b0a;
+  --tinta-2:#45453f;
+  --tinta-3:#78786f;
+  --papel:#fbfaf7;
+  --papel-2:#f1efe9;
+  --verde:#154a32;
+  --verde-cl:#2f7a53;
+  --linha:rgba(11,11,10,.14);
+  --linha-f:rgba(11,11,10,.5);
+  --wa:#128c3e;
+  --max:1280px;
+  --ez:cubic-bezier(.2,.75,.2,1);
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%}
 body{
-  background:var(--verde-900);
-  color:var(--areia);
-  font-family:'Outfit',system-ui,-apple-system,sans-serif;
-  font-weight:300;
-  line-height:1.65;
-  overflow-x:hidden;
-  -webkit-font-smoothing:antialiased;
+  background:var(--papel);color:var(--tinta);
+  font-family:'Archivo',system-ui,-apple-system,sans-serif;
+  font-size:16.5px;line-height:1.55;font-weight:400;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
 }
 img{max-width:100%;display:block}
 a{color:inherit;text-decoration:none}
-h1,h2,h3,.serif{font-family:'Fraunces',Georgia,serif;font-weight:400;line-height:1.08;letter-spacing:-.015em}
-.wrap{width:min(100% - 2.5rem,var(--max));margin-inline:auto}
-.eyebrow{
-  font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;
-  color:var(--ouro);font-weight:500;display:flex;align-items:center;gap:.8rem;
-}
-.eyebrow::before{content:"";width:28px;height:1px;background:var(--ouro);opacity:.7;flex:none}
-.sec{padding:clamp(4.5rem,10vw,8.5rem) 0;position:relative}
+.w{width:min(100% - 2.6rem,var(--max));margin-inline:auto}
 
-/* ---------- GLASS BAR ---------- */
-.nav{
+/* ---------- tipografia editorial ---------- */
+.disp{
+  font-family:'Archivo',sans-serif;font-weight:900;
+  font-stretch:78%;text-transform:uppercase;
+  line-height:.84;letter-spacing:-.028em;
+}
+.cap{
+  font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;
+  color:var(--tinta-2);
+}
+.serif{font-family:'Newsreader',Georgia,serif}
+
+/* ---------- barra de vidro ---------- */
+.bar{
   position:fixed;inset:0 0 auto 0;z-index:900;
-  padding:.85rem 0;
-  transition:background .45s ease,backdrop-filter .45s ease,box-shadow .45s ease,padding .45s ease,border-color .45s;
-  border-bottom:1px solid transparent;
+  background:rgba(251,250,247,.55);
+  -webkit-backdrop-filter:blur(18px) saturate(1.6);
+  backdrop-filter:blur(18px) saturate(1.6);
+  border-bottom:1px solid var(--linha);
+  transition:background .4s var(--ez),box-shadow .4s var(--ez);
 }
-.nav.solid{
-  background:rgba(6,33,26,.62);
-  -webkit-backdrop-filter:blur(22px) saturate(1.7);
-  backdrop-filter:blur(22px) saturate(1.7);
-  border-bottom-color:rgba(239,231,216,.12);
-  box-shadow:0 10px 40px -18px rgba(0,0,0,.7);
-  padding:.5rem 0;
+.bar.densa{background:rgba(251,250,247,.82);box-shadow:0 10px 30px -22px rgba(0,0,0,.5)}
+.bar-in{display:flex;align-items:center;gap:1.5rem;height:58px}
+.marca{font-weight:900;font-stretch:78%;text-transform:uppercase;letter-spacing:-.01em;font-size:1rem;white-space:nowrap}
+.bar nav{margin-inline:auto;display:flex;gap:1.6rem}
+.bar nav a{font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--tinta-2);transition:color .25s}
+.bar nav a:hover{color:var(--tinta)}
+.res{
+  background:var(--tinta);color:var(--papel);
+  font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:.68rem 1.15rem;border-radius:2px;white-space:nowrap;
+  transition:background .25s,transform .25s;
 }
-.nav-in{display:flex;align-items:center;justify-content:space-between;gap:1.2rem}
-.brand{display:flex;align-items:center;gap:.65rem;font-family:'Fraunces',serif;font-size:1.06rem;letter-spacing:-.01em;color:var(--branco)}
-.brand .leaf{width:26px;height:26px;flex:none;color:var(--lima)}
-.brand b{font-weight:500}
-.brand span{color:var(--ouro);font-weight:300}
-.menu{display:flex;gap:2rem;align-items:center}
-.menu a{font-size:.82rem;letter-spacing:.06em;color:rgba(239,231,216,.82);position:relative;padding:.2rem 0;transition:color .25s}
-.menu a::after{content:"";position:absolute;left:0;bottom:-2px;width:0;height:1px;background:var(--ouro);transition:width .3s}
-.menu a:hover{color:var(--branco)}
-.menu a:hover::after{width:100%}
-.nav-cta{
-  font-size:.8rem;letter-spacing:.05em;padding:.6rem 1.25rem;border-radius:100px;
-  background:var(--ouro);color:var(--verde-900);font-weight:500;
-  transition:transform .25s,box-shadow .25s,background .25s;white-space:nowrap;
-}
-.nav-cta:hover{transform:translateY(-2px);box-shadow:0 10px 26px -10px rgba(217,184,119,.75);background:var(--ouro-claro)}
-.burger{display:none;background:none;border:0;color:var(--areia);padding:.4rem;cursor:pointer}
-.burger svg{width:26px;height:26px}
-@media(max-width:900px){
-  .menu{
-    position:fixed;inset:0 0 0 auto;width:min(80vw,320px);
-    flex-direction:column;align-items:flex-start;justify-content:center;gap:1.6rem;
-    padding:2.5rem;
-    background:rgba(4,23,15,.9);
-    -webkit-backdrop-filter:blur(26px);backdrop-filter:blur(26px);
-    border-left:var(--borda);
-    transform:translateX(100%);transition:transform .45s cubic-bezier(.6,0,.2,1);
+.res:hover{background:var(--verde);transform:translateY(-1px)}
+.burg{display:none;background:none;border:0;cursor:pointer;padding:.3rem;margin-left:auto}
+.burg svg{width:24px;height:24px}
+@media(max-width:940px){
+  .bar nav{
+    position:fixed;inset:58px 0 auto 0;margin:0;
+    flex-direction:column;gap:0;
+    background:rgba(251,250,247,.97);
+    -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+    border-bottom:1px solid var(--linha);
+    max-height:0;overflow:hidden;transition:max-height .45s var(--ez);
   }
-  .menu.open{transform:translateX(0)}
-  .menu a{font-size:1.15rem;font-family:'Fraunces',serif}
-  .burger{display:block;z-index:2}
-  .nav-cta{display:none}
+  .bar nav.aberto{max-height:340px}
+  .bar nav a{padding:1.05rem 1.3rem;border-top:1px solid var(--linha);font-size:.72rem}
+  .res{display:none}
+  .burg{display:block}
 }
 
-/* ---------- HERO ---------- */
-.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden}
-.hero-bg{position:absolute;inset:-12% 0 -12% 0;z-index:0;will-change:transform}
-.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 58%}
-.hero::after{
-  content:"";position:absolute;inset:0;z-index:1;
-  background:
-    linear-gradient(to top,var(--verde-900) 2%,rgba(4,23,15,.78) 28%,rgba(4,23,15,.25) 60%,rgba(4,23,15,.55) 100%),
-    radial-gradient(120% 80% at 50% 100%,rgba(23,107,78,.35),transparent 70%);
+/* ---------- capa ---------- */
+.capa{padding-top:58px}
+.titulo{padding:clamp(2.4rem,5.5vw,4.4rem) 0 0}
+.titulo h1{font-size:clamp(3.4rem,13vw,10.5rem)}
+.titulo h1 em{font-style:normal;color:var(--verde)}
+.meta{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;
+  border-top:1px solid var(--linha-f);border-bottom:1px solid var(--linha);
+  margin-top:clamp(1.4rem,3vw,2.2rem);padding:.85rem 0;
 }
-.hero-in{position:relative;z-index:2;padding-bottom:clamp(3.5rem,8vw,6rem);padding-top:8rem}
-.hero h1{
-  font-size:clamp(2.9rem,8.5vw,6.4rem);
-  color:var(--branco);margin:1.4rem 0 1.1rem;max-width:16ch;
-}
-.hero h1 em{font-style:italic;color:var(--ouro-claro);font-weight:300}
-.hero p.lead{font-size:clamp(1rem,2.2vw,1.22rem);max-width:54ch;color:rgba(239,231,216,.86);font-weight:200}
-.hero-actions{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem}
-.btn{
-  display:inline-flex;align-items:center;gap:.6rem;
-  padding:.95rem 1.8rem;border-radius:100px;font-size:.92rem;letter-spacing:.02em;font-weight:500;
-  transition:transform .28s cubic-bezier(.3,1.2,.5,1),box-shadow .28s,background .28s,border-color .28s;
-}
-.btn svg{width:18px;height:18px;flex:none}
-.btn-p{background:var(--ouro);color:var(--verde-900)}
-.btn-p:hover{transform:translateY(-3px);box-shadow:0 16px 36px -14px rgba(217,184,119,.8);background:var(--ouro-claro)}
-.btn-g{
-  border:1px solid rgba(239,231,216,.3);color:var(--branco);
-  background:rgba(239,231,216,.07);
-  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
-}
-.btn-g:hover{transform:translateY(-3px);border-color:var(--ouro);background:rgba(239,231,216,.13)}
-.scroll-hint{
-  position:absolute;left:50%;bottom:1.6rem;transform:translateX(-50%);z-index:3;
-  display:flex;flex-direction:column;align-items:center;gap:.5rem;
-  font-size:.62rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(239,231,216,.5);
-}
-.scroll-hint i{display:block;width:1px;height:38px;background:linear-gradient(var(--ouro),transparent);animation:drop 2.2s infinite}
-@keyframes drop{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}50.1%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
-@media(max-width:700px){.scroll-hint{display:none}}
-
-/* ---------- FAIXA DE NÚMEROS ---------- */
-.stats{
-  background:linear-gradient(180deg,var(--verde-800),var(--verde-900));
-  border-top:var(--borda);border-bottom:var(--borda);
-  position:relative;z-index:3;
-}
-.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);text-align:center}
-.stat{padding:2.6rem 1rem;position:relative}
-.stat+.stat::before{content:"";position:absolute;left:0;top:22%;bottom:22%;width:1px;background:rgba(239,231,216,.12)}
-.stat b{display:block;font-family:'Fraunces',serif;font-size:clamp(2rem,4.5vw,2.9rem);color:var(--ouro-claro);font-weight:400;line-height:1}
-.stat span{display:block;margin-top:.5rem;font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--areia-sub)}
-@media(max-width:760px){
-  .stats-grid{grid-template-columns:repeat(2,1fr)}
-  .stat:nth-child(3)::before,.stat:nth-child(odd)::before{display:none}
-  .stat:nth-child(3),.stat:nth-child(4){border-top:1px solid rgba(239,231,216,.12)}
-  .stat{padding:1.9rem .6rem}
+.meta div:nth-child(2){text-align:center}
+.meta div:nth-child(3){text-align:right}
+@media(max-width:700px){
+  .meta{grid-template-columns:1fr;gap:.35rem;text-align:left}
+  .meta div:nth-child(2),.meta div:nth-child(3){text-align:left}
 }
 
-/* ---------- SOBRE ---------- */
-.sobre-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2.5rem,6vw,5.5rem);align-items:center}
-@media(max-width:940px){.sobre-grid{grid-template-columns:1fr;gap:3rem}}
-.sobre h2{font-size:clamp(2.1rem,5vw,3.5rem);margin:1.3rem 0 1.5rem;color:var(--branco);max-width:18ch}
-.sobre p{color:rgba(239,231,216,.78);margin-bottom:1.1rem;font-size:1.02rem}
-.sobre p strong{color:var(--ouro-claro);font-weight:400}
-.sobre-fotos{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
-.sobre-fotos figure{overflow:hidden;border-radius:var(--r);box-shadow:var(--sombra)}
-.sobre-fotos figure:first-child{grid-column:1/-1;aspect-ratio:16/9}
-.sobre-fotos figure:not(:first-child){aspect-ratio:1/1}
-.sobre-fotos img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.2,.8,.3,1)}
-.sobre-fotos figure:hover img{transform:scale(1.07)}
+/* capa: foto grande + coluna de texto */
+.hero-grid{display:grid;grid-template-columns:1.72fr 1fr;gap:clamp(1.6rem,3.5vw,3rem);margin-top:clamp(1.6rem,3.5vw,2.6rem)}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr;gap:1.6rem}}
+.foto-capa{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--papel-2)}
+.foto-capa img{width:100%;height:118%;object-fit:cover;position:absolute;top:-9%;left:0;will-change:transform}
+.col-txt{display:flex;flex-direction:column}
+.col-txt p.sub{font-size:1.02rem;color:var(--tinta-2);margin:.7rem 0 0;max-width:38ch}
+.preco{margin-top:auto;padding-top:1.8rem}
+.preco b{display:block;font-family:'Archivo',sans-serif;font-weight:900;font-stretch:78%;font-size:clamp(2.4rem,5.5vw,3.6rem);line-height:.9;letter-spacing:-.03em}
+.preco span{display:block;margin-top:.45rem}
+@media(max-width:860px){.preco{padding-top:1.2rem}}
 
-/* ---------- PARALLAX ---------- */
-.px{position:relative;min-height:clamp(380px,62vh,620px);display:grid;place-items:center;overflow:hidden;text-align:center}
-.px-bg{position:absolute;inset:-18% 0;z-index:0;will-change:transform}
-.px-bg img{width:100%;height:100%;object-fit:cover}
-.px::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(4,23,15,.82),rgba(4,23,15,.6) 45%,rgba(4,23,15,.88))}
-.px-in{position:relative;z-index:2;padding:4rem 1.5rem;max-width:30ch}
-.px-in q{display:block;font-family:'Fraunces',serif;font-size:clamp(1.6rem,4.4vw,2.9rem);line-height:1.22;color:var(--branco);font-style:italic;font-weight:300;quotes:none}
-.px-in small{display:block;margin-top:1.4rem;font-size:.7rem;letter-spacing:.26em;text-transform:uppercase;color:var(--ouro)}
+/* tira de 3 fotos */
+.tira{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(.5rem,1.4vw,1rem);margin-top:clamp(.5rem,1.4vw,1rem)}
+.tira figure{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--papel-2);cursor:zoom-in}
+.tira img{width:100%;height:100%;object-fit:cover;transition:transform 1s var(--ez)}
+.tira figure:hover img{transform:scale(1.05)}
+.tira figcaption{
+  position:absolute;left:0;bottom:0;right:0;padding:1.4rem .7rem .55rem;
+  font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(transparent,rgba(0,0,0,.72));
+}
+@media(max-width:520px){.tira figcaption{font-size:.5rem;letter-spacing:.1em;padding:1rem .45rem .4rem}}
 
-/* ---------- DESTAQUES ---------- */
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:1.1rem;margin-top:3.2rem}
-.card{
-  padding:2.1rem 1.7rem;border-radius:var(--r);
-  background:linear-gradient(165deg,rgba(239,231,216,.075),rgba(239,231,216,.02));
-  border:var(--borda);
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
-  transition:transform .4s cubic-bezier(.2,.8,.3,1),border-color .4s,background .4s;
-  position:relative;overflow:hidden;
+/* rodapé da capa */
+.capa-pe{
+  display:flex;align-items:center;justify-content:space-between;gap:1.2rem;flex-wrap:wrap;
+  border-top:1px solid var(--linha-f);margin-top:clamp(1.2rem,3vw,2rem);padding:1.1rem 0 clamp(3rem,7vw,5rem);
 }
-.card::before{
-  content:"";position:absolute;inset:0;opacity:0;transition:opacity .45s;
-  background:radial-gradient(90% 70% at 50% 0%,rgba(126,227,168,.14),transparent 70%);
-}
-.card:hover{transform:translateY(-7px);border-color:rgba(217,184,119,.4)}
-.card:hover::before{opacity:1}
-.card .ico{width:38px;height:38px;color:var(--lima);margin-bottom:1.1rem;position:relative}
-.card h3{font-size:1.2rem;color:var(--branco);margin-bottom:.55rem;position:relative}
-.card p{font-size:.92rem;color:rgba(239,231,216,.66);position:relative}
-
-/* ---------- GALERIA ---------- */
-.gal-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:1.5rem}
-.filtros{display:flex;flex-wrap:wrap;gap:.5rem}
-.filtros button{
-  font-family:inherit;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;
-  padding:.55rem 1.1rem;border-radius:100px;cursor:pointer;
-  background:rgba(239,231,216,.06);border:var(--borda);color:var(--areia-sub);
-  transition:all .3s;
-}
-.filtros button:hover{color:var(--branco);border-color:rgba(217,184,119,.45)}
-.filtros button.on{background:var(--ouro);border-color:var(--ouro);color:var(--verde-900);font-weight:500}
-.mosaico{display:grid;grid-template-columns:repeat(4,1fr);gap:.8rem;margin-top:2.6rem}
-.mosaico figure{
-  position:relative;overflow:hidden;border-radius:16px;cursor:zoom-in;
-  aspect-ratio:4/3;background:var(--verde-700);
-  transition:opacity .45s,transform .45s;
-}
-.mosaico figure.big{grid-column:span 2;grid-row:span 2;aspect-ratio:1/1}
-.mosaico figure.wide{grid-column:span 2}
-.mosaico img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.8,.3,1),filter .5s}
-.mosaico figure:hover img{transform:scale(1.08)}
-.mosaico figcaption{
-  position:absolute;left:0;right:0;bottom:0;padding:1.6rem 1.1rem .85rem;
-  font-size:.78rem;letter-spacing:.09em;text-transform:uppercase;color:var(--branco);
-  background:linear-gradient(transparent,rgba(4,23,15,.85));
-  opacity:0;transform:translateY(8px);transition:all .4s;
-}
-.mosaico figure:hover figcaption{opacity:1;transform:translateY(0)}
-.mosaico figure.hide{display:none}
-@media(max-width:900px){
-  .mosaico{grid-template-columns:repeat(2,1fr)}
-  .mosaico figure.big,.mosaico figure.wide{grid-column:span 2;grid-row:auto;aspect-ratio:16/10}
-  .mosaico figcaption{opacity:1;transform:none;font-size:.68rem}
-}
-
-/* ---------- LIGHTBOX ---------- */
-.lb{
-  position:fixed;inset:0;z-index:1000;display:none;
-  background:rgba(3,14,9,.95);
-  -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
-  align-items:center;justify-content:center;padding:1rem;
-}
-.lb.on{display:flex}
-.lb img{max-width:94vw;max-height:80vh;border-radius:12px;box-shadow:0 30px 90px -30px #000;object-fit:contain}
-.lb-cap{position:absolute;bottom:4.4rem;left:0;right:0;text-align:center;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--areia-sub)}
-.lb-x,.lb-n,.lb-p{
-  position:absolute;background:rgba(239,231,216,.1);border:var(--borda);color:var(--branco);
-  width:48px;height:48px;border-radius:50%;display:grid;place-items:center;cursor:pointer;
-  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:background .3s,transform .3s;
-}
-.lb-x:hover,.lb-n:hover,.lb-p:hover{background:var(--ouro);color:var(--verde-900);transform:scale(1.08)}
-.lb-x{top:1.2rem;right:1.2rem}
-.lb-p{left:1.2rem;top:50%;margin-top:-24px}
-.lb-n{right:1.2rem;top:50%;margin-top:-24px}
-.lb svg{width:20px;height:20px}
-@media(max-width:620px){.lb-p,.lb-n{top:auto;bottom:1.2rem;margin:0}.lb-p{left:28%}.lb-n{right:28%}.lb-cap{bottom:5.6rem}}
-
-/* ---------- VALORES ---------- */
-.valores{background:linear-gradient(180deg,var(--verde-900),var(--verde-800) 50%,var(--verde-900))}
-.tarifas{display:grid;grid-template-columns:repeat(auto-fit,minmax(272px,1fr));gap:1.1rem;margin-top:3.2rem}
-.tarifa{
-  padding:2.3rem 1.9rem;border-radius:var(--r);border:var(--borda);
-  background:linear-gradient(170deg,rgba(239,231,216,.07),rgba(239,231,216,.015));
-  display:flex;flex-direction:column;gap:.55rem;position:relative;overflow:hidden;
-  transition:transform .4s,border-color .4s;
-}
-.tarifa:hover{transform:translateY(-6px);border-color:rgba(217,184,119,.45)}
-.tarifa.destaque{border-color:rgba(217,184,119,.55);background:linear-gradient(170deg,rgba(217,184,119,.14),rgba(217,184,119,.03))}
-.tarifa .tag{
-  align-self:flex-start;font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;
-  padding:.3rem .7rem;border-radius:100px;background:var(--ouro);color:var(--verde-900);font-weight:600;margin-bottom:.5rem;
-}
-.tarifa h3{font-size:1.18rem;color:var(--branco)}
-.tarifa .hora{font-size:.82rem;color:var(--areia-sub);letter-spacing:.04em}
-.tarifa .preco{font-family:'Fraunces',serif;font-size:clamp(2.1rem,5vw,2.7rem);color:var(--ouro-claro);font-weight:400;line-height:1;margin-top:.7rem}
-.tarifa .preco small{font-size:.9rem;font-family:'Outfit',sans-serif;color:var(--areia-sub);letter-spacing:.04em;font-weight:300}
-.tarifa p{font-size:.88rem;color:rgba(239,231,216,.62);margin-top:.5rem}
-.nota{
-  margin-top:1.8rem;padding:1.3rem 1.5rem;border-radius:16px;
-  border:1px dashed rgba(217,184,119,.4);background:rgba(217,184,119,.05);
-  font-size:.92rem;color:rgba(239,231,216,.8);display:flex;gap:.9rem;align-items:flex-start;
-}
-.nota svg{width:20px;height:20px;color:var(--ouro);flex:none;margin-top:.15rem}
-
-/* ---------- PLANTA 3D ---------- */
-.planta-box{
-  display:grid;grid-template-columns:1fr 1fr;gap:0;border-radius:var(--r);overflow:hidden;
-  border:var(--borda);box-shadow:var(--sombra);background:var(--verde-800);
-}
-@media(max-width:880px){.planta-box{grid-template-columns:1fr}}
-.planta-txt{padding:clamp(2.2rem,5vw,3.6rem)}
-.planta-txt h2{font-size:clamp(1.9rem,4vw,2.7rem);color:var(--branco);margin:1.2rem 0 1.1rem}
-.planta-txt p{color:rgba(239,231,216,.74);font-size:.98rem;margin-bottom:1.6rem}
-.planta-img{position:relative;min-height:300px;background:var(--verde-700)}
-.planta-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.planta-img::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,33,26,.75),transparent 60%)}
-@media(max-width:880px){.planta-img::after{background:linear-gradient(0deg,rgba(6,33,26,.7),transparent 60%)}}
-.planta-badge{
-  position:absolute;z-index:2;right:1.2rem;top:1.2rem;
-  font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;
-  padding:.45rem .9rem;border-radius:100px;color:var(--verde-900);background:var(--lima);font-weight:600;
-}
-
-/* ---------- COMODIDADES ---------- */
-.coms{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.6rem 2rem;margin-top:2.6rem}
-.com{display:flex;align-items:center;gap:.8rem;padding:.8rem 0;border-bottom:1px solid rgba(239,231,216,.1);font-size:.94rem;color:rgba(239,231,216,.8)}
-.com svg{width:17px;height:17px;color:var(--lima);flex:none}
-
-/* ---------- LOCALIZAÇÃO ---------- */
-.mapa{margin-top:2.8rem;border-radius:var(--r);overflow:hidden;border:var(--borda);box-shadow:var(--sombra);height:clamp(300px,45vh,460px)}
-.mapa iframe{width:100%;height:100%;border:0;filter:grayscale(.3) contrast(1.05)}
-.local-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1rem;margin-top:1.6rem}
-.local-item{padding:1.2rem 1.3rem;border-radius:14px;background:rgba(239,231,216,.05);border:var(--borda)}
-.local-item b{display:block;font-family:'Fraunces',serif;color:var(--ouro-claro);font-size:1.05rem;font-weight:400;margin-bottom:.2rem}
-.local-item span{font-size:.84rem;color:var(--areia-sub)}
-
-/* ---------- CTA ---------- */
-.cta{text-align:center;background:linear-gradient(180deg,var(--verde-900),var(--verde-700))}
-.cta h2{font-size:clamp(2.1rem,5.5vw,3.6rem);color:var(--branco);margin:1.4rem auto 1.2rem;max-width:18ch}
-.cta p{max-width:52ch;margin:0 auto 2.4rem;color:rgba(239,231,216,.75)}
-.cta .eyebrow{justify-content:center}
-.cta .eyebrow::after{content:"";width:28px;height:1px;background:var(--ouro);opacity:.7}
-
-/* ---------- RODAPÉ ---------- */
-footer{background:var(--verde-900);border-top:var(--borda);padding:3.4rem 0 2.4rem}
-.foot{display:flex;flex-wrap:wrap;gap:1.6rem;justify-content:space-between;align-items:center}
-.foot-b{font-family:'Fraunces',serif;font-size:1.15rem;color:var(--branco)}
-.foot-b small{display:block;font-family:'Outfit',sans-serif;font-size:.8rem;color:var(--areia-sub);margin-top:.3rem;font-weight:300}
-.foot-l{display:flex;gap:1.6rem;font-size:.85rem;color:var(--areia-sub)}
-.foot-l a:hover{color:var(--ouro)}
-.credito{margin-top:2.4rem;padding-top:1.6rem;border-top:1px solid rgba(239,231,216,.09);text-align:center;font-size:.78rem;color:rgba(239,231,216,.42);letter-spacing:.04em}
-.credito b{color:var(--areia-sub);font-weight:400}
-
-/* ---------- WHATSAPP FLUTUANTE ---------- */
+.capa-pe b{font-weight:900;font-stretch:78%;text-transform:uppercase;letter-spacing:.02em;font-size:clamp(1rem,2.4vw,1.35rem)}
 .zap{
-  position:fixed;right:1.1rem;bottom:1.1rem;z-index:950;
-  display:flex;align-items:center;gap:.65rem;
-  padding:.85rem 1.3rem;border-radius:100px;
-  background:#1faa55;color:#fff;font-size:.9rem;font-weight:500;
-  box-shadow:0 14px 34px -12px rgba(31,170,85,.85);
-  transition:transform .3s cubic-bezier(.3,1.2,.5,1),box-shadow .3s;
+  display:inline-flex;align-items:center;gap:.55rem;background:var(--tinta);color:var(--papel);
+  font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:.8rem 1.3rem;border-radius:2px;transition:background .25s,transform .25s;
 }
-.zap:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 20px 44px -14px rgba(31,170,85,.95)}
-.zap svg{width:22px;height:22px;flex:none}
-@media(max-width:560px){.zap span{display:none}.zap{padding:1rem;border-radius:50%}}
+.zap:hover{background:var(--wa);transform:translateY(-2px)}
+.zap svg{width:16px;height:16px;flex:none}
 
-/* ---------- REVEAL ---------- */
-.rev{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.8,.3,1),transform .9s cubic-bezier(.2,.8,.3,1)}
-.rev.in{opacity:1;transform:none}
+/* ---------- seções ---------- */
+.sec{padding:clamp(3.4rem,8vw,6.5rem) 0;border-top:1px solid var(--linha)}
+.sec-top{display:flex;align-items:baseline;gap:1.2rem;flex-wrap:wrap;margin-bottom:clamp(1.8rem,4vw,3rem)}
+.sec-top .num{font-size:.66rem;font-weight:700;letter-spacing:.2em;color:var(--verde)}
+.sec-top h2{font-size:clamp(2.1rem,6vw,4rem)}
+.sec-top p{font-size:.96rem;color:var(--tinta-2);max-width:40ch;margin-left:auto}
+@media(max-width:760px){.sec-top p{margin-left:0;flex-basis:100%}}
+
+/* texto de abertura */
+.lead{font-family:'Newsreader',Georgia,serif;font-size:clamp(1.25rem,2.6vw,1.75rem);line-height:1.38;max-width:30ch;font-weight:400}
+.corpo{columns:2;column-gap:clamp(1.8rem,4vw,3.2rem);margin-top:1.8rem;color:var(--tinta-2);font-size:1rem}
+.corpo p{margin-bottom:1rem;break-inside:avoid}
+@media(max-width:760px){.corpo{columns:1}}
+.sobre-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1.8rem,4vw,3.4rem);align-items:start}
+@media(max-width:860px){.sobre-grid{grid-template-columns:1fr}}
+
+/* tabela editorial */
+.tab{width:100%;border-collapse:collapse}
+.tab tr{border-bottom:1px solid var(--linha)}
+.tab tr:first-child{border-top:1px solid var(--linha-f)}
+.tab th{
+  text-align:left;padding:1rem 1rem 1rem 0;vertical-align:top;width:34%;
+  font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--tinta-2);
+}
+.tab td{padding:1rem 0;vertical-align:top;font-size:1rem}
+@media(max-width:620px){
+  .tab th{display:block;width:auto;padding:1.1rem 0 .25rem}
+  .tab td{display:block;padding:0 0 1.1rem}
+}
+
+/* galeria editorial */
+.gal{display:grid;grid-template-columns:repeat(6,1fr);gap:clamp(.5rem,1.2vw,.9rem)}
+.gal figure{position:relative;overflow:hidden;background:var(--papel-2);cursor:zoom-in}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s var(--ez)}
+.gal figure:hover img{transform:scale(1.055)}
+.gal figcaption{
+  position:absolute;left:0;right:0;bottom:0;padding:1.5rem .8rem .6rem;
+  font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#fff;
+  background:linear-gradient(transparent,rgba(0,0,0,.7));
+  opacity:0;transform:translateY(6px);transition:all .35s var(--ez);
+}
+.gal figure:hover figcaption{opacity:1;transform:none}
+.g-xl{grid-column:span 4;aspect-ratio:16/10}
+.g-md{grid-column:span 2;aspect-ratio:4/5}
+.g-sm{grid-column:span 2;aspect-ratio:4/3}
+.g-wd{grid-column:span 3;aspect-ratio:3/2}
+@media(max-width:860px){
+  .gal{grid-template-columns:repeat(2,1fr)}
+  .g-xl,.g-md,.g-sm,.g-wd{grid-column:span 2;aspect-ratio:4/3}
+  .gal figcaption{opacity:1;transform:none}
+}
+
+/* faixa com parallax */
+.faixa{position:relative;height:clamp(300px,52vh,520px);overflow:hidden;border-top:1px solid var(--linha)}
+.faixa .bg{position:absolute;inset:-14% 0;will-change:transform}
+.faixa .bg img{width:100%;height:100%;object-fit:cover}
+.faixa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.32),rgba(0,0,0,.5))}
+.faixa .txt{position:absolute;inset:auto 0 0 0;z-index:2;padding:0 0 clamp(1.6rem,4vw,2.8rem)}
+.faixa q{display:block;quotes:none;font-family:'Newsreader',Georgia,serif;font-style:italic;font-weight:300;
+  color:#fff;font-size:clamp(1.3rem,3.4vw,2.3rem);line-height:1.25;max-width:24ch}
+.faixa small{display:block;margin-top:.8rem;font-size:.62rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+
+/* planta 3d */
+.planta{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--linha-f)}
+@media(max-width:860px){.planta{grid-template-columns:1fr}}
+.planta-t{padding:clamp(1.8rem,4vw,3rem)}
+.planta-t h3{font-size:clamp(1.7rem,4vw,2.6rem);margin:.9rem 0 1rem}
+.planta-t p{color:var(--tinta-2);margin-bottom:1.6rem;max-width:40ch}
+.btn-l{
+  display:inline-flex;align-items:center;gap:.6rem;border:1px solid var(--tinta);
+  font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+  padding:.85rem 1.4rem;border-radius:2px;transition:background .25s,color .25s;
+}
+.btn-l:hover{background:var(--tinta);color:var(--papel)}
+.btn-l svg{width:15px;height:15px}
+.planta-f{position:relative;min-height:260px;background:var(--papel-2);border-left:1px solid var(--linha-f)}
+.planta-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.planta-f{border-left:0;border-top:1px solid var(--linha-f)}}
+
+/* valores */
+.val{width:100%;border-collapse:collapse}
+.val tr{border-bottom:1px solid var(--linha)}
+.val tr:first-child{border-top:1px solid var(--linha-f)}
+.val td{padding:1.25rem .8rem 1.25rem 0;vertical-align:baseline}
+.val .q{font-weight:700;font-stretch:88%;text-transform:uppercase;letter-spacing:.02em;font-size:1rem;width:30%}
+.val .h{font-size:.88rem;color:var(--tinta-3);width:38%}
+.val .p{text-align:right;padding-right:0;font-weight:900;font-stretch:78%;font-size:clamp(1.2rem,2.8vw,1.7rem);letter-spacing:-.02em;white-space:nowrap}
+@media(max-width:620px){
+  .val td{display:block;padding:0}
+  .val tr{padding:1.1rem 0;display:block}
+  .val .q,.val .h,.val .p{width:auto;text-align:left}
+  .val .h{margin:.2rem 0 .4rem}
+}
+.obs{margin-top:1.4rem;font-size:.92rem;color:var(--tinta-2);max-width:62ch}
+.obs b{font-weight:600;color:var(--tinta)}
+
+/* localização */
+.mapa{margin-top:1.8rem;border:1px solid var(--linha-f);height:clamp(280px,42vh,420px)}
+.mapa iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05)}
+
+/* rodapé */
+footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.2rem}
+.ft-big{font-size:clamp(2.4rem,11vw,7.5rem);line-height:.84;color:var(--tinta)}
+.ft-row{display:flex;flex-wrap:wrap;gap:1.6rem 2.6rem;justify-content:space-between;margin-top:2.2rem;padding-top:1.4rem;border-top:1px solid var(--linha)}
+.ft-row div{min-width:150px}
+.ft-row p{font-size:.95rem;margin-top:.35rem}
+.credito{margin-top:2.4rem;font-size:.72rem;color:var(--tinta-3);letter-spacing:.04em}
+.credito b{font-weight:600;color:var(--tinta-2)}
+
+/* whatsapp fixo */
+.flut{
+  position:fixed;right:1rem;bottom:1rem;z-index:880;
+  display:inline-flex;align-items:center;gap:.55rem;
+  background:var(--wa);color:#fff;padding:.85rem 1.2rem;border-radius:999px;
+  font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;
+  box-shadow:0 14px 32px -14px rgba(18,140,62,.85);
+  transition:transform .28s var(--ez);
+}
+.flut:hover{transform:translateY(-3px)}
+.flut svg{width:19px;height:19px;flex:none}
+@media(max-width:560px){.flut span{display:none}.flut{padding:.95rem;border-radius:50%}}
+
+/* lightbox */
+.lb{position:fixed;inset:0;z-index:1000;display:none;background:rgba(251,250,247,.97);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);align-items:center;justify-content:center;padding:1rem}
+.lb.on{display:flex}
+.lb img{max-width:94vw;max-height:80vh;object-fit:contain}
+.lb-c{position:absolute;bottom:3.6rem;left:0;right:0;text-align:center;font-size:.64rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--tinta-2)}
+.lb button{position:absolute;background:none;border:1px solid var(--linha-f);color:var(--tinta);
+  width:44px;height:44px;border-radius:50%;display:grid;place-items:center;cursor:pointer;transition:background .25s,color .25s}
+.lb button:hover{background:var(--tinta);color:var(--papel)}
+.lb svg{width:18px;height:18px}
+#lbX{top:1.1rem;right:1.1rem}
+#lbP{left:1.1rem;top:50%;margin-top:-22px}
+#lbN{right:1.1rem;top:50%;margin-top:-22px}
+@media(max-width:620px){#lbP,#lbN{top:auto;bottom:1rem;margin:0}#lbP{left:28%}#lbN{right:28%}.lb-c{bottom:4.6rem}}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .8s var(--ez),transform .8s var(--ez)}
+.rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
-  .rev{opacity:1;transform:none;transition:none}
-  .hero-bg,.px-bg{transform:none!important}
-  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+  .foto-capa img,.faixa .bg{transform:none!important}
 }
 </style>
 </head>
 <body>
 
-<!-- ===== GLASS BAR ===== -->
-<nav class="nav" id="nav">
-  <div class="wrap nav-in">
-    <a href="#topo" class="brand">
-      <svg class="leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
-      <b>Rio Green House</b><span>· Guaratiba</span>
-    </a>
-    <div class="menu" id="menu">
-      <a href="#sobre">A casa</a>
+<!-- BARRA DE VIDRO -->
+<header class="bar" id="bar">
+  <div class="w bar-in">
+    <a href="#topo" class="marca">Rio Green House</a>
+    <nav id="nav">
+      <a href="#fotos">Fotos</a>
       <a href="#estrutura">Estrutura</a>
-      <a href="#galeria">Fotos</a>
+      <a href="#planta">Planta 3D</a>
       <a href="#valores">Valores</a>
       <a href="#local">Localização</a>
-      <a href="#contato">Contato</a>
-    </div>
-    <a class="nav-cta" href="https://wa.me/5521999404233?text=Ol%C3%A1%2C%20Jefferson!%20Vi%20o%20site%20do%20Rio%20Green%20House%20e%20queria%20consultar%20disponibilidade." target="_blank" rel="noopener">Consultar data</a>
-    <button class="burger" id="burger" aria-label="Abrir menu" aria-expanded="false">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </nav>
+    <a class="res" href="https://wa.me/5521999404233?text=Ol%C3%A1%2C%20Jefferson!%20Vi%20o%20site%20do%20Rio%20Green%20House%20e%20queria%20consultar%20disponibilidade." target="_blank" rel="noopener">Reservar</a>
+    <button class="burg" id="burg" aria-label="Abrir menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
     </button>
   </div>
-</nav>
-
-<!-- ===== HERO ===== -->
-<header class="hero" id="topo">
-  <div class="hero-bg" data-px="0.26"><img src="fotos/01-casa-piscina.jpg" alt="Rio Green House em Guaratiba, Rio de Janeiro, com piscina e área verde"></div>
-  <div class="wrap hero-in">
-    <p class="eyebrow">Guaratiba · Rio de Janeiro</p>
-    <h1>Um sítio inteiro <em>só seu</em>, em pleno Rio.</h1>
-    <p class="lead">Hospedagem, festas e eventos. Até 30 pessoas dormindo e 70 aproveitando o dia, com piscina, hidro spa, quadra de areia e campo de futebol dentro da propriedade.</p>
-    <div class="hero-actions">
-      <a class="btn btn-p" href="https://wa.me/5521999404233?text=Ol%C3%A1%2C%20Jefferson!%20Vi%20o%20site%20do%20Rio%20Green%20House%20e%20queria%20consultar%20disponibilidade." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.8-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2"/></svg>
-        Falar com o Jefferson
-      </a>
-      <a class="btn btn-g" href="#galeria">Ver as fotos</a>
-    </div>
-  </div>
-  <div class="scroll-hint"><span>Role</span><i></i></div>
 </header>
 
-<!-- ===== NÚMEROS ===== -->
-<section class="stats">
-  <div class="wrap">
-    <div class="stats-grid">
-      <div class="stat rev"><b>30</b><span>Hóspedes</span></div>
-      <div class="stat rev"><b>70</b><span>Pessoas no evento</span></div>
-      <div class="stat rev"><b>6</b><span>Quartos · 2 suítes</span></div>
-      <div class="stat rev"><b>100m²</b><span>De varandão</span></div>
+<!-- CAPA -->
+<main class="capa" id="topo">
+  <div class="w">
+    <div class="titulo">
+      <h1 class="disp">Rio <em>Green</em><br>House</h1>
+      <div class="meta">
+        <div class="cap">Ilha de Guaratiba · Rio de Janeiro</div>
+        <div class="cap">7 cômodos · até 30 hóspedes</div>
+        <div class="cap">15 min do Recreio</div>
+      </div>
+    </div>
+
+    <div class="hero-grid">
+      <div class="foto-capa rv">
+        <img src="fotos/01-casa-piscina.jpg" alt="Casa, deck e piscina do Rio Green House em Guaratiba" data-px="0.12">
+      </div>
+      <div class="col-txt rv">
+        <span class="cap">A casa</span>
+        <p class="sub">Piscina de alvenaria com raia para nadar, hidro spa com cromoterapia para 12 pessoas, varandão de 100 m², quadra de areia e campinho de futebol. Sem vizinhos, cercado de mata.</p>
+        <div class="preco">
+          <b>R$ 2.000</b>
+          <span class="cap">Day use · a partir de</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="tira">
+      <figure class="rv" data-c="noite"><img loading="lazy" src="fotos/16-hidro-cromoterapia.jpg" alt="Hidro spa com cromoterapia à noite"><figcaption>Hidro spa</figcaption></figure>
+      <figure class="rv" data-c="casa"><img loading="lazy" src="fotos/13-varandao-espreguicadeiras.jpg" alt="Varandão com sofás e vista para a piscina"><figcaption>Varandão</figcaption></figure>
+      <figure class="rv" data-c="lazer"><img loading="lazy" src="fotos/18-quadra-areia.jpg" alt="Quadra de areia de praia"><figcaption>Quadra de areia</figcaption></figure>
+    </div>
+
+    <div class="capa-pe">
+      <b>Reserve sua data</b>
+      <a class="zap" href="https://wa.me/5521999404233?text=Ol%C3%A1%2C%20Jefferson!%20Vi%20o%20site%20do%20Rio%20Green%20House%20e%20queria%20consultar%20disponibilidade." target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.8-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2"/></svg>
+        WhatsApp
+      </a>
     </div>
   </div>
-</section>
 
-<!-- ===== SOBRE ===== -->
-<section class="sec sobre" id="sobre">
-  <div class="wrap sobre-grid">
-    <div class="rev">
-      <p class="eyebrow">A casa</p>
-      <h2>Verde, espaço e silêncio a 40 minutos da Barra.</h2>
-      <p>O <strong>Rio Green House</strong> fica na Ilha de Guaratiba, pertinho do Recreio dos Bandeirantes. É uma casa aconchegante cercada de mata, feita para receber gente: família grande, turma de amigos ou confraternização da empresa.</p>
-      <p>São <strong>6 quartos, sendo 2 suítes</strong>, mais uma sala de estar no segundo piso com home theater que vira o sétimo quarto quando precisa. No térreo, sala de estar, sala de jantar com dois ambientes, cozinha completa com despensa e lavanderia.</p>
-      <p>Do lado de fora é onde a casa mostra do que é capaz: <strong>varandão de 100 m²</strong>, área gourmet com churrasqueira e pia, mesa de sinuca, piscina com piscininha e raia para nadar, hidro spa para 12 pessoas com cromoterapia, quadra de areia de praia e campinho gramado de futebol.</p>
-      <p>Tudo isso num só lugar, e em pleno Rio de Janeiro.</p>
+  <!-- SOBRE -->
+  <section class="sec" id="sobre">
+    <div class="w">
+      <div class="sec-top">
+        <span class="num">01</span>
+        <h2 class="disp">A propriedade</h2>
+      </div>
+      <div class="sobre-grid">
+        <p class="lead rv">Todas as janelas dão para o verde da mata que circunda a propriedade. É daí que vem o nome.</p>
+        <div class="corpo rv">
+          <p>O Rio Green House fica na Ilha de Guaratiba, Zona Oeste do Rio, a 15 minutos do Recreio Shopping e 20 minutos da Prainha e de Grumari.</p>
+          <p>São 7 cômodos para hóspedes, home theater, varandão de 100 m², área gourmet com churrasqueira e mesa de sinuca. A casa hospeda até 30 pessoas e recebe até 70 em eventos.</p>
+          <p>Do lado de fora, piscina grande de alvenaria com raia para nadar, piscininha, hidro spa com cromoterapia para 12 pessoas, quadra de areia de praia e campinho gramado de futebol.</p>
+          <p>Sem vizinhos, privacidade total e barulho à vontade 24 horas.</p>
+        </div>
+      </div>
     </div>
-    <div class="sobre-fotos rev">
-      <figure><img loading="lazy" src="fotos/08-fachada.jpg" alt="Fachada da casa de dois andares com gramado"></figure>
-      <figure><img loading="lazy" src="fotos/03-varandao-mesas.jpg" alt="Varandão coberto com mesas ao lado da piscina"></figure>
-      <figure><img loading="lazy" src="fotos/17-sala-jantar.jpg" alt="Sala de jantar na varanda"></figure>
-    </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<!-- ===== PARALLAX 1 ===== -->
-<section class="px">
-  <div class="px-bg" data-px="0.2"><img loading="lazy" src="fotos/05-piscina-gramado.jpg" alt="Piscina e gramado do Rio Green House"></div>
-  <div class="px-in rev">
+<!-- FAIXA 1 -->
+<section class="faixa">
+  <div class="bg" data-px="0.16"><img loading="lazy" src="fotos/05-piscina-gramado.jpg" alt="Piscina e gramado do Rio Green House"></div>
+  <div class="txt"><div class="w">
     <q>Cabe o churrasco, o futebol, o banho de piscina e ainda sobra sombra para a conversa.</q>
-    <small>Até 70 pessoas</small>
-  </div>
+    <small>Até 70 pessoas no evento</small>
+  </div></div>
 </section>
 
-<!-- ===== ESTRUTURA ===== -->
+<!-- ESTRUTURA -->
 <section class="sec" id="estrutura">
-  <div class="wrap">
-    <p class="eyebrow rev">Estrutura</p>
-    <h2 class="rev" style="font-size:clamp(2.1rem,5vw,3.4rem);color:var(--branco);margin:1.2rem 0 0;max-width:20ch">Cada canto pensado para receber.</h2>
-    <div class="cards">
-      <div class="card rev">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12h20"/><path d="M2 16.5c1.5 0 1.5 1.5 3 1.5s1.5-1.5 3-1.5 1.5 1.5 3 1.5 1.5-1.5 3-1.5 1.5 1.5 3 1.5 1.5-1.5 3-1.5"/><path d="M2 20.5c1.5 0 1.5 1.5 3 1.5"/><path d="M7 12V4.5a2.5 2.5 0 0 1 5 0"/><path d="M15 12V6"/></svg>
-        <h3>Piscina, piscininha e raia</h3>
-        <p>Piscina grande com raia para nadar de verdade e uma piscininha separada para as crianças. Iluminada à noite.</p>
-      </div>
-      <div class="card rev">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3v4M12 17v4M3 12h4M17 12h4"/><circle cx="12" cy="12" r="3.5"/></svg>
-        <h3>Hidro spa com cromoterapia</h3>
-        <p>Hidromassagem para até 12 pessoas, com cromoterapia. À noite a água muda de cor e a área vira outra coisa.</p>
-      </div>
-      <div class="card rev">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18"/><path d="M5 20v-6a7 7 0 0 1 14 0v6"/><path d="M12 7V3"/><path d="M8.5 11h7"/></svg>
-        <h3>Área gourmet e churrasqueira</h3>
-        <p>Churrasqueira com pia e bancada, integrada ao varandão de 100 m². Dá para assar para a casa cheia sem sair da festa.</p>
-      </div>
-      <div class="card rev">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m12 7 4.2 3-1.6 5h-5.2L7.8 10z"/><path d="M12 3v4M3.6 9.3 7.8 10M20.4 9.3 16.2 10M6.4 20l2.6-5M17.6 20 15 15"/></svg>
-        <h3>Quadra de areia e campo</h3>
-        <p>Quadra de areia de praia para vôlei, futevôlei e beach tennis, mais um campinho gramado de futebol.</p>
-      </div>
-      <div class="card rev">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="10" rx="2"/><circle cx="7" cy="12" r="1.3"/><circle cx="12" cy="10" r="1.3"/><circle cx="16" cy="14" r="1.3"/></svg>
-        <h3>Mesa de sinuca</h3>
-        <p>Sinuca no varandão coberto, do lado da área de descanso com redes e sofás.</p>
-      </div>
-      <div class="card rev">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
-        <h3>Home theater</h3>
-        <p>Sala de estar no segundo piso com home theater, que vira o sétimo quarto quando o grupo é maior.</p>
-      </div>
-      <div class="card rev">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21V9l9-6 9 6v12"/><path d="M9 21v-6h6v6"/></svg>
-        <h3>6 quartos e 2 suítes</h3>
-        <p>Quartos com ar-condicionado e ventilador, mais cozinha completa, despensa e lavanderia para a casa funcionar sozinha.</p>
-      </div>
-      <div class="card rev">
-        <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14l1.5-5.5a2 2 0 0 0-1.9-2.5H5.4a2 2 0 0 0-1.9 2.5L5 17Z"/><circle cx="7.5" cy="19" r="1.6"/><circle cx="16.5" cy="19" r="1.6"/><path d="M7 9V7a5 5 0 0 1 10 0v2"/></svg>
-        <h3>Estacionamento amplo</h3>
-        <p>Vaga para cinco carros ou mais dentro da propriedade, sem depender da rua.</p>
-      </div>
+  <div class="w">
+    <div class="sec-top">
+      <span class="num">02</span>
+      <h2 class="disp">Estrutura</h2>
+      <p>O que existe dentro da propriedade, do quarto à quadra.</p>
+    </div>
+    <table class="tab">
+      <tr class="rv"><th>Hospedagem</th><td>7 cômodos para hóspedes, sendo 2 suítes. Até 30 pessoas dormindo.</td></tr>
+      <tr class="rv"><th>Piscina</th><td>Piscina grande de alvenaria com raia para nadar, mais piscininha separada para as crianças. Iluminada à noite.</td></tr>
+      <tr class="rv"><th>Hidro spa</th><td>Hidromassagem para 12 pessoas com cromoterapia.</td></tr>
+      <tr class="rv"><th>Varandão</th><td>100 m² cobertos, com redes, sofás, mesas de refeição e mesa de sinuca.</td></tr>
+      <tr class="rv"><th>Área gourmet</th><td>Churrasqueira com pia, bancada de granito e geladeira.</td></tr>
+      <tr class="rv"><th>Esporte</th><td>Quadra de areia de praia para vôlei, futevôlei e beach tennis. Campinho gramado de futebol.</td></tr>
+      <tr class="rv"><th>Sala e home theater</th><td>Sala de estar térrea, sala de jantar em dois ambientes e home theater no segundo piso.</td></tr>
+      <tr class="rv"><th>Cozinha e serviço</th><td>Cozinha completa com despensa, lavanderia e máquina de lavar.</td></tr>
+      <tr class="rv"><th>Conforto</th><td>Ar-condicionado, ventiladores, internet e TV a cabo.</td></tr>
+      <tr class="rv"><th>Estacionamento</th><td>Vaga para cinco carros ou mais dentro da propriedade.</td></tr>
+      <tr class="rv"><th>Animais</th><td>Permitidos.</td></tr>
+    </table>
+  </div>
+</section>
+
+<!-- FOTOS -->
+<section class="sec" id="fotos">
+  <div class="w">
+    <div class="sec-top">
+      <span class="num">03</span>
+      <h2 class="disp">Fotos</h2>
+    </div>
+    <div class="gal" id="gal">
+      <figure class="g-xl rv"><img loading="lazy" src="fotos/01-casa-piscina.jpg" alt="Casa e piscina vistas do deck"><figcaption>A casa e a piscina</figcaption></figure>
+      <figure class="g-md rv"><img loading="lazy" src="fotos/16-hidro-cromoterapia.jpg" alt="Hidro spa com cromoterapia"><figcaption>Hidro spa com cromoterapia</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/08-fachada.jpg" alt="Fachada da casa"><figcaption>Fachada</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/03-varandao-mesas.jpg" alt="Varandão com mesas"><figcaption>Varandão de 100 m²</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/02-piscina-guarda-sol.jpg" alt="Piscina com guarda-sol"><figcaption>Piscina</figcaption></figure>
+      <figure class="g-wd rv"><img loading="lazy" src="fotos/13-varandao-espreguicadeiras.jpg" alt="Área de descanso do varandão"><figcaption>Área de descanso</figcaption></figure>
+      <figure class="g-wd rv"><img loading="lazy" src="fotos/15-piscina-noite.jpg" alt="Piscina iluminada à noite"><figcaption>Piscina à noite</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/11-sinuca.jpg" alt="Mesa de sinuca"><figcaption>Mesa de sinuca</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/14-area-gourmet.jpg" alt="Área gourmet com churrasqueira"><figcaption>Área gourmet</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/09-campinho.jpg" alt="Campinho gramado de futebol"><figcaption>Campinho de futebol</figcaption></figure>
+      <figure class="g-wd rv"><img loading="lazy" src="fotos/18-quadra-areia.jpg" alt="Quadra de areia"><figcaption>Quadra de areia</figcaption></figure>
+      <figure class="g-wd rv"><img loading="lazy" src="fotos/17-sala-jantar.jpg" alt="Sala de jantar"><figcaption>Sala de jantar</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/12-varandao-noite.jpg" alt="Varandão à noite"><figcaption>Varandão à noite</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/19-home-theater.jpg" alt="Home theater"><figcaption>Home theater</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/07-piscina-verde.jpg" alt="Piscina cercada de verde"><figcaption>Cercado de verde</figcaption></figure>
+      <figure class="g-wd rv"><img loading="lazy" src="fotos/04-estar-externo.jpg" alt="Estar externo com poltronas"><figcaption>Estar externo</figcaption></figure>
+      <figure class="g-wd rv"><img loading="lazy" src="fotos/06-quadra-campo.jpg" alt="Quadra e campo"><figcaption>Espaço para esporte</figcaption></figure>
     </div>
   </div>
 </section>
 
-<!-- ===== GALERIA ===== -->
-<section class="sec" id="galeria" style="background:linear-gradient(180deg,var(--verde-900),var(--verde-800) 40%,var(--verde-900))">
-  <div class="wrap">
-    <div class="gal-head">
-      <div class="rev">
-        <p class="eyebrow">Galeria</p>
-        <h2 style="font-size:clamp(2rem,4.6vw,3.2rem);color:var(--branco);margin-top:1.1rem">A casa por dentro e por fora</h2>
-      </div>
-      <div class="filtros rev" id="filtros">
-        <button class="on" data-f="todos">Todos</button>
-        <button data-f="piscina">Piscina</button>
-        <button data-f="lazer">Lazer</button>
-        <button data-f="casa">A casa</button>
-        <button data-f="noite">À noite</button>
-      </div>
-    </div>
-    <div class="mosaico" id="mosaico">
-      <figure class="big rev" data-c="piscina"><img loading="lazy" src="fotos/01-casa-piscina.jpg" alt="Casa e piscina vistas do deck"><figcaption>A casa e a piscina</figcaption></figure>
-      <figure class="rev" data-c="piscina"><img loading="lazy" src="fotos/02-piscina-guarda-sol.jpg" alt="Piscina com guarda-sol"><figcaption>Piscina</figcaption></figure>
-      <figure class="rev" data-c="casa"><img loading="lazy" src="fotos/08-fachada.jpg" alt="Fachada da casa"><figcaption>Fachada</figcaption></figure>
-      <figure class="wide rev" data-c="casa"><img loading="lazy" src="fotos/03-varandao-mesas.jpg" alt="Varandão com mesas"><figcaption>Varandão de 100 m²</figcaption></figure>
-      <figure class="rev" data-c="casa"><img loading="lazy" src="fotos/04-estar-externo.jpg" alt="Área de estar externa com poltronas"><figcaption>Estar externo</figcaption></figure>
-      <figure class="rev" data-c="piscina"><img loading="lazy" src="fotos/05-piscina-gramado.jpg" alt="Piscina, casa e gramado"><figcaption>Vista geral</figcaption></figure>
-      <figure class="rev" data-c="lazer"><img loading="lazy" src="fotos/18-quadra-areia.jpg" alt="Quadra de areia de praia"><figcaption>Quadra de areia</figcaption></figure>
-      <figure class="big rev" data-c="noite"><img loading="lazy" src="fotos/16-hidro-cromoterapia.jpg" alt="Hidro spa com cromoterapia à noite"><figcaption>Hidro spa com cromoterapia</figcaption></figure>
-      <figure class="rev" data-c="lazer"><img loading="lazy" src="fotos/09-campinho.jpg" alt="Campinho gramado de futebol"><figcaption>Campinho de futebol</figcaption></figure>
-      <figure class="rev" data-c="lazer"><img loading="lazy" src="fotos/11-sinuca.jpg" alt="Mesa de sinuca no varandão"><figcaption>Mesa de sinuca</figcaption></figure>
-      <figure class="rev" data-c="casa"><img loading="lazy" src="fotos/14-area-gourmet.jpg" alt="Área gourmet com churrasqueira"><figcaption>Área gourmet</figcaption></figure>
-      <figure class="rev" data-c="noite"><img loading="lazy" src="fotos/12-varandao-noite.jpg" alt="Varandão à noite com redes e sofás"><figcaption>Varandão à noite</figcaption></figure>
-      <figure class="wide rev" data-c="noite"><img loading="lazy" src="fotos/15-piscina-noite.jpg" alt="Piscina iluminada à noite"><figcaption>Piscina iluminada</figcaption></figure>
-      <figure class="rev" data-c="casa"><img loading="lazy" src="fotos/13-varandao-espreguicadeiras.jpg" alt="Varandão com espreguiçadeiras"><figcaption>Área de descanso</figcaption></figure>
-      <figure class="rev" data-c="casa"><img loading="lazy" src="fotos/17-sala-jantar.jpg" alt="Sala de jantar"><figcaption>Sala de jantar</figcaption></figure>
-      <figure class="rev" data-c="noite"><img loading="lazy" src="fotos/19-home-theater.jpg" alt="Sala com home theater"><figcaption>Home theater</figcaption></figure>
-      <figure class="rev" data-c="piscina"><img loading="lazy" src="fotos/07-piscina-verde.jpg" alt="Piscina cercada de área verde"><figcaption>Área verde</figcaption></figure>
-      <figure class="rev" data-c="lazer"><img loading="lazy" src="fotos/06-quadra-campo.jpg" alt="Quadra e campo gramado"><figcaption>Espaço para esporte</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ===== PARALLAX 2 ===== -->
-<section class="px">
-  <div class="px-bg" data-px="0.2"><img loading="lazy" src="fotos/15-piscina-noite.jpg" alt="Piscina iluminada à noite"></div>
-  <div class="px-in rev">
+<!-- FAIXA 2 -->
+<section class="faixa">
+  <div class="bg" data-px="0.16"><img loading="lazy" src="fotos/15-piscina-noite.jpg" alt="Piscina iluminada à noite"></div>
+  <div class="txt"><div class="w">
     <q>Quando escurece, a piscina acende e a festa só muda de lugar.</q>
     <small>Pernoite até 18h do dia seguinte</small>
-  </div>
+  </div></div>
 </section>
 
-<!-- ===== VALORES ===== -->
-<section class="sec valores" id="valores">
-  <div class="wrap">
-    <p class="eyebrow rev">Valores</p>
-    <h2 class="rev" style="font-size:clamp(2.1rem,5vw,3.4rem);color:var(--branco);margin:1.2rem 0 0;max-width:20ch">Escolha o formato do seu dia.</h2>
-    <div class="tarifas">
-      <div class="tarifa rev">
-        <h3>Day use · meio de semana</h3>
-        <p class="hora">Segunda a quinta · das 8h às 18h</p>
-        <div class="preco">R$ 2.000 <small>/ dia</small></div>
-        <p>A propriedade inteira para o seu grupo durante o dia, com piscina, quadra, campo e área gourmet liberados.</p>
-      </div>
-      <div class="tarifa rev">
-        <h3>Day use · fim de semana</h3>
-        <p class="hora">Sexta, sábado e domingo · das 8h às 18h</p>
-        <div class="preco">R$ 3.000 <small>/ dia</small></div>
-        <p>Mesmo formato do meio de semana, nos dias de maior procura.</p>
-      </div>
-      <div class="tarifa destaque rev">
-        <span class="tag">Mais procurado</span>
-        <h3>Com pernoite</h3>
-        <p class="hora">Sexta, sábado e domingo · saída até 18h do dia seguinte</p>
-        <div class="preco">R$ 5.000</div>
-        <p>Chega de manhã, dorme na casa e ainda aproveita o dia seguinte inteiro. Até 30 pessoas hospedadas.</p>
-      </div>
-      <div class="tarifa rev">
-        <h3>Datas especiais</h3>
-        <p class="hora">Feriados, Natal, Réveillon e Carnaval</p>
-        <div class="preco" style="font-size:clamp(1.5rem,3.4vw,1.9rem)">Sob consulta</div>
-        <p>Pacotes especiais montados caso a caso. O Réveillon 26/27 já está alugado.</p>
-      </div>
-    </div>
-    <div class="nota rev">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 16v-5M12 8h.01"/></svg>
-      <span>A casa hospeda até <strong style="color:var(--ouro-claro);font-weight:400">30 pessoas</strong> e os hóspedes podem convidar mais gente para passar o dia, num total de <strong style="color:var(--ouro-claro);font-weight:400">até 70 pessoas</strong>. Animais são permitidos.</span>
-    </div>
-  </div>
-</section>
-
-<!-- ===== PLANTA 3D ===== -->
+<!-- PLANTA 3D -->
 <section class="sec" id="planta">
-  <div class="wrap">
-    <div class="planta-box rev">
-      <div class="planta-txt">
-        <p class="eyebrow">Planta 3D</p>
-        <h2>Entenda a propriedade antes de chegar.</h2>
-        <p>Montamos um modelo 3D interativo do terreno e da casa para você girar, aproximar e ver como tudo se distribui: a casa, o varandão, a piscina com a raia, o hidro spa, a quadra de areia e o campinho.</p>
-        <a class="btn btn-p" href="planta/" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m12 12 9-5M12 12v10M12 12 3 7"/></svg>
+  <div class="w">
+    <div class="sec-top">
+      <span class="num">04</span>
+      <h2 class="disp">Planta 3D</h2>
+    </div>
+    <div class="planta rv">
+      <div class="planta-t">
+        <span class="cap">Interativo</span>
+        <h3 class="disp">Veja a propriedade inteira</h3>
+        <p>Um modelo 3D do terreno e da casa para girar, tirar o telhado e entrar em cada ambiente. A casa, o varandão, a piscina com a raia, o hidro spa, a quadra de areia e o campinho.</p>
+        <a class="btn-l" href="planta/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5v10l-9 5-9-5V7z"/><path d="m12 12 9-5M12 12v10M12 12 3 7"/></svg>
           Abrir planta 3D
         </a>
       </div>
-      <div class="planta-img">
-        <span class="planta-badge">Interativo</span>
-        <img loading="lazy" src="fotos/05-piscina-gramado.jpg" alt="Vista aérea da área da piscina e do gramado">
-      </div>
+      <div class="planta-f"><img loading="lazy" src="fotos/05-piscina-gramado.jpg" alt="Vista da piscina e do gramado"></div>
     </div>
   </div>
 </section>
 
-<!-- ===== COMODIDADES ===== -->
-<section class="sec" id="comodidades" style="background:var(--verde-800)">
-  <div class="wrap">
-    <p class="eyebrow rev">O que tem na casa</p>
-    <h2 class="rev" style="font-size:clamp(2rem,4.6vw,3.1rem);color:var(--branco);margin:1.1rem 0 0;max-width:18ch">Comodidades</h2>
-    <div class="coms">
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Piscina com raia e piscininha</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Hidro spa para 12 pessoas</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Churrasqueira com pia</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Varandão de 100 m²</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Quadra de areia de praia</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Campo gramado de futebol</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Mesa de sinuca</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Home theater</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Cozinha completa e despensa</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Lavanderia e máquina de lavar</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Ar-condicionado e ventilador</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Internet e TV a cabo</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Fogão e geladeira</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Estacionamento para 5+ carros</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Permitido animais</div>
-      <div class="com rev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Varanda e terraço</div>
+<!-- VALORES -->
+<section class="sec" id="valores">
+  <div class="w">
+    <div class="sec-top">
+      <span class="num">05</span>
+      <h2 class="disp">Valores</h2>
+      <p>A propriedade inteira para o seu grupo, sem dividir com ninguém.</p>
     </div>
+    <table class="val">
+      <tr class="rv"><td class="q">Day use · 2ª a 5ª</td><td class="h">das 8h às 18h</td><td class="p">R$ 2.000</td></tr>
+      <tr class="rv"><td class="q">Day use · 6ª, sáb e dom</td><td class="h">das 8h às 18h</td><td class="p">R$ 3.000</td></tr>
+      <tr class="rv"><td class="q">Com pernoite</td><td class="h">6ª, sáb e dom · saída até 18h do dia seguinte</td><td class="p">R$ 5.000</td></tr>
+      <tr class="rv"><td class="q">Datas especiais</td><td class="h">feriados, Natal, Réveillon e Carnaval</td><td class="p">Sob consulta</td></tr>
+    </table>
+    <p class="obs rv">A casa hospeda até <b>30 pessoas</b> e os hóspedes podem convidar mais gente para passar o dia, num total de <b>até 70 pessoas</b>. Feriados e datas especiais têm pacotes montados caso a caso. O Réveillon 26/27 já está alugado.</p>
   </div>
 </section>
 
-<!-- ===== LOCALIZAÇÃO ===== -->
+<!-- LOCALIZAÇÃO -->
 <section class="sec" id="local">
-  <div class="wrap">
-    <p class="eyebrow rev">Localização</p>
-    <h2 class="rev" style="font-size:clamp(2rem,4.6vw,3.1rem);color:var(--branco);margin:1.1rem 0 .8rem;max-width:20ch">Ilha de Guaratiba, Rio de Janeiro</h2>
-    <p class="rev" style="color:rgba(239,231,216,.75);max-width:56ch">Estrada Paiva Muniz, 1.033 · Ilha de Guaratiba, Rio de Janeiro — RJ. Vizinho ao Recreio dos Bandeirantes, com acesso fácil pela Zona Oeste.</p>
-    <div class="local-grid">
-      <div class="local-item rev"><b>Recreio dos Bandeirantes</b><span>Bairro vizinho</span></div>
-      <div class="local-item rev"><b>Barra da Tijuca</b><span>Pela Av. das Américas</span></div>
-      <div class="local-item rev"><b>Restaurantes de Pedra de Guaratiba</b><span>Frutos do mar na região</span></div>
-      <div class="local-item rev"><b>Estacionamento interno</b><span>5 vagas ou mais</span></div>
+  <div class="w">
+    <div class="sec-top">
+      <span class="num">06</span>
+      <h2 class="disp">Localização</h2>
+      <p>Estrada Paiva Muniz, 1.033 · Ilha de Guaratiba, Rio de Janeiro — RJ.</p>
     </div>
-    <div class="mapa rev">
-      <iframe title="Mapa do Rio Green House em Guaratiba" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Estrada+Paiva+Muniz,+1033,+Ilha+de+Guaratiba,+Rio+de+Janeiro,+RJ&output=embed"></iframe>
+    <table class="tab rv">
+      <tr><th>Recreio Shopping</th><td>15 minutos</td></tr>
+      <tr><th>Prainha e Grumari</th><td>20 minutos</td></tr>
+      <tr><th>Barra da Tijuca</th><td>Pela Av. das Américas</td></tr>
+      <tr><th>Vizinhança</th><td>Sem vizinhos, cercado pela mata</td></tr>
+    </table>
+    <div class="mapa rv">
+      <iframe title="Mapa do Rio Green House" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Estrada+Paiva+Muniz,+1033,+Ilha+de+Guaratiba,+Rio+de+Janeiro,+RJ&output=embed"></iframe>
     </div>
   </div>
 </section>
 
-<!-- ===== PARALLAX 3 ===== -->
-<section class="px">
-  <div class="px-bg" data-px="0.2"><img loading="lazy" src="fotos/18-quadra-areia.jpg" alt="Quadra de areia de praia"></div>
-  <div class="px-in rev">
-    <q>Vôlei, futevôlei e beach tennis sem sair de casa.</q>
-    <small>Quadra de areia própria</small>
-  </div>
+<!-- FAIXA 3 -->
+<section class="faixa">
+  <div class="bg" data-px="0.16"><img loading="lazy" src="fotos/07-piscina-verde.jpg" alt="Piscina cercada pela mata"></div>
+  <div class="txt"><div class="w">
+    <q>Sem vizinhos, privacidade total e barulho à vontade 24 horas.</q>
+    <small>Em pleno Rio de Janeiro</small>
+  </div></div>
 </section>
 
-<!-- ===== CTA ===== -->
-<section class="sec cta" id="contato">
-  <div class="wrap">
-    <p class="eyebrow rev">Reservas</p>
-    <h2 class="rev">Me conta a data que eu vejo se está livre.</h2>
-    <p class="rev">Aniversário, confraternização da firma, encontro de família ou só um fim de semana diferente. Fale direto com o Jefferson pelo WhatsApp.</p>
-    <div class="rev" style="display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap">
-      <a class="btn btn-p" href="https://wa.me/5521999404233?text=Ol%C3%A1%2C%20Jefferson!%20Vi%20o%20site%20do%20Rio%20Green%20House%20e%20queria%20consultar%20disponibilidade." target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.8-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2"/></svg>
-        WhatsApp (21) 99940-4233
-      </a>
-      <a class="btn btn-g" href="tel:+5521999404233">Ligar agora</a>
-    </div>
-    <p class="rev" style="margin-top:2.6rem;font-size:.9rem;color:rgba(239,231,216,.55);max-width:54ch">Em 2027 o proprietário estuda alugar a casa por ano, com o inquilino podendo usar e também alugar por temporada. Se tiver interesse, é só perguntar.</p>
-  </div>
-</section>
-
-<!-- ===== RODAPÉ ===== -->
-<footer>
-  <div class="wrap">
-    <div class="foot">
-      <div class="foot-b">
-        Rio Green House
-        <small>Ilha de Guaratiba · Rio de Janeiro — RJ</small>
+<!-- RODAPÉ -->
+<footer id="contato">
+  <div class="w">
+    <div class="ft-big disp">Reserve<br>sua data</div>
+    <div class="ft-row">
+      <div>
+        <span class="cap">WhatsApp</span>
+        <p><a href="https://wa.me/5521999404233" target="_blank" rel="noopener">(21) 99940-4233</a></p>
       </div>
-      <div class="foot-l">
-        <a href="#sobre">A casa</a>
-        <a href="#galeria">Fotos</a>
-        <a href="#valores">Valores</a>
-        <a href="https://wa.me/5521999404233" target="_blank" rel="noopener">WhatsApp</a>
+      <div>
+        <span class="cap">Onde fica</span>
+        <p>Ilha de Guaratiba<br>Rio de Janeiro — RJ</p>
+      </div>
+      <div>
+        <span class="cap">Capacidade</span>
+        <p>30 hóspedes<br>70 pessoas no evento</p>
+      </div>
+      <div>
+        <span class="cap">Planta</span>
+        <p><a href="planta/" target="_blank" rel="noopener">Modelo 3D interativo</a></p>
       </div>
     </div>
     <div class="credito">Site criado por <b>João Gabriel Geo</b></div>
   </div>
 </footer>
 
-<a class="zap" href="https://wa.me/5521999404233?text=Ol%C3%A1%2C%20Jefferson!%20Vi%20o%20site%20do%20Rio%20Green%20House%20e%20queria%20consultar%20disponibilidade." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+<a class="flut" href="https://wa.me/5521999404233?text=Ol%C3%A1%2C%20Jefferson!%20Vi%20o%20site%20do%20Rio%20Green%20House%20e%20queria%20consultar%20disponibilidade." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.7 1-.9 1.2-.2.2-.3.2-.6.1-1.6-.8-2.7-1.5-3.8-3.4-.3-.5.3-.5.8-1.5.1-.2 0-.4 0-.5 0-.2-.7-1.6-.9-2.2-.2-.5-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.5.7.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2"/></svg>
-  <span>Falar no WhatsApp</span>
+  <span>WhatsApp</span>
 </a>
 
-<!-- ===== LIGHTBOX ===== -->
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
-  <button class="lb-x" id="lbX" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
-  <button class="lb-p" id="lbP" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
+  <button id="lbX" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+  <button id="lbP" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg></button>
   <img id="lbImg" alt="">
-  <div class="lb-cap" id="lbCap"></div>
-  <button class="lb-n" id="lbN" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
+  <div class="lb-c" id="lbC"></div>
+  <button id="lbN" aria-label="Próxima"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg></button>
 </div>
 
 <script>
 (function(){
   'use strict';
+  var bar=document.getElementById('bar');
+  var burg=document.getElementById('burg'), nav=document.getElementById('nav');
+  var reduz=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---- glass bar ---- */
-  var nav = document.getElementById('nav');
-  function onScrollNav(){ nav.classList.toggle('solid', window.scrollY > 40); }
-  onScrollNav();
-
-  /* ---- menu mobile ---- */
-  var burger = document.getElementById('burger'), menu = document.getElementById('menu');
-  burger.addEventListener('click', function(){
-    var open = menu.classList.toggle('open');
-    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+  burg.addEventListener('click',function(){
+    var ab=nav.classList.toggle('aberto');
+    burg.setAttribute('aria-expanded',ab?'true':'false');
   });
-  menu.addEventListener('click', function(e){
-    if(e.target.tagName === 'A'){ menu.classList.remove('open'); burger.setAttribute('aria-expanded','false'); }
+  nav.addEventListener('click',function(e){
+    if(e.target.tagName==='A'){nav.classList.remove('aberto');burg.setAttribute('aria-expanded','false');}
   });
 
-  /* ---- parallax ---- */
-  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var pxEls = [].slice.call(document.querySelectorAll('[data-px]'));
-  function parallax(){
-    if(reduce) return;
-    var vh = window.innerHeight;
-    for(var i=0;i<pxEls.length;i++){
-      var el = pxEls[i], host = el.parentNode, r = host.getBoundingClientRect();
-      if(r.bottom < -120 || r.top > vh + 120) continue;
-      var sp = parseFloat(el.getAttribute('data-px')) || .2;
-      var mid = r.top + r.height/2 - vh/2;
-      el.style.transform = 'translate3d(0,' + (-mid * sp).toFixed(1) + 'px,0)';
+  var px=[].slice.call(document.querySelectorAll('[data-px]'));
+  function mover(){
+    bar.classList.toggle('densa', window.scrollY>30);
+    if(reduz) return;
+    var vh=window.innerHeight;
+    for(var i=0;i<px.length;i++){
+      var el=px[i], host=el.closest('.faixa')||el.parentNode, r=host.getBoundingClientRect();
+      if(r.bottom<-150||r.top>vh+150) continue;
+      var v=parseFloat(el.getAttribute('data-px'))||.15;
+      var meio=r.top+r.height/2-vh/2;
+      el.style.transform='translate3d(0,'+(-meio*v).toFixed(1)+'px,0)';
     }
   }
-
-  var ticking = false;
+  var preso=false;
   function tick(){
-    if(ticking) return;
-    ticking = true;
-    requestAnimationFrame(function(){ onScrollNav(); parallax(); ticking = false; });
+    if(preso) return; preso=true;
+    requestAnimationFrame(function(){mover();preso=false;});
   }
-  window.addEventListener('scroll', tick, {passive:true});
-  window.addEventListener('resize', tick, {passive:true});
-  parallax();
+  window.addEventListener('scroll',tick,{passive:true});
+  window.addEventListener('resize',tick,{passive:true});
+  mover();
 
-  /* ---- reveal ---- */
-  var revs = [].slice.call(document.querySelectorAll('.rev'));
+  var rvs=[].slice.call(document.querySelectorAll('.rv'));
   if('IntersectionObserver' in window){
-    var io = new IntersectionObserver(function(entries){
-      entries.forEach(function(en){
-        if(en.isIntersecting){ en.target.classList.add('in'); io.unobserve(en.target); }
-      });
-    }, {rootMargin:'0px 0px -8% 0px', threshold:.08});
-    revs.forEach(function(el, i){ el.style.transitionDelay = (Math.min(i,6) * 55) + 'ms'; io.observe(el); });
-  } else {
-    revs.forEach(function(el){ el.classList.add('in'); });
-  }
-
-  /* rede de segurança: se o observer não disparar (aba em segundo plano,
-     navegador antigo), o conteúdo nunca pode ficar invisível */
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);} });
+    },{rootMargin:'0px 0px -6% 0px',threshold:.06});
+    rvs.forEach(function(el,i){el.style.transitionDelay=(Math.min(i,5)*50)+'ms';io.observe(el);});
+  } else { rvs.forEach(function(el){el.classList.add('in');}); }
   setTimeout(function(){
-    if(document.querySelectorAll('.rev.in').length < 3){
-      revs.forEach(function(el){ el.style.transitionDelay='0ms'; el.classList.add('in'); });
-    }
-  }, 4000);
-  window.addEventListener('pageshow', function(){
+    if(document.querySelectorAll('.rv.in').length<3)
+      rvs.forEach(function(el){el.style.transitionDelay='0ms';el.classList.add('in');});
+  },4000);
+  window.addEventListener('pageshow',function(){
     setTimeout(function(){
-      revs.forEach(function(el){
-        var r = el.getBoundingClientRect();
-        if(r.top < innerHeight && r.bottom > 0) el.classList.add('in');
-      });
-    }, 300);
+      rvs.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in');});
+    },300);
   });
 
-  /* ---- filtros da galeria ---- */
-  var figs = [].slice.call(document.querySelectorAll('#mosaico figure'));
-  var btns = [].slice.call(document.querySelectorAll('#filtros button'));
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){
-      btns.forEach(function(x){ x.classList.remove('on'); });
-      b.classList.add('on');
-      var f = b.getAttribute('data-f');
-      figs.forEach(function(fg){
-        fg.classList.toggle('hide', f !== 'todos' && fg.getAttribute('data-c') !== f);
-      });
-      buildList();
-      tick();
-    });
-  });
-
-  /* ---- lightbox ---- */
-  var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'),
-      lbCap = document.getElementById('lbCap'), idx = 0, list = [];
-  function buildList(){
-    list = figs.filter(function(f){ return !f.classList.contains('hide'); });
+  /* lightbox sobre a galeria e a tira de 3 */
+  var figs=[].slice.call(document.querySelectorAll('#gal figure, .tira figure'));
+  var lb=document.getElementById('lb'), img=document.getElementById('lbImg'), cap=document.getElementById('lbC'), i=0;
+  function ver(n){
+    i=(n+figs.length)%figs.length;
+    var f=figs[i], im=f.querySelector('img'), c=f.querySelector('figcaption');
+    img.src=im.getAttribute('src'); img.alt=im.getAttribute('alt')||'';
+    cap.textContent=c?c.textContent:'';
   }
-  buildList();
-  function show(i){
-    if(!list.length) return;
-    idx = (i + list.length) % list.length;
-    var f = list[idx], im = f.querySelector('img'), cp = f.querySelector('figcaption');
-    lbImg.src = im.getAttribute('src');
-    lbImg.alt = im.getAttribute('alt') || '';
-    lbCap.textContent = cp ? cp.textContent : '';
-  }
-  function open(i){ buildList(); show(i); lb.classList.add('on'); document.body.style.overflow='hidden'; }
-  function close(){ lb.classList.remove('on'); document.body.style.overflow=''; lbImg.removeAttribute('src'); }
-  figs.forEach(function(f){
-    f.addEventListener('click', function(){
-      buildList();
-      open(list.indexOf(f));
-    });
+  function abrir(n){ver(n);lb.classList.add('on');document.body.style.overflow='hidden';}
+  function fechar(){lb.classList.remove('on');document.body.style.overflow='';img.removeAttribute('src');}
+  figs.forEach(function(f,n){f.addEventListener('click',function(){abrir(n);});});
+  document.getElementById('lbX').addEventListener('click',fechar);
+  document.getElementById('lbN').addEventListener('click',function(e){e.stopPropagation();ver(i+1);});
+  document.getElementById('lbP').addEventListener('click',function(e){e.stopPropagation();ver(i-1);});
+  lb.addEventListener('click',function(e){if(e.target===lb)fechar();});
+  document.addEventListener('keydown',function(e){
+    if(!lb.classList.contains('on'))return;
+    if(e.key==='Escape')fechar();
+    if(e.key==='ArrowRight')ver(i+1);
+    if(e.key==='ArrowLeft')ver(i-1);
   });
-  document.getElementById('lbX').addEventListener('click', close);
-  document.getElementById('lbN').addEventListener('click', function(e){ e.stopPropagation(); show(idx+1); });
-  document.getElementById('lbP').addEventListener('click', function(e){ e.stopPropagation(); show(idx-1); });
-  lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
-  document.addEventListener('keydown', function(e){
-    if(!lb.classList.contains('on')) return;
-    if(e.key === 'Escape') close();
-    if(e.key === 'ArrowRight') show(idx+1);
-    if(e.key === 'ArrowLeft') show(idx-1);
-  });
-  var tx = 0;
-  lb.addEventListener('touchstart', function(e){ tx = e.changedTouches[0].clientX; }, {passive:true});
-  lb.addEventListener('touchend', function(e){
-    var d = e.changedTouches[0].clientX - tx;
-    if(Math.abs(d) > 55){ show(d < 0 ? idx+1 : idx-1); }
-  }, {passive:true});
+  var tx=0;
+  lb.addEventListener('touchstart',function(e){tx=e.changedTouches[0].clientX;},{passive:true});
+  lb.addEventListener('touchend',function(e){
+    var d=e.changedTouches[0].clientX-tx;
+    if(Math.abs(d)>55)ver(d<0?i+1:i-1);
+  },{passive:true});
 })();
 </script>
 </body>
