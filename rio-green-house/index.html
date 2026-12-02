@@ -265,6 +265,8 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
   transition:transform .28s var(--ez);
 }
 .flut:hover{transform:translateY(-3px)}
+.flut.oculto{opacity:0;pointer-events:none;transform:translateY(14px)}
+.flut{transition:transform .28s var(--ez),opacity .28s var(--ez)}
 .flut svg{width:19px;height:19px;flex:none}
 @media(max-width:560px){.flut span{display:none}.flut{padding:.95rem;border-radius:50%}}
 
@@ -605,6 +607,19 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
       rvs.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0)el.classList.add('in');});
     },300);
   });
+
+  /* o botao flutuante some quando ja existe um CTA na tela */
+  var flut=document.querySelector('.flut');
+  var ctas=[].slice.call(document.querySelectorAll('.capa-pe, footer'));
+  if('IntersectionObserver' in window && flut && ctas.length){
+    var vistos=0;
+    var io2=new IntersectionObserver(function(es){
+      es.forEach(function(e){ vistos += e.isIntersecting ? 1 : -1; });
+      if(vistos<0) vistos=0;
+      flut.classList.toggle('oculto', vistos>0);
+    },{threshold:.15});
+    ctas.forEach(function(el){io2.observe(el);});
+  }
 
   /* lightbox sobre a galeria e a tira de 3 */
   var figs=[].slice.call(document.querySelectorAll('#gal figure, .tira figure'));
