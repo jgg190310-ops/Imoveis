@@ -246,6 +246,10 @@ a{color:inherit;text-decoration:none}
 .mapa{margin-top:1.8rem;border:1px solid var(--linha-f);height:clamp(280px,42vh,420px)}
 .mapa iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05)}
 
+/* video */
+.vbox{border:1px solid var(--linha-f);background:#000;line-height:0}
+.vbox video{width:100%;height:auto;display:block;max-height:76vh}
+
 /* rodapé */
 footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.2rem}
 .ft-big{font-size:clamp(2.4rem,11vw,7.5rem);line-height:.84;color:var(--tinta)}
@@ -303,6 +307,7 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
     <nav id="nav">
       <a href="#fotos">Fotos</a>
       <a href="#estrutura">Estrutura</a>
+      <a href="#video">Vídeo</a>
       <a href="#planta">Planta 3D</a>
       <a href="#valores">Valores</a>
       <a href="#local">Localização</a>
@@ -321,7 +326,7 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
       <h1 class="disp">Rio <em>Green</em><br>House</h1>
       <div class="meta">
         <div class="cap">Ilha de Guaratiba · Rio de Janeiro</div>
-        <div class="cap">7 cômodos · até 30 hóspedes</div>
+        <div class="cap">6 quartos · 2 suítes · até 30 hóspedes</div>
         <div class="cap">15 min do Recreio</div>
       </div>
     </div>
@@ -393,14 +398,14 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
       <p>O que existe dentro da propriedade, do quarto à quadra.</p>
     </div>
     <table class="tab">
-      <tr class="rv"><th>Hospedagem</th><td>7 cômodos para hóspedes, sendo 2 suítes. Até 30 pessoas dormindo.</td></tr>
+      <tr class="rv"><th>Quartos</th><td>6 quartos, sendo 2 suítes: 3 no térreo (1 suíte) e 3 no piso superior (1 suíte). Com o home theater, são 7 cômodos para hóspedes e até 30 pessoas dormindo.</td></tr>
       <tr class="rv"><th>Piscina</th><td>Piscina grande de alvenaria com raia para nadar, mais piscininha separada para as crianças. Iluminada à noite.</td></tr>
       <tr class="rv"><th>Hidro spa</th><td>Hidromassagem para 12 pessoas com cromoterapia.</td></tr>
       <tr class="rv"><th>Varandão</th><td>100 m² cobertos, com redes, sofás, mesas de refeição e mesa de sinuca.</td></tr>
       <tr class="rv"><th>Área gourmet</th><td>Churrasqueira com pia, bancada de granito e geladeira.</td></tr>
       <tr class="rv"><th>Esporte</th><td>Quadra de areia de praia para vôlei, futevôlei e beach tennis. Campinho gramado de futebol.</td></tr>
       <tr class="rv"><th>Sala e home theater</th><td>Sala de estar térrea, sala de jantar em dois ambientes e home theater no segundo piso.</td></tr>
-      <tr class="rv"><th>Cozinha e serviço</th><td>Cozinha completa com despensa, lavanderia e máquina de lavar.</td></tr>
+      <tr class="rv"><th>Cozinha e serviço</th><td>Cozinha completa com fogão duplo e bancada de granito, despensa, lavanderia e máquina de lavar.</td></tr>
       <tr class="rv"><th>Conforto</th><td>Ar-condicionado, ventiladores, internet e TV a cabo.</td></tr>
       <tr class="rv"><th>Estacionamento</th><td>Vaga para cinco carros ou mais dentro da propriedade.</td></tr>
       <tr class="rv"><th>Animais</th><td>Permitidos.</td></tr>
@@ -419,21 +424,49 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
       <figure class="g-xl rv"><img loading="lazy" src="fotos/01-casa-piscina.jpg" alt="Casa e piscina vistas do deck"><figcaption>A casa e a piscina</figcaption></figure>
       <figure class="g-md rv"><img loading="lazy" src="fotos/16-hidro-cromoterapia.jpg" alt="Hidro spa com cromoterapia"><figcaption>Hidro spa com cromoterapia</figcaption></figure>
       <figure class="g-sm rv"><img loading="lazy" src="fotos/08-fachada.jpg" alt="Fachada da casa"><figcaption>Fachada</figcaption></figure>
-      <figure class="g-sm rv"><img loading="lazy" src="fotos/03-varandao-mesas.jpg" alt="Varandão com mesas"><figcaption>Varandão de 100 m²</figcaption></figure>
       <figure class="g-sm rv"><img loading="lazy" src="fotos/02-piscina-guarda-sol.jpg" alt="Piscina com guarda-sol"><figcaption>Piscina</figcaption></figure>
-      <figure class="g-wd rv"><img loading="lazy" src="fotos/13-varandao-espreguicadeiras.jpg" alt="Área de descanso do varandão"><figcaption>Área de descanso</figcaption></figure>
-      <figure class="g-wd rv"><img loading="lazy" src="fotos/15-piscina-noite.jpg" alt="Piscina iluminada à noite"><figcaption>Piscina à noite</figcaption></figure>
-      <figure class="g-sm rv"><img loading="lazy" src="fotos/11-sinuca.jpg" alt="Mesa de sinuca"><figcaption>Mesa de sinuca</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/15-piscina-noite.jpg" alt="Piscina iluminada à noite"><figcaption>Piscina à noite</figcaption></figure>
+      <figure class="g-wd rv"><img loading="lazy" src="fotos/13-varandao-espreguicadeiras.jpg" alt="Varandão com redes e sofás"><figcaption>Varandão de 100 m²</figcaption></figure>
+      <figure class="g-wd rv"><img loading="lazy" src="fotos/11-sinuca.jpg" alt="Mesa de sinuca no varandão"><figcaption>Mesa de sinuca</figcaption></figure>
       <figure class="g-sm rv"><img loading="lazy" src="fotos/14-area-gourmet.jpg" alt="Área gourmet com churrasqueira"><figcaption>Área gourmet</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/18-quadra-areia.jpg" alt="Quadra de areia"><figcaption>Quadra de areia</figcaption></figure>
       <figure class="g-sm rv"><img loading="lazy" src="fotos/09-campinho.jpg" alt="Campinho gramado de futebol"><figcaption>Campinho de futebol</figcaption></figure>
-      <figure class="g-wd rv"><img loading="lazy" src="fotos/18-quadra-areia.jpg" alt="Quadra de areia"><figcaption>Quadra de areia</figcaption></figure>
-      <figure class="g-wd rv"><img loading="lazy" src="fotos/17-sala-jantar.jpg" alt="Sala de jantar"><figcaption>Sala de jantar</figcaption></figure>
-      <figure class="g-sm rv"><img loading="lazy" src="fotos/12-varandao-noite.jpg" alt="Varandão à noite"><figcaption>Varandão à noite</figcaption></figure>
+      <figure class="g-wd rv"><img loading="lazy" src="fotos/20-sala-estar.jpg" alt="Sala de estar do térreo"><figcaption>Sala de estar</figcaption></figure>
+      <figure class="g-wd rv"><img loading="lazy" src="fotos/21-sala-jantar.jpg" alt="Sala de jantar com janela para o verde"><figcaption>Sala de jantar</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/22-sala-jantar-2.jpg" alt="Segundo ambiente da sala de jantar"><figcaption>Segundo ambiente</figcaption></figure>
       <figure class="g-sm rv"><img loading="lazy" src="fotos/19-home-theater.jpg" alt="Home theater"><figcaption>Home theater</figcaption></figure>
-      <figure class="g-sm rv"><img loading="lazy" src="fotos/07-piscina-verde.jpg" alt="Piscina cercada de verde"><figcaption>Cercado de verde</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/23-quarto-casal.jpg" alt="Quarto de casal com janela para a mata"><figcaption>Quarto de casal</figcaption></figure>
+      <figure class="g-md rv"><img loading="lazy" src="fotos/25-quarto-solteiro.jpg" alt="Quarto com duas camas de solteiro"><figcaption>Quarto de solteiro</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/24-quarto-beliche.jpg" alt="Quarto com beliche"><figcaption>Quarto com beliche</figcaption></figure>
+      <figure class="g-md rv"><img loading="lazy" src="fotos/26-banheiro-suite.jpg" alt="Banheiro da suíte"><figcaption>Banheiro da suíte</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/27-cozinha.jpg" alt="Cozinha completa"><figcaption>Cozinha</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/28-cozinha-2.jpg" alt="Cozinha com fogão duplo"><figcaption>Fogão duplo</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/29-dispensa.jpg" alt="Despensa e área de serviço"><figcaption>Despensa</figcaption></figure>
       <figure class="g-wd rv"><img loading="lazy" src="fotos/04-estar-externo.jpg" alt="Estar externo com poltronas"><figcaption>Estar externo</figcaption></figure>
-      <figure class="g-wd rv"><img loading="lazy" src="fotos/06-quadra-campo.jpg" alt="Quadra e campo"><figcaption>Espaço para esporte</figcaption></figure>
+      <figure class="g-wd rv"><img loading="lazy" src="fotos/07-piscina-verde.jpg" alt="Piscina cercada de verde"><figcaption>Cercado de verde</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/03-varandao-mesas.jpg" alt="Varandão com mesas"><figcaption>Mesas do varandão</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/12-varandao-noite.jpg" alt="Varandão à noite"><figcaption>Varandão à noite</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/17-sala-jantar.jpg" alt="Jantar ao ar livre à noite"><figcaption>Jantar ao ar livre</figcaption></figure>
+      <figure class="g-sm rv"><img loading="lazy" src="fotos/06-quadra-campo.jpg" alt="Quadra e campo"><figcaption>Espaço para esporte</figcaption></figure>
     </div>
+  </div>
+</section>
+
+<!-- VIDEO -->
+<section class="sec" id="video">
+  <div class="w">
+    <div class="sec-top">
+      <span class="num">04</span>
+      <h2 class="disp">O tour</h2>
+      <p>O proprietário mostrando a casa e a área externa, por dentro.</p>
+    </div>
+    <div class="vbox rv">
+      <video controls preload="none" playsinline poster="video/capa.jpg">
+        <source src="video/tour.mp4" type="video/mp4">
+        Seu navegador não abre vídeo. <a href="video/tour.mp4">Baixe aqui</a>.
+      </video>
+    </div>
+    <p class="obs rv">Quase 3 minutos de caminhada pela propriedade, com o Jefferson explicando de onde vem o nome: todas as janelas dão para o verde da mata.</p>
   </div>
 </section>
 
@@ -450,7 +483,7 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
 <section class="sec" id="planta">
   <div class="w">
     <div class="sec-top">
-      <span class="num">04</span>
+      <span class="num">05</span>
       <h2 class="disp">Planta 3D</h2>
     </div>
     <div class="planta rv">
@@ -472,7 +505,7 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
 <section class="sec" id="valores">
   <div class="w">
     <div class="sec-top">
-      <span class="num">05</span>
+      <span class="num">06</span>
       <h2 class="disp">Valores</h2>
       <p>A propriedade inteira para o seu grupo, sem dividir com ninguém.</p>
     </div>
@@ -490,7 +523,7 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
 <section class="sec" id="local">
   <div class="w">
     <div class="sec-top">
-      <span class="num">06</span>
+      <span class="num">07</span>
       <h2 class="disp">Localização</h2>
       <p>Estrada Paiva Muniz, 1.033 · Ilha de Guaratiba, Rio de Janeiro — RJ.</p>
     </div>
