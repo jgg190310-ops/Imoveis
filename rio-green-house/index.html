@@ -247,8 +247,13 @@ a{color:inherit;text-decoration:none}
 .mapa iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05)}
 
 /* video */
-.vbox{border:1px solid var(--linha-f);background:#000;line-height:0}
-.vbox video{width:100%;height:auto;display:block;max-height:76vh}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,1.8rem)}
+@media(max-width:860px){.vgrid{grid-template-columns:1fr}}
+.vbox{line-height:0}
+.vbox video{width:100%;height:auto;display:block;background:#000;border:1px solid var(--linha-f);aspect-ratio:16/9;object-fit:cover}
+.vbox figcaption{line-height:1.5;padding:.85rem 0 0;display:flex;flex-direction:column;gap:.15rem}
+.vbox figcaption b{font-weight:700;font-stretch:88%;font-size:1.02rem}
+.vbox figcaption i{font-style:normal;font-size:.8rem;color:var(--tinta-3)}
 
 /* rodapé */
 footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.2rem}
@@ -458,15 +463,25 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
     <div class="sec-top">
       <span class="num">04</span>
       <h2 class="disp">O tour</h2>
-      <p>O proprietário mostrando a casa e a área externa, por dentro.</p>
+      <p>Dois vídeos do proprietário, um por dentro da casa e outro da área externa.</p>
     </div>
-    <div class="vbox rv">
-      <video controls preload="none" playsinline poster="video/capa.jpg">
-        <source src="video/tour.mp4" type="video/mp4">
-        Seu navegador não abre vídeo. <a href="video/tour.mp4">Baixe aqui</a>.
-      </video>
+    <div class="vgrid">
+      <figure class="vbox rv">
+        <video controls preload="none" playsinline poster="video/capa-tour.jpg">
+          <source src="video/tour.mp4" type="video/mp4">
+          Seu navegador não abre vídeo. <a href="video/tour.mp4">Baixe aqui</a>.
+        </video>
+        <figcaption><span class="cap">Por dentro</span><b>A casa, cômodo por cômodo</b><i>2 min 53</i></figcaption>
+      </figure>
+      <figure class="vbox rv">
+        <video controls preload="none" playsinline poster="video/capa-externa.jpg">
+          <source src="video/externa.mp4" type="video/mp4">
+          Seu navegador não abre vídeo. <a href="video/externa.mp4">Baixe aqui</a>.
+        </video>
+        <figcaption><span class="cap">Área externa</span><b>Piscina, varandão e o campo</b><i>1 min 54</i></figcaption>
+      </figure>
     </div>
-    <p class="obs rv">Quase 3 minutos de caminhada pela propriedade, com o Jefferson explicando de onde vem o nome: todas as janelas dão para o verde da mata.</p>
+    <p class="obs rv">No primeiro vídeo o Jefferson explica de onde vem o nome: todas as janelas dão para o verde da mata que circunda a propriedade.</p>
   </div>
 </section>
 
