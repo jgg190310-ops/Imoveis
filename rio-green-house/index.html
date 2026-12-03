@@ -247,7 +247,9 @@ a{color:inherit;text-decoration:none}
 .mapa iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05)}
 
 /* video */
-.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,1.8rem)}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,1.8rem);margin-top:clamp(1.2rem,2.6vw,2rem)}
+.vdestaque video{aspect-ratio:16/9;max-height:74vh}
+.vdestaque figcaption b{font-size:clamp(1.1rem,2.2vw,1.35rem)}
 @media(max-width:860px){.vgrid{grid-template-columns:1fr}}
 .vbox{line-height:0}
 .vbox video{width:100%;height:auto;display:block;background:#000;border:1px solid var(--linha-f);aspect-ratio:16/9;object-fit:cover}
@@ -463,8 +465,16 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
     <div class="sec-top">
       <span class="num">04</span>
       <h2 class="disp">O tour</h2>
-      <p>Dois vídeos do proprietário, um por dentro da casa e outro da área externa.</p>
+      <p>Três vídeos do proprietário: a casa acesa à noite, o interior e a área externa.</p>
     </div>
+    <figure class="vbox vdestaque rv">
+      <video controls preload="none" playsinline poster="video/capa-noite.jpg">
+        <source src="video/noite.mp4" type="video/mp4">
+        Seu navegador não abre vídeo. <a href="video/noite.mp4">Baixe aqui</a>.
+      </video>
+      <figcaption><span class="cap">À noite</span><b>A propriedade acesa, da piscina ao hidro spa</b><i>2 min 33</i></figcaption>
+    </figure>
+
     <div class="vgrid">
       <figure class="vbox rv">
         <video controls preload="none" playsinline poster="video/capa-tour.jpg">
@@ -481,7 +491,7 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
         <figcaption><span class="cap">Área externa</span><b>Piscina, varandão e o campo</b><i>1 min 54</i></figcaption>
       </figure>
     </div>
-    <p class="obs rv">No primeiro vídeo o Jefferson explica de onde vem o nome: todas as janelas dão para o verde da mata que circunda a propriedade.</p>
+    <p class="obs rv">No vídeo de dentro da casa o Jefferson explica de onde vem o nome: todas as janelas dão para o verde da mata que circunda a propriedade.</p>
   </div>
 </section>
 
