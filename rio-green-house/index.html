@@ -246,6 +246,22 @@ a{color:inherit;text-decoration:none}
 .mapa{margin-top:1.8rem;border:1px solid var(--linha-f);height:clamp(280px,42vh,420px)}
 .mapa iframe{width:100%;height:100%;border:0;filter:grayscale(1) contrast(1.05)}
 
+/* aviso de chegada */
+.aviso{border-left:3px solid var(--verde);padding:.2rem 0 .2rem 1.3rem;margin-top:2rem}
+.aviso p{color:var(--tinta-2);font-size:.98rem;margin-top:.5rem;max-width:62ch}
+
+/* subtitulo de secao */
+.sub-h{font-size:clamp(1.2rem,2.6vw,1.6rem);margin:2.6rem 0 1rem}
+.sub-h:first-of-type{margin-top:0}
+
+/* bloco de download */
+.baixar{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem;
+  border:1px solid var(--linha-f);padding:clamp(1.3rem,3vw,2rem);margin-top:2.6rem;
+}
+.baixar b{display:block;font-weight:700;font-stretch:88%;font-size:1.1rem;margin-top:.25rem}
+.baixar i{display:block;font-style:normal;font-size:.9rem;color:var(--tinta-3);margin-top:.15rem}
+
 /* video */
 .vgrid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,2.4vw,1.8rem);margin-top:clamp(1.2rem,2.6vw,2rem)}
 .vdestaque video{aspect-ratio:16/9;max-height:74vh}
@@ -318,6 +334,7 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
       <a href="#planta">Planta 3D</a>
       <a href="#valores">Valores</a>
       <a href="#local">Localização</a>
+      <a href="#guia">Guia</a>
     </nav>
     <a class="res" href="https://wa.me/5521999404233?text=Ol%C3%A1%2C%20Jefferson!%20Vi%20o%20site%20do%20Rio%20Green%20House%20e%20queria%20consultar%20disponibilidade." target="_blank" rel="noopener">Reservar</a>
     <button class="burg" id="burg" aria-label="Abrir menu" aria-expanded="false">
@@ -405,16 +422,18 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
       <p>O que existe dentro da propriedade, do quarto à quadra.</p>
     </div>
     <table class="tab">
-      <tr class="rv"><th>Quartos</th><td>6 quartos, sendo 2 suítes: 3 no térreo (1 suíte) e 3 no piso superior (1 suíte). Com o home theater, são 7 cômodos para hóspedes e até 30 pessoas dormindo.</td></tr>
+      <tr class="rv"><th>Quartos</th><td>6 quartos, sendo 2 suítes: 3 no térreo (1 suíte) e 3 no andar de cima (1 suíte). São 26 lugares nos quartos e mais 4 nos sofás-cama do home theater.</td></tr>
+      <tr class="rv"><th>Banheiros</th><td>Cinco: um em cada suíte, dois no corredor e um lavabo no térreo.</td></tr>
       <tr class="rv"><th>Piscina</th><td>Piscina grande de alvenaria com raia para nadar, mais piscininha separada para as crianças. Iluminada à noite.</td></tr>
       <tr class="rv"><th>Hidro spa</th><td>Hidromassagem para 12 pessoas com cromoterapia.</td></tr>
       <tr class="rv"><th>Varandão</th><td>100 m² cobertos, com redes, sofás, mesas de refeição e mesa de sinuca.</td></tr>
-      <tr class="rv"><th>Área gourmet</th><td>Churrasqueira com pia, bancada de granito e geladeira.</td></tr>
-      <tr class="rv"><th>Esporte</th><td>Quadra de areia de praia para vôlei, futevôlei e beach tennis. Campinho gramado de futebol.</td></tr>
+      <tr class="rv"><th>Área gourmet</th><td>Churrasqueira com pia e bancada de granito, freezer horizontal e lareira externa.</td></tr>
+      <tr class="rv"><th>Esporte</th><td>Quadra de areia com refletores, para vôlei, futevôlei e beach tennis. Campinho gramado de futebol.</td></tr>
       <tr class="rv"><th>Sala e home theater</th><td>Sala de estar térrea, sala de jantar em dois ambientes e home theater no segundo piso.</td></tr>
-      <tr class="rv"><th>Cozinha e serviço</th><td>Cozinha completa com fogão duplo e bancada de granito, despensa, lavanderia e máquina de lavar.</td></tr>
+      <tr class="rv"><th>Cozinha</th><td>Fogão, forno, micro-ondas, filtro de barro e utensílios para 25 pessoas. Talheres para 30, mais pratos, copos e canecas.</td></tr>
+      <tr class="rv"><th>Despensa e serviço</th><td>Despensa com geladeira e freezer vertical, lavanderia e máquina de lavar.</td></tr>
       <tr class="rv"><th>Conforto</th><td>Ar-condicionado, ventiladores, internet e TV a cabo.</td></tr>
-      <tr class="rv"><th>Estacionamento</th><td>Vaga para cinco carros ou mais dentro da propriedade.</td></tr>
+      <tr class="rv"><th>Estacionamento</th><td>Pátio de pedra na frente da casa, com lugar para 10 a 12 carros.</td></tr>
       <tr class="rv"><th>Animais</th><td>Permitidos.</td></tr>
     </table>
   </div>
@@ -540,6 +559,11 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
       <tr class="rv"><td class="q">Com pernoite</td><td class="h">6ª, sáb e dom · saída até 18h do dia seguinte</td><td class="p">R$ 5.000</td></tr>
       <tr class="rv"><td class="q">Datas especiais</td><td class="h">feriados, Natal, Réveillon e Carnaval</td><td class="p">Sob consulta</td></tr>
     </table>
+    <table class="val" style="margin-top:2.2rem">
+      <tr class="rv"><td class="q">Caução</td><td class="h">por PIX antes da entrada · devolvida depois da saída</td><td class="p">R$ 2.000</td></tr>
+      <tr class="rv"><td class="q">Energia da estadia</td><td class="h">medida no relógio na entrada e na saída · acertada pela caução</td><td class="p">R$ 50 a 100 / dia</td></tr>
+      <tr class="rv"><td class="q">Taxa de limpeza</td><td class="h">só se a casa precisar de faxina depois da saída</td><td class="p">R$ 500</td></tr>
+    </table>
     <p class="obs rv">A casa hospeda até <b>30 pessoas</b> e os hóspedes podem convidar mais gente para passar o dia, num total de <b>até 70 pessoas</b>. Feriados e datas especiais têm pacotes montados caso a caso. O Réveillon 26/27 já está alugado.</p>
   </div>
 </section>
@@ -558,8 +582,57 @@ footer{border-top:1px solid var(--linha-f);padding:clamp(2.6rem,6vw,4.5rem) 0 2.
       <tr><th>Barra da Tijuca</th><td>Pela Av. das Américas</td></tr>
       <tr><th>Vizinhança</th><td>Sem vizinhos, cercado pela mata</td></tr>
     </table>
+    <div class="aviso rv">
+      <span class="cap">Antes de sair</span>
+      <p>Com o endereço digitado no GPS, o aplicativo para na esquina da Edi &amp; Edi Estofados. A casa fica cerca de 170 metros depois, entrando na rua de terra à esquerda, no número 1.033. Use o botão do mapa abaixo para abrir a rota que leva até a porta.</p>
+      <p>À noite é mais difícil conseguir Uber ou 99 na região. Quem for embora no mesmo dia vale deixar a volta combinada antes.</p>
+    </div>
     <div class="mapa rv">
       <iframe title="Mapa do Rio Green House" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Estrada+Paiva+Muniz,+1033,+Ilha+de+Guaratiba,+Rio+de+Janeiro,+RJ&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<!-- GUIA DO HÓSPEDE -->
+<section class="sec" id="guia">
+  <div class="w">
+    <div class="sec-top">
+      <span class="num">08</span>
+      <h2 class="disp">Guia do hóspede</h2>
+      <p>A distribuição das camas, o que já tem na casa e o que vale trazer.</p>
+    </div>
+
+    <h3 class="sub-h disp rv">Quartos e camas</h3>
+    <table class="tab">
+      <tr class="rv"><th>Térreo · até 12 pessoas</th><td>
+        <b>Suíte 1</b> cama de casal e bicama de solteiro<br>
+        <b>Quarto 1</b> cama de casal e sofá-cama de casal<br>
+        <b>Quarto 2</b> treliche, com casal embaixo, solteiro em cima e solteiro de puxar
+      </td></tr>
+      <tr class="rv"><th>Andar de cima · até 14 pessoas</th><td>
+        <b>Suíte 2</b> cama de casal e treliche de solteiro<br>
+        <b>Quarto 3</b> duas camas de solteiro que viram casal, e treliche de solteiro<br>
+        <b>Quarto 4</b> treliche, com casal embaixo, solteiro em cima e solteiro de puxar
+      </td></tr>
+      <tr class="rv"><th>Home theater</th><td>Mais 4 lugares nos sofás-cama, fechando os 30.</td></tr>
+    </table>
+
+    <h3 class="sub-h disp rv">O que já tem e o que trazer</h3>
+    <table class="tab">
+      <tr class="rv"><th>Já tem</th><td>Talheres para 30 pessoas, pratos, copos e canecas de acrílico. Os colchões vêm com o lençol de baixo e a casa tem almofadas nos ambientes.</td></tr>
+      <tr class="rv"><th>Vale trazer</th><td>Travesseiro, roupa de cama e toalha de banho de cada hóspede. E uma caixinha de som, se quiser música.</td></tr>
+    </table>
+
+    <div class="baixar rv">
+      <div>
+        <span class="cap">Documento completo</span>
+        <b>Guia do hóspede em PDF</b>
+        <i>11 páginas, com o caminho em fotos e as instruções sem GPS</i>
+      </div>
+      <a class="btn-l" href="guia/guia-do-hospede.pdf" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="M7 10l5 5 5-5M12 15V3"/></svg>
+        Baixar o guia
+      </a>
     </div>
   </div>
 </section>
