@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casa Angra Frente Mar · Casa de temporada à beira-mar em Angra dos Reis, RJ</title>
+<meta name="description" content="Casa de temporada à beira-mar em Angra dos Reis (RJ): 6 quartos, 4 suítes, academia, terraço de frente para a baía e condomínio com piscina e churrasqueira. Planta 3D para passear pela casa antes de reservar.">
+<meta name="theme-color" content="#0c3340">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Casa Angra Frente Mar · Angra dos Reis, RJ">
+<meta property="og:description" content="6 quartos, 4 suítes, academia e vista para a baía. Veja as fotos e passeie pela casa em 3D.">
+<meta property="og:image" content="fotos/foto-01.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Jost:wght@300..600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --mar:#0c3340; --mar-2:#14505f; --mar-3:#3aa0b4; --mar-4:#0a232c;
+  --areia:#f6f1e7; --areia-2:#ece3d1;
+  --ouro:#c79a5b; --ouro-2:#e4c590; --ouro-3:#f3e6cc; --ouro-4:#a97c3e;
+  --tinta:#14262c; --texto:#4b5a5e; --suave:#7d8c8f;
+  --sans:'Jost',system-ui,-apple-system,Segoe UI,sans-serif;
+  --display:'Cormorant Garamond',Georgia,serif;
+  --borda:rgba(20,38,44,.13);
+  --sombra:0 24px 60px -32px rgba(12,51,64,.5);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{background:var(--areia);color:var(--texto);font:400 16px/1.7 var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+::selection{background:var(--ouro);color:#fff}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.olho{display:inline-block;font:500 11px var(--sans);letter-spacing:.32em;text-transform:uppercase;color:var(--ouro-4)}
+h2{font:600 clamp(36px,5.6vw,62px)/1.02 var(--display);color:var(--tinta);letter-spacing:-.01em}
+h2 em{font-style:italic;font-weight:500;color:var(--mar-2)}
+h3{font:600 22px var(--display);color:var(--tinta)}
+.lead{font-size:clamp(15.5px,1.8vw,18px);line-height:1.8;color:var(--texto);max-width:62ch}
+
+/* ---------- barra de vidro ---------- */
+#bar{position:fixed;z-index:60;top:0;left:0;right:0;padding:16px 0;
+  transition:background .4s,backdrop-filter .4s,padding .4s,border-color .4s,box-shadow .4s;
+  border-bottom:1px solid transparent;
+  background:linear-gradient(rgba(8,30,38,.38),rgba(8,30,38,0))}
+#bar.on{background:rgba(246,241,231,.74);backdrop-filter:blur(18px) saturate(1.5);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);padding:9px 0;
+  border-bottom-color:var(--borda);box-shadow:0 10px 30px -24px rgba(12,51,64,.7)}
+#bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:nowrap}
+.marca{display:flex;align-items:center;gap:11px;flex:none;min-width:0}
+.marca svg{width:28px;height:28px;color:var(--ouro-2);flex:none;transition:color .4s}
+.marca b{display:block;font:600 22px/1 var(--display);color:#fff;letter-spacing:.01em;white-space:nowrap;transition:color .4s}
+.marca i{display:block;font:500 8.5px var(--sans);letter-spacing:.3em;text-transform:uppercase;
+  color:var(--ouro-2);font-style:normal;margin-top:4px;transition:color .4s}
+#bar.on .marca b{color:var(--tinta)}
+#bar.on .marca i{color:var(--ouro-4)}
+#bar.on .marca svg{color:var(--ouro-4)}
+#nav{display:flex;align-items:center;gap:clamp(14px,1.9vw,28px);min-width:0;flex-shrink:1}
+#nav a{font:400 13.5px var(--sans);letter-spacing:.05em;color:rgba(255,255,255,.92);white-space:nowrap;
+  position:relative;padding:4px 0;transition:color .3s}
+#bar.on #nav a{color:var(--texto)}
+#nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--ouro);transition:right .3s}
+#nav a:hover::after{right:0}
+.btn{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:13px 24px;border-radius:999px;font:500 12px var(--sans);
+  letter-spacing:.16em;text-transform:uppercase;transition:transform .25s,background .25s,box-shadow .25s,color .25s}
+.btn svg{width:16px;height:16px;flex:none}
+.btn-mar{background:var(--mar);color:var(--ouro-3)}
+.btn-mar:hover{background:var(--mar-2);transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(12,51,64,.85)}
+.btn-ouro{background:var(--ouro);color:var(--mar-4)}
+.btn-ouro:hover{background:var(--ouro-2);transform:translateY(-2px);box-shadow:0 14px 28px -16px rgba(169,124,62,.9)}
+.btn-linha{border:1.5px solid rgba(255,255,255,.6);color:#fff}
+.btn-linha:hover{background:rgba(255,255,255,.14);border-color:#fff;transform:translateY(-2px)}
+#burger{display:none;width:42px;height:42px;place-items:center;color:#fff;transition:color .4s}
+#bar.on #burger{color:var(--tinta)}
+#burger svg{width:24px;height:24px}
+#menu{position:fixed;inset:0;z-index:70;background:var(--mar);display:none;
+  flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:32px}
+#menu.aberto{display:flex}
+#menu a{font:600 clamp(32px,8vw,46px)/1.4 var(--display);color:var(--areia)}
+#menu a:active{color:var(--ouro-2)}
+#menu .fecha{position:absolute;top:20px;right:20px;width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;background:rgba(246,241,231,.14);color:var(--areia);font-size:26px;line-height:1}
+#menu .zap{margin-top:22px;font-family:var(--sans)}
+
+/* ---------- capa com parallax ---------- */
+#hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;overflow:hidden;background:var(--mar-4)}
+#herofoto{position:absolute;inset:-12% 0 -12%;will-change:transform}
+#herofoto img{width:100%;height:100%;object-fit:cover;object-position:50% 38%;filter:saturate(1.08) contrast(1.04)}
+#hero .veu{position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(8,30,38,.42) 0%,rgba(8,30,38,.08) 30%,rgba(8,30,38,.36) 62%,rgba(6,22,28,.9) 100%)}
+#hero .wrap{position:relative;z-index:2;padding:132px 0 clamp(44px,8vh,84px)}
+.selo{display:inline-flex;align-items:center;gap:10px;padding:8px 18px;margin-bottom:26px;
+  border:1px solid rgba(255,255,255,.4);border-radius:999px;background:rgba(10,35,44,.34);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.selo i{width:7px;height:7px;border-radius:50%;background:var(--ouro-2);font-style:normal;box-shadow:0 0 0 4px rgba(228,197,144,.28)}
+.selo span{font:500 10.5px var(--sans);letter-spacing:.26em;text-transform:uppercase;color:#fff}
+#hero h1{font:600 clamp(52px,12vw,138px)/.88 var(--display);color:#fff;letter-spacing:-.02em;
+  text-shadow:0 10px 44px rgba(0,15,22,.5)}
+#hero h1 em{display:block;font-style:italic;font-weight:500;color:var(--ouro-2)}
+#hero .local{margin-top:24px;font:500 clamp(11px,1.7vw,13.5px) var(--sans);letter-spacing:.28em;text-transform:uppercase;color:rgba(255,255,255,.94)}
+#hero .sub{margin-top:14px;font-size:clamp(15.5px,1.9vw,19px);color:rgba(255,255,255,.92);max-width:48ch}
+#hero .acoes{margin-top:32px;display:flex;flex-wrap:wrap;gap:12px}
+.rolar{position:absolute;z-index:3;left:50%;bottom:14px;transform:translateX(-50%);display:grid;place-items:center;gap:7px;color:rgba(255,255,255,.8)}
+.rolar span{font:500 9px var(--sans);letter-spacing:.28em;text-transform:uppercase}
+.rolar i{display:block;width:1.5px;height:34px;background:linear-gradient(var(--ouro-2),transparent);animation:desce 2.1s infinite}
+@keyframes desce{0%{opacity:0;transform:scaleY(.2);transform-origin:top}50%{opacity:1;transform:scaleY(1);transform-origin:top}100%{opacity:0;transform:scaleY(1);transform-origin:bottom}}
+
+/* ---------- faixa ---------- */
+#faixa{background:var(--mar);color:var(--ouro-2);position:relative;z-index:3}
+#faixa .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 26px;padding:18px 0}
+#faixa b{font:500 11.5px var(--sans);letter-spacing:.2em;text-transform:uppercase;display:inline-flex;align-items:center;gap:10px}
+#faixa b svg{width:17px;height:17px;color:var(--mar-3);flex:none}
+
+#numeros{background:var(--areia-2);border-bottom:1px solid var(--borda)}
+#numeros .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.num{padding:clamp(26px,4vw,42px) 10px;text-align:center;border-right:1px solid var(--borda);min-width:0}
+.num:last-child{border-right:0}
+.num b{display:block;font:600 clamp(34px,5vw,58px)/1 var(--display);color:var(--mar-2)}
+.num span{display:block;margin-top:8px;font:500 10px var(--sans);letter-spacing:.24em;text-transform:uppercase;color:var(--suave)}
+section{padding:clamp(66px,10vh,120px) 0}
+.cab{max-width:66ch;margin-bottom:clamp(32px,5vh,54px)}
+.cab .olho{margin-bottom:14px}
+.cab h2+p{margin-top:18px}
+
+/* a casa */
+#acasa .duo{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);gap:clamp(28px,5vw,64px);align-items:center}
+#acasa .fig{position:relative;border-radius:22px;overflow:hidden;box-shadow:var(--sombra)}
+#acasa .fig img{width:100%;aspect-ratio:4/5;object-fit:cover}
+#acasa .fig .tag{position:absolute;left:16px;bottom:16px;padding:9px 16px;border-radius:999px;
+  background:rgba(246,241,231,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  color:var(--mar);font:500 10px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+.cards{margin-top:clamp(34px,5vh,56px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{position:relative;border-radius:20px;overflow:hidden;min-height:310px;display:flex;align-items:flex-end;padding:24px;color:#fff;box-shadow:var(--sombra)}
+.card img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform .8s}
+.card:hover img{transform:scale(1.05)}
+.card .cor{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(6,24,30,.94) 0%,rgba(10,40,50,.55) 40%,rgba(10,40,50,0) 75%)}
+.card .txt{position:relative;z-index:2}
+.card h3{color:#fff;font-size:27px;text-shadow:0 2px 12px rgba(0,0,0,.4)}
+.card p{margin-top:6px;font-size:14.4px;line-height:1.6;color:rgba(255,255,255,.95);text-shadow:0 1px 10px rgba(0,0,0,.45)}
+
+/* galeria */
+#galeria{background:var(--areia-2)}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;grid-auto-flow:dense}
+.ft{position:relative;border-radius:14px;overflow:hidden;cursor:zoom-in;background:var(--areia);aspect-ratio:1;transition:transform .35s,box-shadow .35s}
+.ft img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.ft:hover{transform:translateY(-3px);box-shadow:var(--sombra)}
+.ft:hover img{transform:scale(1.07)}
+.ft.g{grid-column:span 2;grid-row:span 2;aspect-ratio:1}
+.maisft{margin-top:24px;text-align:center}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(6,18,22,.97);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:none;
+  align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)}
+#lb.aberto{display:flex}
+#lb img{max-width:100%;max-height:86vh;width:auto;border-radius:10px;box-shadow:0 40px 90px -40px rgba(0,0,0,.9)}
+#lb .fechalb{position:absolute;top:max(14px,env(safe-area-inset-top));right:14px;width:48px;height:48px;border-radius:50%;
+  background:rgba(246,241,231,.16);color:#fff;font-size:26px;line-height:1;display:grid;place-items:center;
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#lb .seta{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;
+  background:rgba(246,241,231,.16);color:#fff;display:grid;place-items:center;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#lb .seta svg{width:22px;height:22px}
+#lb .ant{left:max(10px,env(safe-area-inset-left))}
+#lb .prox{right:max(10px,env(safe-area-inset-right))}
+#lb .cont{position:absolute;bottom:max(16px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+  font:500 11px var(--sans);letter-spacing:.2em;color:rgba(255,255,255,.85);background:rgba(10,35,44,.65);padding:8px 16px;border-radius:999px;white-space:nowrap}
+#lb .leg{position:absolute;top:max(18px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);
+  max-width:calc(100vw - 150px);text-align:center;font:400 13px var(--sans);color:rgba(255,255,255,.8)}
+
+/* estrutura */
+.listas{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(22px,3.5vw,44px)}
+.bloco{background:#fff;border:1px solid var(--borda);border-radius:20px;padding:clamp(24px,3vw,34px);box-shadow:0 18px 44px -38px rgba(12,51,64,.55)}
+.bloco h3{margin-bottom:16px;padding-bottom:14px;border-bottom:1.5px solid var(--ouro);font-size:25px}
+.bloco ul{list-style:none;display:grid;gap:11px}
+.bloco li{display:flex;align-items:flex-start;gap:11px;font-size:15.4px;line-height:1.55}
+.bloco li svg{width:17px;height:17px;flex:none;margin-top:4px;color:var(--mar-3)}
+.bloco li b{color:var(--tinta);font-weight:500}
+
+/* planta 3d */
+#planta3d{background:var(--mar);color:var(--areia)}
+#planta3d h2{color:#fff}
+#planta3d h2 em{color:var(--ouro-2)}
+#planta3d .lead{color:rgba(246,241,231,.84)}
+#planta3d .olho{color:var(--ouro-2)}
+#planta3d .caixa{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,60px);align-items:center}
+.plantafig{position:relative;border-radius:20px;padding:clamp(20px,3vw,34px);background:rgba(246,241,231,.07);border:1px solid rgba(246,241,231,.16);display:grid;place-items:center}
+.plantafig svg{width:100%;max-width:440px;height:auto}
+.plantafig .tag{position:absolute;right:14px;top:14px;padding:7px 14px;border-radius:999px;background:var(--ouro);color:var(--mar-4);font:500 9.5px var(--sans);letter-spacing:.2em;text-transform:uppercase}
+#planta3d .aviso{margin-top:18px;font-size:13.4px;color:rgba(246,241,231,.62);max-width:52ch}
+
+/* localização */
+.mapa{border-radius:20px;overflow:hidden;border:1px solid var(--borda);box-shadow:var(--sombra);background:var(--areia-2)}
+.mapa iframe{display:block;width:100%;height:clamp(300px,48vh,460px);border:0}
+.perto{margin-top:24px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.perto div{background:#fff;border:1px solid var(--borda);border-radius:16px;padding:20px 22px}
+.perto b{display:block;font:600 27px var(--display);color:var(--mar-2)}
+.perto span{display:block;margin-top:2px;font-size:14px;color:var(--suave)}
+
+/* reserva */
+#valores{background:var(--ouro-3)}
+.preco{background:var(--mar);border-radius:26px;padding:clamp(30px,4.5vw,50px);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:26px;box-shadow:0 30px 70px -40px rgba(12,51,64,.85)}
+.preco .v small{display:block;font:500 10.5px var(--sans);letter-spacing:.28em;text-transform:uppercase;color:var(--ouro-2)}
+.preco .v b{display:block;margin-top:8px;font:600 clamp(34px,5.6vw,56px)/1.05 var(--display);color:#fff}
+.preco .v span{display:block;margin-top:10px;font-size:15px;color:rgba(246,241,231,.78);max-width:44ch}
+.preco .acao{display:grid;gap:10px}
+.preco .acao .btn{padding:16px 30px;font-size:12.5px}
+.obs{margin-top:22px;font-size:14px;color:#7a6234;max-width:70ch}
+
+footer{background:var(--mar-4);color:rgba(246,241,231,.68);padding:clamp(44px,7vh,76px) 0 calc(32px + 76px)}
+footer .topo{display:flex;flex-wrap:wrap;gap:26px;justify-content:space-between;padding-bottom:28px;border-bottom:1px solid rgba(246,241,231,.14)}
+footer .marca b{color:var(--areia);font-size:26px}
+footer .marca i{color:var(--ouro-2)}
+footer .marca svg{color:var(--ouro-2)}
+footer .cont{display:grid;gap:8px;font-size:14.8px}
+footer .cont a{display:inline-flex;align-items:center;gap:9px;transition:color .25s}
+footer .cont a:hover{color:var(--ouro-2)}
+footer .cont svg{width:16px;height:16px;flex:none;color:var(--mar-3)}
+footer .fim{margin-top:24px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;font-size:12.8px;color:rgba(246,241,231,.5)}
+footer .fim a{color:var(--ouro-2)}
+
+#zap{position:fixed;z-index:50;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+  display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;background:#25d366;color:#07301a;
+  font:600 12.5px var(--sans);letter-spacing:.12em;text-transform:uppercase;box-shadow:0 18px 40px -18px rgba(7,48,26,.75);transition:transform .25s,box-shadow .25s}
+#zap svg{width:19px;height:19px;flex:none}
+#zap:hover{transform:translateY(-3px);box-shadow:0 24px 50px -20px rgba(7,48,26,.85)}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.22,.9,.3,1),transform .8s cubic-bezier(.22,.9,.3,1)}
+.rv.on{opacity:1;transform:none}
+
+@media (max-width:1150px){
+  #nav{display:none}
+  #bar .btn{display:none}
+  #burger{display:grid}
+  #acasa .duo,#planta3d .caixa{grid-template-columns:minmax(0,1fr)}
+  #acasa .fig img{aspect-ratio:16/11}
+  .cards{grid-template-columns:1fr}
+  .card{min-height:250px}
+  .listas{grid-template-columns:1fr}
+  .grade{grid-template-columns:repeat(2,1fr)}
+  .ft.g{grid-column:span 2;grid-row:span 1;aspect-ratio:16/11}
+  .perto{grid-template-columns:1fr}
+  #numeros .wrap{grid-template-columns:repeat(2,1fr)}
+  .num:nth-child(2){border-right:0}
+  .num:nth-child(1),.num:nth-child(2){border-bottom:1px solid var(--borda)}
+  #faixa .wrap{justify-content:flex-start}
+  #zap{padding:13px 18px;font-size:11.5px}
+  #hero .wrap{padding-top:112px}
+}
+@media (max-width:520px){
+  #herofoto img{object-position:74% 40%}
+  .selo{padding:7px 14px}
+  .selo span{font-size:9.5px;letter-spacing:.18em}
+  #faixa b{font-size:10px;letter-spacing:.14em}
+  #hero .local{letter-spacing:.16em}
+  .preco{flex-direction:column;align-items:stretch}
+  .preco .acao .btn{width:100%}
+  #lb .leg{max-width:calc(100vw - 110px);font-size:12px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition-duration:.01ms!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<header id="bar">
+  <div class="wrap">
+    <a class="marca" href="#hero" aria-label="Casa Angra Frente Mar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17c2.5 0 2.5 1.8 5 1.8S9.500 17 12 17s2.500 1.800 5 1.800S19.500 17 22 17"/><path d="M5 14V8l7-4 7 4v6"/><path d="M10 14v-3h4v3"/></svg>
+      <span><b>Casa Angra</b><i>Frente Mar · Angra dos Reis</i></span>
+    </a>
+    <nav id="nav">
+      <a href="#acasa">A casa</a>
+      <a href="#galeria">Fotos</a>
+      <a href="#estrutura">Estrutura</a>
+      <a href="#planta3d">Planta 3D</a>
+      <a href="#local">Local</a>
+      <a href="#valores">Reservar</a>
+    </nav>
+    <a class="btn btn-ouro" data-zap="Olá, vi o site da Casa Angra Frente Mar e quero reservar." href="#" target="_blank" rel="noopener">Reservar</a>
+    <button id="burger" aria-label="Abrir menu" aria-expanded="false">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<div id="menu" role="dialog" aria-modal="true" aria-label="Menu">
+  <button class="fecha" id="fechaMenu" aria-label="Fechar menu">&times;</button>
+  <a href="#acasa">A casa</a>
+  <a href="#galeria">Fotos</a>
+  <a href="#estrutura">Estrutura</a>
+  <a href="#planta3d">Planta 3D</a>
+  <a href="#local">Local</a>
+  <a href="#valores">Reservar</a>
+  <a class="btn btn-ouro zap" data-zap="Olá, vi o site da Casa Angra Frente Mar e quero reservar." href="#" target="_blank" rel="noopener">Reservar no WhatsApp</a>
+</div>
+
+<section id="hero" aria-label="Casa Angra Frente Mar" style="padding:0">
+  <div id="herofoto"><img src="fotos/foto-01.jpg" alt="A casa de vidro e madeira vista do jardim, com palmeiras e céu azul" fetchpriority="high"></div>
+  <div class="veu"></div>
+  <div class="wrap">
+    <div class="selo"><i></i><span>Casa de temporada · Frente para o mar</span></div>
+    <h1>Casa Angra<em>Frente Mar</em></h1>
+    <p class="local">Angra dos Reis · Costa Verde · Rio de Janeiro</p>
+    <p class="sub">Seis quartos, quatro suítes e vista para a baía. Deck de madeira junto da água, terraço, academia e piscina e churrasqueira no condomínio.</p>
+    <div class="acoes">
+      <a class="btn btn-ouro" data-zap="Olá, vi o site da Casa Angra Frente Mar e quero reservar." href="#" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.9 2.4 1.02 2.57c.13.16 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+        Reservar no WhatsApp
+      </a>
+      <a class="btn btn-linha" href="#galeria">Ver as fotos</a>
+    </div>
+  </div>
+  <div class="rolar"><span>Role</span><i></i></div>
+</section>
+
+<div id="faixa">
+  <div class="wrap">
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 16c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M2 11c2.5 0 2.5 2 5 2s2.5-2 5-2 2.5 2 5 2 2.5-2 5-2"/><path d="M6 8V5a2 2 0 1 1 4 0"/></svg>Frente para o mar</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6"/><path d="M3 18h18"/><path d="M7 10V7h10v3"/></svg>6 quartos e 4 suítes</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 12h3M19 12h3M5 8v8M19 8v8M8 6v12M16 6v12M8 12h8"/></svg>Academia</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 15h18v2a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4z"/><circle cx="8.5" cy="10" r="1.5"/><circle cx="13.5" cy="7" r="1.2"/></svg>Condomínio com piscina</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 3c1.5 2 .5 3.2 0 4-.6 1 .3 2 1 2.6"/><path d="M4 13h16"/><path d="M6 13v4a4 4 0 0 0 4 4h4a4 4 0 0 0 4-4v-4"/></svg>Churrasqueira</b>
+    <b><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/></svg>Planta 3D</b>
+  </div>
+</div>
+
+<div id="numeros">
+  <div class="wrap">
+    <div class="num"><b>6</b><span>Quartos</span></div>
+    <div class="num"><b>4</b><span>Suítes</span></div>
+    <div class="num"><b>1</b><span>Academia</span></div>
+    <div class="num"><b>Frente</b><span>Para o mar</span></div>
+  </div>
+</div>
+
+<section id="acasa">
+  <div class="wrap">
+    <div class="duo">
+      <div class="rv">
+        <span class="olho">A casa</span>
+        <h2>A vista é a<br><em>protagonista</em></h2>
+        <p class="lead" style="margin-top:20px">A Casa Angra tem seis quartos, sendo quatro suítes, e foi pensada para a água entrar em cada ambiente. A sala ampla, o terraço com sofás e as varandas olham direto para a baía de Angra dos Reis.</p>
+        <p class="lead" style="margin-top:14px">Do jardim gramado você desce por escadas de pedra até o deck de madeira, na beira d’água. Tem academia dentro de casa, área gourmet com churrasqueira e, no condomínio, piscina e churrasqueira para receber a turma.</p>
+        <p style="margin-top:28px"><a class="btn btn-mar" href="#estrutura">Ver a estrutura</a></p>
+      </div>
+      <div class="fig rv">
+        <img src="fotos/foto-03.jpg" alt="Terraço com espreguiçadeiras e guarda-corpo de vidro de frente para a baía" loading="lazy">
+        <span class="tag">Terraço de frente pro mar</span>
+      </div>
+    </div>
+
+    <div class="cards">
+      <article class="card rv">
+        <img src="fotos/foto-07.jpg" alt="Piscina de azulejo azul cercada de palmeiras" loading="lazy">
+        <span class="cor"></span>
+        <div class="txt"><h3>Piscina do condomínio</h3><p>Piscina de azulejo azul no meio das palmeiras, ao lado da churrasqueira.</p></div>
+      </article>
+      <article class="card rv">
+        <img src="fotos/foto-16.jpg" alt="Churrasqueira revestida e bancada da área gourmet" loading="lazy">
+        <span class="cor"></span>
+        <div class="txt"><h3>Área gourmet</h3><p>Churrasqueira, bancada e mesa para receber todo mundo de frente pra água.</p></div>
+      </article>
+      <article class="card rv">
+        <img src="fotos/foto-08.jpg" alt="Deck de madeira ao longo da beira d’água, ao lado de um canteiro de flores" loading="lazy">
+        <span class="cor"></span>
+        <div class="txt"><h3>Deck na beira d’água</h3><p>Um deck de madeira corre junto ao mar, com jardim e escadas de pedra.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Fotos</span>
+      <h2>A casa por dentro<br><em>e por fora</em></h2>
+      <p class="lead">Toque em qualquer foto para ver em tamanho grande.</p>
+    </div>
+    <div class="grade rv" id="grade"></div>
+    <div class="maisft"><button class="btn btn-mar" id="maisFt">Ver todas as fotos</button></div>
+  </div>
+</section>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada">
+  <button class="fechalb" id="fechaLb" aria-label="Fechar">&times;</button>
+  <span class="leg" id="lbLeg"></span>
+  <button class="seta ant" id="lbAnt" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 18 9 12l6-6"/></svg></button>
+  <img id="lbImg" src="" alt="">
+  <button class="seta prox" id="lbProx" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button>
+  <span class="cont" id="lbCont"></span>
+</div>
+
+<section id="estrutura">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Estrutura</span>
+      <h2>O que tem<br><em>na casa</em></h2>
+    </div>
+    <div class="listas">
+      <div class="bloco rv">
+        <h3>Dentro da casa</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>6 quartos</b>, sendo <b>4 suítes</b></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Sala ampla</b> com janelões para o mar e painel de madeira</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Sala de jantar</b> integrada à sala</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Cozinha</b> equipada, com balcão e banquetas</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Academia</b> dentro da casa</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span>Banheiros com <b>box de vidro</b></span></li>
+        </ul>
+      </div>
+      <div class="bloco rv">
+        <h3>Lazer e frente mar</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Terraço</b> com sofás, espreguiçadeiras e daybed de frente para a baía</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Área gourmet</b> com churrasqueira e mesa</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Condomínio com piscina</b> e churrasqueira</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Deck de madeira</b> junto à beira d’água</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg><span><b>Jardim gramado</b> com escadas de pedra e palmeiras</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="planta3d">
+  <div class="wrap">
+    <div class="caixa">
+      <div class="rv">
+        <span class="olho">Planta 3D</span>
+        <h2 style="margin:14px 0 20px">Passeie pela casa<br><em>antes de reservar</em></h2>
+        <p class="lead">Um modelo tridimensional da casa e do terreno que você gira com o dedo, escolhe o andar e entra em cada ambiente. É o jeito mais rápido de entender o tamanho do espaço e como a casa desce até o mar.</p>
+        <p style="margin-top:26px"><a class="btn btn-ouro" href="planta/">Abrir a planta 3D</a></p>
+        <p class="aviso">O modelo foi montado a partir do vídeo da casa, para dar a noção dos ambientes e da descida até o mar. A distribuição e as medidas são aproximadas.</p>
+      </div>
+      <div class="plantafig rv">
+        <svg viewBox="0 0 400 270" fill="none" stroke="#e4c590" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true">
+          <path d="M20 40 C80 44 120 56 160 96 L196 140 L196 232 L20 232 Z" stroke-opacity=".38" stroke-dasharray="5 6"/>
+          <rect x="196" y="176" width="108" height="56" stroke-opacity=".95"/>
+          <rect x="176" y="120" width="104" height="56" stroke-opacity=".8"/>
+          <rect x="150" y="64" width="92" height="56" stroke-opacity=".65"/>
+          <path d="M196 176v56M250 176v56M176 120v56M228 120v56M150 64v56M196 64v56" stroke-opacity=".28"/>
+          <path d="M304 232h60" stroke-opacity=".8"/>
+          <rect x="316" y="198" width="38" height="20" rx="3" stroke-opacity=".9"/>
+          <path d="M20 242h360" stroke-opacity=".3"/>
+          <path d="M20 252c14 0 14-6 28-6s14 6 28 6 14-6 28-6 14 6 28 6 14-6 28-6 14 6 28 6 14-6 28-6 14 6 28 6 14-6 28-6 14 6 28 6" stroke-opacity=".4"/>
+          <path d="M336 232v16M346 232v16M326 232v16M356 232v16" stroke-opacity=".6"/>
+          <path d="M360 232 L392 232" stroke-opacity=".9"/>
+          <circle cx="70" cy="190" r="9" stroke-opacity=".35"/><circle cx="110" cy="208" r="7" stroke-opacity=".3"/>
+        </svg>
+        <span class="tag">Modelo 3D</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Onde fica</span>
+      <h2>Angra dos Reis,<br><em>Costa Verde</em></h2>
+      <p class="lead">A casa fica à beira da baía de Angra dos Reis, no sul do Rio de Janeiro, em meio ao mar calmo, às ilhas e às montanhas cobertas de mata atlântica. O endereço completo é enviado na confirmação da reserva.</p>
+    </div>
+    <div class="mapa rv">
+      <iframe title="Mapa de Angra dos Reis, RJ" src="https://www.google.com/maps?q=Angra%20dos%20Reis%2C%20RJ&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+    <div class="perto rv">
+      <div><b>Beira-mar</b><span>Casa de frente para a baía</span></div>
+      <div><b>Condomínio</b><span>Com piscina e churrasqueira</span></div>
+      <div><b>Costa Verde</b><span>Sul do estado do Rio de Janeiro</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="valores">
+  <div class="wrap">
+    <div class="cab rv">
+      <span class="olho">Reservar</span>
+      <h2>Escolha a sua <em>data</em></h2>
+    </div>
+    <div class="preco rv">
+      <div class="v">
+        <small>Datas e valores</small>
+        <b>Fale direto com<br>o proprietário</b>
+        <span>Os valores mudam conforme a data, o número de hóspedes e o período. Chame no WhatsApp para ver a disponibilidade.</span>
+      </div>
+      <div class="acao">
+        <a class="btn btn-ouro" data-zap="Olá, vi o site da Casa Angra Frente Mar e quero reservar." href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.24-.64.8-.78.97-.15.16-.29.18-.54.06-.25-.13-1.05-.39-1.99-1.23-.74-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.44.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.76-1.84-.2-.48-.4-.42-.56-.43h-.47c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.9 2.4 1.02 2.57c.13.16 1.76 2.68 4.26 3.76.6.26 1.06.41 1.42.52.6.19 1.14.16 1.57.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29Z"/></svg>
+          Consultar disponibilidade
+        </a>
+        <a class="btn btn-linha" href="planta/">Ver a planta 3D</a>
+      </div>
+    </div>
+    <p class="obs">Reserva e condições combinadas direto pelo WhatsApp, sem intermediário.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="topo">
+      <div class="marca">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17c2.5 0 2.5 1.8 5 1.8S9.500 17 12 17s2.500 1.800 5 1.800S19.500 17 22 17"/><path d="M5 14V8l7-4 7 4v6"/><path d="M10 14v-3h4v3"/></svg>
+        <span><b>Casa Angra Frente Mar</b><i>Angra dos Reis · RJ</i></span>
+      </div>
+      <div class="cont">
+        <a data-zap="Olá, vi o site da Casa Angra Frente Mar." href="#" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Z"/></svg>
+          Falar no WhatsApp
+        </a>
+        <a href="#galeria">Ver as fotos da casa</a>
+        <a href="planta/">Abrir a planta 3D</a>
+      </div>
+    </div>
+    <div class="fim">
+      <span>Casa Angra Frente Mar · casa de temporada em Angra dos Reis, RJ</span>
+      <span>Site criado por <a href="https://joaogabrielgeosites.com.br" target="_blank" rel="noopener">João Gabriel Geo</a></span>
+    </div>
+  </div>
+</footer>
+
+<a id="zap" data-zap="Olá, vi o site da Casa Angra Frente Mar e quero reservar." href="#" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm0 18.15h-.01a8.2 8.2 0 0 1-4.19-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.22 8.22 0 0 1-1.26-4.38c0-4.54 3.7-8.23 8.25-8.23 2.2 0 4.27.86 5.83 2.41a8.18 8.18 0 0 1 2.41 5.83c0 4.54-3.7 8.23-8.24 8.23Z"/></svg>
+  Reservar
+</a>
+
+<script>
+/* número do WhatsApp do proprietário (DDI + DDD + número, só dígitos) */
+var WHATS = '5531999131903';
+document.querySelectorAll('[data-zap]').forEach(function(a){
+  a.href = 'https://wa.me/' + WHATS + '?text=' + encodeURIComponent(a.getAttribute('data-zap'));
+});
+
+/* barra de vidro */
+var bar = document.getElementById('bar');
+function barra(){ bar.classList.toggle('on', scrollY > 40); }
+addEventListener('scroll', barra, {passive:true});
+barra();
+
+/* parallax da capa */
+var heroFoto = document.getElementById('herofoto');
+var animando = false;
+function parallax(){
+  animando = false;
+  var y = scrollY;
+  if (y > innerHeight * 1.2) return;
+  heroFoto.style.transform = 'translate3d(0,' + (y * 0.32) + 'px,0)';
+}
+addEventListener('scroll', function(){
+  if (!animando){ animando = true; requestAnimationFrame(parallax); }
+}, {passive:true});
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) heroFoto.style.transform = '';
+
+/* menu mobile */
+var menu = document.getElementById('menu'), burger = document.getElementById('burger');
+function abreMenu(){ menu.classList.add('aberto'); burger.setAttribute('aria-expanded','true'); document.body.style.overflow='hidden'; }
+function fechaMenu(){ menu.classList.remove('aberto'); burger.setAttribute('aria-expanded','false'); document.body.style.overflow=''; }
+burger.addEventListener('click', abreMenu);
+document.getElementById('fechaMenu').addEventListener('click', fechaMenu);
+menu.querySelectorAll('a').forEach(function(a){ a.addEventListener('click', fechaMenu); });
+
+/* galeria */
+var FOTOS = [
+  ['fotos/foto-01.jpg','A casa de vidro e madeira vista do jardim, de frente para a baía'],
+  ['fotos/foto-02.jpg','Jardim gramado com escadas de pedra descendo até a água'],
+  ['fotos/foto-03.jpg','Terraço com espreguiçadeiras e guarda-corpo de vidro'],
+  ['fotos/foto-04.jpg','Terraço com sofás e vista para a baía'],
+  ['fotos/foto-05.jpg','Terraço com daybed e as montanhas ao fundo'],
+  ['fotos/foto-06.jpg','Piscina de azulejo azul ao lado da churrasqueira'],
+  ['fotos/foto-07.jpg','Piscina entre as palmeiras'],
+  ['fotos/foto-08.jpg','Deck de madeira junto à beira d’água'],
+  ['fotos/foto-09.jpg','Jardim e deck vistos do alto, com a baía ao fundo'],
+  ['fotos/foto-10.jpg','Caminho de pedra pelo gramado até a água'],
+  ['fotos/foto-11.jpg','Gramado e escadas visto de cima'],
+  ['fotos/foto-12.jpg','A baía com barco e as montanhas'],
+  ['fotos/foto-13.jpg','Mesa com guarda-sol e vista para o mar'],
+  ['fotos/foto-14.jpg','Área externa com mesa e cadeiras de frente para a baía'],
+  ['fotos/foto-15.jpg','Área gourmet com mesa e guarda-sol'],
+  ['fotos/foto-16.jpg','Churrasqueira revestida da área gourmet'],
+  ['fotos/foto-17.jpg','Cozinha gourmet com bancada escura'],
+  ['fotos/foto-18.jpg','Sala com janelões para o mar'],
+  ['fotos/foto-19.jpg','Sala com sofá e painel de TV'],
+  ['fotos/foto-20.jpg','Sala ampla e integrada'],
+  ['fotos/foto-21.jpg','Sala e cozinha integradas'],
+  ['fotos/foto-22.jpg','Mesa de jantar posta'],
+  ['fotos/foto-23.jpg','Cozinha com balcão e banquetas'],
+  ['fotos/foto-24.jpg','Cozinha com geladeira e fogão'],
+  ['fotos/foto-25.jpg','Sala com painel de madeira e mesa de jantar'],
+  ['fotos/foto-26.jpg','Suíte com cama de casal'],
+  ['fotos/foto-27.jpg','Suíte com cama de casal e banheiro'],
+  ['fotos/foto-28.jpg','Suíte com ventilador de teto e ar-condicionado'],
+  ['fotos/foto-29.jpg','Banheiro com mármore escuro e chuveiro de vidro'],
+  ['fotos/foto-30.jpg','Banheiro com box de vidro e bancada de madeira'],
+  ['fotos/foto-31.jpg','Academia da casa'],
+  ['fotos/foto-32.jpg','A casa vista do jardim'],
+  ['fotos/foto-33.jpg','A casa iluminada à noite, vista da água'],
+  ['fotos/foto-34.jpg','A baía vista da casa'],
+  ['fotos/foto-35.jpg','Garça na beira da varanda, com a baía ao fundo']
+];
+var GRANDES = [0,14,28];
+var MOSTRA = 13;
+var grade = document.getElementById('grade');
+var maisFt = document.getElementById('maisFt');
+var visiveis = 0;
+function pinta(ate){
+  for (var i = visiveis; i < ate && i < FOTOS.length; i++){
+    var fig = document.createElement('button');
+    fig.className = 'ft' + (GRANDES.indexOf(i) > -1 ? ' g' : '');
+    fig.type = 'button';
+    fig.setAttribute('data-i', i);
+    fig.setAttribute('aria-label', 'Ampliar foto: ' + FOTOS[i][1]);
+    var im = document.createElement('img');
+    im.src = FOTOS[i][0]; im.alt = FOTOS[i][1]; im.loading = 'lazy';
+    fig.appendChild(im);
+    grade.appendChild(fig);
+  }
+  visiveis = Math.min(ate, FOTOS.length);
+  maisFt.style.display = visiveis >= FOTOS.length ? 'none' : '';
+}
+pinta(MOSTRA);
+maisFt.addEventListener('click', function(){ pinta(FOTOS.length); });
+
+/* lightbox */
+var lb = document.getElementById('lb'), lbImg = document.getElementById('lbImg'),
+    lbCont = document.getElementById('lbCont'), lbLeg = document.getElementById('lbLeg'), atual = 0;
+function mostra(i){
+  atual = (i + FOTOS.length) % FOTOS.length;
+  lbImg.src = FOTOS[atual][0]; lbImg.alt = FOTOS[atual][1];
+  lbLeg.textContent = FOTOS[atual][1];
+  lbCont.textContent = (atual + 1) + ' / ' + FOTOS.length;
+}
+function abreLb(i){ mostra(i); lb.classList.add('aberto'); document.body.style.overflow = 'hidden'; }
+function fechaLb(){ lb.classList.remove('aberto'); document.body.style.overflow = ''; }
+grade.addEventListener('click', function(e){
+  var b = e.target.closest('.ft');
+  if (b) abreLb(parseInt(b.getAttribute('data-i'), 10));
+});
+document.getElementById('fechaLb').addEventListener('click', fechaLb);
+document.getElementById('lbAnt').addEventListener('click', function(e){ e.stopPropagation(); mostra(atual - 1); });
+document.getElementById('lbProx').addEventListener('click', function(e){ e.stopPropagation(); mostra(atual + 1); });
+lb.addEventListener('click', function(e){ if (e.target === lb) fechaLb(); });
+addEventListener('keydown', function(e){
+  if (!lb.classList.contains('aberto')) return;
+  if (e.key === 'Escape') fechaLb();
+  if (e.key === 'ArrowLeft') mostra(atual - 1);
+  if (e.key === 'ArrowRight') mostra(atual + 1);
+});
+var tx = 0;
+lb.addEventListener('touchstart', function(e){ tx = e.changedTouches[0].clientX; }, {passive:true});
+lb.addEventListener('touchend', function(e){
+  var d = e.changedTouches[0].clientX - tx;
+  if (Math.abs(d) > 50) mostra(atual + (d < 0 ? 1 : -1));
+}, {passive:true});
+
+/* revelar ao rolar */
+var obs = new IntersectionObserver(function(ents){
+  ents.forEach(function(en){
+    if (en.isIntersecting){ en.target.classList.add('on'); obs.unobserve(en.target); }
+  });
+}, {rootMargin:'0px 0px -8% 0px', threshold:.08});
+document.querySelectorAll('.rv').forEach(function(el){ obs.observe(el); });
+</script>
+</body>
+</html>
