@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casa Aconchegante · Praia da Pajuçara, Santarém-PA</title>
+<meta name="description" content="Casa de temporada na Praia da Pajuçara, em Santarém: 3 unidades, 4 quartos climatizados, piscina, churrasqueira e espaço para até 11 pessoas.">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#e8452a">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Casa Aconchegante · Praia da Pajuçara, Santarém-PA">
+<meta property="og:description" content="Casa de temporada na Praia da Pajuçara, em Santarém: 3 unidades, 4 quartos climatizados, piscina, churrasqueira e espaço para até 11 pessoas.">
+<meta property="og:image" content="https://img.olx.com.br/images/13/132685605842121.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800;900&family=Rubik:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff7e6;--alt:#ffedc4;--tx:#4a3a2b;--tx2:#5d4a38;--tx3:#9a8470;--card:#ffffff;--borda:rgba(120,70,20,.16);--acc:#e8452a;--btnt:#fff;
+--sans:'Rubik',system-ui,sans-serif;--disp:'Archivo',system-ui,sans-serif;--marcaf:900 17px/1 var(--disp);--marcac:#fff;--marcac2:#17402b;--marcals:-.01em;--marcat:uppercase;
+--navc:#fff;--navc2:#4a3a2b;--glass:rgba(255,247,230,.8);--rbtn:999px;--menubg:#e8452a;--menutx:#fff7e6;--olho:#e8452a;
+--h2f:900 clamp(30px,5.4vw,60px)/.98 var(--disp);--h2c:#17402b;--h2ls:-.035em;--h2t:uppercase;--emst:normal;--rcard:26px;--rimg:20px;--sombra:0 20px 50px -34px rgba(120,40,0,.5);
+--numf:900 24px var(--disp);--veu:linear-gradient(170deg,rgba(232,69,42,.45),rgba(255,160,40,.18) 50%,rgba(23,64,43,.6));--faixac:#ffe08a;--faixaf:900 clamp(26px,5vw,54px)/1.02 var(--disp);
+--c3bg:#17402b;--c3tx:#fff7e6;--pbg:#e8452a;--ptx:#fff;--precof:900 clamp(42px,7vw,76px) var(--disp)}
+
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{background:var(--bg);color:var(--tx);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em}.ic svg{width:100%;height:100%}
+/* barra de vidro */
+#bar{position:fixed;z-index:60;top:0;left:0;right:0;padding:14px 0;transition:background .4s,backdrop-filter .4s,padding .4s,border-color .4s,box-shadow .4s;border-bottom:1px solid transparent}
+#bar.on{background:var(--glass);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);padding:8px 0;border-bottom-color:var(--borda);box-shadow:0 10px 30px -24px rgba(0,0,0,.5)}
+#bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca{font:var(--marcaf);color:var(--marcac);letter-spacing:var(--marcals);text-transform:var(--marcat);white-space:nowrap;transition:color .4s;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
+#bar.on .marca{color:var(--marcac2)}
+#nav{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
+#nav a{font:500 13px var(--sans);letter-spacing:.04em;color:var(--navc);white-space:nowrap;position:relative;padding:4px 0;transition:color .3s}
+#bar.on #nav a{color:var(--navc2)}
+#nav a.btn{padding:11px 20px;color:var(--btnt)!important}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;border-radius:var(--rbtn);font:700 13px var(--disp);letter-spacing:.1em;text-transform:uppercase;background:var(--acc);color:var(--btnt);transition:transform .25s,filter .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 16px 30px -18px var(--acc)}
+.btn .ic{font-size:17px}
+.btn.alt{background:transparent;border:1.5px solid currentColor;color:inherit}
+#burger{display:none;width:44px;height:44px;place-items:center;color:var(--navc);font-size:26px}
+#bar.on #burger{color:var(--navc2)}
+#menu{position:fixed;inset:0;z-index:70;background:var(--menubg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:30px}
+#menu.aberto{display:flex}
+#menu a{font:700 clamp(24px,7vw,36px)/1.5 var(--disp);color:var(--menutx);letter-spacing:-.01em}
+#menu .fecha{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:var(--menutx);font-size:26px;display:grid;place-items:center}
+@media(max-width:860px){#nav a:not(.btn){display:none}#burger{display:grid}#nav a.btn{padding:10px 16px;font-size:11px}}
+/* secoes */
+section{padding:clamp(56px,8vw,104px) 0;position:relative}
+.olho{display:inline-block;font:700 11px var(--disp);letter-spacing:.3em;text-transform:uppercase;color:var(--olho)}
+h2{font:var(--h2f);color:var(--h2c);letter-spacing:var(--h2ls);text-transform:var(--h2t);margin-top:12px}
+h2 em{font-style:var(--emst);color:var(--acc)}
+.lead{font-size:clamp(15.5px,1.8vw,18px);max-width:62ch;color:var(--tx2);margin-top:16px}
+.fatos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.fato{padding:24px 20px;border-radius:var(--rcard);background:var(--card);border:1px solid var(--borda);box-shadow:var(--sombra)}
+.fato .ic{font-size:26px;color:var(--acc);margin-bottom:12px}
+.fato b{display:block;font:var(--numf);color:var(--h2c);letter-spacing:-.02em}
+.fato span{display:block;margin-top:2px;font:600 10px var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--tx3)}
+@media(max-width:760px){.fatos{grid-template-columns:repeat(2,1fr)}}
+.duas{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,64px);align-items:center}
+.duas .foto{border-radius:var(--rcard);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--sombra)}
+.duas .foto img{width:100%;height:100%;object-fit:cover}
+@media(max-width:860px){.duas{grid-template-columns:1fr}}
+.pontos{margin-top:24px;display:grid;gap:11px}
+.ponto{display:flex;gap:12px;align-items:flex-start;font-size:15.2px;line-height:1.6;color:var(--tx2)}
+.ponto .ic{font-size:19px;color:var(--acc);flex:none;margin-top:3px}
+.ponto b{color:var(--h2c);font-weight:600}
+.faixa{position:relative;height:clamp(280px,46vh,460px);overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff}
+.faixa .px{position:absolute;inset:-14% 0;will-change:transform}
+.faixa .px img{width:100%;height:100%;object-fit:cover}
+.faixa .veu{position:absolute;inset:0;background:var(--veu)}
+.faixa .txt{position:relative;z-index:2;padding:0 22px}
+.faixa .txt span{display:block;font:700 10.5px var(--disp);letter-spacing:.3em;text-transform:uppercase;color:var(--faixac);margin-bottom:12px}
+.faixa .txt p{font:var(--faixaf);letter-spacing:-.02em;max-width:18ch;margin:0 auto}
+.topo-sec{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.grade .it{position:relative;overflow:hidden;border-radius:var(--rimg);aspect-ratio:4/3;cursor:pointer;background:var(--card);border:0;padding:0}
+.grade .it.g{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
+.grade .it img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.grade .it:hover img{transform:scale(1.07)}
+.grade .it i{position:absolute;left:10px;bottom:9px;font:600 10px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);padding:4px 9px;border-radius:99px;font-style:normal;backdrop-filter:blur(6px)}
+@media(max-width:860px){.grade{grid-template-columns:repeat(2,1fr)}}
+#lb{position:fixed;inset:0;z-index:90;background:rgba(8,10,10,.95);display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)}
+#lb.aberto{display:flex}
+#lb img{max-width:100%;max-height:82vh;border-radius:12px;object-fit:contain}
+#lb .x,#lb .seta{position:absolute;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;width:48px;height:48px}
+#lb .x{top:max(16px,env(safe-area-inset-top));right:16px}
+#lb .seta{top:50%;transform:translateY(-50%)}#lb .ant{left:12px}#lb .prox{right:12px}
+#lb .cont{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:600 11px var(--disp);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.7)}
+.itens{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:28px}
+.item{display:flex;align-items:center;gap:13px;padding:16px 18px;border-radius:calc(var(--rcard) - 6px);background:var(--card);border:1px solid var(--borda)}
+.item .ic{font-size:19px;color:var(--acc);flex:none}
+.item span{font-size:14.6px;color:var(--h2c);font-weight:500}
+@media(max-width:860px){.itens{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.itens{grid-template-columns:1fr}}
+.c3d{position:relative;overflow:hidden;border-radius:calc(var(--rcard) + 6px);background:var(--c3bg);color:var(--c3tx);padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:center;box-shadow:var(--sombra)}
+.c3d h2{color:inherit}.c3d h2 em{color:var(--faixac)}.c3d .olho{color:var(--faixac)!important}.c3d p{opacity:.82;margin-top:14px;max-width:46ch}
+.c3d .btn:not(.alt){background:var(--faixac);color:#111}
+.c3d .acoes{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
+.c3d .vis{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.18)}
+.c3d .vis iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.c3d .vis .poster{position:absolute;inset:0;display:grid;place-items:center;text-align:center;cursor:pointer;background-size:cover;background-position:center}
+.c3d .vis .poster::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
+.c3d .vis .poster b{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:99px;background:#fff;color:#111;font:700 12px var(--disp);letter-spacing:.1em;text-transform:uppercase}
+@media(max-width:860px){.c3d{grid-template-columns:1fr}}
+.preco{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:clamp(24px,4vw,40px);border-radius:calc(var(--rcard) + 4px);background:var(--pbg);color:var(--ptx);box-shadow:var(--sombra)}
+.preco .v b{display:block;font:var(--precof);letter-spacing:-.03em;line-height:1.05}
+.preco .v small{display:block;font:600 11px var(--disp);letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
+.preco .btn{background:#fff;color:#14210c}
+.preco ul{list-style:none;margin-top:14px;display:grid;gap:5px;font-size:14.2px;opacity:.9}
+.preco ul li::before{content:"•";margin-right:9px;color:var(--acc)}
+@media(max-width:760px){.preco{grid-template-columns:1fr}}
+.mapa{border-radius:var(--rcard);overflow:hidden;border:1px solid var(--borda);aspect-ratio:16/8;background:var(--card);box-shadow:var(--sombra)}
+.mapa iframe{width:100%;height:100%;border:0;filter:saturate(.9)}
+@media(max-width:700px){.mapa{aspect-ratio:4/3.6}}
+.local{margin-top:14px;display:flex;gap:9px;align-items:center;color:var(--tx2);font-size:15px}.local .ic{color:var(--acc);font-size:19px}
+footer{padding:44px 0 110px;text-align:center;font-size:13.5px;color:var(--tx3);border-top:1px solid var(--borda)}
+footer b{color:var(--h2c);font-weight:600}
+#zap{position:fixed;z-index:55;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:99px;background:#1fa855;color:#fff;font:700 12.5px var(--disp);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 18px 38px -16px rgba(18,120,60,.8);transition:transform .25s}
+#zap:hover{transform:translateY(-3px)}#zap .ic{font-size:21px}
+@media(max-width:480px){#zap span{display:none}#zap{padding:16px}}
+.rev{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rev.vis{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}}
+
+
+#hero{position:relative;padding:112px 0 0;background:linear-gradient(165deg,#ffb347 0%,#ff7a3d 48%,#e8452a 100%);color:#fff;overflow:hidden}
+#hero::before{content:"";position:absolute;right:-12vw;top:-14vw;width:46vw;height:46vw;border-radius:50%;background:radial-gradient(circle,#ffe08a,#ffc84a 60%,transparent 62%);opacity:.9}
+#hero .wrap{position:relative;z-index:2}
+#hero .eti{display:inline-block;font:800 12px var(--disp);letter-spacing:.2em;text-transform:uppercase;background:#17402b;color:#ffd96b;padding:9px 18px;border-radius:99px}
+#hero h1{font:900 clamp(44px,10vw,132px)/.86 var(--disp);letter-spacing:-.045em;text-transform:uppercase;margin-top:20px;text-shadow:0 8px 0 rgba(143,40,10,.35)}
+#hero h1 em{display:block;font-style:normal;color:#17402b;text-shadow:none}
+#hero .sub{margin-top:18px;font:700 clamp(12px,1.7vw,15px) var(--disp);letter-spacing:.2em;text-transform:uppercase;color:#fff3d6}
+#hero .cartao{margin-top:34px;position:relative;border-radius:34px 34px 0 0;overflow:hidden;aspect-ratio:16/8.5;box-shadow:0 -20px 60px -30px rgba(90,20,0,.7);border:6px solid #fff;border-bottom:0}
+#hero .cartao img{width:100%;height:100%;object-fit:cover}
+#hero .cartao .tag{position:absolute;left:18px;bottom:18px;background:#fff;color:#17402b;font:800 12px var(--disp);letter-spacing:.14em;text-transform:uppercase;padding:10px 16px;border-radius:99px}
+#hero .acoes{margin:26px 0 30px;display:flex;gap:12px;flex-wrap:wrap}
+#hero .btn{background:#17402b;color:#ffd96b}#hero .btn.alt{background:transparent;color:#fff}
+.faixa-verde{background:#17402b;color:#ffd96b;overflow:hidden;white-space:nowrap;padding:14px 0;font:800 13px var(--disp);letter-spacing:.22em;text-transform:uppercase}
+.faixa-verde .t{display:inline-block;animation:mar 28s linear infinite}
+@keyframes mar{to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.faixa-verde .t{animation:none}}
+.fato{border:0;background:#fff;box-shadow:0 14px 0 -6px rgba(23,64,43,.12)}
+.fato:nth-child(1) .ic{color:#e8452a}.fato:nth-child(2) .ic{color:#17402b}.fato:nth-child(3) .ic{color:#1b9ec9}.fato:nth-child(4) .ic{color:#e0a100}
+.grade .it:nth-child(3n+2){border-radius:28px 28px 8px 28px}
+@media(max-width:700px){#hero .cartao{aspect-ratio:4/3.4;border-radius:26px 26px 0 0}}
+
+</style>
+</head>
+<body>
+<header id="bar"><div class="wrap"><a class="marca" href="#topo">Casa na Pajuçara</a>
+<nav id="nav"><a href="#sobre">A casa</a><a href="#galeria">Fotos</a><a href="#estrutura">Estrutura</a><a href="#planta">Planta 3D</a><a href="#valores">Valores</a><a href="#local">Local</a><a class="btn" href="https://wa.me/5593991032708?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Casa%20na%20Paju%C3%A7ara%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener">Reservar</a></nav><button id="burger" aria-label="Menu"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></button></div></header>
+<div id="menu"><button class="fecha" aria-label="Fechar">×</button><a href="#sobre">A casa</a><a href="#galeria">Fotos</a><a href="#estrutura">Estrutura</a><a href="#planta">Planta 3D</a><a href="#valores">Valores</a><a href="#local">Local</a><a href="https://wa.me/5593991032708?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Casa%20na%20Paju%C3%A7ara%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener" style="color:var(--acc)">Chamar no WhatsApp</a></div>
+<main id="topo"><section id="hero"><div class="wrap"><span class="eti">Temporada · Santarém-PA</span><h1>Sua casa<em>com piscina</em>na Pajuçara</h1><p class="sub">Férias, eventos e confraternização em um só lugar</p>
+<div class="acoes"><a class="btn" href="https://wa.me/5593991032708?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Casa%20na%20Paju%C3%A7ara%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.3.6-1.9.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.3.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.7 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .7-.3 1.3Z"/></svg></span> Consultar datas</a><a class="btn alt" href="#planta"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM12 12l8-4.500M12 12v9M12 12L4 7.500"/></svg></span> Ver em 3D</a></div>
+<div class="cartao"><img src="https://img.olx.com.br/images/13/132685605842121.jpg" alt="Casa Aconchegante na Pajuçara"><span class="tag">Piscina com deck</span></div></div></section>
+<div class="faixa-verde"><div class="t">Piscina · Churrasqueira · 4 quartos climatizados · Até 11 pessoas · Praia da Pajuçara · Piscina · Churrasqueira · 4 quartos climatizados · Até 11 pessoas · Praia da Pajuçara · Piscina · Churrasqueira · 4 quartos climatizados · Até 11 pessoas · Praia da Pajuçara · Piscina · Churrasqueira · 4 quartos climatizados · Até 11 pessoas · Praia da Pajuçara · </div></div><div id="sobre-wrap"><section id="destaques" style="padding-top:clamp(40px,6vw,70px);padding-bottom:0"><div class="wrap"><div class="fatos"><div class="fato rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg></span><b>4</b><span>Quartos</span></div><div class="fato rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .6 3 2.6 3 6"/></svg></span><b>11</b><span>Pessoas</span></div><div class="fato rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0M3 14c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0M8 12V5a2 2 0 0 1 4 0M14 12V5a2 2 0 0 1 4 0M8 8h6"/></svg></span><b>Sim</b><span>Piscina</span></div><div class="fato rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 16v2M17 16v2"/><circle cx="8" cy="13" r=".8"/><circle cx="16" cy="13" r=".8"/></svg></span><b>4</b><span>Vagas</span></div></div></div></section><section id="sobre"><div class="wrap duas"><div><span class="olho">Sobre a casa</span><h2>Uma casa, <em>três ambientes</em></h2><p class="lead rev" style="margin-top:14px">Uma casa com piscina na Praia da Pajuçara, linda e funcional, para temporada de férias, eventos e confraternizações em um lugar só.</p><p class="lead rev" style="margin-top:14px">O espaço tem três unidades habitacionais, quatro quartos climatizados (uma suíte com cama king), dois banheiros, lavanderia e duas cozinhas completas, além de churrasqueira coberta.</p><div class="pontos"><div class="ponto rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><p><b>3 unidades</b> no mesmo terreno: casa de vidro, chalé de madeira e mais um quarto.</p></div><div class="ponto rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><p><b>Suíte com cama king</b> e armários planejados.</p></div><div class="ponto rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><p><b>2 cozinhas</b> equipadas, com geladeira, freezer, forno elétrico, micro-ondas e cafeteira.</p></div><div class="ponto rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><p><b>Churrasqueira coberta</b> com mesa comprida, ao lado da piscina.</p></div></div></div>
+<div class="foto rev"><img loading="lazy" src="https://img.olx.com.br/images/34/344609731092936.jpg" alt="Casa Aconchegante na Pajuçara"></div></div></section><div class="faixa"><div class="px"><img loading="lazy" src="https://img.olx.com.br/images/19/196662486541353.jpg" alt=""></div><div class="veu"></div><div class="txt"><span>Pajuçara · Santarém</span><p>Piscina, deck e sombra de árvore</p></div></div><section id="galeria"><div class="wrap"><div class="topo-sec"><div><span class="olho">Fotos</span><h2>Dá uma <em>olhada</em></h2></div></div><div class="grade"><button class="it g" data-g="g1" data-src="https://img.olx.com.br/images/13/132685605842121.jpg" aria-label="Ampliar foto 1"><img loading="lazy" src="https://img.olx.com.br/images/13/132685605842121.jpg" alt="Piscina com deck"><i>Piscina com deck</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/34/344609731092936.jpg" aria-label="Ampliar foto 2"><img loading="lazy" src="https://img.olx.com.br/images/34/344609731092936.jpg" alt="Casa de vidro"><i>Casa de vidro</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/19/196662486541353.jpg" aria-label="Ampliar foto 3"><img loading="lazy" src="https://img.olx.com.br/images/19/196662486541353.jpg" alt="Piscina e gazebo"><i>Piscina e gazebo</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/35/351676373494775.jpg" aria-label="Ampliar foto 4"><img loading="lazy" src="https://img.olx.com.br/images/35/351676373494775.jpg" alt="Piscina com cascata"><i>Piscina com cascata</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/47/476624612927568.jpg" aria-label="Ampliar foto 5"><img loading="lazy" src="https://img.olx.com.br/images/47/476624612927568.jpg" alt="Chalé de madeira"><i>Chalé de madeira</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/32/324613857159445.jpg" aria-label="Ampliar foto 6"><img loading="lazy" src="https://img.olx.com.br/images/32/324613857159445.jpg" alt="Chalé com rede"><i>Chalé com rede</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/16/165669842340326.jpg" aria-label="Ampliar foto 7"><img loading="lazy" src="https://img.olx.com.br/images/16/165669842340326.jpg" alt="Casa com telhado colonial"><i>Casa com telhado colonial</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/29/292631241153180.jpg" aria-label="Ampliar foto 8"><img loading="lazy" src="https://img.olx.com.br/images/29/292631241153180.jpg" alt="Casa de vidro"><i>Casa de vidro</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/30/303658003947649.jpg" aria-label="Ampliar foto 9"><img loading="lazy" src="https://img.olx.com.br/images/30/303658003947649.jpg" alt="Churrasqueira coberta"><i>Churrasqueira coberta</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/36/365648493054362.jpg" aria-label="Ampliar foto 10"><img loading="lazy" src="https://img.olx.com.br/images/36/365648493054362.jpg" alt="Suíte"><i>Suíte</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/36/367659257955337.jpg" aria-label="Ampliar foto 11"><img loading="lazy" src="https://img.olx.com.br/images/36/367659257955337.jpg" alt="Suíte com armários"><i>Suíte com armários</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/37/372688610540397.jpg" aria-label="Ampliar foto 12"><img loading="lazy" src="https://img.olx.com.br/images/37/372688610540397.jpg" alt="Banheiro"><i>Banheiro</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/42/427633250036889.jpg" aria-label="Ampliar foto 13"><img loading="lazy" src="https://img.olx.com.br/images/42/427633250036889.jpg" alt="Quarto do chalé"><i>Quarto do chalé</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/40/405692253842358.jpg" aria-label="Ampliar foto 14"><img loading="lazy" src="https://img.olx.com.br/images/40/405692253842358.jpg" alt="Quarto"><i>Quarto</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/96/966615372396343.jpg" aria-label="Ampliar foto 15"><img loading="lazy" src="https://img.olx.com.br/images/96/966615372396343.jpg" alt="Quarto do chalé"><i>Quarto do chalé</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/97/975660617820384.jpg" aria-label="Ampliar foto 16"><img loading="lazy" src="https://img.olx.com.br/images/97/975660617820384.jpg" alt="Quarto do chalé"><i>Quarto do chalé</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/10/105696138511796.jpg" aria-label="Ampliar foto 17"><img loading="lazy" src="https://img.olx.com.br/images/10/105696138511796.jpg" alt="Cozinha e escada"><i>Cozinha e escada</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/40/404697364483680.jpg" aria-label="Ampliar foto 18"><img loading="lazy" src="https://img.olx.com.br/images/40/404697364483680.jpg" alt="Sala de jantar"><i>Sala de jantar</i></button></div></div></section><section id="estrutura" style="background:var(--alt);border-top:1px solid var(--borda);border-bottom:1px solid var(--borda)"><div class="wrap"><span class="olho">O que a casa tem</span><h2>O que tem <em>aqui</em></h2><div class="itens"><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Piscina</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Churrasqueira</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>4 quartos climatizados</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Suíte com cama king</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>2 banheiros</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>2 cozinhas completas</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Lavanderia</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Máquina de lavar</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Internet</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>TV a cabo</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Toalhas e roupa de cama</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Estacionamento para 4 carros</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Aceita animais</span></div></div></div></section><section id="planta"><div class="wrap"><div class="c3d rev"><div><span class="olho" style="color:var(--acc)">Planta 3D</span><h2>Entre na casa <em>antes de reservar</em></h2>
+<p>Gire a casa com o dedo, tire a cobertura e visite cada ambiente. O hóspede entende o espaço antes de falar com você. Planta ilustrativa montada a partir das fotos e da descrição do anúncio.</p>
+<div class="acoes"><a class="btn" href="planta/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM12 12l8-4.500M12 12v9M12 12L4 7.500"/></svg></span> Abrir em tela cheia</a><a class="btn alt" href="https://wa.me/5593991032708?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Casa%20na%20Paju%C3%A7ara%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.3.6-1.9.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.3.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.7 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .7-.3 1.3Z"/></svg></span> Falar no WhatsApp</a></div></div>
+<div class="vis"><div class="poster" data-3d="planta/?embed=1" style="background-image:url(https://img.olx.com.br/images/13/132685605842121.jpg)"><b><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM12 12l8-4.500M12 12v9M12 12L4 7.500"/></svg></span> Ver a casa em 3D</b></div></div></div></div></section><section id="valores" style="padding-bottom:0"><div class="wrap"><span class="olho">Valores</span><h2>Quanto <em>custa</em></h2><div style="margin-top:26px"><div class="preco rev"><div class="v"><small>A partir de, por diária</small><b>R$ 700</b><ul><li>Valor do anúncio, a confirmar com o proprietário</li><li>Temporada, eventos e confraternizações</li><li>Acomoda até 11 pessoas</li></ul></div>
+<a class="btn" href="https://wa.me/5593991032708?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Casa%20na%20Paju%C3%A7ara%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.3.6-1.9.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.3.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.7 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .7-.3 1.3Z"/></svg></span> Consultar datas</a></div></div></div></section><section id="local"><div class="wrap"><span class="olho">Localização</span><h2>Onde <em>fica</em></h2><div style="margin-top:26px"><div class="mapa rev"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Praia%20da%20Paju%C3%A7ara%2C%20Santar%C3%A9m%2C%20PA&z=14&output=embed" title="Mapa"></iframe></div>
+<div class="local"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Praia da Pajuçara · Santarém-PA</span></div></div></div></section></div></main><a id="zap" href="https://wa.me/5593991032708?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Casa%20na%20Paju%C3%A7ara%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.3.6-1.9.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.3.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.7 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .7-.3 1.3Z"/></svg></span><span>WhatsApp</span></a>
+<div id="lb"><button class="x" aria-label="Fechar">×</button><button class="seta ant" aria-label="Anterior">‹</button><img alt=""><button class="seta prox" aria-label="Próxima">›</button><div class="cont"></div></div>
+<footer><div class="wrap"><p>Casa na Pajuçara · Praia da Pajuçara · Santarém-PA</p><p style="margin-top:6px">Site criado por <b>João Gabriel Geo</b></p></div></footer>
+<script>
+(function(){
+var bar=document.getElementById('bar');
+function sc(){bar.classList.toggle('on',scrollY>40);}
+addEventListener('scroll',sc,{passive:true});sc();
+var mn=document.getElementById('menu');
+document.getElementById('burger').onclick=function(){mn.classList.add('aberto')};
+mn.querySelector('.fecha').onclick=function(){mn.classList.remove('aberto')};
+mn.querySelectorAll('a').forEach(function(a){a.onclick=function(){mn.classList.remove('aberto')}});
+/* parallax */
+var px=[].slice.call(document.querySelectorAll('.px,[data-px]'));
+function par(){var h=innerHeight;px.forEach(function(e){var r=e.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;var d=((r.top+r.height/2)-h/2)/h;e.style.transform='translate3d(0,'+(d*-60).toFixed(1)+'px,0)';});}
+addEventListener('scroll',par,{passive:true});addEventListener('resize',par);par();
+/* revelar */
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}})},{threshold:.12});
+document.querySelectorAll('.rev').forEach(function(e){io.observe(e)});
+/* lightbox */
+var lb=document.getElementById('lb'),lim=lb.querySelector('img'),lc=lb.querySelector('.cont'),lista=[],idx=0;
+function mostra(){lim.src=lista[idx];lc.textContent=(idx+1)+' / '+lista.length;}
+function abre(grp,i){lista=[].slice.call(document.querySelectorAll('[data-g="'+grp+'"]')).map(function(b){return b.getAttribute('data-src')});idx=i;mostra();lb.classList.add('aberto');}
+document.querySelectorAll('[data-g]').forEach(function(b){b.addEventListener('click',function(){var g=b.getAttribute('data-g');var all=[].slice.call(document.querySelectorAll('[data-g="'+g+'"]'));abre(g,all.indexOf(b));});});
+function fecha(){lb.classList.remove('aberto');lim.removeAttribute('src');}
+lb.querySelector('.x').onclick=fecha;
+lb.querySelector('.ant').onclick=function(e){e.stopPropagation();idx=(idx-1+lista.length)%lista.length;mostra()};
+lb.querySelector('.prox').onclick=function(e){e.stopPropagation();idx=(idx+1)%lista.length;mostra()};
+lb.onclick=function(e){if(e.target===lb)fecha()};
+addEventListener('keydown',function(e){if(!lb.classList.contains('aberto'))return;if(e.key==='Escape')fecha();if(e.key==='ArrowLeft')lb.querySelector('.ant').click();if(e.key==='ArrowRight')lb.querySelector('.prox').click();});
+var tx=0;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){lb.querySelector(d>0?'.ant':'.prox').click()}});
+/* 3D sob demanda */
+document.querySelectorAll('[data-3d]').forEach(function(p){p.addEventListener('click',function(){var f=document.createElement('iframe');f.src=p.getAttribute('data-3d');f.setAttribute('allow','fullscreen');f.title='Planta 3D';p.parentNode.appendChild(f);p.remove();});});
+})();
+</script>
+</body></html>
