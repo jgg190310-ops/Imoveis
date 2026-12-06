@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800;900&family=Jost:wght@300..600&display=swap" rel="stylesheet">
 <style>
-:root{--dark:#0a1a2c;--acc:#b98a3e;--acc2:#e0bd7c;--sky:#cfe7f0;--areia:#f7f1e6;--borda:rgba(255,255,255,.22);
+:root{--dark:#0a1a2c;--acc:#b98a3e;--acc2:#e0bd7c;--sky:#cfe3f0;--areia:#f7f1e6;--borda:rgba(255,255,255,.22);
 --sans:'Jost',system-ui,-apple-system,sans-serif;--display:'Archivo',system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;background:var(--sky);font:300 15px/1.6 var(--sans);color:#fff;-webkit-font-smoothing:antialiased;overscroll-behavior:none}
@@ -68,7 +68,7 @@ import * as THREE from './vendor/three.module.min.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from './vendor/CSS2DRenderer.js';
 
-const CFG = {"tema": {"sky": "#cfe7f0", "parede": "#f7efe0", "piso": "#ece6d8", "telha": "#c66b3f", "grama": "#6aa653", "muro": "#f1e6cf", "colcha": "#9fc8cf"}, "casas": [{"nome": "Apartamento no Ritz Suítes", "nomeCurto": "Apto", "frente": "s", "lote": {"w": 24, "d": 22}, "comodos": [{"n": "Varanda com vista mar", "k": "varanda", "x0": 5, "x1": 19, "z0": 5, "z1": 8.5, "a": 0}, {"n": "Sala e cozinha", "k": "sala", "x0": 5, "x1": 13, "z0": 8.5, "z1": 16, "a": 0}, {"n": "Cozinha", "k": "cozinha", "x0": 13, "x1": 19, "z0": 8.5, "z1": 12, "a": 0}, {"n": "Banheiro", "k": "banheiro", "x0": 13, "x1": 19, "z0": 12, "z1": 16, "a": 0}, {"n": "Quarto", "k": "quarto", "x0": 5, "x1": 19, "z0": 16, "z1": 21, "a": 0}], "ext": [], "arvores": [[2.5, 4, 1.1], [21.5, 4, 1.1]], "carros": []}]};
+const CFG = {"tema": {"sky": "#cfe3f0", "parede": "#f4efe6", "piso": "#e7e0d1", "telha": "#cfc8bb", "grama": "#bfc4c9", "muro": "#e2dccf", "colcha": "#9fb8d3"}, "casas": [{"nome": "Apartamento no Ritz Suítes", "nomeCurto": "Apto", "frente": "s", "lote": {"w": 24, "d": 22}, "comodos": [{"n": "Varanda com vista mar", "k": "varanda", "x0": 5, "x1": 19, "z0": 5, "z1": 8.5, "a": 0}, {"n": "Sala e cozinha", "k": "sala", "x0": 5, "x1": 13, "z0": 8.5, "z1": 16, "a": 0}, {"n": "Cozinha", "k": "cozinha", "x0": 13, "x1": 19, "z0": 8.5, "z1": 12, "a": 0}, {"n": "Banheiro", "k": "banheiro", "x0": 13, "x1": 19, "z0": 12, "z1": 16, "a": 0}, {"n": "Quarto", "k": "quarto", "x0": 5, "x1": 19, "z0": 16, "z1": 21, "a": 0}], "ext": [], "arvores": [], "carros": []}]};
 
 /* ============ base ============ */
 const MOBILE = innerWidth < 900 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
