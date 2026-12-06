@@ -13,173 +13,244 @@
 <meta property="og:description" content="Chácara em Uberlândia para festas e eventos familiares: acomoda 20 pessoas, piscina, quadra, churrasqueira, área gourmet com forno de tijolos e pomar.">
 <meta property="og:image" content="https://img.olx.com.br/images/10/103659221332506.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f3eddd;--alt:#ebe4cf;--tx:#4b4a3a;--tx2:#5f5e4c;--tx3:#8a8870;--card:#fbf8ee;--borda:rgba(70,72,40,.16);--acc:#4e6431;--btnt:#fff;
---sans:'Nunito Sans',system-ui,sans-serif;--disp:'Fraunces',Georgia,serif;--marcaf:600 19px/1 var(--disp);--marcac:#fff;--marcac2:#2f3a1d;--marcals:-.01em;--marcat:none;
---navc:rgba(255,255,255,.92);--navc2:#4b4a3a;--glass:rgba(243,237,221,.78);--rbtn:999px;--menubg:#2f3a1d;--menutx:#f3eddd;--olho:#6d7f45;
---h2f:600 clamp(30px,5vw,54px)/1.06 var(--disp);--h2c:#2c331b;--h2ls:-.02em;--h2t:none;--emst:italic;--rcard:20px;--rimg:14px;--sombra:0 24px 60px -36px rgba(40,50,20,.55);
---numf:600 24px var(--disp);--veu:linear-gradient(170deg,rgba(40,50,20,.55),rgba(40,50,20,.28) 50%,rgba(40,50,20,.7));--faixac:#dbe8b2;--faixaf:600 clamp(26px,4.8vw,50px)/1.1 var(--disp);
---c3bg:#2f3a1d;--c3tx:#f3eddd;--pbg:#4e6431;--ptx:#fff;--precof:600 clamp(40px,6vw,64px) var(--disp)}
+:root{--bg:#f3eee2;--ink:#1b261e;--mut:#5b6457;--line:rgba(27,38,30,.16);--acc:#1f3b2a;--onacc:#f6f1e4;--brass:#b9954f;--surf:#fbf8f0;--alt:#e9e2d0;
+--fd:'Fraunces',Georgia,serif;--fb:'Jost',system-ui,sans-serif;--fw:300;--fls:-.025em;--em:#8a6a2c;--ebc:#8a6a2c;--rb:999px;--rbar:999px;--rmono:50%;
+--barbg:rgba(14,26,19,.46);--barbg2:rgba(14,26,19,.82);--barink:#f6f1e4;--barline:rgba(255,255,255,.16);--marcaf:500 17px var(--fd);
+--menubg:#13211a;--menuink:#f6f1e4;--menuf:300 clamp(30px,8vw,46px)/1.25 var(--fd);--ctabg:#13211a;--ctaink:#f6f1e4;--ctabtn:#b9954f;--ctabtni:#13211a;--rcard:14px;--rimg:10px;--rstage:22px}
 
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
-body{background:var(--bg);color:var(--tx);font:400 16px/1.7 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden;scroll-padding-top:84px}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.7 var(--fb);-webkit-font-smoothing:antialiased;overflow-x:hidden}
 img{display:block;max-width:100%}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
-.wrap{width:min(1180px,92vw);margin:0 auto}
-.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em}.ic svg{width:100%;height:100%}
-/* barra de vidro */
-#bar{position:fixed;z-index:60;top:0;left:0;right:0;padding:14px 0;transition:background .4s,backdrop-filter .4s,padding .4s,border-color .4s,box-shadow .4s;border-bottom:1px solid transparent}
-#bar.on{background:var(--glass);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);padding:8px 0;border-bottom-color:var(--borda);box-shadow:0 10px 30px -24px rgba(0,0,0,.5)}
-#bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.marca{font:var(--marcaf);color:var(--marcac);letter-spacing:var(--marcals);text-transform:var(--marcat);white-space:nowrap;transition:color .4s;overflow:hidden;text-overflow:ellipsis;max-width:60vw}
-#bar.on .marca{color:var(--marcac2)}
+ul{list-style:none}
+.wrap{width:min(1240px,calc(100% - 48px));margin:0 auto}
+@media(max-width:560px){.wrap{width:calc(100% - 36px)}}
+section{position:relative}
+.ic{width:1em;height:1em;display:inline-block;vertical-align:-.14em;flex:none}.ic svg{width:100%;height:100%}
+/* barra de vidro flutuante */
+#bar{position:fixed;z-index:60;top:12px;left:50%;transform:translateX(-50%);width:min(1240px,calc(100% - 24px));border-radius:var(--rbar,16px);background:var(--barbg);color:var(--barink);border:1px solid var(--barline);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);transition:background .4s,box-shadow .4s}
+#bar.on{background:var(--barbg2);box-shadow:0 18px 44px -22px rgba(0,0,0,.55)}
+#bar .in{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:9px 10px 9px 18px}
+.marca{display:flex;align-items:center;gap:11px;font:var(--marcaf);white-space:nowrap;overflow:hidden;min-width:0}
+.marca b{display:block;overflow:hidden;text-overflow:ellipsis;font-weight:inherit}
+.marca i{display:grid;place-items:center;width:32px;height:32px;border:1px solid currentColor;border-radius:var(--rmono,50%);font:500 12px var(--fd);letter-spacing:.04em;font-style:normal;flex:none;opacity:.92}
 #nav{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
-#nav a{font:500 13px var(--sans);letter-spacing:.04em;color:var(--navc);white-space:nowrap;position:relative;padding:4px 0;transition:color .3s}
-#bar.on #nav a{color:var(--navc2)}
-#nav a.btn{padding:11px 20px;color:var(--btnt)!important}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;border-radius:var(--rbtn);font:700 13px var(--disp);letter-spacing:.1em;text-transform:uppercase;background:var(--acc);color:var(--btnt);transition:transform .25s,filter .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-2px);filter:brightness(1.06);box-shadow:0 16px 30px -18px var(--acc)}
+#nav a:not(.btn){font:500 13px var(--fb);opacity:.8;transition:opacity .2s;white-space:nowrap}#nav a:not(.btn):hover{opacity:1}
+#burger{display:none;width:42px;height:42px;place-items:center;font-size:24px;border-radius:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;padding:14px 26px;border-radius:var(--rb,999px);font:600 13.5px var(--fb);letter-spacing:.01em;background:var(--acc);color:var(--onacc,#fff);transition:transform .25s,filter .25s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.07)}
 .btn .ic{font-size:17px}
-.btn.alt{background:transparent;border:1.5px solid currentColor;color:inherit}
-#burger{display:none;width:44px;height:44px;place-items:center;color:var(--navc);font-size:26px}
-#bar.on #burger{color:var(--navc2)}
-#menu{position:fixed;inset:0;z-index:70;background:var(--menubg);display:none;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:30px}
+.btn.sm{padding:10px 18px;font-size:13px}
+.btn.ghost{background:transparent;color:inherit;border:1px solid currentColor;opacity:.92}
+@media(max-width:900px){#nav a:not(.btn){display:none}#burger{display:grid}}
+#menu{position:fixed;inset:0;z-index:70;background:var(--menubg);color:var(--menuink);display:none;flex-direction:column;justify-content:center;gap:2px;padding:30px 9vw}
 #menu.aberto{display:flex}
-#menu a{font:700 clamp(24px,7vw,36px)/1.5 var(--disp);color:var(--menutx);letter-spacing:-.01em}
-#menu .fecha{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:50%;background:rgba(255,255,255,.14);color:var(--menutx);font-size:26px;display:grid;place-items:center}
-@media(max-width:860px){#nav a:not(.btn){display:none}#burger{display:grid}#nav a.btn{padding:10px 16px;font-size:11px}}
-/* secoes */
-section{padding:clamp(56px,8vw,104px) 0;position:relative}
-.olho{display:inline-block;font:700 11px var(--disp);letter-spacing:.3em;text-transform:uppercase;color:var(--olho)}
-h2{font:var(--h2f);color:var(--h2c);letter-spacing:var(--h2ls);text-transform:var(--h2t);margin-top:12px}
-h2 em{font-style:var(--emst);color:var(--acc)}
-.lead{font-size:clamp(15.5px,1.8vw,18px);max-width:62ch;color:var(--tx2);margin-top:16px}
-.fatos{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.fato{padding:24px 20px;border-radius:var(--rcard);background:var(--card);border:1px solid var(--borda);box-shadow:var(--sombra)}
-.fato .ic{font-size:26px;color:var(--acc);margin-bottom:12px}
-.fato b{display:block;font:var(--numf);color:var(--h2c);letter-spacing:-.02em}
-.fato span{display:block;margin-top:2px;font:600 10px var(--disp);letter-spacing:.2em;text-transform:uppercase;color:var(--tx3)}
-@media(max-width:760px){.fatos{grid-template-columns:repeat(2,1fr)}}
-.duas{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,64px);align-items:center}
-.duas .foto{border-radius:var(--rcard);overflow:hidden;aspect-ratio:4/3;box-shadow:var(--sombra)}
-.duas .foto img{width:100%;height:100%;object-fit:cover}
-@media(max-width:860px){.duas{grid-template-columns:1fr}}
-.pontos{margin-top:24px;display:grid;gap:11px}
-.ponto{display:flex;gap:12px;align-items:flex-start;font-size:15.2px;line-height:1.6;color:var(--tx2)}
-.ponto .ic{font-size:19px;color:var(--acc);flex:none;margin-top:3px}
-.ponto b{color:var(--h2c);font-weight:600}
-.faixa{position:relative;height:clamp(280px,46vh,460px);overflow:hidden;display:grid;place-items:center;text-align:center;color:#fff}
-.faixa .px{position:absolute;inset:-14% 0;will-change:transform}
-.faixa .px img{width:100%;height:100%;object-fit:cover}
-.faixa .veu{position:absolute;inset:0;background:var(--veu)}
-.faixa .txt{position:relative;z-index:2;padding:0 22px}
-.faixa .txt span{display:block;font:700 10.5px var(--disp);letter-spacing:.3em;text-transform:uppercase;color:var(--faixac);margin-bottom:12px}
-.faixa .txt p{font:var(--faixaf);letter-spacing:-.02em;max-width:18ch;margin:0 auto}
-.topo-sec{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:28px}
-.grade{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.grade .it{position:relative;overflow:hidden;border-radius:var(--rimg);aspect-ratio:4/3;cursor:pointer;background:var(--card);border:0;padding:0}
-.grade .it.g{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-.grade .it img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-.grade .it:hover img{transform:scale(1.07)}
-.grade .it i{position:absolute;left:10px;bottom:9px;font:600 10px var(--disp);letter-spacing:.14em;text-transform:uppercase;color:#fff;background:rgba(0,0,0,.45);padding:4px 9px;border-radius:99px;font-style:normal;backdrop-filter:blur(6px)}
-@media(max-width:860px){.grade{grid-template-columns:repeat(2,1fr)}}
-#lb{position:fixed;inset:0;z-index:90;background:rgba(8,10,10,.95);display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)}
+#menu a{font:var(--menuf);padding:6px 0;border-bottom:1px solid rgba(128,128,128,.22)}
+#menu .fecha{position:absolute;top:18px;right:18px;width:46px;height:46px;border-radius:12px;border:1px solid rgba(128,128,128,.4);font-size:26px;display:grid;place-items:center;color:inherit}
+/* elementos de texto */
+.eb{display:inline-flex;align-items:center;gap:14px;font:600 11.5px var(--fb);letter-spacing:.24em;text-transform:uppercase;color:var(--ebc,var(--acc))}
+.eb::before{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+h1,h2,h3{font-family:var(--fd);font-weight:var(--fw,400);letter-spacing:var(--fls,-.02em);line-height:1.02;color:var(--hc,var(--ink))}
+h2{font-size:clamp(34px,5.4vw,70px);margin-top:16px}
+h1 em,h2 em,h3 em{font-style:italic;color:var(--em,var(--acc));font-weight:inherit}
+.lead{font-size:clamp(16px,1.7vw,18.5px);color:var(--mut);max-width:58ch;margin-top:20px}
+.lead+.lead{margin-top:14px}
+/* fotos */
+.ph{position:relative;overflow:hidden;display:block;width:100%;height:100%;padding:0;background:var(--surf);border-radius:var(--rimg,6px)}
+.ph img{width:100%;height:100%;object-fit:cover;transition:transform 1s cubic-bezier(.2,.7,.2,1)}
+.ph:hover img{transform:scale(1.05)}
+.ph i{position:absolute;left:12px;bottom:11px;right:12px;font:500 12px var(--fb);font-style:normal;color:#fff;text-align:left;text-shadow:0 1px 14px rgba(0,0,0,.7);opacity:0;transform:translateY(6px);transition:.35s}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.5),transparent 45%);opacity:0;transition:opacity .35s;pointer-events:none}
+.ph:hover i,.ph:focus-visible i{opacity:1;transform:none}.ph:hover::after{opacity:1}
+@media(hover:none){.ph i{opacity:1;transform:none}.ph::after{opacity:1}}
+.mais{display:none!important}.off{display:none!important}
+/* planta 3D */
+.stage3d{position:relative;border-radius:var(--rstage,18px);overflow:hidden;aspect-ratio:16/9;background:#0b0f0c;box-shadow:0 40px 90px -50px rgba(0,0,0,.7)}
+.stage3d iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.stage3d .poster{position:absolute;inset:0;display:grid;place-items:center;cursor:pointer;background-size:cover;background-position:center}
+.stage3d .poster::before{content:"";position:absolute;inset:0;background:rgba(5,10,8,.5);transition:background .3s}
+.stage3d .poster:hover::before{background:rgba(5,10,8,.35)}
+.stage3d .poster b{position:relative;display:inline-flex;align-items:center;gap:11px;padding:16px 28px;border-radius:var(--rb,999px);background:#fff;color:#111;font:600 14px var(--fb)}
+.stage3d .poster b .ic{font-size:20px}
+@media(max-width:760px){.stage3d{aspect-ratio:4/4.4}}
+.dicas{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:20px;font:500 13px var(--fb);color:var(--dmut,var(--mut))}
+.dicas li::before{content:"";display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--acc);margin-right:10px;vertical-align:middle}
+/* mapa */
+.mp{position:relative}
+.mp .quadro{border-radius:var(--rstage,18px);overflow:hidden;aspect-ratio:16/7;background:var(--surf);border:1px solid var(--line)}
+.mp iframe{width:100%;height:100%;border:0;filter:saturate(.85) contrast(1.02)}
+.mp .end{position:absolute;left:18px;bottom:18px;display:flex;gap:12px;align-items:center;padding:14px 18px;background:var(--surf);color:var(--ink);border-radius:var(--rcard,12px);box-shadow:0 18px 40px -22px rgba(0,0,0,.5);font:500 14px/1.35 var(--fb);max-width:calc(100% - 36px)}
+.mp .end .ic{font-size:20px;color:var(--acc)}
+@media(max-width:760px){.mp .quadro{aspect-ratio:4/4}}
+/* barra de reserva */
+#cta{position:fixed;z-index:55;right:16px;bottom:16px;display:flex;align-items:center;gap:16px;padding:8px 8px 8px 20px;border-radius:var(--rb,999px);background:var(--ctabg);color:var(--ctaink);box-shadow:0 22px 50px -20px rgba(0,0,0,.6);opacity:0;transform:translateY(20px);pointer-events:none;transition:.4s}
+#cta.on{opacity:1;transform:none;pointer-events:auto}
+#cta .t{display:block;font:600 15px/1.2 var(--fd)}#cta .t small{display:block;font:400 11px var(--fb);opacity:.65;margin-top:2px}
+#cta .btn{background:var(--ctabtn,var(--acc));color:var(--ctabtni,#fff)}
+@media(max-width:600px){#cta{left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));justify-content:space-between;padding-left:18px}}
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:90;background:rgba(7,9,8,.96);display:none;align-items:center;justify-content:center;padding:clamp(12px,3vw,40px)}
 #lb.aberto{display:flex}
-#lb img{max-width:100%;max-height:82vh;border-radius:12px;object-fit:contain}
-#lb .x,#lb .seta{position:absolute;border-radius:50%;display:grid;place-items:center;background:rgba(255,255,255,.14);color:#fff;font-size:26px;line-height:1;width:48px;height:48px}
+#lb img{max-width:100%;max-height:82vh;border-radius:4px;object-fit:contain}
+#lb .x,#lb .seta{position:absolute;display:grid;place-items:center;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:#fff;font-size:24px;line-height:1;width:46px;height:46px;border-radius:50%}
 #lb .x{top:max(16px,env(safe-area-inset-top));right:16px}
 #lb .seta{top:50%;transform:translateY(-50%)}#lb .ant{left:12px}#lb .prox{right:12px}
-#lb .cont{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:600 11px var(--disp);letter-spacing:.24em;text-transform:uppercase;color:rgba(255,255,255,.7)}
-.itens{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:28px}
-.item{display:flex;align-items:center;gap:13px;padding:16px 18px;border-radius:calc(var(--rcard) - 6px);background:var(--card);border:1px solid var(--borda)}
-.item .ic{font-size:19px;color:var(--acc);flex:none}
-.item span{font-size:14.6px;color:var(--h2c);font-weight:500}
-@media(max-width:860px){.itens{grid-template-columns:repeat(2,1fr)}}@media(max-width:480px){.itens{grid-template-columns:1fr}}
-.c3d{position:relative;overflow:hidden;border-radius:calc(var(--rcard) + 6px);background:var(--c3bg);color:var(--c3tx);padding:clamp(28px,5vw,56px);display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);align-items:center;box-shadow:var(--sombra)}
-.c3d h2{color:inherit}.c3d h2 em{color:var(--faixac)}.c3d .olho{color:var(--faixac)!important}.c3d p{opacity:.82;margin-top:14px;max-width:46ch}
-.c3d .btn:not(.alt){background:var(--faixac);color:#111}
-.c3d .acoes{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
-.c3d .vis{position:relative;border-radius:18px;overflow:hidden;aspect-ratio:4/3;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.18)}
-.c3d .vis iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
-.c3d .vis .poster{position:absolute;inset:0;display:grid;place-items:center;text-align:center;cursor:pointer;background-size:cover;background-position:center}
-.c3d .vis .poster::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.45)}
-.c3d .vis .poster b{position:relative;display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:99px;background:#fff;color:#111;font:700 12px var(--disp);letter-spacing:.1em;text-transform:uppercase}
-@media(max-width:860px){.c3d{grid-template-columns:1fr}}
-.preco{display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;padding:clamp(24px,4vw,40px);border-radius:calc(var(--rcard) + 4px);background:var(--pbg);color:var(--ptx);box-shadow:var(--sombra)}
-.preco .v b{display:block;font:var(--precof);letter-spacing:-.03em;line-height:1.05}
-.preco .v small{display:block;font:600 11px var(--disp);letter-spacing:.2em;text-transform:uppercase;opacity:.75;margin-bottom:6px}
-.preco .btn{background:#fff;color:#14210c}
-.preco ul{list-style:none;margin-top:14px;display:grid;gap:5px;font-size:14.2px;opacity:.9}
-.preco ul li::before{content:"•";margin-right:9px;color:var(--acc)}
-@media(max-width:760px){.preco{grid-template-columns:1fr}}
-.mapa{border-radius:var(--rcard);overflow:hidden;border:1px solid var(--borda);aspect-ratio:16/8;background:var(--card);box-shadow:var(--sombra)}
-.mapa iframe{width:100%;height:100%;border:0;filter:saturate(.9)}
-@media(max-width:700px){.mapa{aspect-ratio:4/3.6}}
-.local{margin-top:14px;display:flex;gap:9px;align-items:center;color:var(--tx2);font-size:15px}.local .ic{color:var(--acc);font-size:19px}
-footer{padding:44px 0 110px;text-align:center;font-size:13.5px;color:var(--tx3);border-top:1px solid var(--borda)}
-footer b{color:var(--h2c);font-weight:600}
-#zap{position:fixed;z-index:55;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));display:inline-flex;align-items:center;gap:10px;padding:15px 22px;border-radius:99px;background:#1fa855;color:#fff;font:700 12.5px var(--disp);letter-spacing:.08em;text-transform:uppercase;box-shadow:0 18px 38px -16px rgba(18,120,60,.8);transition:transform .25s}
-#zap:hover{transform:translateY(-3px)}#zap .ic{font-size:21px}
-@media(max-width:480px){#zap span{display:none}#zap{padding:16px}}
-.rev{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}.rev.vis{opacity:1;transform:none}
+#lb .cont{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:0;right:0;text-align:center;font:500 12px var(--fb);letter-spacing:.24em;color:rgba(255,255,255,.7)}
+footer.rod{padding:46px 0 120px;border-top:1px solid var(--line);color:var(--mut);font-size:13.5px}
+footer.rod .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+footer.rod b{color:var(--ink);font-weight:600}
+.rev{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}.rev.vis{opacity:1;transform:none}
+.rev.d1{transition-delay:.1s}.rev.d2{transition-delay:.2s}.rev.d3{transition-delay:.3s}
 @media(prefers-reduced-motion:reduce){.rev{opacity:1;transform:none;transition:none}}
 
 
-#hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:#2b2f1d}
-#hero .bg{position:absolute;inset:-6% 0 -6%;will-change:transform}
-#hero .bg img{width:100%;height:100%;object-fit:cover}
-#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(24,30,12,.88) 0%,rgba(24,30,12,.35) 48%,rgba(24,30,12,.45) 100%)}
-#hero .wrap{position:relative;z-index:2;padding:0 0 clamp(36px,7vh,72px)}
-#hero .sel{display:inline-block;font:700 11px var(--disp);letter-spacing:.3em;text-transform:uppercase;color:#d9e6b4;border:1px solid rgba(217,230,180,.5);padding:8px 16px;border-radius:99px;margin-bottom:22px;background:rgba(24,30,12,.35);backdrop-filter:blur(8px)}
-#hero h1{font:600 clamp(40px,8vw,104px)/.95 var(--disp);letter-spacing:-.025em;max-width:13ch;text-shadow:0 12px 40px rgba(0,0,0,.4)}
-#hero h1 em{font-style:italic;font-weight:400;color:#e5ecc2}
-#hero p.sub{margin-top:18px;font:500 clamp(12px,1.6vw,15px) var(--sans);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.88)}
-#hero .acoes{margin-top:30px;display:flex;gap:12px;flex-wrap:wrap}
-#hero .chips{margin-top:36px;display:flex;gap:10px;flex-wrap:wrap}
-#hero .chips span{font:600 12px var(--sans);padding:9px 16px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);backdrop-filter:blur(10px)}
-body{background-image:radial-gradient(circle at 20% 0%,rgba(160,170,110,.12),transparent 40%)}
-.sec-linha{height:1px;background:linear-gradient(90deg,transparent,var(--borda),transparent)}
+.s3d{padding:clamp(70px,10vw,130px) 0}
+.s3d-h{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,5vw,70px);align-items:end;margin-bottom:clamp(30px,4vw,50px)}
+.s3d .nota3d{font-size:12.5px;margin-top:14px;opacity:.6}
+@media(max-width:860px){.s3d-h{grid-template-columns:1fr}}
+
+#bar .btn{background:var(--brass);color:#13211a}
+#hero{position:relative;min-height:max(100svh,720px);display:flex;align-items:flex-end;color:#f6f1e4;overflow:hidden;background:#13211a}
+#hero .bg{position:absolute;inset:-8% 0}#hero .bg img{width:100%;height:100%;object-fit:cover}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,20,14,.8),rgba(11,20,14,.28) 62%,rgba(11,20,14,.08)),linear-gradient(to top,rgba(11,20,14,.82),transparent 48%)}
+#hero .wrap{position:relative;z-index:2;display:grid;grid-template-columns:1fr auto;gap:36px;align-items:end;padding:150px 0 clamp(34px,6vh,66px)}
+#hero .eb{color:#e5cf9c}
+#hero h1{color:#f6f1e4;font-size:clamp(50px,9.4vw,138px);line-height:.93;margin-top:22px;max-width:9.5ch}
+#hero h1 em{color:#e5cf9c}
+#hero .sub{margin-top:24px;font:400 13px var(--fb);letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.res{width:min(380px,100%);padding:26px 26px 24px;border-radius:22px;background:rgba(246,241,228,.1);border:1px solid rgba(246,241,228,.24);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.res small{display:block;font:500 11px var(--fb);letter-spacing:.22em;text-transform:uppercase;opacity:.75}
+.res .dias{display:flex;align-items:baseline;gap:14px;margin:12px 0 4px;font:300 30px/1.1 var(--fd)}
+.res .dias span{font:400 13px var(--fb);opacity:.7}
+.res .v{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:14px 0 18px;border-top:1px solid rgba(246,241,228,.2);margin-top:14px}
+.res .v b{font:300 40px/1 var(--fd);color:#e5cf9c}.res .v span{font-size:12.5px;opacity:.7}
+.res .btn{width:100%;background:var(--brass);color:#13211a}
+@media(max-width:900px){#hero .wrap{grid-template-columns:1fr}.res{width:100%}}
+.rail{background:#13211a;color:#f6f1e4}
+.rail .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.rail .c{padding:clamp(26px,4vw,48px) clamp(14px,2.4vw,34px);border-left:1px solid rgba(246,241,228,.16)}
+.rail .c:first-child{border-left:0;padding-left:0}
+.rail b{display:block;font:300 clamp(44px,6.4vw,92px)/1 var(--fd);letter-spacing:-.03em;color:#f6f1e4}
+.rail b em{font-style:normal;color:#e5cf9c}
+.rail span{display:block;margin-top:10px;font:500 11.5px var(--fb);letter-spacing:.2em;text-transform:uppercase;opacity:.65}
+@media(max-width:760px){.rail .wrap{grid-template-columns:1fr 1fr}.rail .c:nth-child(3){border-left:0;padding-left:0}.rail .c:nth-child(n+3){border-top:1px solid rgba(246,241,228,.16)}}
+#sobre{padding:clamp(80px,11vw,150px) 0}
+#sobre .g{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,90px);align-items:start}
+#sobre .pts{margin-top:34px;border-top:1px solid var(--line)}
+#sobre .pts li{padding:16px 0 16px 38px;border-bottom:1px solid var(--line);font-size:15.5px;color:var(--mut);position:relative}
+#sobre .pts li::before{content:counter(p,decimal-leading-zero);counter-increment:p;position:absolute;left:0;top:20px;font:400 12px var(--fd);color:#8a6a2c;letter-spacing:.08em}
+#sobre .pts{counter-reset:p}#sobre .pts b{color:var(--ink);font-weight:500}
+.col{position:relative;padding-bottom:60px}
+.col .a{width:80%;margin-left:auto;aspect-ratio:4/5;border-radius:200px 200px 14px 14px;overflow:hidden}
+.col .b{position:absolute;left:0;bottom:0;width:44%;aspect-ratio:1/1;border:10px solid var(--bg);border-radius:18px;overflow:hidden;background:var(--bg)}
+.col .ph{border-radius:0}
+@media(max-width:860px){#sobre .g{grid-template-columns:1fr}.col{margin-top:20px}}
+#fim{background:var(--alt);padding:clamp(70px,9vw,120px) 0}
+#fim .tl{display:grid;grid-template-columns:repeat(3,1fr);margin-top:50px;border-top:1px solid var(--ink)}
+#fim .tl div{padding:28px 30px 8px 0;border-right:1px solid var(--line);margin-right:30px}
+#fim .tl div:last-child{border:0;margin-right:0}
+#fim .tl small{font:500 11.5px var(--fb);letter-spacing:.22em;text-transform:uppercase;color:#8a6a2c}
+#fim .tl b{display:block;font:300 clamp(34px,4.6vw,60px)/1.05 var(--fd);margin:10px 0 8px;letter-spacing:-.02em}
+#fim .tl p{font-size:15px;color:var(--mut);max-width:30ch}
+#fim .nt{margin-top:34px;padding:20px 24px;border:1px dashed rgba(27,38,30,.35);border-radius:14px;display:flex;gap:16px;align-items:center;font-size:15.5px}
+#fim .nt b{font:400 20px var(--fd);white-space:nowrap}
+@media(max-width:760px){#fim .tl{grid-template-columns:1fr}#fim .tl div{border-right:0;border-bottom:1px solid var(--line);margin:0;padding:22px 0}#fim .nt{flex-direction:column;align-items:flex-start;gap:6px}}
+#galeria{padding:clamp(80px,11vw,150px) 0 clamp(50px,6vw,80px)}
+.gh{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap;margin-bottom:38px}
+.bento{display:grid;grid-template-columns:repeat(12,1fr);grid-auto-rows:clamp(64px,8.6vw,118px);gap:12px}
+.bento .t1{grid-column:1/8;grid-row:1/5}.bento .t2{grid-column:8/13;grid-row:1/3}.bento .t3{grid-column:8/13;grid-row:3/5}
+.bento .t4{grid-column:1/5;grid-row:5/8}.bento .t5{grid-column:5/9;grid-row:5/8}.bento .t6{grid-column:9/13;grid-row:5/8}
+.sub-t{display:flex;align-items:center;gap:18px;margin:clamp(46px,6vw,76px) 0 20px;font:300 clamp(24px,3vw,34px) var(--fd)}
+.sub-t::after{content:"";flex:1;height:1px;background:var(--line)}
+.fila{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.fila>*{aspect-ratio:4/5}
+@media(max-width:760px){.bento{grid-auto-rows:60px}.bento .t1{grid-column:1/13;grid-row:1/5}.bento .t2{grid-column:1/7;grid-row:5/8}.bento .t3{grid-column:7/13;grid-row:5/8}.bento .t4{grid-column:1/7;grid-row:8/11}.bento .t5{grid-column:7/13;grid-row:8/11}.bento .t6{grid-column:1/13;grid-row:11/14}.fila{grid-template-columns:1fr 1fr}}
+#estrutura{padding:clamp(60px,8vw,110px) 0 clamp(80px,10vw,130px)}
+#estrutura .g{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,90px)}
+#estrutura .stk{position:sticky;top:110px;align-self:start}
+.idx{counter-reset:i;columns:2;column-gap:44px}
+.idx li{break-inside:avoid;display:flex;gap:18px;align-items:baseline;padding:17px 0;border-bottom:1px solid var(--line);font:400 17px var(--fb);color:var(--ink)}
+.idx li::before{content:counter(i,decimal-leading-zero);counter-increment:i;font:400 12px var(--fd);color:#8a6a2c;letter-spacing:.08em;min-width:22px}
+@media(max-width:860px){#estrutura .g{grid-template-columns:1fr}#estrutura .stk{position:static}.idx{columns:1}}
+.banda{position:relative;height:clamp(380px,62vh,620px);overflow:hidden;display:grid;place-items:center;text-align:center;color:#f6f1e4}
+.banda .px{position:absolute;inset:-14% 0}.banda .px img{width:100%;height:100%;object-fit:cover}
+.banda::after{content:"";position:absolute;inset:0;background:rgba(11,20,14,.5)}
+.banda p{position:relative;z-index:2;font:300 clamp(28px,4.8vw,62px)/1.12 var(--fd);letter-spacing:-.02em;max-width:20ch;padding:0 22px}
+.banda p em{color:#e5cf9c}
+.s3d{background:#13211a;color:#f6f1e4}.s3d h2{color:#f6f1e4}.s3d .lead{color:rgba(246,241,228,.72)}.s3d .eb{color:#e5cf9c}.s3d h2 em{color:#e5cf9c}.s3d .btn:not(.ghost){background:var(--brass);color:#13211a}.s3d{--dmut:rgba(246,241,228,.6);--acc:#b9954f}
+#valores{padding:clamp(80px,11vw,150px) 0}
+#valores .g{display:grid;grid-template-columns:5fr 7fr;gap:clamp(30px,6vw,90px);align-items:center}
+.tk{background:#13211a;color:#f6f1e4;border-radius:26px;padding:clamp(28px,4vw,52px);position:relative;overflow:hidden}
+.tk::before,.tk::after{content:"";position:absolute;left:-14px;width:28px;height:28px;border-radius:50%;background:var(--bg)}
+.tk::before{top:46%}.tk::after{left:auto;right:-14px;top:46%}
+.tk small{font:500 11.5px var(--fb);letter-spacing:.22em;text-transform:uppercase;opacity:.65}
+.tk .p{display:block;font:300 clamp(60px,9vw,124px)/1 var(--fd);letter-spacing:-.04em;color:#e5cf9c;margin:12px 0 34px}
+.tk ul{border-top:1px dashed rgba(246,241,228,.3);padding-top:26px;display:grid;gap:12px;margin-bottom:30px;font-size:15.5px;opacity:.9}
+.tk ul li{display:flex;gap:12px}.tk ul li::before{content:"";width:6px;height:6px;margin-top:11px;border-radius:50%;background:var(--brass);flex:none}
+.tk .btn{background:var(--brass);color:#13211a;width:100%}
+.nota{margin-top:22px;font-size:13.5px;color:var(--mut);max-width:34ch}
+@media(max-width:860px){#valores .g{grid-template-columns:1fr}}
+#local{padding:0 0 clamp(80px,10vw,130px)}
+#local .t{margin-bottom:34px}
 
 </style>
 </head>
 <body>
-<header id="bar"><div class="wrap"><a class="marca" href="#topo">Chácara para Festas</a>
-<nav id="nav"><a href="#sobre">A chácara</a><a href="#galeria">Fotos</a><a href="#estrutura">Estrutura</a><a href="#planta">Planta 3D</a><a href="#valores">Valores</a><a href="#local">Local</a><a class="btn" href="https://wa.me/5534984299629?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Ch%C3%A1cara%20para%20Festas%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener">Reservar</a></nav><button id="burger" aria-label="Menu"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></button></div></header>
-<div id="menu"><button class="fecha" aria-label="Fechar">×</button><a href="#sobre">A chácara</a><a href="#galeria">Fotos</a><a href="#estrutura">Estrutura</a><a href="#planta">Planta 3D</a><a href="#valores">Valores</a><a href="#local">Local</a><a href="https://wa.me/5534984299629?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Ch%C3%A1cara%20para%20Festas%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener" style="color:var(--acc)">Chamar no WhatsApp</a></div>
-<main id="topo"><section id="hero"><div class="bg"><img src="https://img.olx.com.br/images/10/103659221332506.jpg" alt="Chácara para festas e eventos familiares"></div><div class="wrap">
-<span class="sel">Chácara de lazer · Uberlândia-MG</span><h1>Chácara pra reunir <em>a família toda</em></h1><p class="sub">Morada dos Pássaros · Uberlândia · MG</p>
-<div class="acoes"><a class="btn" href="https://wa.me/5534984299629?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Ch%C3%A1cara%20para%20Festas%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.3.6-1.9.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.3.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.7 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .7-.3 1.3Z"/></svg></span> Consultar datas</a><a class="btn alt" href="#planta" style="color:#fff"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM12 12l8-4.500M12 12v9M12 12L4 7.500"/></svg></span> Ver em 3D</a></div>
-<div class="chips"><span>Acomoda 20 pessoas</span><span>Piscina</span><span>Quadra</span><span>Churrasqueira</span><span>Pomar</span></div></div></section><div id="sobre-wrap"><section id="destaques" style="padding-top:clamp(40px,6vw,70px);padding-bottom:0"><div class="wrap"><div class="fatos"><div class="fato rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18V7M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg></span><b>5+</b><span>Quartos</span></div><div class="fato rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 5a3 3 0 0 1 0 6M18 14c2 .6 3 2.6 3 6"/></svg></span><b>20</b><span>Pessoas</span></div><div class="fato rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0M3 14c1.5 1 3 1 4.5 0s3-1 4.5 0 3 1 4.5 0 3-1 4.5 0M8 12V5a2 2 0 0 1 4 0M14 12V5a2 2 0 0 1 4 0M8 8h6"/></svg></span><b>Sim</b><span>Piscina</span></div><div class="fato rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 16V11l2-5h10l2 5v5M3 16h18M7 16v2M17 16v2"/><circle cx="8" cy="13" r=".8"/><circle cx="16" cy="13" r=".8"/></svg></span><b>5+</b><span>Vagas</span></div></div></div></section><section id="sobre"><div class="wrap duas"><div><span class="olho">Sobre a casa</span><h2>Espaço pra <em>família inteira</em></h2><p class="lead rev" style="margin-top:14px">Uma chácara pensada para aniversários, confraternizações e reuniões de família. Gramado amplo, piscina com deck, quadra para jogar bola e uma área gourmet coberta com forno de tijolos e fogão a lenha.</p><p class="lead rev" style="margin-top:14px">A locação vai de sexta, às 14h, até domingo, às 18h, com preço fixo. De segunda a quinta, há promoção para aniversariantes, das 9h à meia-noite.</p><div class="pontos"><div class="ponto rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><p><b>Piscina com deck</b> e área coberta ao lado, perfeita para ficar de olho nas crianças.</p></div><div class="ponto rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><p><b>Quadra</b> de grama com gol, para o futebol da turma.</p></div><div class="ponto rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><p><b>Pomar</b> com mangueira, jabuticabeira e morangos nas fotos do anúncio.</p></div><div class="ponto rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><p><b>Acomoda até 20 pessoas</b>, com cinco ou mais quartos e estacionamento.</p></div></div></div>
-<div class="foto rev"><img loading="lazy" src="https://img.olx.com.br/images/21/213654588336901.jpg" alt="Chácara para festas e eventos familiares"></div></div></section><div class="faixa"><div class="px"><img loading="lazy" src="https://img.olx.com.br/images/11/110652822793920.jpg" alt=""></div><div class="veu"></div><div class="txt"><span>Fim de semana inteiro</span><p>Da sexta às 14h ao domingo às 18h</p></div></div><section id="galeria"><div class="wrap"><div class="topo-sec"><div><span class="olho">Fotos</span><h2>Cada <em>cantinho</em> da chácara</h2></div></div><div class="grade"><button class="it g" data-g="g1" data-src="https://img.olx.com.br/images/10/103659221332506.jpg" aria-label="Ampliar foto 1"><img loading="lazy" src="https://img.olx.com.br/images/10/103659221332506.jpg" alt="A chácara"><i>A chácara</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/24/240631707294556.jpg" aria-label="Ampliar foto 2"><img loading="lazy" src="https://img.olx.com.br/images/24/240631707294556.jpg" alt="Piscina"><i>Piscina</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/11/110652822793920.jpg" aria-label="Ampliar foto 3"><img loading="lazy" src="https://img.olx.com.br/images/11/110652822793920.jpg" alt="Piscina e pergolado"><i>Piscina e pergolado</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/21/213654588336901.jpg" aria-label="Ampliar foto 4"><img loading="lazy" src="https://img.olx.com.br/images/21/213654588336901.jpg" alt="Sala"><i>Sala</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/22/223612229919383.jpg" aria-label="Ampliar foto 5"><img loading="lazy" src="https://img.olx.com.br/images/22/223612229919383.jpg" alt="Área gourmet"><i>Área gourmet</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/18/184646468694424.jpg" aria-label="Ampliar foto 6"><img loading="lazy" src="https://img.olx.com.br/images/18/184646468694424.jpg" alt="Quarto"><i>Quarto</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/19/198668466963934.jpg" aria-label="Ampliar foto 7"><img loading="lazy" src="https://img.olx.com.br/images/19/198668466963934.jpg" alt="Quarto"><i>Quarto</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/20/200642108013396.jpg" aria-label="Ampliar foto 8"><img loading="lazy" src="https://img.olx.com.br/images/20/200642108013396.jpg" alt="Banheiro"><i>Banheiro</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/23/234689822065166.jpg" aria-label="Ampliar foto 9"><img loading="lazy" src="https://img.olx.com.br/images/23/234689822065166.jpg" alt="Piscina e deck"><i>Piscina e deck</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/28/287620825354017.jpg" aria-label="Ampliar foto 10"><img loading="lazy" src="https://img.olx.com.br/images/28/287620825354017.jpg" alt="Cozinha de apoio"><i>Cozinha de apoio</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/11/113623464353858.jpg" aria-label="Ampliar foto 11"><img loading="lazy" src="https://img.olx.com.br/images/11/113623464353858.jpg" alt="Quadra"><i>Quadra</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/12/128699828475754.jpg" aria-label="Ampliar foto 12"><img loading="lazy" src="https://img.olx.com.br/images/12/128699828475754.jpg" alt="Mangas do pomar"><i>Mangas do pomar</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/14/146686709245923.jpg" aria-label="Ampliar foto 13"><img loading="lazy" src="https://img.olx.com.br/images/14/146686709245923.jpg" alt="Jabuticabas"><i>Jabuticabas</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/16/163619700634559.jpg" aria-label="Ampliar foto 14"><img loading="lazy" src="https://img.olx.com.br/images/16/163619700634559.jpg" alt="Jabuticabeira"><i>Jabuticabeira</i></button><button class="it" data-g="g1" data-src="https://img.olx.com.br/images/17/179664347275651.jpg" aria-label="Ampliar foto 15"><img loading="lazy" src="https://img.olx.com.br/images/17/179664347275651.jpg" alt="Morangos"><i>Morangos</i></button></div></div></section><section id="estrutura" style="background:var(--alt);border-top:1px solid var(--borda);border-bottom:1px solid var(--borda)"><div class="wrap"><span class="olho">O que a casa tem</span><h2>Tudo pra <em>festejar</em> com conforto</h2><div class="itens"><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Piscina</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Churrasqueira</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Forno de tijolos e fogão a lenha</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Quadra de grama</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Pomar</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Ar-condicionado</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Internet</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>TV a cabo</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Geladeira e fogão</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Roupa de cama</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Varanda e terraço</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Estacionamento</span></div><div class="item rev"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span><span>Aceita animais</span></div></div></div></section><section id="planta"><div class="wrap"><div class="c3d rev"><div><span class="olho" style="color:var(--acc)">Planta 3D</span><h2>Entre na casa <em>antes de reservar</em></h2>
-<p>Gire a casa com o dedo, tire a cobertura e visite cada ambiente. O hóspede entende o espaço antes de falar com você. Planta ilustrativa montada a partir das fotos e da descrição do anúncio.</p>
-<div class="acoes"><a class="btn" href="planta/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM12 12l8-4.500M12 12v9M12 12L4 7.500"/></svg></span> Abrir em tela cheia</a><a class="btn alt" href="https://wa.me/5534984299629?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Ch%C3%A1cara%20para%20Festas%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.3.6-1.9.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.3.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.7 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .7-.3 1.3Z"/></svg></span> Falar no WhatsApp</a></div></div>
-<div class="vis"><div class="poster" data-3d="planta/?embed=1" style="background-image:url(https://img.olx.com.br/images/10/103659221332506.jpg)"><b><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM12 12l8-4.500M12 12v9M12 12L4 7.500"/></svg></span> Ver a casa em 3D</b></div></div></div></div></section><section id="valores" style="padding-bottom:0"><div class="wrap"><span class="olho">Valores</span><h2>Quanto <em>custa</em></h2><div style="margin-top:26px"><div class="preco rev"><div class="v"><small>Fim de semana · preço fixo</small><b>R$ 2.500</b><ul><li>Locação de sexta às 14h a domingo às 18h</li><li>Segunda a quinta: promoção para aniversariantes, das 9h à meia-noite</li><li>Valor do anúncio, a confirmar com o proprietário</li></ul></div>
-<a class="btn" href="https://wa.me/5534984299629?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Ch%C3%A1cara%20para%20Festas%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.3.6-1.9.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.3.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.7 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .7-.3 1.3Z"/></svg></span> Consultar datas</a></div></div></div></section><section id="local"><div class="wrap"><span class="olho">Localização</span><h2>Onde <em>fica</em></h2><div style="margin-top:26px"><div class="mapa rev"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Morada%20dos%20P%C3%A1ssaros%2C%20Uberl%C3%A2ndia%2C%20MG&z=14&output=embed" title="Mapa"></iframe></div>
-<div class="local"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Rua das Palmeiras · Morada dos Pássaros · Uberlândia-MG</span></div></div></div></section></div></main><a id="zap" href="https://wa.me/5534984299629?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Ch%C3%A1cara%20para%20Festas%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener" aria-label="WhatsApp"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.3.6-1.9.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.3.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.7 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .7-.3 1.3Z"/></svg></span><span>WhatsApp</span></a>
+<header id="bar"><div class="in"><a class="marca" href="#topo"><i>CF</i><b>Chácara para Festas</b></a>
+<nav id="nav"><a href="#sobre">A chácara</a><a href="#fim">Fim de semana</a><a href="#galeria">Fotos</a><a href="#estrutura">Estrutura</a><a href="#planta">Planta 3D</a><a href="#valores">Valores</a><a class="btn sm" href="https://wa.me/5534984299629?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Ch%C3%A1cara%20para%20Festas%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener">Reservar</a></nav><button id="burger" aria-label="Menu"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></button></div></header>
+<div id="menu"><button class="fecha" aria-label="Fechar">×</button><a href="#sobre">A chácara</a><a href="#fim">Fim de semana</a><a href="#galeria">Fotos</a><a href="#estrutura">Estrutura</a><a href="#planta">Planta 3D</a><a href="#valores">Valores</a><a href="https://wa.me/5534984299629?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Ch%C3%A1cara%20para%20Festas%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener" style="color:var(--acc);border:0">Chamar no WhatsApp</a></div>
+<main id="topo"><section id="hero"><div class="bg px"><img src="https://img.olx.com.br/images/10/103659221332506.jpg" alt="Chácara para festas e eventos familiares"></div><div class="wrap">
+<div><span class="eb">Chácara de lazer · Uberlândia-MG</span><h1>Chácara pra reunir <em>a família toda</em></h1><p class="sub">Morada dos Pássaros · Uberlândia · MG</p></div>
+<aside class="res"><small>Locação de fim de semana</small><div class="dias">Sex 14h <span>até</span> Dom 18h</div>
+<div class="v"><b>R$ 2.500</b><span>preço fixo</span></div>
+<a class="btn" href="https://wa.me/5534984299629?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Ch%C3%A1cara%20para%20Festas%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.3.6-1.9.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.3.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.7 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .7-.3 1.3Z"/></svg></span> Consultar datas</a></aside></div></section>
+<div class="rail"><div class="wrap"><div class="c"><b data-n="20">20</b><span>pessoas</span></div><div class="c"><b>5<em>+</em></b><span>quartos</span></div><div class="c"><b>5<em>+</em></b><span>vagas</span></div><div class="c"><b style="font-size:clamp(34px,4.4vw,62px);padding-top:.3em">Sex–Dom</b><span>fim de semana a preço fixo</span></div></div></div>
+<section id="sobre"><div class="wrap g"><div><span class="eb">A chácara</span><h2>Espaço pra <em>família inteira</em></h2><p class="lead rev">Uma chácara pensada para aniversários, confraternizações e reuniões de família. Gramado amplo, piscina com deck, quadra para jogar bola e uma área gourmet coberta com forno de tijolos e fogão a lenha.</p><p class="lead rev">A locação vai de sexta, às 14h, até domingo, às 18h, com preço fixo. De segunda a quinta, há promoção para aniversariantes, das 9h à meia-noite.</p><ul class="pts"><li class="rev"><b>Piscina com deck</b> e área coberta ao lado, perfeita para ficar de olho nas crianças.</li><li class="rev"><b>Quadra</b> de grama com gol, para o futebol da turma.</li><li class="rev"><b>Pomar</b> com mangueira, jabuticabeira e morangos nas fotos do anúncio.</li><li class="rev"><b>Acomoda até 20 pessoas</b>, com cinco ou mais quartos e estacionamento.</li></ul></div>
+<div class="col rev"><div class="a"><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/23/234689822065166.jpg" aria-label="Ampliar foto: Piscina e deck"><img loading="lazy" src="https://img.olx.com.br/images/23/234689822065166.jpg" alt="Piscina e deck"></button></div><div class="b"><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/22/223612229919383.jpg" aria-label="Ampliar foto: Área gourmet"><img loading="lazy" src="https://img.olx.com.br/images/22/223612229919383.jpg" alt="Área gourmet"></button></div></div></div></section>
+<section id="fim"><div class="wrap"><span class="eb">O fim de semana</span><h2>Do pôr do sol de sexta <em>ao domingo à tarde</em></h2>
+<div class="tl"><div class="rev"><small>Sexta</small><b>14h</b><p>Chegada e check-in na chácara.</p></div><div class="rev d1"><small>Sábado</small><b>O dia todo</b><p>Piscina, quadra, área gourmet e pomar à disposição.</p></div><div class="rev d2"><small>Domingo</small><b>18h</b><p>Saída, com o fim de semana inteiro aproveitado.</p></div></div>
+<div class="nt rev"><b>Segunda a quinta</b><span>Promoção para aniversariantes, das 9h à meia-noite.</span></div></div></section>
+<section id="galeria"><div class="wrap"><div class="gh"><div><span class="eb">Fotos</span><h2>Cada <em>cantinho</em> da chácara</h2></div><a class="btn ghost" href="#galeria" onclick="document.querySelector('[data-g=g1]').click();return false">Ver as 15 fotos</a></div>
+<div class="bento rev"><div class="t1"><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/23/234689822065166.jpg" aria-label="Ampliar foto: Piscina e deck"><img loading="lazy" src="https://img.olx.com.br/images/23/234689822065166.jpg" alt="Piscina e deck"><i>Piscina e deck</i></button></div><div class="t2"><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/24/240631707294556.jpg" aria-label="Ampliar foto: Piscina"><img loading="lazy" src="https://img.olx.com.br/images/24/240631707294556.jpg" alt="Piscina"><i>Piscina</i></button></div><div class="t3"><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/11/110652822793920.jpg" aria-label="Ampliar foto: Piscina e pergolado"><img loading="lazy" src="https://img.olx.com.br/images/11/110652822793920.jpg" alt="Piscina e pergolado"><i>Piscina e pergolado</i></button></div><div class="t4"><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/11/113623464353858.jpg" aria-label="Ampliar foto: Quadra"><img loading="lazy" src="https://img.olx.com.br/images/11/113623464353858.jpg" alt="Quadra"><i>Quadra</i></button></div><div class="t5"><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/22/223612229919383.jpg" aria-label="Ampliar foto: Área gourmet"><img loading="lazy" src="https://img.olx.com.br/images/22/223612229919383.jpg" alt="Área gourmet"><i>Área gourmet</i></button></div><div class="t6"><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/10/103659221332506.jpg" aria-label="Ampliar foto: A chácara"><img loading="lazy" src="https://img.olx.com.br/images/10/103659221332506.jpg" alt="A chácara"><i>A chácara</i></button></div></div>
+<div class="sub-t">Por dentro</div><div class="fila rev"><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/21/213654588336901.jpg" aria-label="Ampliar foto: Sala"><img loading="lazy" src="https://img.olx.com.br/images/21/213654588336901.jpg" alt="Sala"><i>Sala</i></button><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/18/184646468694424.jpg" aria-label="Ampliar foto: Quarto"><img loading="lazy" src="https://img.olx.com.br/images/18/184646468694424.jpg" alt="Quarto"><i>Quarto</i></button><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/20/200642108013396.jpg" aria-label="Ampliar foto: Banheiro"><img loading="lazy" src="https://img.olx.com.br/images/20/200642108013396.jpg" alt="Banheiro"><i>Banheiro</i></button><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/28/287620825354017.jpg" aria-label="Ampliar foto: Cozinha de apoio"><img loading="lazy" src="https://img.olx.com.br/images/28/287620825354017.jpg" alt="Cozinha de apoio"><i>Cozinha de apoio</i></button></div>
+<div class="sub-t">O pomar</div><div class="fila rev"><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/12/128699828475754.jpg" aria-label="Ampliar foto: Mangas do pomar"><img loading="lazy" src="https://img.olx.com.br/images/12/128699828475754.jpg" alt="Mangas do pomar"><i>Mangas do pomar</i></button><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/14/146686709245923.jpg" aria-label="Ampliar foto: Jabuticabas"><img loading="lazy" src="https://img.olx.com.br/images/14/146686709245923.jpg" alt="Jabuticabas"><i>Jabuticabas</i></button><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/16/163619700634559.jpg" aria-label="Ampliar foto: Jabuticabeira"><img loading="lazy" src="https://img.olx.com.br/images/16/163619700634559.jpg" alt="Jabuticabeira"><i>Jabuticabeira</i></button><button class="ph " data-g="g1" data-src="https://img.olx.com.br/images/17/179664347275651.jpg" aria-label="Ampliar foto: Morangos"><img loading="lazy" src="https://img.olx.com.br/images/17/179664347275651.jpg" alt="Morangos"><i>Morangos</i></button></div><button class="ph mais" data-g="g1" data-src="https://img.olx.com.br/images/19/198668466963934.jpg" aria-label="Ampliar foto: Quarto"><img loading="lazy" src="https://img.olx.com.br/images/19/198668466963934.jpg" alt="Quarto"></button></div></section>
+<section id="estrutura"><div class="wrap g"><div class="stk"><span class="eb">Estrutura</span><h2>Tudo pra <em>festejar</em> com conforto</h2><p class="lead">Tudo o que o anúncio informa que a chácara oferece.</p></div><ol class="idx" style="list-style:none"><li>Piscina</li><li>Churrasqueira</li><li>Forno de tijolos e fogão a lenha</li><li>Quadra de grama</li><li>Pomar</li><li>Ar-condicionado</li><li>Internet</li><li>TV a cabo</li><li>Geladeira e fogão</li><li>Roupa de cama</li><li>Varanda e terraço</li><li>Estacionamento</li><li>Aceita animais</li></ol></div></section>
+<div class="banda"><div class="px"><img loading="lazy" src="https://img.olx.com.br/images/11/110652822793920.jpg" alt=""></div><p>Gramado amplo, piscina com deck, quadra e uma <em>área gourmet com forno de tijolos.</em></p></div>
+<section id="planta" class="s3d "><div class="wrap">
+<div class="s3d-h"><div><span class="eb">Planta 3D</span><h2>Entre na chácara <em>antes de reservar</em></h2></div><div><p class="lead">Gire a casa com o dedo, tire a cobertura e visite cada ambiente. O hóspede entende o espaço antes de falar com você.</p><p class="nota3d">Planta ilustrativa, montada a partir das fotos e da descrição do anúncio.</p>
+<div style="margin-top:20px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="planta/"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM12 12l8-4.500M12 12v9M12 12L4 7.500"/></svg></span> Abrir em tela cheia</a><a class="btn ghost" href="https://wa.me/5534984299629?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Ch%C3%A1cara%20para%20Festas%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.3.6-1.9.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.3.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.7 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .7-.3 1.3Z"/></svg></span> Falar no WhatsApp</a></div></div></div>
+<div class="stage3d rev"><div class="poster" data-3d="planta/?embed=1" style="background-image:url(https://img.olx.com.br/images/10/103659221332506.jpg)"><b><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 4.500v9L12 21l-8-4.500v-9L12 3zM12 12l8-4.500M12 12v9M12 12L4 7.500"/></svg></span> Ver a casa em 3D</b></div></div>
+<ul class="dicas"><li>Arraste para girar</li><li>Tire a cobertura</li><li>Toque nos ambientes para entrar</li></ul></div></section>
+<section id="valores"><div class="wrap g"><div><span class="eb">Valores</span><h2>Quanto <em>custa</em></h2><p class="lead">Fim de semana com preço fixo e promoção para aniversariantes durante a semana.</p><p class="nota">Valor do anúncio, a confirmar com o proprietário</p></div>
+<div class="tk rev"><small>Fim de semana · preço fixo</small><span class="p">R$ 2.500</span><ul><li>Locação de sexta às 14h a domingo às 18h</li><li>Segunda a quinta: promoção para aniversariantes, das 9h à meia-noite</li></ul><a class="btn" href="https://wa.me/5534984299629?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Ch%C3%A1cara%20para%20Festas%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.3.6-1.9.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.3.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.7 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .7-.3 1.3Z"/></svg></span> Consultar datas</a></div></div></section>
+<section id="local"><div class="wrap"><div class="t"><span class="eb">Localização</span><h2>Onde <em>fica</em></h2></div><div class="mp rev "><div class="quadro"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Morada%20dos%20P%C3%A1ssaros%2C%20Uberl%C3%A2ndia%2C%20MG&z=14&output=embed" title="Mapa"></iframe></div>
+<div class="end"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><span>Rua das Palmeiras · Morada dos Pássaros · Uberlândia-MG</span></div></div></div></section>
+</main><div id="cta"><span class="t">R$ 2.500<small>fim de semana · preço fixo</small></span><a class="btn sm" href="https://wa.me/5534984299629?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Ch%C3%A1cara%20para%20Festas%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.4A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.6-.1-.4-.1-.9-.3-1.5-.6-2.6-1.1-4.3-3.8-4.4-4-.1-.2-1-1.4-1-2.6 0-1.3.6-1.9.9-2.1.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2 0 .4-.1.5l-.3.4c-.1.2-.3.3-.1.6.1.3.6 1.1 1.4 1.7 1 .8 1.7 1.1 2 1.2.2.1.4.1.5-.1l.7-.8c.2-.2.3-.2.6-.1l1.9.9c.3.1.5.2.5.4 0 .1 0 .7-.3 1.3Z"/></svg></span> Consultar datas</a></div>
 <div id="lb"><button class="x" aria-label="Fechar">×</button><button class="seta ant" aria-label="Anterior">‹</button><img alt=""><button class="seta prox" aria-label="Próxima">›</button><div class="cont"></div></div>
-<footer><div class="wrap"><p>Chácara para Festas · Morada dos Pássaros · Uberlândia-MG</p><p style="margin-top:6px">Site criado por <b>João Gabriel Geo</b></p></div></footer>
+<footer class="rod"><div class="wrap"><span>Chácara para Festas · Morada dos Pássaros · Uberlândia-MG</span><span>Site criado por <b>João Gabriel Geo</b></span></div></footer>
 <script>
 (function(){
-var bar=document.getElementById('bar');
-function sc(){bar.classList.toggle('on',scrollY>40);}
+var bar=document.getElementById('bar'),cta=document.getElementById('cta');
+function sc(){bar.classList.toggle('on',scrollY>40);if(cta)cta.classList.toggle('on',scrollY>Math.min(460,innerHeight*.55));}
 addEventListener('scroll',sc,{passive:true});sc();
 var mn=document.getElementById('menu');
 document.getElementById('burger').onclick=function(){mn.classList.add('aberto')};
 mn.querySelector('.fecha').onclick=function(){mn.classList.remove('aberto')};
-mn.querySelectorAll('a').forEach(function(a){a.onclick=function(){mn.classList.remove('aberto')}});
-/* parallax */
-var px=[].slice.call(document.querySelectorAll('.px,[data-px]'));
-function par(){var h=innerHeight;px.forEach(function(e){var r=e.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;var d=((r.top+r.height/2)-h/2)/h;e.style.transform='translate3d(0,'+(d*-60).toFixed(1)+'px,0)';});}
+mn.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){mn.classList.remove('aberto')})});
+var px=[].slice.call(document.querySelectorAll('.px'));
+function par(){var h=innerHeight;px.forEach(function(e){var r=e.parentNode.getBoundingClientRect();if(r.bottom<0||r.top>h)return;var d=((r.top+r.height/2)-h/2)/h;e.style.transform='translate3d(0,'+(d*-70).toFixed(1)+'px,0)';});}
 addEventListener('scroll',par,{passive:true});addEventListener('resize',par);par();
-/* revelar */
-var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}})},{threshold:.12});
+var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}})},{threshold:.1});
 document.querySelectorAll('.rev').forEach(function(e){io.observe(e)});
+/* contador */
+var red=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var ioN=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;ioN.unobserve(x.target);var el=x.target,n=+el.getAttribute('data-n'),s=el.getAttribute('data-s')||'',t0=null;if(red)return;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=v+s;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(function(e){ioN.observe(e)});
 /* lightbox */
 var lb=document.getElementById('lb'),lim=lb.querySelector('img'),lc=lb.querySelector('.cont'),lista=[],idx=0;
 function mostra(){lim.src=lista[idx];lc.textContent=(idx+1)+' / '+lista.length;}
-function abre(grp,i){lista=[].slice.call(document.querySelectorAll('[data-g="'+grp+'"]')).map(function(b){return b.getAttribute('data-src')});idx=i;mostra();lb.classList.add('aberto');}
-document.querySelectorAll('[data-g]').forEach(function(b){b.addEventListener('click',function(){var g=b.getAttribute('data-g');var all=[].slice.call(document.querySelectorAll('[data-g="'+g+'"]'));abre(g,all.indexOf(b));});});
+document.querySelectorAll('[data-g]').forEach(function(b){b.addEventListener('click',function(){var g=b.getAttribute('data-g');var all=[].slice.call(document.querySelectorAll('[data-g="'+g+'"]')).filter(function(x){return !x.classList.contains('off')});lista=all.map(function(x){return x.getAttribute('data-src')});idx=Math.max(0,all.indexOf(b));mostra();lb.classList.add('aberto');});});
 function fecha(){lb.classList.remove('aberto');lim.removeAttribute('src');}
 lb.querySelector('.x').onclick=fecha;
 lb.querySelector('.ant').onclick=function(e){e.stopPropagation();idx=(idx-1+lista.length)%lista.length;mostra()};
@@ -190,6 +261,19 @@ var tx=0;lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{
 lb.addEventListener('touchend',function(e){var d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50){lb.querySelector(d>0?'.ant':'.prox').click()}});
 /* 3D sob demanda */
 document.querySelectorAll('[data-3d]').forEach(function(p){p.addEventListener('click',function(){var f=document.createElement('iframe');f.src=p.getAttribute('data-3d');f.setAttribute('allow','fullscreen');f.title='Planta 3D';p.parentNode.appendChild(f);p.remove();});});
+/* abas (várias casas) */
+var tabs=[].slice.call(document.querySelectorAll('[data-tab]')),panes=[].slice.call(document.querySelectorAll('[data-pane]'));
+function setTab(n){tabs.forEach(function(b){b.classList.toggle('on',b.getAttribute('data-tab')==n)});panes.forEach(function(p){p.classList.toggle('on',p.getAttribute('data-pane')==n)});}
+tabs.forEach(function(b){b.addEventListener('click',function(){setTab(b.getAttribute('data-tab'));try{history.replaceState(null,'','#casa-'+b.getAttribute('data-tab'))}catch(e){}})});
+function hashTab(){var m=/^#casa-(\d+)/.exec(location.hash);if(m&&tabs.length){setTab(m[1]);var t=document.getElementById('casas');if(t)setTimeout(function(){t.scrollIntoView()},30)}}
+addEventListener('hashchange',hashTab);hashTab();
+/* carrossel */
+document.querySelectorAll('[data-car]').forEach(function(c){var t=c.querySelector('.trilho');c.querySelector('.cp').onclick=function(){t.scrollBy({left:-t.clientWidth*.8,behavior:'smooth'})};c.querySelector('.cn').onclick=function(){t.scrollBy({left:t.clientWidth*.8,behavior:'smooth'})};});
+/* imagem fixa que troca (stage) */
+var st=[].slice.call(document.querySelectorAll('[data-stage]')),sim=[].slice.call(document.querySelectorAll('.stage .si'));
+if(st.length&&sim.length){var ioS=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){var i=+x.target.getAttribute('data-stage');sim.forEach(function(m,k){m.classList.toggle('on',k===i)})}})},{rootMargin:'-42% 0px -42% 0px'});st.forEach(function(e){ioS.observe(e)});}
+/* filtro (dia / noite) */
+document.querySelectorAll('[data-f]').forEach(function(b){b.addEventListener('click',function(){var v=b.getAttribute('data-f');document.querySelectorAll('[data-f]').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('.fm').forEach(function(m){m.classList.toggle('off',v!=='todas'&&m.getAttribute('data-t')!==v)});var t=document.querySelector('.fm-trilho');if(t)t.scrollLeft=0;});});
 })();
 </script>
 </body></html>
