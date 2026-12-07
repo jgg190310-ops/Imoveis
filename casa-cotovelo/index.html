@@ -116,7 +116,7 @@ body.ready #hero h1 .w>span{transform:none}
 .stat{padding:28px 6px 28px 0;border-top:1px solid var(--line)}
 .stat b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(3rem,8.5vw,6.4rem);line-height:1;color:var(--ink)}
 .stat b sup{font-size:.35em;color:var(--gold);vertical-align:top;margin-left:4px;font-family:var(--sans);font-weight:600;letter-spacing:.06em;position:relative;top:.7em}
-.stat span{display:block;margin-top:10px;color:var(--mut);font-size:.88rem;letter-spacing:.04em}
+.stat>span{display:block;margin-top:10px;color:var(--mut);font-size:.88rem;letter-spacing:.04em}
 @media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}.stat{padding-right:24px}}
 
 /* ---------- manifesto ---------- */
@@ -277,7 +277,7 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
 #visita .bgp img{width:100%;height:100%;object-fit:cover}
 #visita::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--bg),rgba(10,12,11,.55) 30%,rgba(10,12,11,.7) 70%,var(--bg))}
 #visita .wrap{position:relative;z-index:2}
-#visita h2{font-size:clamp(2.6rem,8vw,6.4rem);margin:18px 0 22px}
+#visita h2{font-size:clamp(2.4rem,6.6vw,5.4rem);margin:18px auto 22px;max-width:15ch}
 #visita .lead{margin:0 auto 34px}
 #visita .pill{padding:16px 32px;font-size:.92rem}
 footer{padding:36px var(--pad) calc(36px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;font-size:.78rem;color:var(--mut)}
@@ -286,7 +286,7 @@ footer b{color:var(--ink);font-weight:600}
 /* botão flutuante */
 #wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:120;display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:99px;background:var(--gold);color:#14110a;font-weight:700;font-size:.84rem;box-shadow:0 12px 36px rgba(0,0,0,.45);transition:transform .4s,opacity .4s}
 #wa svg{width:20px;height:20px;fill:currentColor}
-body.lock #wa,body.menu #wa{opacity:0;pointer-events:none}
+body.lock #wa,body.menu #wa,#wa.off{opacity:0;pointer-events:none;transform:translateY(20px)}
 @media(max-width:480px){#wa span{display:none}#wa{padding:16px}}
 
 /* revelar ao rolar */
@@ -742,6 +742,10 @@ onScroll();
   (function f(){x+=(tx-x)*.18;y+=(ty-y)*.18;c.style.transform='translate3d('+x+'px,'+y+'px,0)';requestAnimationFrame(f)})();
   document.addEventListener('mouseover',function(e){c.classList.toggle('big',!!e.target.closest('a,button,.arc,.lb.go,input'))});
 })();
+
+/* esconde o botão flutuante enquanto o 3D está na tela (não cobre os controles) */
+(function(){var w=document.getElementById('wa'),pl=document.getElementById('plWrap');
+  new IntersectionObserver(function(es){w.classList.toggle('off',es[0].isIntersecting)},{threshold:.15}).observe(pl)})();
 
 /* ===== abertura ===== */
 window.addEventListener('load',function(){setTimeout(function(){document.body.classList.add('ready')},1400)});
