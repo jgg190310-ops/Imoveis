@@ -422,7 +422,9 @@ function setMode(name, instant) {
   windows.forEach(w => { w.m.visible = (w.lvl === 1 ? m.k1 : m.k0) === 1; });
   labels.forEach(l => l.d.classList.toggle('off', m.show.indexOf(l.set) < 0));
   [...ui.children].forEach(b => b.classList.toggle('on', b.dataset.m === name));
-  const to = { p: new THREE.Vector3(...m.cam), t: new THREE.Vector3(...m.tg) };
+  const tgt = new THREE.Vector3(...m.tg);
+  const far = camera.aspect < 0.8 ? 1.55 : 1; // celular em pé: afasta a câmera para caber a casa
+  const to = { p: tgt.clone().add(new THREE.Vector3(...m.cam).sub(tgt).multiplyScalar(far)), t: tgt };
   if (instant) { camera.position.copy(to.p); controls.target.copy(to.t); controls.update(); tween = null; }
   else tween = { t0: performance.now(), dur: 1300, fp: camera.position.clone(), ft: controls.target.clone(), to };
 }
