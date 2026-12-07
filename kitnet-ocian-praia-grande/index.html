@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kitnet no Ocian, Praia Grande | A 450 m da praia, até 6 pessoas</title>
+<meta name="description" content="Kitnet mobiliada e equipada no Ocian, em Praia Grande (SP), a 450 metros da praia. Cabe até 6 pessoas. Disponível para o Ano Novo e para fins de semana. Fotos, vídeos e planta 3D.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kitnet no Ocian, Praia Grande | A 450 m da praia">
+<meta property="og:description" content="Mobiliada e equipada para até 6 pessoas. Disponível para o Ano Novo e fins de semana. Veja as fotos, os vídeos e a planta 3D.">
+<meta property="og:image" content="https://jgg190310-ops.github.io/Imoveis/kitnet-ocian-praia-grande/og-capa.jpg">
+<meta name="theme-color" content="#0e2536">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230e2536'/%3E%3Cpath d='M6 44c6 0 6-5 13-5s7 5 13 5 7-5 13-5 6 5 13 5v8H6z' fill='%231b6e8d'/%3E%3Ccircle cx='44' cy='20' r='8' fill='%23f0b94a'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --sand:#f7f1e6; --sand-2:#efe5d2; --paper:#fffdf8; --ink:#0e2536; --ink-2:#4b6273;
+  --sea:#1b6e8d; --sea-d:#0f4a63; --coral:#e4793a; --sun:#f0b94a; --green:#1f9d57;
+  --hair:rgba(14,37,54,.11); --rule:rgba(14,37,54,.2);
+  --sh:0 26px 60px -36px rgba(14,37,54,.5);
+  --sans:'Bricolage Grotesque',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--serif);background:var(--sand);color:var(--ink);font-size:17px;font-weight:400;line-height:1.7;overflow-x:hidden}
+body.lock{overflow:hidden}
+::selection{background:var(--sun);color:var(--ink)}
+:focus-visible{outline:2px solid var(--sea);outline-offset:3px}
+h1,h2,h3,h4{font-family:var(--serif);font-weight:400;line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+a{color:inherit}
+button{font-family:var(--sans);cursor:pointer}
+img,video{display:block;max-width:100%}
+svg{display:block}
+section{position:relative;z-index:2;scroll-margin-top:84px}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(64px,10vh,116px) clamp(20px,5vw,56px)}
+.label{font-family:var(--sans);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--sea);font-weight:600;margin-bottom:16px}
+h2.big{font-size:clamp(36px,5.6vw,68px);max-width:16ch}
+h2.big em{font-style:italic;font-weight:300;color:var(--sea)}
+.prose{font-size:18.5px;line-height:1.75;color:var(--ink-2);max-width:54ch}
+.prose + .prose{margin-top:14px}
+
+.rise{opacity:1}
+@media (prefers-reduced-motion:no-preference){
+  .js .rise{opacity:0;transform:translateY(18px);transition:opacity .8s cubic-bezier(.2,.8,.3,1),transform .8s cubic-bezier(.2,.8,.3,1)}
+  .js .rise.in{opacity:1;transform:none}
+}
+
+/* ---------- barra de vidro ---------- */
+#bar{position:fixed;top:12px;left:12px;right:12px;z-index:800;max-width:1240px;margin:0 auto;border-radius:22px;color:#fff;
+  background:rgba(10,32,48,.3);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+  border:1px solid rgba(255,255,255,.24);box-shadow:0 14px 40px -24px rgba(0,0,0,.5);transition:background .4s,color .4s,border-color .4s}
+#bar.light{background:rgba(247,241,230,.7);color:var(--ink);border-color:rgba(14,37,54,.12)}
+.barin{height:60px;padding:0 10px 0 18px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:relative}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
+.brand b{display:block;font-family:var(--sans);font-weight:700;font-size:16px;letter-spacing:-.02em;line-height:1.1;white-space:nowrap}
+.brand small{display:block;font-family:var(--sans);font-size:11px;letter-spacing:.14em;text-transform:uppercase;opacity:.75;line-height:1.2;white-space:nowrap}
+#nav{display:flex;align-items:center;gap:clamp(14px,2.2vw,30px)}
+#nav a{font-family:var(--sans);font-size:14.5px;text-decoration:none;opacity:.9;transition:opacity .2s}
+#nav a:hover{opacity:1}
+#nav a.btn{opacity:1}
+#prog{position:absolute;left:18px;right:18px;bottom:0;height:2px;border-radius:2px;overflow:hidden;background:transparent}
+#prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--sun),var(--coral))}
+#burger{display:none;width:44px;height:44px;border:0;background:transparent;position:relative;color:inherit}
+#burger i{position:absolute;left:11px;right:11px;height:2px;background:currentColor;border-radius:2px;transition:transform .3s,opacity .3s}
+#burger i:nth-child(1){top:15px}#burger i:nth-child(2){top:21px}#burger i:nth-child(3){top:27px}
+#burger[aria-expanded=true] i:nth-child(1){transform:translateY(6px) rotate(45deg)}
+#burger[aria-expanded=true] i:nth-child(2){opacity:0}
+#burger[aria-expanded=true] i:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;font-family:var(--sans);font-weight:600;font-size:15px;letter-spacing:-.01em;
+  padding:14px 24px;border-radius:999px;border:1px solid transparent;text-decoration:none;transition:transform .2s,box-shadow .2s,background .2s;white-space:nowrap}
+.btn-wa{background:var(--green);color:#fff;box-shadow:0 12px 28px -14px rgba(31,157,87,.9)}
+.btn-wa:hover{transform:translateY(-2px);background:#188a4b}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ink:hover{transform:translateY(-2px);background:#0a1c29}
+.btn-glass{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);color:#fff;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.btn-glass:hover{background:rgba(255,255,255,.24)}
+.btn-line{border-color:var(--rule);color:var(--ink);background:transparent}
+.btn-line:hover{background:rgba(14,37,54,.06)}
+#nav .btn{padding:10px 18px;font-size:14px}
+
+/* ---------- capa ---------- */
+#hero{position:relative;min-height:100svh;min-height:max(100svh,660px);overflow:hidden;background:#0d2b3c;z-index:1;color:#fff}
+.hero-bg{position:absolute;left:0;right:0;top:-6%;height:112%;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:42% 55%;filter:brightness(1.12) saturate(1.12)}
+.hero-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,24,36,.46) 0%,rgba(7,24,36,.1) 30%,rgba(7,24,36,.42) 66%,rgba(7,24,36,.84) 100%)}
+.hero-in{position:relative;z-index:3;min-height:inherit;display:flex;flex-direction:column;justify-content:space-between;max-width:1180px;margin:0 auto;padding:calc(84px + clamp(30px,8vh,90px)) clamp(20px,5vw,56px) clamp(60px,9vh,96px)}
+.hero-top{max-width:860px}
+.eyebrow{font-family:var(--sans);font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:#f6dca4;display:flex;align-items:center;gap:12px;margin-bottom:22px;text-shadow:0 1px 14px rgba(0,0,0,.4)}
+.eyebrow::before{content:"";width:34px;height:1px;background:#f6dca4}
+h1{font-size:clamp(46px,8.2vw,104px);line-height:.94;letter-spacing:-.04em;text-shadow:0 6px 50px rgba(0,0,0,.35)}
+h1 em{display:block;font-style:italic;font-weight:300;color:#f6dca4;letter-spacing:-.025em}
+.hero-say{margin-top:24px;font-size:clamp(18px,2.2vw,23px);max-width:36ch;color:#eef4f5;text-shadow:0 2px 18px rgba(0,0,0,.5)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.rail{margin-top:36px;display:grid;grid-template-columns:repeat(4,1fr);border:1px solid rgba(255,255,255,.3);border-radius:22px;background:rgba(7,24,36,.38);
+  -webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);overflow:hidden}
+.rail>div{padding:16px 20px;border-left:1px solid rgba(255,255,255,.18)}
+.rail>div:first-child{border-left:0}
+.rail b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.2vw,38px);letter-spacing:-.03em;line-height:1.1}
+.rail span{display:block;font-family:var(--sans);font-size:13px;color:#d4e2e6;line-height:1.35;margin-top:4px}
+.wave{position:absolute;left:0;right:0;bottom:-1px;z-index:4;pointer-events:none}
+.wave svg{width:100%;height:clamp(34px,6vw,70px)}
+
+/* ---------- datas ---------- */
+#datas{background:var(--sand)}
+.dt-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
+.dt{background:var(--paper);border:1px solid var(--hair);border-radius:26px;padding:26px 26px 24px;box-shadow:var(--sh);display:flex;flex-direction:column;gap:6px}
+.dt .st{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;padding:5px 12px;border-radius:999px}
+.dt .st i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.dt.ok .st{background:rgba(31,157,87,.12);color:#157a42}
+.dt.no .st{background:rgba(14,37,54,.08);color:var(--ink-2)}
+.dt h3{font-size:clamp(28px,3.2vw,38px);margin-top:14px}
+.dt p{font-size:16.5px;color:var(--ink-2);line-height:1.5}
+.dt .btn{margin-top:18px;align-self:flex-start}
+.dt.no h3{color:var(--ink-2);text-decoration:line-through;text-decoration-thickness:1px}
+.dt-nota{margin-top:22px;font-family:var(--sans);font-size:14.5px;color:var(--ink-2)}
+
+/* ---------- a kitnet ---------- */
+#kitnet{background:linear-gradient(180deg,var(--sand),var(--sand-2))}
+.kt-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:clamp(30px,6vw,80px);align-items:start}
+.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.feat{display:flex;gap:14px;align-items:flex-start;padding:17px 16px;border-radius:20px;background:var(--paper);border:1px solid var(--hair)}
+.feat svg{flex:none;color:var(--sea);margin-top:2px}
+.feat b{display:block;font-family:var(--sans);font-weight:600;font-size:15.5px;letter-spacing:-.01em;line-height:1.25}
+.feat span{display:block;font-size:15px;color:var(--ink-2);line-height:1.4;margin-top:2px}
+
+/* ---------- faixa com parallax ---------- */
+.band{position:relative;height:clamp(340px,62vh,560px);overflow:hidden;background:#12384c;z-index:2}
+.band-bg{position:absolute;left:0;right:0;top:-18%;height:136%;will-change:transform}
+.band-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 45%}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,24,36,.72),rgba(7,24,36,.25) 70%,rgba(7,24,36,.1))}
+.band-in{position:relative;z-index:3;height:100%;max-width:1180px;margin:0 auto;padding:0 clamp(20px,5vw,56px);display:flex;flex-direction:column;justify-content:center;color:#fff}
+.band-in b{font-family:var(--serif);font-weight:300;font-size:clamp(46px,8vw,104px);line-height:.95;letter-spacing:-.04em}
+.band-in b em{font-style:italic;color:#f6dca4}
+.band-in span{font-family:var(--sans);font-size:clamp(16px,2vw,20px);margin-top:16px;max-width:30ch;color:#e7f0f2}
+
+/* ---------- galeria ---------- */
+#fotos{background:var(--paper)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 26px}
+.tab{font:600 14.5px var(--sans);padding:10px 18px;border-radius:999px;border:1px solid var(--rule);background:transparent;color:var(--ink);transition:background .2s,color .2s,border-color .2s}
+.tab:hover{background:rgba(14,37,54,.06)}
+.tab.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.gal{columns:3;column-gap:14px}
+.gal figure{break-inside:avoid;margin:0 0 14px;position:relative;border-radius:20px;overflow:hidden;background:var(--sand-2)}
+.gal button{display:block;width:100%;border:0;padding:0;background:transparent;position:relative}
+.gal img{width:100%;height:auto;transition:transform .7s cubic-bezier(.2,.8,.3,1)}
+.gal button:hover img{transform:scale(1.04)}
+.gal button::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(7,24,36,.5));opacity:0;transition:opacity .3s}
+.gal button:hover::after{opacity:1}
+.gal figcaption{position:absolute;left:14px;bottom:12px;right:14px;font:600 13px var(--sans);color:#fff;opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none;z-index:2;text-align:left}
+.gal figure:hover figcaption{opacity:1;transform:none}
+.gal figure[hidden]{display:none}
+
+/* ---------- vídeos ---------- */
+#videos{background:var(--sand)}
+.vd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:40px;max-width:820px}
+.vd{position:relative;border:0;padding:0;text-align:left;background:var(--paper);border-radius:28px;overflow:hidden;box-shadow:var(--sh);display:flex;flex-direction:column;justify-content:flex-start;width:100%;color:var(--ink)}
+.vd .pic{display:block;position:relative;aspect-ratio:9/14;overflow:hidden;background:#0d2b3c}
+.vd img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.3,1)}
+.vd:hover img{transform:scale(1.04)}
+.vd .pic::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,24,36,.05),rgba(7,24,36,.55))}
+.vd .play{position:absolute;z-index:2;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.6);
+  -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;color:#fff;transition:transform .25s,background .25s}
+.vd:hover .play{transform:scale(1.08);background:rgba(255,255,255,.34)}
+.vd .meta{padding:18px 20px 20px;display:flex;flex:1;align-items:baseline;justify-content:space-between;gap:12px}
+.vd .meta b{font-family:var(--serif);font-weight:400;font-size:clamp(20px,2.4vw,26px);letter-spacing:-.02em;line-height:1.1}
+.vd .meta span{font-family:var(--sans);font-size:13px;color:var(--ink-2)}
+
+/* ---------- planta 3D ---------- */
+#planta{background:var(--sea-d);color:#fff;overflow:hidden}
+#planta .label{color:#f6dca4}
+#planta h2.big em{color:#f6dca4}
+#planta .prose{color:#d4e5ea}
+.pl-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);align-items:center}
+.pl-card{position:relative;border-radius:28px;padding:26px;background:linear-gradient(160deg,#1c6482,#0c3a50);border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 70px -36px rgba(0,0,0,.7);cursor:pointer}
+.pl-card svg{width:100%;height:auto;max-height:520px}
+.pl-card .btn{display:flex;margin:20px auto 0}
+.pl-note{margin-top:18px;font-size:15px;color:#c0d6dc;font-style:italic}
+
+/* ---------- localização ---------- */
+#local{background:var(--paper)}
+.loc{display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(28px,5vw,64px);align-items:stretch}
+.addr{font-family:var(--sans);font-size:clamp(19px,2.3vw,24px);letter-spacing:-.02em;line-height:1.3;margin:6px 0 16px;color:var(--ink)}
+.mapa{position:relative;border-radius:28px;overflow:hidden;min-height:360px;border:1px solid var(--hair);box-shadow:var(--sh);display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(180deg,#cfe6ee 0%,#bfe0ea 52%,#e9d9b6 52%,#f2e4c3 100%)}
+.mapa svg.mw{position:absolute;inset:0;width:100%;height:100%}
+.mpin{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;padding:30px 20px;color:var(--sea-d)}
+.mpin b{font-family:var(--serif);font-weight:400;font-size:clamp(28px,3.6vw,42px);letter-spacing:-.03em;color:var(--ink);margin-top:6px;line-height:1.05}
+.mpin span{color:var(--ink-2);font-family:var(--sans);font-size:15px;margin-bottom:16px}
+.dist{display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:rgba(255,255,255,.7);border:1px solid rgba(14,37,54,.12);font:600 14px var(--sans);color:var(--ink);margin-bottom:18px}
+
+/* ---------- contato ---------- */
+#contato{background:linear-gradient(180deg,var(--sand),var(--sand-2))}
+.fim{text-align:center;max-width:760px;margin:0 auto}
+.fim h2{font-size:clamp(38px,6.4vw,78px);letter-spacing:-.035em}
+.fim h2 em{font-style:italic;font-weight:300;color:var(--sea)}
+.fim p.t{margin:20px auto 32px;color:var(--ink-2);font-size:19px;max-width:44ch}
+footer{position:relative;z-index:2;background:var(--ink);padding:28px clamp(20px,5vw,56px) 34px;text-align:center;font-family:var(--sans);font-size:13.5px;color:#a9bcc6}
+footer b{color:#fff;font-weight:600}
+
+.wa-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:700;width:60px;height:60px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:var(--green);color:#fff;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);transition:transform .25s,background .25s}
+.wa-fab:hover{transform:translateY(-3px) scale(1.05);background:#188a4b}
+.wa-fab svg{width:32px;height:32px}
+
+/* ---------- lightbox e vídeo ---------- */
+.ov{position:fixed;inset:0;z-index:1300;display:none;background:rgba(5,16,24,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);overscroll-behavior:contain;color:#fff}
+.ov.on{display:flex;align-items:center;justify-content:center}
+.ov .x{position:absolute;top:max(14px,env(safe-area-inset-top));right:16px;z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:26px;line-height:1}
+.ov .x:hover{background:rgba(255,255,255,.24)}
+#lb figure{position:relative;margin:0;max-width:min(94vw,1100px);max-height:86vh;display:flex;flex-direction:column;align-items:center;gap:12px;touch-action:pan-y}
+#lb img{max-width:100%;max-height:78vh;width:auto;height:auto;border-radius:14px;box-shadow:0 30px 80px -30px #000;user-select:none;-webkit-user-drag:none}
+#lb figcaption{font:500 15px var(--sans);color:#d4e2e6;text-align:center}
+.lb-n{position:absolute;top:50%;margin-top:-26px;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:26px;z-index:5}
+.lb-n:hover{background:rgba(255,255,255,.24)}
+#lbPrev{left:max(12px,2vw)}#lbNext{right:max(12px,2vw)}
+#lbCount{position:absolute;top:max(22px,env(safe-area-inset-top));left:20px;font:600 14px var(--sans);color:#b9cdd6;letter-spacing:.06em}
+#vm .box{position:relative;width:min(92vw,420px);display:flex;flex-direction:column;gap:12px;align-items:center}
+#vm video{width:100%;max-height:82vh;border-radius:18px;background:#000;box-shadow:0 30px 80px -30px #000}
+#vm .tt{font:600 15px var(--sans);color:#d4e2e6}
+
+/* ---------- visualizador 3D ---------- */
+#viewer{position:fixed;inset:0;z-index:1200;display:none;background:radial-gradient(120% 90% at 50% 30%,#1c6482 0%,#0e4259 55%,#061e2b 100%);overscroll-behavior:contain;color:#fff}
+#viewer.on{display:block}
+#vHost{position:absolute;inset:0}
+.v-top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(12px,env(safe-area-inset-top)) 16px 12px 18px;
+  background:rgba(7,24,36,.45);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border-bottom:1px solid rgba(255,255,255,.1)}
+.v-top b{display:block;font-family:var(--sans);font-weight:700;font-size:17px;letter-spacing:-.02em;line-height:1.15}
+.v-top small{display:block;font-family:var(--sans);font-size:12px;color:#b9d2da}
+#vClose{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);color:#fff;font-size:24px;line-height:1}
+#vClose:hover{background:rgba(255,255,255,.22)}
+.v-bot{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:0 14px max(14px,env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px;align-items:center;pointer-events:none}
+.v-bot>*{pointer-events:auto}
+.v-chips{display:flex;gap:8px;overflow-x:auto;max-width:100%;padding:2px;scrollbar-width:none}
+.v-chips::-webkit-scrollbar{display:none}
+.chip{flex:none;font:600 14px var(--sans);color:#fff;padding:10px 16px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(7,24,36,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.chip.on{background:#fff;border-color:#fff;color:var(--ink)}
+.v-ctrl{display:flex;gap:8px;align-items:center}
+.seg{display:flex;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(7,24,36,.55);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);padding:3px}
+.seg button{border:0;background:transparent;color:#c8dde4;font:600 13.5px var(--sans);padding:8px 16px;border-radius:999px}
+.seg button.on{background:rgba(255,255,255,.22);color:#fff}
+.v-nota{font:italic 300 14px var(--serif);color:rgba(230,242,246,.75);text-align:center;max-width:56ch;line-height:1.4}
+#vDica{position:absolute;z-index:4;left:50%;top:84px;transform:translateX(-50%);font:500 13px var(--sans);color:#fff;background:rgba(7,24,36,.6);border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:999px;transition:opacity .6s;white-space:nowrap;pointer-events:none}
+#vDica.off{opacity:0}
+.rot3d{font:600 12.5px var(--sans);color:#10181b;background:rgba(255,255,255,.95);padding:4px 10px;border-radius:999px;white-space:nowrap;box-shadow:0 6px 18px -8px rgba(0,0,0,.6);transform:translateY(-4px)}
+.planta .rot3d.vista,.planta .rot3d.entrada{display:none}
+.rot3d.vista,.rot3d.entrada{background:rgba(7,24,36,.7);color:#fff;border:1px solid rgba(255,255,255,.26);font-weight:500;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+
+@media (max-width:980px){
+  .gal{columns:2}
+  .dt-grid{grid-template-columns:1fr}
+  .kt-grid,.pl-grid,.loc{grid-template-columns:1fr}
+  .rail{grid-template-columns:repeat(2,1fr)}
+  .rail>div:nth-child(3){border-left:0}
+  .rail>div:nth-child(n+3){border-top:1px solid rgba(255,255,255,.18)}
+}
+@media (max-width:820px){
+  #burger{display:block}
+  #nav{position:fixed;top:82px;left:12px;right:12px;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 20px;border-radius:22px;background:rgba(247,241,230,.96);color:var(--ink);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
+    border:1px solid var(--hair);box-shadow:0 30px 60px -30px rgba(0,0,0,.5);transform:translateY(-12px);opacity:0;visibility:hidden;pointer-events:none;transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .25s,visibility 0s .35s}
+  #nav.open{transform:none;opacity:1;visibility:visible;pointer-events:auto;transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .25s}
+  #nav a{font-size:18px;padding:15px 2px;border-bottom:1px solid var(--hair)}
+  #nav a.btn{margin-top:14px;border-bottom:0;padding:15px;font-size:16px;color:#fff}
+  .feats{grid-template-columns:1fr}
+  .brand small{display:none}
+  .cta .btn{flex:1 1 100%}
+  #vDica{top:76px}
+  .lb-n{width:44px;height:44px;margin-top:-22px;font-size:22px}
+}
+@media (max-width:560px){
+  .gal{column-gap:10px}
+  .gal figure{margin-bottom:10px;border-radius:16px}
+  .vd-grid{gap:12px}
+  .vd .play{width:56px;height:56px;margin:-28px 0 0 -28px}
+  .vd .meta{flex-direction:column;gap:2px;padding:14px 14px 16px}
+  .vd{border-radius:22px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+<script>document.documentElement.className+=' js';</script>
+</head>
+<body>
+
+<header id="bar">
+  <div class="barin">
+    <a class="brand" href="#hero" aria-label="Início">
+      <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="16" fill="#0e2536"/><path d="M6 44c6 0 6-5 13-5s7 5 13 5 7-5 13-5 6 5 13 5v8H6z" fill="#1b6e8d"/><circle cx="44" cy="20" r="8" fill="#f0b94a"/></svg>
+      <span><b>Kitnet no Ocian</b><small>Praia Grande · SP</small></span>
+    </a>
+    <nav id="nav">
+      <a href="#datas">Datas</a>
+      <a href="#fotos">Fotos</a>
+      <a href="#videos">Vídeos</a>
+      <a href="#planta">Planta 3D</a>
+      <a href="#local">Localização</a>
+      <a class="btn btn-wa wa" href="#contato">WhatsApp</a>
+    </nav>
+    <button id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
+    <div id="prog"><i></i></div>
+  </div>
+</header>
+
+<section id="hero">
+  <div class="hero-bg" data-par=".3"><img src="fotos/quarto-cama-poltronas.jpg" alt="Cama de casal com roupa de cama de estrelas-do-mar e poltronas-cama azuis na kitnet" fetchpriority="high"></div>
+  <div class="hero-shade"></div>
+  <div class="hero-in">
+    <div class="hero-top" id="heroTxt">
+      <p class="eyebrow">Ocian · Praia Grande · SP</p>
+      <h1>Sua kitnet<em>a 450 metros da praia</em></h1>
+      <p class="hero-say">Mobiliada e equipada para até 6 pessoas, com cozinha, TV e tudo pronto para chegar e aproveitar.</p>
+      <div class="cta">
+        <a class="btn btn-wa wa" href="#contato"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.5-.1 1.1z"/></svg>Chamar no WhatsApp</a>
+        <a class="btn btn-glass" href="#planta">Ver a planta 3D</a>
+      </div>
+    </div>
+    <div class="rail" id="rail">
+      <div><b>6</b><span>pessoas, no máximo</span></div>
+      <div><b>450 m</b><span>até a praia</span></div>
+      <div><b>Equipada</b><span>cozinha, TV e geladeira</span></div>
+      <div><b>Ano Novo</b><span>com datas disponíveis</span></div>
+    </div>
+  </div>
+  <div class="wave" aria-hidden="true"><svg viewBox="0 0 1440 70" preserveAspectRatio="none"><path fill="#f7f1e6" d="M0 40C120 12 240 12 360 34s240 30 360 10 240-34 360-14 240 36 360 16V70H0z"/></svg></div>
+</section>
+
+<section id="datas">
+  <div class="wrap">
+    <p class="label rise">Disponibilidade</p>
+    <h2 class="big rise">Quando você quer <em>vir?</em></h2>
+    <div class="dt-grid">
+      <article class="dt ok rise">
+        <span class="st"><i></i>Disponível</span>
+        <h3>Ano Novo</h3>
+        <p>Comece o ano a poucos passos da praia.</p>
+        <a class="btn btn-wa wa" data-q="reservar o Ano Novo" href="#contato">Reservar o Ano Novo</a>
+      </article>
+      <article class="dt ok rise">
+        <span class="st"><i></i>Disponível</span>
+        <h3>Fins de semana</h3>
+        <p>Chegue na sexta e aproveite o fim de semana inteiro.</p>
+        <a class="btn btn-wa wa" data-q="reservar um fim de semana" href="#contato">Reservar um fim de semana</a>
+      </article>
+      <article class="dt no rise">
+        <span class="st"><i></i>Já alugado</span>
+        <h3>Natal</h3>
+        <p>O Natal já está reservado. Para outras datas, é só chamar.</p>
+      </article>
+    </div>
+    <p class="dt-nota rise">Valores e demais datas são combinados direto pelo WhatsApp.</p>
+  </div>
+</section>
+
+<section id="kitnet">
+  <div class="wrap">
+    <p class="label rise">A kitnet</p>
+    <div class="kt-grid">
+      <div>
+        <h2 class="big rise">Tudo num <em>só ambiente</em></h2>
+        <p class="prose rise" style="margin-top:26px">Uma kitnet inteira só para o seu grupo, pronta para receber até 6 pessoas. Tem cama de casal, sofá, poltronas-cama, TV, mesa com banquetas e uma cozinha equipada.</p>
+        <p class="prose rise">A praia fica a 450 metros, no Ocian, em Praia Grande. Veja as fotos, os vídeos e a planta 3D mais abaixo para conhecer cada canto.</p>
+      </div>
+      <div class="feats">
+        <div class="feat rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 14h18M6 10V7a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v3"/></svg><div><b>Até 6 pessoas</b><span>Cama de casal, sofá e poltronas-cama</span></div></div>
+        <div class="feat rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 21c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M12 3v6M8 8l4 4 4-4"/></svg><div><b>450 m da praia</b><span>Uma caminhada curta até a areia</span></div></div>
+        <div class="feat rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M4 9h16M8 6h.01M12 6h.01M9 14h6v4H9z"/></svg><div><b>Cozinha equipada</b><span>Fogão 4 bocas com forno, geladeira e micro-ondas</span></div></div>
+        <div class="feat rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><div><b>TV na parede</b><span>Com mesa e 4 banquetas ao lado</span></div></div>
+        <div class="feat rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v3a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM7 12V6a2 2 0 0 1 4 0M15 8v2M18 8v2"/></svg><div><b>Banheiro completo</b><span>Pia, vaso e chuveiro elétrico</span></div></div>
+        <div class="feat rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 5 6.5 5 9.5a5 5 0 0 1-10 0C7 9.500 9 7 12 3z"/></svg><div><b>Torneira elétrica</b><span>Água quente na pia da cozinha</span></div></div>
+        <div class="feat rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v6M9 3v6M17 3c-2 2-3 5-3 8h3v10"/></svg><div><b>Louças e armários</b><span>Xícaras, escorredor e bastante guarda</span></div></div>
+        <div class="feat rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="14.500" cy="12" r=".8" fill="currentColor"/></svg><div><b>Entrada com interfone</b><span>Porta própria, só para o seu grupo</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="faixa" aria-label="A praia fica pertinho">
+  <div class="band-bg" data-pb=".16"><img src="fotos/quarto-cama-cabeceira.jpg" alt="" loading="lazy"></div>
+  <div class="band-in">
+    <b class="rise">450 <em>metros</em></b>
+    <span class="rise">É a distância entre a kitnet e a praia.</span>
+  </div>
+</section>
+
+<section id="fotos">
+  <div class="wrap">
+    <p class="label rise">Fotos</p>
+    <h2 class="big rise">Veja cada <em>cantinho</em></h2>
+    <div class="tabs rise" id="tabs" role="tablist" aria-label="Filtrar fotos">
+      <button class="tab on" type="button" data-f="todas" role="tab" aria-selected="true">Todas</button>
+      <button class="tab" type="button" data-f="quarto" role="tab" aria-selected="false">Quarto e sala</button>
+      <button class="tab" type="button" data-f="cozinha" role="tab" aria-selected="false">Cozinha</button>
+      <button class="tab" type="button" data-f="banheiro" role="tab" aria-selected="false">Banheiro</button>
+    </div>
+    <div class="gal" id="gal"></div>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="wrap">
+    <p class="label rise">Vídeos</p>
+    <h2 class="big rise">Um passeio <em>por dentro</em></h2>
+    <div class="vd-grid">
+      <button class="vd rise" type="button" data-src="video/sala-e-quarto.mp4" data-poster="video/poster-sala.jpg" data-t="Quarto e sala" aria-label="Assistir ao vídeo do quarto e da sala">
+        <span class="pic"><img src="video/poster-sala.jpg" alt="" loading="lazy"><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.500v13a1 1 0 0 0 1.500.9l11-6.500a1 1 0 0 0 0-1.800l-11-6.500A1 1 0 0 0 8 5.500z"/></svg></span></span>
+        <span class="meta"><b>Quarto e sala</b><span>0:52</span></span>
+      </button>
+      <button class="vd rise" type="button" data-src="video/cozinha-e-banheiro.mp4" data-poster="video/poster-cozinha.jpg" data-t="Cozinha e banheiro" aria-label="Assistir ao vídeo da cozinha e do banheiro">
+        <span class="pic"><img src="video/poster-cozinha.jpg" alt="" loading="lazy"><span class="play"><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.500v13a1 1 0 0 0 1.500.9l11-6.500a1 1 0 0 0 0-1.800l-11-6.500A1 1 0 0 0 8 5.500z"/></svg></span></span>
+        <span class="meta"><b>Cozinha e banheiro</b><span>0:23</span></span>
+      </button>
+    </div>
+  </div>
+</section>
+
+<section id="planta">
+  <div class="wrap">
+    <p class="label rise">Planta 3D</p>
+    <div class="pl-grid">
+      <div>
+        <h2 class="big rise">Entre na kitnet <em>antes de chegar</em></h2>
+        <p class="prose rise" style="margin-top:26px">Gire a planta, aproxime e passeie pelo quarto, pela sala, pela cozinha e pelo banheiro para ver como tudo se encaixa.</p>
+        <p class="pl-note rise">Planta ilustrativa, com medidas aproximadas, feita a partir das fotos e dos vídeos do imóvel.</p>
+        <p class="rise" style="margin-top:26px"><button class="btn btn-wa" type="button" id="abrir3d">Abrir a planta 3D</button></p>
+      </div>
+      <div class="pl-card rise" id="card3d" role="button" tabindex="0" aria-label="Abrir a planta 3D">
+        <svg viewBox="0 0 330 520" aria-hidden="true">
+          <defs>
+            <pattern id="ch" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#e8e0d2"/><path d="M0 0h32v32H0z" fill="none" stroke="#cdc3b1" stroke-width="1"/></pattern>
+            <pattern id="cb" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="#f4f3ef"/><path d="M0 0h32v32H0z" fill="none" stroke="#d3d2ca" stroke-width="1"/></pattern>
+          </defs>
+          <g transform="translate(13 12)">
+            <rect x="0" y="0" width="304" height="344" fill="url(#ch)"/>
+            <rect x="0" y="344" width="176" height="152" fill="url(#cb)"/>
+            <rect x="176" y="344" width="128" height="152" fill="url(#cb)"/>
+            <g fill="none" stroke="#f6f2ea" stroke-width="8" stroke-linecap="square"><path d="M0 0H304V496H0Z"/><path d="M176 344V496M176 344H304"/></g>
+            <path d="M176 384V440" stroke="#0c3a50" stroke-width="10"/>
+            <g stroke="#6cc3de" stroke-width="6" stroke-linecap="round"><path d="M72 0H232"/><path d="M304 400V464"/></g>
+            <path d="M96 496H160" stroke="#e4793a" stroke-width="8" stroke-linecap="round"/>
+            <!-- cama e poltronas -->
+            <rect x="4" y="76" width="9" height="120" rx="3" fill="#6b4a36"/>
+            <rect x="13" y="82" width="148" height="108" rx="5" fill="#f6efdf" stroke="#d6c9ab" stroke-width="2"/>
+            <g fill="#2f5f9e" opacity=".75"><circle cx="50" cy="112" r="7"/><circle cx="92" cy="150" r="7"/><circle cx="130" cy="108" r="7"/></g>
+            <g fill="#e2874a" opacity=".85"><circle cx="70" cy="130" r="6"/><circle cx="112" cy="176" r="6"/><circle cx="40" cy="168" r="6"/></g>
+            <rect x="14" y="16" width="52" height="58" rx="6" fill="#1b2a4a"/>
+            <rect x="14" y="198" width="60" height="118" rx="8" fill="#6f7466"/><rect x="18" y="204" width="14" height="106" rx="5" fill="#80867a"/>
+            <rect x="176" y="14" width="52" height="52" rx="6" fill="#1b2a4a"/>
+            <!-- armário, mesa, geladeira -->
+            <rect x="266" y="48" width="36" height="64" rx="3" fill="#a8774c"/>
+            <rect x="230" y="126" width="56" height="80" rx="3" fill="#202428"/>
+            <g fill="#f3f0ea" stroke="#cfc8b8"><circle cx="212" cy="144" r="10"/><circle cx="212" cy="190" r="10"/><circle cx="240" cy="222" r="10"/><circle cx="272" cy="222" r="10"/></g>
+            <rect x="250" y="230" width="52" height="50" rx="3" fill="#ffffff" stroke="#cfd5d8"/>
+            <rect x="263" y="292" width="38" height="46" rx="3" fill="#efe9de" stroke="#cfc8b8"/>
+            <!-- cozinha -->
+            <rect x="0" y="360" width="48" height="118" fill="#2a3034"/>
+            <rect x="4" y="364" width="40" height="40" rx="3" fill="#0f1215"/>
+            <rect x="10" y="420" width="28" height="44" rx="6" fill="#b8c2c8"/>
+            <!-- banheiro -->
+            <rect x="208" y="470" width="34" height="22" rx="8" fill="#ffffff" stroke="#cfd5d8"/>
+            <rect x="186" y="462" width="22" height="26" rx="8" fill="#ffffff" stroke="#cfd5d8"/>
+            <rect x="238" y="352" width="60" height="52" fill="#e6e4dc" opacity=".8"/>
+            <circle cx="268" cy="380" r="5" fill="#b8bcc0"/>
+            <g font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="600" text-anchor="middle">
+              <text x="190" y="62" font-size="16" fill="#3d3526">Quarto e sala</text>
+              <text x="106" y="432" font-size="13" fill="#3d3526">Cozinha</text>
+              <text x="240" y="435" font-size="13" fill="#3d3526">Banheiro</text>
+            </g>
+          </g>
+        </svg>
+        <button class="btn btn-glass" type="button" tabindex="-1">Abrir em 3D</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="local">
+  <div class="wrap">
+    <p class="label rise">Localização</p>
+    <div class="loc">
+      <div>
+        <h2 class="big rise" style="font-size:clamp(34px,4.8vw,58px)">No <em>Ocian</em>, em Praia Grande</h2>
+        <p class="addr rise">Avenida Dom Pedro II<br>Ocian, Praia Grande, SP</p>
+        <p class="prose rise">O Ocian é um dos bairros mais procurados de Praia Grande para quem vem passar uns dias na praia. A kitnet fica a 450 metros do mar.</p>
+      </div>
+      <div class="mapa rise">
+        <svg class="mw" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <path d="M0 260C90 236 170 270 260 252s170-34 250-8 90 8 90 8V420H0z" fill="#f2e4c3"/>
+          <g fill="none" stroke="rgba(255,255,255,.75)" stroke-width="3" stroke-linecap="round"><path d="M0 96c60-16 90 16 150 0s90-16 150 0 90 16 150 0 90-16 150 0"/><path d="M0 140c60-16 90 16 150 0s90-16 150 0 90 16 150 0 90-16 150 0"/></g>
+          <g fill="none" stroke="rgba(14,37,54,.12)" stroke-width="2"><path d="M80 420V300M200 420V290M320 420V294M440 420V292M540 420V300"/><path d="M0 330H600M0 380H600"/></g>
+        </svg>
+        <div class="mpin">
+          <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg>
+          <b>Avenida Dom Pedro II</b><span>Ocian, Praia Grande</span>
+          <span class="dist"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 17c2.500 0 2.500-2 5-2s2.500 2 5 2 2.500-2 5-2 2.500 2 5 2"/><circle cx="12" cy="7" r="3"/></svg>450 m até a praia</span>
+          <a class="btn btn-ink" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Avenida+Dom+Pedro+II,+Ocian,+Praia+Grande,+SP">Ver no mapa</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap">
+    <div class="fim">
+      <p class="label rise">Reservas</p>
+      <h2 class="rise">Vamos <em>combinar?</em></h2>
+      <p class="t rise">Chame no WhatsApp para confirmar as datas, saber os valores e reservar a sua kitnet perto da praia.</p>
+      <p class="rise"><a class="btn btn-wa wa" id="waFim" href="#contato"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.5-.1 1.1z"/></svg>Chamar no WhatsApp</a></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Site criado por <b>João Gabriel Geo</b>
+</footer>
+
+<a class="wa-fab wa" href="#contato" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.5-.1 1.1z"/></svg></a>
+
+<!-- lightbox das fotos -->
+<div class="ov" id="lb" role="dialog" aria-modal="true" aria-label="Fotos da kitnet">
+  <span id="lbCount"></span>
+  <button class="x" id="lbClose" type="button" aria-label="Fechar">×</button>
+  <button class="lb-n" id="lbPrev" type="button" aria-label="Foto anterior">‹</button>
+  <figure><img id="lbImg" alt=""><figcaption id="lbCap"></figcaption></figure>
+  <button class="lb-n" id="lbNext" type="button" aria-label="Próxima foto">›</button>
+</div>
+
+<!-- vídeo -->
+<div class="ov" id="vm" role="dialog" aria-modal="true" aria-label="Vídeo da kitnet">
+  <button class="x" id="vmClose" type="button" aria-label="Fechar o vídeo">×</button>
+  <div class="box"><video id="vmVideo" controls playsinline preload="metadata"></video><p class="tt" id="vmTitle"></p></div>
+</div>
+
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Planta 3D da kitnet">
+  <div id="vHost"></div>
+  <div class="v-top">
+    <div><b>Planta 3D</b><small>Kitnet no Ocian, Praia Grande</small></div>
+    <button id="vClose" type="button" aria-label="Fechar a planta 3D">×</button>
+  </div>
+  <p id="vDica">Arraste para girar · pinça para aproximar</p>
+  <div class="v-bot">
+    <div class="v-chips" id="vChips"></div>
+    <div class="v-ctrl">
+      <div class="seg" id="vSeg"><button type="button" data-v="3d" class="on">3D</button><button type="button" data-v="planta">Planta</button></div>
+    </div>
+    <p class="v-nota">Planta ilustrativa, com medidas aproximadas.</p>
+  </div>
+</div>
+
+<script>
+/* ===== WhatsApp do anfitrião (DDI + DDD + número, só dígitos) ===== */
+var WA_NUM = '5513981522368';
+
+(function(){
+  var $ = function(s,r){return (r||document).querySelector(s)};
+  var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  function wa(msg){ return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(msg); }
+  var MSG = 'Olá! Vi o site da kitnet no Ocian, em Praia Grande, e quero saber sobre a disponibilidade e os valores.';
+  $$('a.wa').forEach(function(a){
+    var q = a.getAttribute('data-q');
+    a.href = wa(q ? 'Olá! Vi o site da kitnet no Ocian, em Praia Grande, e quero ' + q + '. Pode me passar os valores?' : MSG);
+    a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  /* ----- menu ----- */
+  var nav = $('#nav'), bur = $('#burger'), bar = $('#bar');
+  function fechaMenu(){ nav.classList.remove('open'); bur.setAttribute('aria-expanded','false'); }
+  bur.addEventListener('click', function(){ var o = nav.classList.toggle('open'); bur.setAttribute('aria-expanded', o ? 'true' : 'false'); });
+  $$('#nav a').forEach(function(a){ a.addEventListener('click', fechaMenu); });
+  document.addEventListener('click', function(e){ if (nav.classList.contains('open') && !nav.contains(e.target) && !bur.contains(e.target)) fechaMenu(); });
+
+  /* ----- scroll: barra, progresso, parallax ----- */
+  var heroBg = $('.hero-bg'), heroTxt = $('#heroTxt'), prog = $('#prog i'), hero = $('#hero');
+  var bands = $$('[data-pb]');
+  var reduz = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var tick = false;
+  function frame(){
+    tick = false;
+    var y = window.scrollY || 0, hh = hero.offsetHeight, vh = innerHeight;
+    bar.classList.toggle('light', y > hh - 90);
+    var max = document.documentElement.scrollHeight - vh;
+    prog.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + '%';
+    if (reduz) return;
+    if (y < hh * 1.2) {
+      heroBg.style.transform = 'translate3d(0,' + (y * .3).toFixed(1) + 'px,0) scale(' + (1 + Math.min(y / hh, 1) * .06).toFixed(3) + ')';
+      heroTxt.style.transform = 'translate3d(0,' + (y * .16).toFixed(1) + 'px,0)';
+      heroTxt.style.opacity = Math.max(0, 1 - y / (hh * .7)).toFixed(2);
+    }
+    bands.forEach(function(b){
+      var host = b.parentNode, r = host.getBoundingClientRect();
+      if (r.bottom < -100 || r.top > vh + 100) return;
+      var d = (r.top + r.height / 2) - vh / 2;
+      b.style.transform = 'translate3d(0,' + (-d * parseFloat(b.getAttribute('data-pb'))).toFixed(1) + 'px,0)';
+    });
+  }
+  function req(){ if (!tick) { tick = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', req, {passive:true});
+  addEventListener('resize', req);
+  frame();
+
+  /* ----- revela ao rolar ----- */
+  var rs = $$('.rise');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }); }, {threshold:.08, rootMargin:'0px 0px -4% 0px'});
+    rs.forEach(function(r){ io.observe(r); });
+    setTimeout(function(){ rs.forEach(function(r){ var b = r.getBoundingClientRect(); if (b.top < innerHeight && b.bottom > 0) r.classList.add('in'); }); }, 1800);
+  } else rs.forEach(function(r){ r.classList.add('in'); });
+
+  /* ----- controle de camadas (trava o scroll da página) ----- */
+  var abertas = [];
+  function trava(){ document.body.classList.toggle('lock', abertas.length > 0); }
+
+  /* ----- galeria ----- */
+  var FOTOS = [
+    {s:'quarto-cama-poltronas', w:1400, h:1050, c:'quarto',   t:'Cama de casal e poltronas-cama'},
+    {s:'cozinha-1', w:1053, h:1400,             c:'cozinha',  t:'Cozinha com fogão, pia e armários'},
+    {s:'sala-tv-mesa', w:1050, h:1400,          c:'quarto',   t:'TV, armário e mesa com banquetas'},
+    {s:'banheiro-pia-vaso', w:1050, h:1400,     c:'banheiro', t:'Banheiro com pia e vaso'},
+    {s:'quarto-cama-cabeceira', w:1400, h:1054, c:'quarto',   t:'Cama de casal com cabeceira estofada'},
+    {s:'cozinha-2', w:1050, h:1400,             c:'cozinha',  t:'Cozinha vista de frente'},
+    {s:'sala-geladeira-cortina', w:1400, h:1054,c:'quarto',   t:'Geladeira, cortina e poltrona-cama'},
+    {s:'banheiro-chuveiro', w:1050, h:1400,     c:'banheiro', t:'Banheiro com chuveiro elétrico'},
+    {s:'quarto-cama-lateral', w:1400, h:1050,   c:'quarto',   t:'Cama de casal vista de lado'},
+    {s:'cozinha-3', w:1050, h:1400,             c:'cozinha',  t:'Bancada de granito e pia de inox'},
+    {s:'sala-tv-mesa-geladeira', w:1400, h:1050,c:'quarto',   t:'Sala com TV, mesa e geladeira'},
+    {s:'quarto-cama-vista', w:1050, h:1400,     c:'quarto',   t:'Quarto com roupa de cama de estrelas-do-mar'},
+    {s:'cozinha-4', w:1050, h:1400,             c:'cozinha',  t:'Cozinha com armários e prateleira de xícaras'}
+  ];
+  var gal = $('#gal'), filtro = 'todas';
+  FOTOS.forEach(function(f, i){
+    var fig = document.createElement('figure'); fig.setAttribute('data-c', f.c);
+    fig.innerHTML = '<button type="button" aria-label="Ampliar: ' + f.t + '"><img src="fotos/' + f.s + '.jpg" width="' + f.w + '" height="' + f.h + '" alt="' + f.t + '" loading="lazy" decoding="async"></button><figcaption>' + f.t + '</figcaption>';
+    fig.firstChild.addEventListener('click', function(){ abreLb(f); });
+    gal.appendChild(fig);
+  });
+  function visiveis(){ return FOTOS.filter(function(f){ return filtro === 'todas' || f.c === filtro; }); }
+  $$('.tab').forEach(function(t){
+    t.addEventListener('click', function(){
+      filtro = t.getAttribute('data-f');
+      $$('.tab').forEach(function(o){ var on = o === t; o.classList.toggle('on', on); o.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      $$('figure', gal).forEach(function(fig){ fig.hidden = !(filtro === 'todas' || fig.getAttribute('data-c') === filtro); });
+    });
+  });
+
+  /* ----- lightbox ----- */
+  var lb = $('#lb'), lbImg = $('#lbImg'), lbCap = $('#lbCap'), lbCount = $('#lbCount'), lista = [], idx = 0, foco = null;
+  function mostra(){
+    var f = lista[idx];
+    lbImg.src = 'fotos/' + f.s + '.jpg'; lbImg.alt = f.t; lbCap.textContent = f.t;
+    lbCount.textContent = (idx + 1) + ' / ' + lista.length;
+    $('#lbPrev').style.display = $('#lbNext').style.display = lista.length > 1 ? '' : 'none';
+  }
+  function abreLb(f){
+    lista = visiveis(); idx = Math.max(0, lista.indexOf(f)); foco = document.activeElement;
+    mostra(); lb.classList.add('on'); abertas.push('lb'); trava(); $('#lbClose').focus();
+  }
+  function fechaLb(){ lb.classList.remove('on'); abertas = abertas.filter(function(a){ return a !== 'lb'; }); trava(); lbImg.removeAttribute('src'); if (foco && foco.focus) foco.focus(); }
+  function passa(d){ idx = (idx + d + lista.length) % lista.length; mostra(); }
+  $('#lbClose').addEventListener('click', fechaLb);
+  $('#lbPrev').addEventListener('click', function(e){ e.stopPropagation(); passa(-1); });
+  $('#lbNext').addEventListener('click', function(e){ e.stopPropagation(); passa(1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb || e.target.tagName === 'FIGURE') fechaLb(); });
+  var sx = null;
+  lb.addEventListener('pointerdown', function(e){ if (e.target === lbImg) sx = e.clientX; });
+  lb.addEventListener('pointerup', function(e){ if (sx === null) return; var dx = e.clientX - sx; sx = null; if (Math.abs(dx) > 50) passa(dx < 0 ? 1 : -1); });
+  lb.addEventListener('pointercancel', function(){ sx = null; });
+
+  /* ----- vídeo ----- */
+  var vm = $('#vm'), vv = $('#vmVideo'), vfoco = null;
+  function abreVm(b){
+    vfoco = b; vv.src = b.getAttribute('data-src'); vv.poster = b.getAttribute('data-poster'); $('#vmTitle').textContent = b.getAttribute('data-t');
+    vm.classList.add('on'); abertas.push('vm'); trava(); $('#vmClose').focus();
+    var p = vv.play(); if (p && p.catch) p.catch(function(){});
+  }
+  function fechaVm(){
+    vv.pause(); vv.removeAttribute('src'); vv.load();
+    vm.classList.remove('on'); abertas = abertas.filter(function(a){ return a !== 'vm'; }); trava(); if (vfoco && vfoco.focus) vfoco.focus();
+  }
+  $$('.vd').forEach(function(b){ b.addEventListener('click', function(){ abreVm(b); }); });
+  $('#vmClose').addEventListener('click', fechaVm);
+  vm.addEventListener('click', function(e){ if (e.target === vm || e.target.classList.contains('box')) fechaVm(); });
+
+  /* ----- planta 3D ----- */
+  var viewer = $('#viewer'), host = $('#vHost'), plan = null, carregando = false, ultimoFoco = null;
+  var dica = $('#vDica'), chips = $('#vChips'), seg = $('#vSeg');
+  function marca(id){ $$('.chip', chips).forEach(function(c){ c.classList.toggle('on', c.getAttribute('data-id') === id); }); }
+  function monta(){
+    var tudo = [{id:'geral', nome:'Visão geral'}].concat(plan.ambientes);
+    chips.innerHTML = '';
+    tudo.forEach(function(a, i){
+      var b = document.createElement('button'); b.type = 'button'; b.className = 'chip' + (i === 0 ? ' on' : ''); b.textContent = a.nome; b.setAttribute('data-id', a.id);
+      b.addEventListener('click', function(){
+        marca(a.id); dica.classList.add('off');
+        if (a.id === 'geral') { plan.reset(); setSeg('3d'); } else { plan.focar(a.id); setSeg('3d'); }
+      });
+      chips.appendChild(b);
+    });
+  }
+  function setSeg(v){ $$('button', seg).forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-v') === v); }); }
+  $$('button', seg).forEach(function(b){ b.addEventListener('click', function(){ var v = b.getAttribute('data-v'); setSeg(v); marca(v === '3d' ? 'geral' : ''); dica.classList.add('off'); plan.setVista(v, true); }); });
+  function falha(){ host.innerHTML = '<p style="padding:90px 24px;text-align:center;color:#c8dde4;font-family:sans-serif">Não foi possível abrir a planta 3D neste aparelho.</p>'; carregando = false; }
+  function abre(){
+    ultimoFoco = document.activeElement;
+    viewer.classList.add('on'); abertas.push('viewer'); trava(); fechaMenu();
+    dica.classList.remove('off');
+    function go(){
+      plan.inicio(); setSeg('3d'); marca('geral');
+      plan.abrir(function(){ dica.classList.add('off'); });
+      setTimeout(function(){ dica.classList.add('off'); }, 6000);
+      $('#vClose').focus();
+    }
+    if (plan) { go(); return; }
+    if (carregando) return;
+    carregando = true;
+    import('./planta3d.js').then(function(m){
+      try { plan = m.criar(host); monta(); go(); }
+      catch (e) { falha(); }
+      carregando = false;
+    }).catch(falha);
+  }
+  function fechaV(){
+    viewer.classList.remove('on'); abertas = abertas.filter(function(a){ return a !== 'viewer'; }); trava();
+    if (plan) plan.parar();
+    if (ultimoFoco && ultimoFoco.focus) ultimoFoco.focus();
+  }
+  $('#abrir3d').addEventListener('click', abre);
+  var card = $('#card3d');
+  card.addEventListener('click', abre);
+  card.addEventListener('keydown', function(e){ if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); abre(); } });
+  $('#vClose').addEventListener('click', fechaV);
+
+  /* ----- teclado: fecha a camada de cima ----- */
+  addEventListener('keydown', function(e){
+    var topo = abertas[abertas.length - 1];
+    if (!topo) return;
+    if (e.key === 'Escape') { if (topo === 'viewer') fechaV(); else if (topo === 'lb') fechaLb(); else if (topo === 'vm') fechaVm(); }
+    else if (topo === 'lb' && e.key === 'ArrowLeft') passa(-1);
+    else if (topo === 'lb' && e.key === 'ArrowRight') passa(1);
+  });
+})();
+</script>
+</body>
+</html>
