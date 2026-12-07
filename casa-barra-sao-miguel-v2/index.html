@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Casa à venda na Barra de São Miguel | 2 quartos com piscina, AL</title>
+<meta name="description" content="Casa de 2 quartos com piscina privativa, área gourmet e varanda com redes na Barra de São Miguel, Alagoas. A 2 minutos da praia, clube dos sócios incluso. R$ 500.000. Tour e planta 3D interativa.">
+<meta name="theme-color" content="#0a0c0b">
+<meta property="og:title" content="Casa à venda na Barra de São Miguel | 2 quartos com piscina">
+<meta property="og:description" content="Tour por cada ambiente e planta 3D interativa. R$ 500.000, clube dos sócios incluso.">
+<meta property="og:image" content="https://jgg190310-ops.github.io/Imoveis/casa-barra-sao-miguel-v2/fotos/casa-08-piscina-noite.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0a0c0b; --bg2:#101412; --bg3:#161b18;
+  --ink:#f4efe6; --mut:#a8a396; --line:rgba(244,239,230,.14);
+  --gold:#c8a96a; --gold2:#ead6a3; --sea:#7fc4bd;
+  --serif:'Cormorant Garamond','Times New Roman',Georgia,serif;
+  --sans:'Manrope',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --pad:clamp(20px,5vw,72px);
+  --bar:64px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:400;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+::selection{background:var(--gold);color:#111}
+.wrap{padding-left:var(--pad);padding-right:var(--pad);max-width:1480px;margin:0 auto}
+.eyebrow{font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:600}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(2.2rem,5.6vw,4.6rem)}
+h2 em,h1 em{font-style:italic;color:var(--gold2);font-weight:400}
+.lead{color:var(--mut);font-size:clamp(1rem,1.6vw,1.2rem);max-width:56ch;font-weight:300}
+
+/* ---------- carregamento ---------- */
+#loader{position:fixed;inset:0;z-index:300;background:var(--bg);display:grid;place-items:center;transition:opacity .9s ease .2s,visibility 0s linear 1.2s}
+#loader div{text-align:center;font-family:var(--serif)}
+#loader span{display:block;font-size:.8rem;letter-spacing:.6em;color:var(--gold);font-family:var(--sans);font-weight:600;opacity:0;animation:up 1s .1s forwards}
+#loader b{display:block;font-weight:500;font-size:clamp(2.4rem,9vw,5rem);letter-spacing:.08em;opacity:0;animation:up 1.1s .3s forwards}
+#loader i{display:block;height:1px;width:0;margin:18px auto 0;background:var(--gold);animation:wd 1.2s .6s forwards}
+body.ready #loader{opacity:0;visibility:hidden}
+@keyframes up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes wd{to{width:120px}}
+#prog{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--gold),var(--gold2));z-index:200}
+
+/* ---------- barra de vidro ---------- */
+#bar{position:fixed;top:0;left:0;right:0;z-index:150;height:var(--bar);display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);
+  background:rgba(10,12,11,.28);backdrop-filter:blur(18px) saturate(1.5);-webkit-backdrop-filter:blur(18px) saturate(1.5);border-bottom:1px solid rgba(255,255,255,.08);transition:background .4s,transform .45s}
+#bar.solid{background:rgba(10,12,11,.62)}
+#bar.hide{transform:translateY(-100%)}
+body.menu #bar.hide{transform:none}
+.brand{font-family:var(--serif);font-size:1.4rem;letter-spacing:.14em;text-transform:uppercase;font-weight:600;display:flex;gap:.55em;align-items:baseline}
+.brand small{font-family:var(--sans);font-size:.55rem;letter-spacing:.4em;color:var(--gold);font-weight:600}
+#bar nav{display:none;gap:30px;font-size:.82rem;letter-spacing:.06em}
+#bar nav a{opacity:.8;position:relative;padding:6px 0;transition:opacity .3s}
+#bar nav a:hover{opacity:1}
+#bar nav a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .35s}
+#bar nav a:hover::after{width:100%}
+.pill{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:99px;font-size:.82rem;font-weight:600;letter-spacing:.04em;border:1px solid var(--gold);color:var(--ink);transition:.35s;white-space:nowrap}
+.pill:hover{background:var(--gold);color:#14110a}
+.pill.fill{background:var(--gold);color:#14110a}
+.pill.fill:hover{background:var(--gold2)}
+.pill.ghost{border-color:rgba(255,255,255,.35)}
+.pill.ghost:hover{background:#fff;color:#111;border-color:#fff}
+#bar .pill{display:none;padding:10px 18px}
+#burger{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line)}
+#burger i{display:block;width:18px;height:1.5px;background:var(--ink);position:relative;transition:.3s}
+#burger i::before,#burger i::after{content:"";position:absolute;left:0;width:18px;height:1.5px;background:var(--ink);transition:.3s}
+#burger i::before{top:-6px}#burger i::after{top:6px}
+body.menu #burger i{background:transparent}
+body.menu #burger i::before{top:0;transform:rotate(45deg)}
+body.menu #burger i::after{top:0;transform:rotate(-45deg)}
+#menu{position:fixed;inset:0;z-index:140;background:rgba(10,12,11,.94);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);display:flex;flex-direction:column;justify-content:center;gap:6px;padding:0 var(--pad);opacity:0;visibility:hidden;transition:.4s}
+body.menu #menu{opacity:1;visibility:visible}
+#menu a{font-family:var(--serif);font-size:clamp(2.2rem,9vw,3.4rem);line-height:1.25;border-bottom:1px solid var(--line);padding:6px 0}
+#menu a small{font-family:var(--sans);font-size:.65rem;color:var(--gold);letter-spacing:.3em;margin-right:14px;vertical-align:middle}
+@media(min-width:960px){#bar nav{display:flex}#bar .pill{display:inline-flex}#burger{display:none}}
+
+/* ---------- hero ---------- */
+#hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;display:flex;align-items:flex-end}
+.hero-bg{position:absolute;inset:-6% 0 -6% 0;will-change:transform}
+.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 2s ease;transform:scale(1.04)}
+.hero-bg img.on{opacity:1;animation:kb 14s ease-out forwards}
+@keyframes kb{from{transform:scale(1.04)}to{transform:scale(1.16)}}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,12,11,.55) 0%,rgba(10,12,11,.05) 32%,rgba(10,12,11,.55) 72%,var(--bg) 100%)}
+.hero-in{position:relative;z-index:2;width:100%;padding-bottom:clamp(36px,8vh,80px)}
+.hero-in .eyebrow{display:block;margin-bottom:18px}
+#hero h1{font-size:clamp(2.7rem,9.4vw,7.6rem);max-width:13ch;text-shadow:0 2px 40px rgba(0,0,0,.35)}
+#hero h1 .w{display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em}
+#hero h1 .w>span{display:inline-block;transform:translateY(110%);transition:transform 1.1s cubic-bezier(.2,.8,.2,1)}
+body.ready #hero h1 .w>span{transform:none}
+.hero-sub{margin-top:22px;max-width:46ch;font-size:clamp(1rem,1.7vw,1.25rem);font-weight:300;color:#e9e3d6}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px;align-items:center}
+.price{display:inline-flex;flex-direction:column;padding:10px 20px;border-radius:14px;background:rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18)}
+.price small{font-size:.6rem;letter-spacing:.26em;text-transform:uppercase;color:var(--gold2)}
+.price b{font-family:var(--serif);font-size:1.7rem;font-weight:600;line-height:1.1}
+.scroll{position:absolute;right:var(--pad);bottom:clamp(36px,8vh,80px);z-index:2;display:none;writing-mode:vertical-rl;font-size:.68rem;letter-spacing:.35em;text-transform:uppercase;color:var(--mut);align-items:center;gap:14px}
+.scroll::after{content:"";width:1px;height:70px;background:linear-gradient(var(--gold),transparent);animation:sc 2.2s infinite}
+@keyframes sc{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+@media(min-width:900px){.scroll{display:flex}}
+
+/* ---------- faixa que corre ---------- */
+.marq{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;background:var(--bg2)}
+.marq div{display:flex;width:max-content;animation:mq 46s linear infinite}
+.marq span{font-family:var(--serif);font-style:italic;font-size:clamp(1.3rem,2.6vw,2rem);color:var(--mut);padding:0 28px;white-space:nowrap}
+.marq span::after{content:"✦";font-style:normal;color:var(--gold);margin-left:56px;font-size:.7em}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* ---------- números ---------- */
+#stats{padding:clamp(56px,9vw,120px) 0}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:0}
+.stat{padding:28px 6px 28px 0;border-top:1px solid var(--line)}
+.stat b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(3rem,8.5vw,6.4rem);line-height:1;color:var(--ink)}
+.stat b sup{font-size:.35em;color:var(--gold);vertical-align:top;margin-left:4px;font-family:var(--sans);font-weight:600;letter-spacing:.06em;position:relative;top:.7em}
+.stat>span{display:block;margin-top:10px;color:var(--mut);font-size:.88rem;letter-spacing:.04em}
+@media(min-width:800px){.stats{grid-template-columns:repeat(4,1fr)}.stat{padding-right:24px}}
+
+/* ---------- manifesto ---------- */
+#casa{padding:clamp(40px,7vw,100px) 0 clamp(70px,10vw,150px)}
+.mani{display:grid;gap:56px;align-items:center}
+.mani h2{margin:16px 0 26px}
+.ticks{margin-top:30px;display:grid;gap:14px;list-style:none}
+.ticks li{display:flex;gap:14px;align-items:flex-start;color:#d9d3c6;font-weight:300}
+.ticks li::before{content:"";flex:none;width:22px;height:1px;background:var(--gold);margin-top:.8em}
+.duo{position:relative;height:clamp(420px,110vw,640px)}
+.pimg{position:absolute;overflow:hidden;border-radius:2px;background:var(--bg3)}
+.pimg img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.duo .a{left:0;top:0;width:68%;height:72%;border-radius:220px 220px 2px 2px}
+.duo .b{right:0;bottom:0;width:54%;height:52%;border:6px solid var(--bg);border-radius:2px}
+.duo .tag{position:absolute;left:8%;bottom:6%;z-index:3;padding:12px 18px;background:rgba(255,255,255,.1);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.2);border-radius:14px;font-size:.78rem}
+.duo .tag b{display:block;font-family:var(--serif);font-size:1.5rem;font-weight:500}
+@media(min-width:900px){.mani{grid-template-columns:1fr 1.05fr;gap:90px}.duo{height:720px}}
+
+/* ---------- arcos ---------- */
+#tour-sec{padding:clamp(70px,10vw,150px) 0;background:radial-gradient(1200px 600px at 50% 0,#19201c 0,var(--bg) 70%)}
+.head{text-align:center;max-width:760px;margin:0 auto clamp(40px,7vw,90px)}
+.head h2{margin:16px 0 18px}
+.head .lead{margin:0 auto}
+.arcs{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(14px,3vw,40px) clamp(12px,2.6vw,36px)}
+@media(min-width:900px){.arcs{grid-template-columns:repeat(3,1fr)}}
+.arc{position:relative;text-align:center;cursor:pointer;display:block;width:100%}
+.arc .fr{position:relative;aspect-ratio:3/4.1;border-radius:999px 999px 6px 6px;overflow:hidden;border:1px solid rgba(200,169,106,.45);padding:7px;transition:border-color .5s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.arc .fr .in{position:relative;width:100%;height:100%;border-radius:999px 999px 2px 2px;overflow:hidden;background:var(--bg3)}
+.arc img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.2,.8,.2,1),filter .6s;filter:saturate(1.05)}
+.arc .in::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(0,0,0,.55));opacity:.8;transition:opacity .5s}
+.arc:hover .fr{border-color:var(--gold2);transform:translateY(-6px)}
+.arc:hover img{transform:scale(1.09)}
+.arc .num{position:absolute;left:0;right:0;bottom:16px;z-index:2;color:#fff;font-size:.62rem;letter-spacing:.3em;text-transform:uppercase;opacity:.85}
+.arc .num i{display:block;font-style:normal;margin-top:2px;color:var(--gold2)}
+.arc h3{margin-top:18px;font-size:clamp(1.35rem,2.8vw,2.1rem);font-weight:500;font-style:italic}
+.arc p{font-size:.78rem;color:var(--mut);margin-top:2px;letter-spacing:.04em}
+.arc:focus-visible .fr{outline:2px solid var(--gold2);outline-offset:4px}
+
+/* ---------- visor do tour ---------- */
+#tour{position:fixed;inset:0;z-index:250;background:#050606;display:flex;flex-direction:column;opacity:0;visibility:hidden;transition:opacity .5s,visibility 0s linear .5s}
+#tour.on{opacity:1;visibility:visible;transition:opacity .5s}
+.t-top{display:flex;justify-content:space-between;align-items:center;padding:calc(env(safe-area-inset-top) + 16px) var(--pad) 12px;position:relative;z-index:5}
+.t-top small{font-size:.68rem;letter-spacing:.3em;color:var(--gold);font-weight:600}
+.t-top h3{font-size:clamp(1.7rem,4vw,2.8rem);font-style:italic;font-weight:500;margin-top:2px}
+.xbtn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);background:rgba(255,255,255,.06);transition:.3s;flex:none}
+.xbtn:hover{background:#fff;color:#000}
+.xbtn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.6}
+.t-stage{position:relative;flex:1;min-height:0;overflow:hidden;touch-action:pan-y}
+.t-bg{position:absolute;inset:-8%;width:116%;height:116%;object-fit:cover;filter:blur(34px) brightness(.45) saturate(1.3);transition:opacity .35s}
+.t-fg{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:opacity .35s,transform .6s cubic-bezier(.2,.8,.2,1)}
+.t-stage.sw .t-fg,.t-stage.sw .t-bg{opacity:0}
+.t-stage.sw .t-fg{transform:scale(.985)}
+.nv{position:absolute;top:50%;transform:translateY(-50%);z-index:4;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(10,12,11,.35);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:grid;place-items:center;transition:.3s}
+.nv:hover{background:#fff;color:#000}
+.nv svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+.nv.p{left:clamp(10px,2.5vw,32px)}.nv.n{right:clamp(10px,2.5vw,32px)}
+.t-load{position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px;border-radius:50%;border:2px solid rgba(255,255,255,.18);border-top-color:var(--gold);animation:spin .9s linear infinite;opacity:0;transition:opacity .2s}
+.t-stage.ld .t-load{opacity:1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.t-info{padding:14px var(--pad) calc(env(safe-area-inset-bottom) + 14px);position:relative;z-index:5;background:linear-gradient(0deg,#050606 60%,transparent)}
+.t-info p{color:#cfc9bc;font-weight:300;font-size:.95rem;max-width:70ch;margin-bottom:12px;min-height:3.2em}
+.t-row{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:2px 0;scrollbar-width:none;max-width:100%}
+.thumbs::-webkit-scrollbar{display:none}
+.thumbs button{flex:none;width:64px;height:46px;border-radius:6px;overflow:hidden;opacity:.5;border:1px solid transparent;transition:.3s}
+.thumbs button.on{opacity:1;border-color:var(--gold)}
+.thumbs img{width:100%;height:100%;object-fit:cover}
+.chips{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin-top:12px;padding-bottom:2px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;padding:8px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.2);font-size:.74rem;letter-spacing:.06em;color:#cfc9bc;transition:.3s;white-space:nowrap}
+.chips button.on{background:var(--gold);border-color:var(--gold);color:#14110a;font-weight:600}
+.cnt{font-size:.75rem;letter-spacing:.24em;color:var(--mut)}
+
+/* ---------- planta 3D ---------- */
+#planta{padding:clamp(70px,10vw,150px) 0 0;background:linear-gradient(180deg,var(--bg),#0d1311 60%,var(--bg))}
+.pl-wrap{position:relative;height:min(82vh,780px);min-height:520px;margin-top:10px;background:linear-gradient(180deg,#cfe0e6,#e6efe9);overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+#cena{position:absolute;inset:0}
+#cena canvas{display:block;width:100%;height:100%}
+#rotulos{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.lb{pointer-events:none;transform:translate(-50%,-50%);padding:5px 10px;border-radius:99px;background:rgba(14,17,16,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);color:#f4efe6;font:600 .66rem/1.2 var(--sans);letter-spacing:.06em;white-space:nowrap;border:1px solid rgba(255,255,255,.14);transition:opacity .35s,transform .25s}
+.lb.off{opacity:0;visibility:hidden}
+.lb.go{pointer-events:auto;cursor:pointer;background:rgba(200,169,106,.95);color:#171208;border-color:#fff7de;display:flex;gap:7px;align-items:center;box-shadow:0 6px 24px rgba(0,0,0,.28)}
+.lb.go:hover{transform:translate(-50%,-50%) scale(1.1)}
+.lb.go i{width:8px;height:8px;border-radius:50%;background:#171208;animation:pu 1.8s infinite}
+@keyframes pu{0%{box-shadow:0 0 0 0 rgba(23,18,8,.5)}70%{box-shadow:0 0 0 9px rgba(23,18,8,0)}100%{box-shadow:0 0 0 0 rgba(23,18,8,0)}}
+.pl-ui{position:absolute;left:50%;top:16px;transform:translateX(-50%);z-index:5;display:flex;gap:4px;padding:5px;border-radius:99px;background:rgba(10,12,11,.55);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.14);max-width:calc(100% - 24px);overflow-x:auto;scrollbar-width:none}
+.pl-ui::-webkit-scrollbar{display:none}
+.pl-ui button{padding:9px 16px;border-radius:99px;font-size:.76rem;font-weight:600;letter-spacing:.04em;white-space:nowrap;color:#e9e3d6;transition:.3s}
+.pl-ui button.on{background:var(--gold);color:#14110a}
+.pl-tools{position:absolute;right:14px;bottom:14px;z-index:5;display:flex;gap:8px}
+.pl-tools button{white-space:nowrap;flex:none;padding:10px 16px;border-radius:99px;font-size:.76rem;font-weight:600;background:rgba(10,12,11,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);color:#f4efe6;transition:.3s}
+.pl-tools button:hover{background:var(--gold);color:#14110a}
+.pl-hint{position:absolute;left:14px;bottom:14px;z-index:5;max-width:calc(100% - 200px);padding:9px 14px;border-radius:14px;background:rgba(10,12,11,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);font-size:.7rem;color:#e9e3d6;border:1px solid rgba(255,255,255,.14);line-height:1.4}
+.pl-hint b{color:var(--gold2)}
+.pl-gate{position:absolute;inset:0;z-index:4;display:none;align-items:flex-end;justify-content:center;padding-bottom:70px;background:linear-gradient(0deg,rgba(0,0,0,.25),transparent 40%)}
+.pl-gate.on{display:flex;pointer-events:none}
+.pl-gate button{pointer-events:auto;padding:14px 26px;border-radius:99px;background:var(--gold);color:#14110a;font-weight:700;font-size:.85rem;letter-spacing:.05em;box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.pl-fail{position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:30px;color:#223;background:#e4ece8;font-size:.95rem}
+.pl-note{padding:14px var(--pad);font-size:.74rem;color:var(--mut);text-align:center;background:var(--bg)}
+@media(max-width:640px){.pl-hint{display:none}.pl-tools{right:50%;transform:translateX(50%)}.pl-wrap{height:78svh}}
+
+/* ---------- detalhes ---------- */
+#detalhes{padding:clamp(70px,10vw,150px) 0}
+.feat{display:grid;grid-template-columns:1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+.fc{background:var(--bg);padding:30px 26px;transition:background .4s;position:relative;overflow:hidden}
+.fc:hover{background:var(--bg3)}
+.fc svg{width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:1.2;margin-bottom:20px}
+.fc h4{font-family:var(--serif);font-size:1.5rem;font-weight:500;margin-bottom:6px}
+.fc p{color:var(--mut);font-size:.9rem;font-weight:300}
+@media(min-width:640px){.feat{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.feat{grid-template-columns:repeat(4,1fr)}}
+
+/* ---------- negocio ---------- */
+#negocio{padding:clamp(70px,10vw,150px) 0;background:var(--bg2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.dest{display:grid;gap:14px;grid-template-columns:1fr}
+.dc{padding:30px 26px 34px;border:1px solid var(--line);border-radius:4px;background:linear-gradient(180deg,rgba(255,255,255,.03),transparent);transition:.5s;position:relative}
+.dc:hover{border-color:var(--gold);transform:translateY(-4px)}
+.dc em{font-family:var(--serif);font-size:3.4rem;color:var(--gold);font-style:italic;line-height:1;display:block;opacity:.8}
+.dc h4{font-family:var(--serif);font-size:1.7rem;font-weight:500;margin:10px 0 8px}
+.dc p{color:var(--mut);font-size:.92rem;font-weight:300}
+@media(min-width:640px){.dest{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:1000px){.dest{grid-template-columns:repeat(4,1fr)}}
+.sim{margin-top:clamp(40px,6vw,80px);display:grid;gap:34px;padding:clamp(24px,4vw,56px);border:1px solid rgba(200,169,106,.4);border-radius:6px;background:radial-gradient(800px 300px at 100% 0,rgba(200,169,106,.12),transparent 60%),var(--bg)}
+.sim h3{font-size:clamp(1.8rem,3.6vw,2.8rem);margin:10px 0 8px}
+.sim .sub{color:var(--mut);font-size:.9rem;font-weight:300}
+.rg{margin-top:26px;display:grid;gap:22px}
+.rg label{display:flex;justify-content:space-between;font-size:.82rem;color:#d9d3c6;margin-bottom:10px}
+.rg label b{color:var(--gold2);font-weight:600}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:2px;background:var(--line);outline:0;border-radius:2px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:24px;height:24px;border-radius:50%;background:var(--gold);border:4px solid var(--bg);box-shadow:0 0 0 1px var(--gold);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--gold);border:4px solid var(--bg);cursor:pointer}
+.out{display:flex;flex-direction:column;justify-content:center;gap:18px}
+.out div small{display:block;font-size:.66rem;letter-spacing:.28em;text-transform:uppercase;color:var(--mut)}
+.out div b{display:block;font-family:var(--serif);font-weight:500;font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05;color:var(--ink)}
+.out div.big b{color:var(--gold2)}
+.fine{font-size:.72rem;color:var(--mut);margin-top:6px;line-height:1.5}
+@media(min-width:900px){.sim{grid-template-columns:1fr 1fr;gap:70px}}
+
+/* ---------- local ---------- */
+#local{padding:clamp(70px,10vw,150px) 0}
+.loc{display:grid;gap:40px;align-items:stretch}
+.loc h2{margin:16px 0 22px}
+.addr{margin-top:26px;padding:20px 22px;border-left:2px solid var(--gold);background:rgba(255,255,255,.03);font-size:.95rem}
+.addr b{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:500}
+.map{position:relative;min-height:360px;border-radius:4px;overflow:hidden;border:1px solid var(--line);background:var(--bg3)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(.55) invert(.92) contrast(.9) hue-rotate(180deg) saturate(.8)}
+@media(min-width:900px){.loc{grid-template-columns:1fr 1.2fr;gap:80px}.map{min-height:520px}}
+.fi{margin-top:clamp(40px,6vw,80px);display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+.fi div{padding:20px 0;border-bottom:1px solid var(--line)}
+.fi div:nth-child(odd){padding-right:14px}
+.fi small{display:block;font-size:.66rem;letter-spacing:.26em;text-transform:uppercase;color:var(--mut)}
+.fi b{font-family:var(--serif);font-weight:500;font-size:clamp(1.4rem,3vw,2.1rem)}
+@media(min-width:900px){.fi{grid-template-columns:repeat(4,1fr)}.fi div{padding-right:20px}}
+
+/* ---------- visita ---------- */
+#visita{position:relative;overflow:hidden;padding:clamp(100px,16vw,230px) 0;text-align:center}
+#visita .bgp{position:absolute;inset:-12% 0 -12% 0}
+#visita .bgp img{width:100%;height:100%;object-fit:cover}
+#visita::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,var(--bg),rgba(10,12,11,.55) 30%,rgba(10,12,11,.7) 70%,var(--bg))}
+#visita .wrap{position:relative;z-index:2}
+#visita h2{font-size:clamp(2.4rem,6.6vw,5.4rem);margin:18px auto 22px;max-width:15ch}
+#visita .lead{margin:0 auto 34px}
+#visita .pill{padding:16px 32px;font-size:.92rem}
+footer{padding:36px var(--pad) calc(36px + env(safe-area-inset-bottom));border-top:1px solid var(--line);display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;font-size:.78rem;color:var(--mut)}
+footer b{color:var(--ink);font-weight:600}
+
+/* botão flutuante */
+#wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:120;display:inline-flex;align-items:center;gap:10px;padding:14px 20px;border-radius:99px;background:var(--gold);color:#14110a;font-weight:700;font-size:.84rem;box-shadow:0 12px 36px rgba(0,0,0,.45);transition:transform .4s,opacity .4s}
+#wa svg{width:20px;height:20px;fill:currentColor}
+body.lock #wa,body.menu #wa,#wa.off{opacity:0;pointer-events:none;transform:translateY(20px)}
+@media(max-width:480px){#wa span{display:none}#wa{padding:16px}}
+
+/* revelar ao rolar */
+.rv{opacity:0;transform:translateY(34px);transition:opacity 1s ease,transform 1.1s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.rv.d1{transition-delay:.1s}.rv.d2{transition-delay:.2s}.rv.d3{transition-delay:.3s}.rv.d4{transition-delay:.4s}
+
+/* cursor */
+#cur{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border:1px solid var(--gold);border-radius:50%;z-index:400;pointer-events:none;opacity:0;transition:width .3s,height .3s,margin .3s,background .3s,opacity .3s;mix-blend-mode:normal}
+#cur.on{opacity:.9}
+#cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(200,169,106,.18)}
+@media(hover:none),(pointer:coarse){#cur{display:none}}
+
+
+/* ======================= REFINAMENTO ======================= */
+h1,h2{font-weight:400}
+h2{font-size:clamp(2.1rem,5vw,4.2rem);letter-spacing:-.015em}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-weight:500;letter-spacing:.3em}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);flex:none}
+.hero-in .eyebrow{display:flex;text-shadow:0 1px 14px rgba(0,0,0,.75)}
+.eyebrow i{font-family:var(--serif);font-style:italic;font-size:1.35em;letter-spacing:.02em;color:var(--gold2);text-transform:none;font-weight:400;margin-right:-4px}
+.head .eyebrow::after{content:"";width:34px;height:1px;background:var(--gold);flex:none}
+.head::before{content:"";display:block;width:1px;height:64px;margin:0 auto 26px;background:linear-gradient(transparent,var(--gold))}
+.lead{font-weight:300;line-height:1.75}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.brand{font-weight:500;letter-spacing:.2em}
+
+/* hero fino */
+.hero-frame{display:none;position:absolute;z-index:2;inset:86px 26px 26px 26px;border:1px solid rgba(234,214,163,.2);pointer-events:none}
+.hero-frame::before,.hero-frame::after{content:"";position:absolute;width:26px;height:26px;border:1px solid var(--gold2)}
+.hero-frame::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.hero-frame::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+@media(min-width:900px){.hero-frame{display:block}.hero-in{padding-bottom:clamp(54px,9vh,100px)}}
+#hero h1{font-weight:400;letter-spacing:-.02em;font-size:clamp(2.7rem,min(9.4vw,13.5vh),7.6rem);max-width:15ch}
+.hero-dots{position:absolute;z-index:3;right:calc(var(--pad) + 46px);bottom:clamp(54px,9vh,100px);display:none;gap:8px}
+.hero-dots i{display:block;width:44px;height:2px;background:rgba(255,255,255,.22);position:relative;overflow:hidden}
+.hero-dots i::after{content:"";position:absolute;inset:0;background:var(--gold2);transform:scaleX(0);transform-origin:left}
+.hero-dots i.on::after{animation:dot 7s linear forwards}
+@keyframes dot{to{transform:scaleX(1)}}
+@media(min-width:900px){.hero-dots{display:flex}.scroll{bottom:clamp(54px,9vh,100px)}}
+.price{border-radius:2px;background:rgba(10,12,11,.38)}
+.pill{border-radius:2px;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:600}
+#bar .pill{padding:11px 20px}
+
+/* faixa fina */
+.marq{background:transparent;padding:22px 0}
+.marq span{font-weight:300}
+
+/* números */
+.stat b{font-weight:300}
+.stat{position:relative}
+.stat::before{content:"";position:absolute;left:0;top:-1px;width:44px;height:1px;background:var(--gold)}
+
+/* manifesto: detalhe de legenda */
+.duo .a{border-radius:260px 260px 0 0}
+.duo .b{border-radius:0}
+.duo::before{content:"";position:absolute;left:-14px;top:-14px;width:68%;height:72%;border:1px solid rgba(200,169,106,.35);border-radius:274px 274px 0 0;pointer-events:none}
+.duo .tag{border-radius:2px;background:rgba(10,12,11,.55)}
+
+/* ---------- um dia na casa ---------- */
+#dia{padding:clamp(70px,10vw,150px) 0;background:linear-gradient(180deg,var(--bg),#0d1210 50%,var(--bg))}
+.day{display:grid;gap:34px;align-items:center;margin-top:clamp(40px,7vw,100px)}
+.day:first-of-type{margin-top:0}
+.day .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg3);clip-path:inset(0 0 100% 0);transition:clip-path 1.5s cubic-bezier(.2,.8,.2,1)}
+.day .ph.in{clip-path:inset(0 0 0 0)}
+.day .ph img{position:absolute;left:-5%;top:-10%;width:110%;height:120%;object-fit:cover;will-change:transform}
+.day .ph::after{content:"";position:absolute;inset:12px;border:1px solid rgba(234,214,163,.35);pointer-events:none}
+.day .tx .clock{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(4.4rem,12vw,9rem);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(200,169,106,.7);display:block;margin-bottom:6px}
+.day .tx h3{font-size:clamp(1.8rem,3.6vw,2.9rem);font-weight:400;margin:10px 0 16px}
+.day .tx h3 em{color:var(--gold2);font-weight:400}
+.day .tx p{color:var(--mut);font-weight:300;max-width:44ch;line-height:1.75}
+.day .go{margin-top:26px;display:inline-flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--gold2);padding-bottom:8px;border-bottom:1px solid rgba(200,169,106,.5);transition:gap .4s,color .3s}
+.day .go:hover{gap:24px;color:#fff}
+@media(min-width:900px){
+  .day{grid-template-columns:1fr 1fr;gap:clamp(60px,8vw,130px)}
+  .day:nth-of-type(even) .ph{order:2}
+  .day .ph{aspect-ratio:5/6}
+}
+
+/* ---------- arcos mais finos ---------- */
+.arc h3{font-weight:400}
+.arc .fr{border-color:rgba(200,169,106,.35)}
+.arc .fr::after{content:"";position:absolute;inset:-1px;border-radius:999px 999px 6px 6px;box-shadow:inset 0 0 0 1px rgba(234,214,163,.0);transition:box-shadow .5s;pointer-events:none}
+.arc:hover .fr::after{box-shadow:inset 0 0 0 1px rgba(234,214,163,.6)}
+
+/* ---------- planta: moldura e legenda ---------- */
+.pl-wrap{border:0}
+.pl-wrap::before,.pl-wrap::after{content:"";position:absolute;z-index:6;width:34px;height:34px;border:1px solid rgba(23,18,8,.55);pointer-events:none}
+.pl-wrap::before{left:14px;top:14px;border-right:0;border-bottom:0}
+.pl-wrap::after{right:14px;top:14px;border-left:0;border-bottom:0}
+@media(max-width:640px){.pl-wrap::before,.pl-wrap::after{display:none}}
+.pl-cap{padding:30px var(--pad) 6px;text-align:center;background:var(--bg);min-height:116px}
+.pl-cap b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--gold2)}
+.pl-cap span{display:block;max-width:62ch;margin:6px auto 0;color:var(--mut);font-weight:300;font-size:.92rem;transition:opacity .3s}
+.pl-cap.sw b,.pl-cap.sw span{opacity:0}
+.pl-cap b,.pl-cap span{transition:opacity .3s}
+.pl-ui,.pl-tools button,.pl-hint,.pl-gate button{border-radius:2px}
+.pl-ui button{border-radius:2px;letter-spacing:.08em;text-transform:uppercase;font-size:.66rem}
+.pl-ui{border-radius:2px}
+.pl-tools button{border-radius:2px;text-transform:uppercase;letter-spacing:.1em;font-size:.66rem}
+.pl-gate button{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
+
+/* ---------- detalhes finos ---------- */
+.feat{counter-reset:f}
+.fc{counter-increment:f;padding:34px 28px 36px}
+.fc::before{content:"0" counter(f);position:absolute;right:24px;top:22px;font-family:var(--serif);font-style:italic;color:rgba(168,163,150,.7);font-size:1.05rem}
+.fc::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fc:hover::after{width:100%}
+.fc svg{width:56px;height:56px;padding:13px;border:1px solid rgba(200,169,106,.4);border-radius:50%;stroke-width:1.1;margin-bottom:22px;transition:.5s}
+.fc:hover svg{background:var(--gold);stroke:#14110a;border-color:var(--gold)}
+.fc h4{font-weight:400;font-size:1.6rem}
+
+/* ---------- potencial ---------- */
+.dc{border-radius:0}
+.dc em{font-weight:300}
+.dc h4{font-weight:400}
+.sim{border-radius:0}
+
+/* ---------- visita e rodapé ---------- */
+#visita::after{content:"";position:absolute;z-index:2;inset:clamp(14px,3vw,34px);border:1px solid rgba(234,214,163,.22);pointer-events:none}
+.foot{padding:clamp(50px,8vw,100px) var(--pad) calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center;overflow:hidden}
+.foot .mark{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,7.6vw,8rem);letter-spacing:.1em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(200,169,106,.38);white-space:nowrap;text-transform:uppercase}
+.foot .sm{margin-top:clamp(28px,4vw,50px);display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;font-size:.76rem;color:var(--mut);border-top:1px solid var(--line);padding-top:22px;text-align:left}
+.foot b{color:var(--ink);font-weight:600}
+footer{display:none}
+
+/* ---------- indice lateral ---------- */
+#dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:110;display:none;flex-direction:column;gap:14px;transition:opacity .4s}
+@media(min-width:1100px){#dots{display:flex}}
+body.lock #dots,body.menu #dots{opacity:0;pointer-events:none}
+#dots a{position:relative;width:11px;height:11px;display:block}
+#dots a::before{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:rgba(244,239,230,.45);transition:.4s}
+#dots a.on::before{width:11px;height:11px;margin:-5.5px;background:transparent;border:1px solid var(--gold2);box-shadow:inset 0 0 0 3px var(--gold)}
+#dots a span{position:absolute;right:24px;top:50%;transform:translate(8px,-50%);white-space:nowrap;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);opacity:0;pointer-events:none;transition:.35s;padding:5px 10px;background:rgba(10,12,11,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#dots a:hover span{opacity:1;transform:translate(0,-50%)}
+
+/* ---------- visor do tour: linha de progresso ---------- */
+.t-prog{height:1px;background:rgba(255,255,255,.16);margin-bottom:14px;position:relative}
+.t-prog i{position:absolute;left:0;top:-0.5px;height:2px;background:var(--gold2);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.t-top h3{font-weight:400}
+.chips button,.xbtn,.nv{transition:.35s}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}.rv{opacity:1;transform:none}
+}
+
+/* ======================= CASA SÃO MIGUEL ======================= */
+#clube{padding:clamp(40px,7vw,100px) 0 clamp(30px,4vw,50px);background:linear-gradient(180deg,var(--bg),#0d1210 50%,var(--bg))}
+#clube .go{margin-top:30px;display:inline-flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--gold2);padding-bottom:8px;border-bottom:1px solid rgba(200,169,106,.5);transition:gap .4s,color .3s}
+#clube .go:hover{gap:24px;color:#fff}
+@media(min-width:900px){#clube .mani{grid-template-columns:1.05fr 1fr}}
+.day .tx .go{background:none}
+#hero::after{background:linear-gradient(180deg,rgba(10,12,11,.6) 0%,rgba(10,12,11,.3) 30%,rgba(10,12,11,.66) 64%,var(--bg) 100%)}
+body.in3d #dots{opacity:0;pointer-events:none}
+/* planta 3D em iframe */
+.pl-wrap{background:#0a0c0b}
+.pl-wrap iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#0a0c0b;pointer-events:none}
+.pl-wrap.free iframe{pointer-events:auto}
+.pl-gate{align-items:flex-start;padding:22px 0 0}
+.pl-wrap.free .pl-gate{display:none}
+.pl-exit{position:absolute;left:14px;top:14px;z-index:7;display:none;align-items:center;padding:10px 16px;border-radius:2px;background:rgba(10,12,11,.7);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.18);color:#f4efe6;font-size:.66rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;transition:.3s}
+.pl-exit:hover{background:var(--gold);color:#14110a}
+.pl-wrap.free .pl-exit{display:inline-flex}
+.pl-wrap::before,.pl-wrap::after{border-color:rgba(234,214,163,.5)}
+</style>
+</head>
+<body>
+
+<div id="loader"><div><span>CASA</span><b>SÃO MIGUEL</b><i></i></div></div>
+<div id="prog"></div>
+<div id="cur"></div>
+
+<header id="bar">
+  <a href="#hero" class="brand">Casa São Miguel <small>AL</small></a>
+  <nav>
+    <a href="#casa">A casa</a>
+    <a href="#tour-sec">Tour</a>
+    <a href="#clube">Clube</a>
+    <a href="#planta">Planta 3D</a>
+    <a href="#local">Localização</a>
+  </nav>
+  <a class="pill js-visita" href="#visita">Agendar visita</a>
+  <button id="burger" aria-label="Abrir menu"><i></i></button>
+</header>
+
+<div id="menu">
+  <a href="#casa"><small>01</small>A casa</a>
+  <a href="#dia"><small>02</small>Um dia na casa</a>
+  <a href="#tour-sec"><small>03</small>Tour pelos ambientes</a>
+  <a href="#clube"><small>04</small>Clube dos sócios</a>
+  <a href="#planta"><small>05</small>Planta 3D</a>
+  <a href="#detalhes"><small>06</small>Detalhes</a>
+  <a href="#negocio"><small>07</small>Potencial</a>
+  <a href="#local"><small>08</small>Localização</a>
+  <a href="#visita"><small>09</small>Agendar visita</a>
+</div>
+
+<main>
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-frame"></div>
+  <div class="hero-dots" id="heroDots"><i class="on"></i><i></i><i></i></div>
+  <div class="wrap hero-in">
+    <span class="eyebrow">Barra de São Miguel · Alagoas</span>
+    <h1 id="h1"></h1>
+    <p class="hero-sub">Casa de 2 quartos com piscina privativa, área gourmet e varanda com redes, a 7 minutos da Praia do Francês.</p>
+    <div class="hero-cta">
+      <div class="price"><small>À venda</small><b>R$ 500.000</b></div>
+      <a class="pill fill" href="#tour-sec">Entrar na casa</a>
+      <a class="pill ghost" href="#planta">Ver planta 3D</a>
+    </div>
+  </div>
+  <div class="scroll">Role</div>
+</section>
+
+<div class="marq"><div id="marq"></div></div>
+
+<!-- NUMEROS -->
+<section id="stats">
+  <div class="wrap stats">
+    <div class="stat rv"><b><span data-count="2">2</span></b><span>quartos, ambos com ar-condicionado</span></div>
+    <div class="stat rv d1"><b><span data-count="2">2</span><sup>min</sup></b><span>de carro até a praia</span></div>
+    <div class="stat rv d2"><b><span data-count="7">7</span><sup>min</sup></b><span>de carro até a Praia do Francês</span></div>
+    <div class="stat rv d3"><b><span data-count="2">2</span></b><span>piscinas no clube dos sócios, além da sua</span></div>
+  </div>
+</section>
+
+<!-- MANIFESTO -->
+<section id="casa">
+  <div class="wrap mani">
+    <div>
+      <span class="eyebrow rv"><i>01</i>A casa</span>
+      <h2 class="rv d1">Para morar ou para <em>investir.</em></h2>
+      <p class="lead rv d2">Uma casa de 2 quartos a dois minutos do mar, entregue toda mobiliada, com piscina privativa, área gourmet com churrasqueira e varanda com redes. É entrar e usar, seja para morar o ano inteiro ou para alugar por temporada.</p>
+      <ul class="ticks rv d3">
+        <li>Nunca fica sem luz: gerador próprio e iluminação solar nas áreas externas</li>
+        <li>Totalmente legalizada, com possibilidade de financiamento</li>
+        <li>Clube dos sócios incluso: piscinas, campo, quadra e salão de jogos</li>
+        <li>Ronda motorizada noturna no condomínio</li>
+      </ul>
+    </div>
+    <div class="duo rv">
+      <div class="pimg a"><img src="fotos/casa-08-piscina-noite.webp" data-speed="0.08" alt="Piscina da casa iluminada à noite, com cascata" loading="lazy" decoding="async"></div>
+      <div class="pimg b"><img src="fotos/casa-01-fachada.webp" data-speed="-0.1" alt="Fachada amarela da casa vista da rua" loading="lazy" decoding="async"></div>
+      <div class="tag"><b>2 quartos</b>com ar-condicionado · toda mobiliada</div>
+    </div>
+  </div>
+</section>
+
+<!-- UM DIA NA CASA -->
+<section id="dia">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv"><i>02</i>Um dia na casa</span>
+      <h2 class="rv d1">Do primeiro café ao <em>último mergulho.</em></h2>
+      <p class="lead rv d2">Três momentos para imaginar a rotina de quem mora, ou se hospeda, a dois minutos do mar.</p>
+    </div>
+
+    <article class="day">
+      <div class="ph"><img src="fotos/casa-05-varanda-redes.webp" data-speed="0.07" alt="Varanda com redes e poltronas de vime" loading="lazy" decoding="async"></div>
+      <div class="tx">
+        <span class="clock rv">Manhã</span>
+        <span class="eyebrow rv d1">Varanda com redes</span>
+        <h3 class="rv d1">Café na varanda, <em>de rede armada.</em></h3>
+        <p class="rv d2">Poltronas de vime, redes e sombra para começar o dia sem pressa. Ao lado, o quarto com ar-condicionado e a cozinha planejada.</p>
+        <button class="go rv d3" type="button" data-open="quarto">Ver quarto e varandas <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="ph"><img src="fotos/casa-09-piscina-coqueiro.webp" data-speed="0.07" alt="Piscina entre os coqueiros" loading="lazy" decoding="async"></div>
+      <div class="tx">
+        <span class="clock rv">Tarde</span>
+        <span class="eyebrow rv d1">Piscina privativa</span>
+        <h3 class="rv d1">Piscina entre os <em>coqueiros.</em></h3>
+        <p class="rv d2">Piscina privativa com deck, cercada de área gramada. O lugar para os dias longos de verão, a dois minutos da praia.</p>
+        <button class="go rv d3" type="button" data-open="piscina">Ver a piscina <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="ph"><img src="fotos/casa-07-area-gourmet.webp" data-speed="0.07" alt="Área gourmet com churrasqueira e bar" loading="lazy" decoding="async"></div>
+      <div class="tx">
+        <span class="clock rv">Noite</span>
+        <span class="eyebrow rv d1">Área gourmet</span>
+        <h3 class="rv d1">Churrasco e a piscina <em>iluminada.</em></h3>
+        <p class="rv d2">Churrasqueira, bar com banquetas e a piscina acesa ao fundo. Onde a família e os amigos ficam até tarde.</p>
+        <button class="go rv d3" type="button" data-open="gourmet">Ver a área gourmet <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- ARCOS / TOUR -->
+<section id="tour-sec">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv"><i>03</i>Tour pela casa</span>
+      <h2 class="rv d1">Entre por um <em>arco.</em></h2>
+      <p class="lead rv d2">Escolha um ambiente e percorra a casa como se estivesse lá. Toque em um arco para abrir o tour em tela cheia.</p>
+    </div>
+    <div class="arcs" id="arcs"></div>
+  </div>
+</section>
+
+<!-- CLUBE -->
+<section id="clube">
+  <div class="wrap mani">
+    <div class="duo rv">
+      <div class="pimg a"><img src="fotos/clube-01-piscina.webp" data-speed="0.08" alt="Piscina do clube dos sócios" loading="lazy" decoding="async"></div>
+      <div class="pimg b"><img src="fotos/clube-06-playground.webp" data-speed="-0.1" alt="Playground do clube" loading="lazy" decoding="async"></div>
+      <div class="tag"><b>Clube dos sócios</b>incluso na compra da casa</div>
+    </div>
+    <div>
+      <span class="eyebrow rv"><i>04</i>Exclusivo para os sócios</span>
+      <h2 class="rv d1">Um clube inteiro <em>junto com a casa.</em></h2>
+      <p class="lead rv d2">Quem compra a casa passa a ter acesso ao clube dos sócios, a poucos minutos dali.</p>
+      <ul class="ticks rv d3">
+        <li>Duas piscinas</li>
+        <li>Churrasqueiras individuais</li>
+        <li>Campo de futebol e quadra de areia</li>
+        <li>Playground</li>
+        <li>Salão de jogos com sinuca e pebolim</li>
+      </ul>
+      <button class="go rv d3" type="button" data-open="clube">Ver as fotos do clube <span aria-hidden="true">→</span></button>
+    </div>
+  </div>
+</section>
+
+<!-- PLANTA 3D -->
+<section id="planta">
+  <div class="wrap">
+    <div class="head" style="margin-bottom:clamp(30px,5vw,60px)">
+      <span class="eyebrow rv"><i>05</i>Planta 3D interativa</span>
+      <h2 class="rv d1">Entenda a casa <em>antes de visitar.</em></h2>
+      <p class="lead rv d2">Gire a casa e o terreno, tire o telhado e entre em cada ambiente para ver como o espaço se organiza, sem precisar adivinhar pelas fotos.</p>
+    </div>
+  </div>
+  <div class="pl-wrap" id="plWrap">
+    <iframe id="plFrame" title="Planta 3D da casa" data-src="planta/?embed=2" allow="fullscreen"></iframe>
+    <div class="pl-gate on" id="plGate"><button id="plGo" type="button">Toque para explorar em 3D</button></div>
+    <button class="pl-exit" id="plExit" type="button">← Voltar a rolar a página</button>
+  </div>
+  <p class="pl-note">Representação ilustrativa feita a partir das fotos da casa, com medidas aproximadas. Com a planta oficial do imóvel, o modelo fica fiel à casa real.</p>
+</section>
+
+<!-- DETALHES -->
+<section id="detalhes">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv"><i>06</i>Detalhes</span>
+      <h2 class="rv d1">Pronta para <em>entrar e usar.</em></h2>
+    </div>
+    <div class="feat">
+      <div class="fc rv"><svg viewBox="0 0 40 40"><path d="M23 4L9 23h10l-2 13 14-20H21z"/></svg><h4>Gerador e energia solar</h4><p>Nunca fica sem luz: gerador próprio e iluminação solar nas áreas externas.</p></div>
+      <div class="fc rv d1"><svg viewBox="0 0 40 40"><path d="M4 26c4-3 8 3 12 0s8 3 12 0 6 2 8 1"/><path d="M4 33c4-3 8 3 12 0s8 3 12 0 6 2 8 1"/><path d="M14 22V8a3 3 0 016 0M24 22V8a3 3 0 016 0M14 14h10"/></svg><h4>Piscina privativa</h4><p>Com deck e cascata, cercada de área gramada e coqueiros.</p></div>
+      <div class="fc rv d2"><svg viewBox="0 0 40 40"><path d="M7 19h26a13 13 0 01-26 0z"/><path d="M14 32l-3 5M26 32l3 5M15 13c0-3 3-3 3-7M22 13c0-3 3-3 3-7"/></svg><h4>Área gourmet</h4><p>Churrasqueira, bar com banquetas e espaço para receber.</p></div>
+      <div class="fc rv d3"><svg viewBox="0 0 40 40"><path d="M5 10v22M35 10v22M5 14c8 13 22 13 30 0"/></svg><h4>Varandas com redes</h4><p>Poltronas de vime e redes, e uma segunda varanda com TV.</p></div>
+      <div class="fc rv"><svg viewBox="0 0 40 40"><rect x="7" y="17" width="26" height="15" rx="2"/><path d="M4 17h32M15 12h10M20 12v5"/></svg><h4>Cozinha planejada</h4><p>Sala integrada com cozinha americana, toda planejada.</p></div>
+      <div class="fc rv d1"><svg viewBox="0 0 40 40"><path d="M8 23v-6a4 4 0 014-4h16a4 4 0 014 4v6"/><path d="M4 23a3 3 0 016 0v3h20v-3a3 3 0 016 0v9H4z"/></svg><h4>Mobiliada</h4><p>2 quartos com ar-condicionado e internet instalada. É entrar e usar.</p></div>
+      <div class="fc rv d2"><svg viewBox="0 0 40 40"><path d="M5 28v-6l4-8h18l4 8v6M5 28h26M5 28v4M31 28v4"/><circle cx="11" cy="25" r="1.5"/><circle cx="25" cy="25" r="1.5"/></svg><h4>Garagem</h4><p>Garagem coberta com portão e corredor lateral coberto.</p></div>
+      <div class="fc rv d3"><svg viewBox="0 0 40 40"><path d="M20 5l13 5v9c0 8-6 13-13 16C13 32 7 27 7 19v-9z"/><path d="M14 20l4 4 8-8"/></svg><h4>Segurança</h4><p>Ronda motorizada noturna no condomínio.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- POTENCIAL -->
+<section id="negocio">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv"><i>07</i>Potencial</span>
+      <h2 class="rv d1">Uma casa, vários <em>destinos.</em></h2>
+      <p class="lead rv d2">Para morar, passar as férias ou investir em temporada. A casa já vem pronta e com o clube dos sócios incluso.</p>
+    </div>
+    <div class="dest">
+      <div class="dc rv"><em>01</em><h4>Morar o ano inteiro</h4><p>Casa pronta, mobiliada e legalizada, a dois minutos do mar.</p></div>
+      <div class="dc rv d1"><em>02</em><h4>Alugar por temporada</h4><p>Piscina privativa e área gourmet, perto da Praia do Francês.</p></div>
+      <div class="dc rv d2"><em>03</em><h4>Casa de veraneio</h4><p>Um refúgio para as férias da família, sem obra e sem pressa.</p></div>
+      <div class="dc rv d3"><em>04</em><h4>Clube dos sócios</h4><p>Quem compra entra no clube, com piscinas, campo, quadra e salão de jogos.</p></div>
+    </div>
+
+    <div class="sim rv">
+      <div>
+        <span class="eyebrow">Simulador</span>
+        <h3>Quanto a casa <em style="color:var(--gold2)">pode render</em> na temporada?</h3>
+        <p class="sub">Ajuste os números abaixo com a sua expectativa.</p>
+        <div class="rg">
+          <div><label for="sDi">Diária da casa <b id="vDi"></b></label><input id="sDi" type="range" min="150" max="1500" step="50" value="400"></div>
+          <div><label for="sOc">Ocupação média <b id="vOc"></b></label><input id="sOc" type="range" min="10" max="100" step="5" value="50"></div>
+        </div>
+      </div>
+      <div class="out">
+        <div class="big"><small>Receita bruta por mês</small><b id="oMes">R$ 0</b></div>
+        <div><small>Receita bruta por ano</small><b id="oAno">R$ 0</b></div>
+        <p class="fine">Simulação com valores de exemplo, apenas ilustrativa. Não é promessa de rentabilidade e não desconta custos, impostos nem taxas de plataformas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOCAL -->
+<section id="local">
+  <div class="wrap">
+    <div class="loc">
+      <div>
+        <span class="eyebrow rv"><i>08</i>Localização</span>
+        <h2 class="rv d1">O mar a dois minutos e a piscina no <em>quintal.</em></h2>
+        <p class="lead rv d2">A Barra de São Miguel fica no litoral de Alagoas. Da casa, são 2 minutos de carro até a praia e 7 minutos até a Praia do Francês, com padaria, mercado e restaurantes por perto.</p>
+        <div class="addr rv d3"><b>Barra de São Miguel</b>Alagoas · condomínio com ronda motorizada noturna</div>
+      </div>
+      <div class="map rv d2"><iframe title="Mapa da Barra de São Miguel, Alagoas" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Barra%20de%20S%C3%A3o%20Miguel%2C%20Alagoas&amp;z=14&amp;output=embed"></iframe></div>
+    </div>
+    <div class="fi">
+      <div class="rv"><small>Valor de venda</small><b>R$ 500.000</b></div>
+      <div class="rv d1"><small>Até a praia</small><b>2 min</b></div>
+      <div class="rv d2"><small>Até o Francês</small><b>7 min</b></div>
+      <div class="rv d3"><small>Documentação</small><b>Legalizada</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- VISITA -->
+<section id="visita">
+  <div class="bgp"><img src="fotos/casa-08-piscina-noite.webp" data-speed="0.12" alt="" loading="lazy" decoding="async"></div>
+  <div class="wrap">
+    <span class="eyebrow rv"><i>09</i>Visita</span>
+    <h2 class="rv d1">Venha viver a <em>atmosfera</em> da casa.</h2>
+    <p class="lead rv d2">R$ 500.000, à vista ou financiado. Negociação direta com o proprietário, sem corretor no meio. Chame no WhatsApp para combinar a visita.</p>
+    <a class="pill fill js-visita rv d3" href="#visita" target="_blank" rel="noopener">Agendar visita</a>
+  </div>
+</section>
+</main>
+
+<div class="foot">
+  <span class="mark">São Miguel</span>
+  <div class="sm">
+    <span><b>Casa à venda</b> · Barra de São Miguel, Alagoas</span>
+    <span>Site criado por <b>João Gabriel Geo</b></span>
+  </div>
+</div>
+<nav id="dots" aria-label="Seções"></nav>
+
+<a id="wa" class="js-visita" href="#visita" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24"><path d="M5 3h14a3 3 0 013 3v9a3 3 0 01-3 3H10l-5 4v-4H5a3 3 0 01-3-3V6a3 3 0 013-3z"/></svg>
+  <span>Agendar visita</span>
+</a>
+
+<!-- VISOR DO TOUR -->
+<div id="tour" aria-hidden="true" role="dialog" aria-label="Tour pelos ambientes">
+  <div class="t-top">
+    <div><small id="tN"></small><h3 id="tName"></h3></div>
+    <button class="xbtn" id="tClose" aria-label="Fechar tour"><svg viewBox="0 0 20 20"><path d="M3 3l14 14M17 3L3 17"/></svg></button>
+  </div>
+  <div class="t-stage" id="tStage">
+    <img class="t-bg" id="tBg" alt="">
+    <img class="t-fg" id="tFg" alt="">
+    <div class="t-load"></div>
+    <button class="nv p" id="tPrev" aria-label="Foto anterior"><svg viewBox="0 0 20 20"><path d="M12 3L5 10l7 7"/></svg></button>
+    <button class="nv n" id="tNext" aria-label="Próxima foto"><svg viewBox="0 0 20 20"><path d="M8 3l7 7-7 7"/></svg></button>
+  </div>
+  <div class="t-info">
+    <div class="t-prog"><i id="tProg"></i></div>
+    <p id="tDesc"></p>
+    <div class="t-row"><div class="thumbs" id="tThumbs"></div><span class="cnt" id="tCnt"></span></div>
+    <div class="chips" id="tChips"></div>
+  </div>
+</div>
+
+<script>
+/* ===== dados da casa ===== */
+var WHATS = '5582981181943';
+var MSG = 'Olá! Vi o site da casa à venda na Barra de São Miguel e quero agendar uma visita.';
+function full(k){return 'fotos/'+k+'.webp'}
+function thumb(k){return 'fotos/'+k+'@sm.webp'}
+function mk(src,alt,eager){var i=new Image();i.alt=alt||'';if(!eager)i.loading='lazy';i.decoding='async';i.src=src;return i}
+
+var ROOMS = [
+  {id:'chegada', nome:'A Chegada', sub:'Fachada e jardim da frente', cover:'casa-01-fachada', fotos:['casa-01-fachada'],
+   desc:'Fachada amarela vista da rua, com área verde na frente. A dois minutos de carro da praia.'},
+  {id:'sala', nome:'Sala e Cozinha', sub:'Sala integrada, cozinha planejada', cover:'casa-02-sala', fotos:['casa-02-sala','casa-03-cozinha'],
+   desc:'Sala de estar integrada à cozinha americana. A cozinha é planejada e a casa vem toda mobiliada.'},
+  {id:'quarto', nome:'Quarto e Varandas', sub:'Ar-condicionado e duas varandas', cover:'casa-05-varanda-redes', fotos:['casa-04-quarto','casa-05-varanda-redes','casa-06-varanda-esteira'],
+   desc:'Quarto com ar-condicionado e duas varandas: uma com redes e poltronas de vime, outra com TV e espaço para treinar.'},
+  {id:'piscina', nome:'A Piscina', sub:'Deck, cascata e coqueiros', cover:'casa-08-piscina-noite', fotos:['casa-08-piscina-noite','casa-09-piscina-coqueiro'],
+   desc:'Piscina privativa com deck e cascata, entre coqueiros e área gramada. À noite, ela fica toda iluminada.'},
+  {id:'gourmet', nome:'Área Gourmet', sub:'Churrasqueira e bar', cover:'casa-07-area-gourmet', fotos:['casa-07-area-gourmet'],
+   desc:'Área gourmet com churrasqueira e bar com banquetas, para receber família e amigos.'},
+  {id:'garagem', nome:'Garagem e Corredor', sub:'Cobertos, com portão', cover:'casa-12-garagem', fotos:['casa-12-garagem','casa-11-corredor'],
+   desc:'Garagem coberta com portão e corredor lateral coberto.'},
+  {id:'clube', nome:'Clube dos Sócios', sub:'Piscinas, campo e salão de jogos', cover:'clube-01-piscina', hide:true,
+   fotos:['clube-01-piscina','clube-02-piscina-churrasqueiras','clube-03-churrasqueiras','clube-04-campo','clube-05-quadra-areia','clube-06-playground','clube-07-salao-jogos'],
+   desc:'Clube dos sócios, a poucos minutos da casa, incluso na compra: duas piscinas, churrasqueiras individuais, campo de futebol, quadra de areia, playground e salão de jogos.'}
+];
+
+/* ===== links de visita ===== */
+(function(){
+  var href='https://wa.me/'+WHATS+'?text='+encodeURIComponent(MSG);
+  document.querySelectorAll('.js-visita').forEach(function(a){a.href=href;a.target='_blank';a.rel='noopener'});
+})();
+
+/* ===== título com animação por palavra ===== */
+(function(){
+  var h=document.getElementById('h1');
+  var parts='Casa pronta a dois minutos do <em>mar.</em>'.split(' ');var out='',d=0;
+  parts.forEach(function(w){
+    out+='<span class="w"><span style="transition-delay:'+(0.5+d*0.09).toFixed(2)+'s">'+w+'</span></span> ';d++;
+  });
+  h.innerHTML=out;
+})();
+
+/* ===== hero: fotos em sequência ===== */
+(function(){
+  var box=document.getElementById('heroBg');var ids=['casa-08-piscina-noite','casa-09-piscina-coqueiro','casa-01-fachada'];var els=[];
+  ids.forEach(function(k,i){var im=mk(full(k),'Casa na Barra de São Miguel, Alagoas',true);if(i===0){im.classList.add('on')}box.appendChild(im);els.push(im)});
+  var n=0;setInterval(function(){els[n].classList.remove('on');n=(n+1)%els.length;els[n].style.animation='none';void els[n].offsetWidth;els[n].style.animation='';els[n].classList.add('on')},7000);
+})();
+
+/* ===== faixa que corre ===== */
+(function(){
+  var items=['2 quartos com ar-condicionado','Piscina privativa','Área gourmet','Varanda com redes','Gerador próprio','Energia solar externa','Clube dos sócios','2 min da praia','7 min do Francês'];
+  var s=items.map(function(t){return '<span>'+t+'</span>'}).join('');
+  document.getElementById('marq').innerHTML=s+s;
+})();
+
+/* ===== arcos ===== */
+(function(){
+  var box=document.getElementById('arcs');var k=0;
+  ROOMS.forEach(function(r){
+    if(r.hide)return;
+    var a=document.createElement('button');a.className='arc rv d'+(k%3+1);k++;a.type='button';a.setAttribute('aria-label','Abrir tour: '+r.nome);
+    var q=r.fotos.length;
+    a.innerHTML='<div class="fr"><div class="in"></div><div class="num">'+String(k).padStart(2,'0')+'<i>'+q+(q>1?' fotos':' foto')+'</i></div></div><h3>'+r.nome+'</h3><p>'+r.sub+'</p>';
+    a.querySelector('.in').prepend(mk(thumb(r.cover),r.nome));
+    a.addEventListener('click',function(){abrirTour(r.id)});
+    box.appendChild(a);
+  });
+})();
+
+/* ===== visor do tour ===== */
+var T={r:0,i:0,open:false};
+var el={tour:document.getElementById('tour'),stage:document.getElementById('tStage'),fg:document.getElementById('tFg'),bg:document.getElementById('tBg'),
+  n:document.getElementById('tN'),name:document.getElementById('tName'),desc:document.getElementById('tDesc'),th:document.getElementById('tThumbs'),
+  cnt:document.getElementById('tCnt'),chips:document.getElementById('tChips'),prev:document.getElementById('tPrev'),next:document.getElementById('tNext')};
+function pad(n){return String(n).padStart(2,'0')}
+function centra(box,b){if(!b||!box)return;var r=b.getBoundingClientRect(),q=box.getBoundingClientRect();box.scrollLeft+=(r.left-q.left)-(q.width-r.width)/2}
+function showPhoto(){
+  var r=ROOMS[T.r],key=r.fotos[T.i];
+  el.stage.classList.add('sw');
+  var tmp=new Image();var done=false;
+  function apply(src){
+    if(done)return;done=true;
+    el.fg.src=src;el.bg.src=src;
+    el.stage.classList.remove('ld');
+    requestAnimationFrame(function(){el.stage.classList.remove('sw')});
+  }
+  el.stage.classList.add('ld');
+  tmp.onload=function(){apply(tmp.src)};
+  tmp.onerror=function(){apply(tmp.src)};
+  setTimeout(function(){tmp.src=full(key)},150);
+  el.cnt.textContent=pad(T.i+1)+' / '+pad(r.fotos.length);document.getElementById('tProg').style.width=((T.i+1)/r.fotos.length*100)+'%';
+  [].forEach.call(el.th.children,function(b,k){b.classList.toggle('on',k===T.i)});
+  centra(el.th,el.th.children[T.i]);
+  var nx=r.fotos[(T.i+1)%r.fotos.length];var pre=new Image();pre.src=full(nx);
+}
+function renderRoom(){
+  var r=ROOMS[T.r];
+  el.n.textContent=pad(T.r+1)+' / '+pad(ROOMS.length)+' · AMBIENTE';
+  el.name.textContent=r.nome;el.desc.textContent=r.desc;
+  var one=r.fotos.length<2;
+  el.prev.style.display=one?'none':'';el.next.style.display=one?'none':'';
+  el.th.style.display=one?'none':'';
+  el.th.innerHTML='';
+  r.fotos.forEach(function(key,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Foto '+(k+1));b.appendChild(mk(thumb(key),'',true));b.addEventListener('click',function(){T.i=k;showPhoto()});el.th.appendChild(b)});
+  [].forEach.call(el.chips.children,function(c,k){c.classList.toggle('on',k===T.r)});
+  centra(el.chips,el.chips.children[T.r]);
+  showPhoto();
+}
+(function(){
+  ROOMS.forEach(function(r,k){var b=document.createElement('button');b.type='button';b.textContent=r.nome;b.addEventListener('click',function(){T.r=k;T.i=0;renderRoom()});el.chips.appendChild(b)});
+})();
+function abrirTour(id){
+  var k=ROOMS.findIndex(function(r){return r.id===id});if(k<0)return;
+  T.r=k;T.i=0;T.open=true;renderRoom();
+  el.tour.classList.add('on');el.tour.setAttribute('aria-hidden','false');document.body.classList.add('lock');
+}
+function fecharTour(){T.open=false;el.tour.classList.remove('on');el.tour.setAttribute('aria-hidden','true');document.body.classList.remove('lock')}
+function step(d){var r=ROOMS[T.r];T.i=(T.i+d+r.fotos.length)%r.fotos.length;showPhoto()}
+window.abrirTour=abrirTour;
+document.getElementById('tClose').addEventListener('click',fecharTour);
+el.prev.addEventListener('click',function(){step(-1)});
+el.next.addEventListener('click',function(){step(1)});
+document.addEventListener('keydown',function(e){
+  if(!T.open){if(e.key==='Escape')document.body.classList.remove('menu');return}
+  if(e.key==='Escape')fecharTour();else if(e.key==='ArrowRight')step(1);else if(e.key==='ArrowLeft')step(-1);
+});
+(function(){ /* deslizar com o dedo */
+  var x0=null,y0=null;
+  el.stage.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY},{passive:true});
+  el.stage.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.3)step(dx<0?1:-1);x0=null},{passive:true});
+})();
+
+/* ===== menu, barra, progresso ===== */
+document.getElementById('burger').addEventListener('click',function(){document.body.classList.toggle('menu')});
+document.querySelectorAll('#menu a').forEach(function(a){a.addEventListener('click',function(){document.body.classList.remove('menu')})});
+var bar=document.getElementById('bar'),prog=document.getElementById('prog'),lastY=0;
+var pxEls=[].slice.call(document.querySelectorAll('[data-speed]'));
+var heroBg=document.getElementById('heroBg');
+var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+var ticking=false;
+function onScroll(){
+  var y=window.scrollY||0,h=document.documentElement.scrollHeight-innerHeight;
+  prog.style.width=(h>0?y/h*100:0)+'%';
+  bar.classList.toggle('solid',y>60);
+  bar.classList.toggle('hide',y>lastY+4&&y>500&&!document.body.classList.contains('menu')?true:(y<lastY-4?false:bar.classList.contains('hide')));
+  lastY=y;
+  if(!reduce){
+    if(y<innerHeight*1.2)heroBg.style.transform='translate3d(0,'+(y*0.28)+'px,0)';
+    pxEls.forEach(function(im){
+      var p=im.parentElement.getBoundingClientRect();if(p.bottom<-200||p.top>innerHeight+200)return;
+      var c=p.top+p.height/2-innerHeight/2;im.style.transform='translate3d(0,'+(-c*parseFloat(im.getAttribute('data-speed'))).toFixed(1)+'px,0)';
+    });
+  }
+  ticking=false;
+}
+window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});
+window.addEventListener('resize',onScroll);
+onScroll();
+
+/* ===== revelar ao rolar + contadores ===== */
+(function(){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);e.target.querySelectorAll('[data-count]').forEach(countUp)}})},{threshold:.12,rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('.rv').forEach(function(n){io.observe(n)});
+  function countUp(s){var to=+s.getAttribute('data-count'),t0=null,dur=1600;if(reduce){s.textContent=to;return}
+    function f(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/dur);k=1-Math.pow(1-k,4);s.textContent=Math.round(to*k);if(k<1)requestAnimationFrame(f)}
+    s.textContent='0';requestAnimationFrame(f)}
+})();
+
+/* ===== simulador ===== */
+(function(){
+  var di=document.getElementById('sDi'),oc=document.getElementById('sOc');
+  var brl=function(v){return v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0})};
+  function calc(){
+    var d=+di.value,o=+oc.value;
+    document.getElementById('vDi').textContent=brl(d);
+    document.getElementById('vOc').textContent=o+'%';
+    var m=d*30*(o/100);
+    document.getElementById('oMes').textContent=brl(m);
+    document.getElementById('oAno').textContent=brl(m*12);
+  }
+  [di,oc].forEach(function(r){r.addEventListener('input',calc)});calc();
+})();
+
+/* ===== cursor (só mouse) ===== */
+(function(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches)return;
+  var c=document.getElementById('cur'),x=0,y=0,tx=0,ty=0;
+  window.addEventListener('mousemove',function(e){tx=e.clientX;ty=e.clientY;c.classList.add('on')});
+  (function f(){x+=(tx-x)*.18;y+=(ty-y)*.18;c.style.transform='translate3d('+x+'px,'+y+'px,0)';requestAnimationFrame(f)})();
+  document.addEventListener('mouseover',function(e){c.classList.toggle('big',!!e.target.closest('a,button,.arc,input'))});
+})();
+
+/* esconde o botão flutuante enquanto o 3D está na tela */
+(function(){var w=document.getElementById('wa'),seen={};
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id||e.target.className]=e.isIntersecting});
+    w.classList.toggle('off',Object.keys(seen).some(function(k){return seen[k]}));document.body.classList.toggle('in3d',!!seen['plWrap'])},{threshold:.15});
+  [document.getElementById('plWrap'),document.getElementById('visita'),document.querySelector('.foot')].forEach(function(n){if(n)io.observe(n)})})();
+
+/* ===== um dia na casa ===== */
+(function(){
+  [].forEach.call(document.querySelectorAll('.day .ph'),function(ph){
+    ph.addEventListener('click',function(){var b=ph.parentElement.querySelector('[data-open]');if(b)abrirTour(b.getAttribute('data-open'))});
+    ph.style.cursor='pointer';
+  });
+  [].forEach.call(document.querySelectorAll('[data-open]'),function(b){b.addEventListener('click',function(){abrirTour(b.getAttribute('data-open'))})});
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var ph=e.target.querySelector('.ph');if(ph)ph.classList.add('in');io2.unobserve(e.target)}})},{threshold:.2});
+  [].forEach.call(document.querySelectorAll('.day'),function(n){io2.observe(n)});
+})();
+
+/* indicadores do hero acompanham a troca de fotos */
+(function(){
+  var dots=[].slice.call(document.querySelectorAll('#heroDots i')),k=0;
+  setInterval(function(){dots[k].classList.remove('on');k=(k+1)%dots.length;void dots[k].offsetWidth;dots[k].classList.add('on')},7000);
+})();
+
+/* ===== planta 3D dentro do site ===== */
+(function(){
+  var wrap=document.getElementById('plWrap'),fr=document.getElementById('plFrame'),gate=document.getElementById('plGate');
+  var loaded=false;
+  function load(){if(loaded)return;loaded=true;fr.src=fr.getAttribute('data-src')}
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){load();io.disconnect()}})},{rootMargin:'600px 0px'});
+  io.observe(wrap);
+  if(window.matchMedia('(hover:hover) and (pointer:fine)').matches)document.getElementById('plGo').textContent='Clique para explorar em 3D';
+  document.getElementById('plGo').addEventListener('click',function(){load();wrap.classList.add('free');gate.classList.remove('on')});
+  document.getElementById('plExit').addEventListener('click',function(){wrap.classList.remove('free');gate.classList.add('on')});
+})();
+
+/* índice lateral por seções */
+(function(){
+  var S=[['hero','Início'],['casa','A casa'],['dia','Um dia'],['tour-sec','Tour'],['clube','Clube'],['planta','Planta 3D'],['detalhes','Detalhes'],['negocio','Potencial'],['local','Localização'],['visita','Visita']];
+  var nav=document.getElementById('dots');
+  S.forEach(function(x){var a=document.createElement('a');a.href='#'+x[0];a.setAttribute('aria-label',x[1]);a.innerHTML='<span>'+x[1]+'</span>';nav.appendChild(a)});
+  var links=[].slice.call(nav.children);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var k=S.findIndex(function(x){return x[0]===e.target.id});links.forEach(function(l,i){l.classList.toggle('on',i===k)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  S.forEach(function(x){var n=document.getElementById(x[0]);if(n)io.observe(n)});
+})();
+
+/* ===== abertura ===== */
+window.addEventListener('load',function(){setTimeout(function(){document.body.classList.add('ready')},1400)});
+setTimeout(function(){document.body.classList.add('ready')},3500);
+</script>
+</body>
+</html>
