@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://img.olx.com.br/images/30/304645792225442.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#0a0c0b; --bg2:#101412; --bg3:#161b18;
@@ -301,6 +301,136 @@ body.lock #wa,body.menu #wa,#wa.off{opacity:0;pointer-events:none;transform:tran
 #cur.big{width:64px;height:64px;margin:-32px 0 0 -32px;background:rgba(200,169,106,.18)}
 @media(hover:none),(pointer:coarse){#cur{display:none}}
 
+
+/* ======================= REFINAMENTO ======================= */
+h1,h2{font-weight:400}
+h2{font-size:clamp(2.1rem,5vw,4.2rem);letter-spacing:-.015em}
+.eyebrow{display:inline-flex;align-items:center;gap:14px;font-weight:500;letter-spacing:.3em}
+.eyebrow::before{content:"";width:34px;height:1px;background:var(--gold);flex:none}
+.hero-in .eyebrow{display:flex}
+.eyebrow i{font-family:var(--serif);font-style:italic;font-size:1.35em;letter-spacing:.02em;color:var(--gold2);text-transform:none;font-weight:400;margin-right:-4px}
+.head .eyebrow::after{content:"";width:34px;height:1px;background:var(--gold);flex:none}
+.head::before{content:"";display:block;width:1px;height:64px;margin:0 auto 26px;background:linear-gradient(transparent,var(--gold))}
+.lead{font-weight:300;line-height:1.75}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.07;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+.brand{font-weight:500;letter-spacing:.2em}
+
+/* hero fino */
+.hero-frame{display:none;position:absolute;z-index:2;inset:86px 26px 26px 26px;border:1px solid rgba(234,214,163,.2);pointer-events:none}
+.hero-frame::before,.hero-frame::after{content:"";position:absolute;width:26px;height:26px;border:1px solid var(--gold2)}
+.hero-frame::before{left:-1px;top:-1px;border-right:0;border-bottom:0}
+.hero-frame::after{right:-1px;bottom:-1px;border-left:0;border-top:0}
+@media(min-width:900px){.hero-frame{display:block}.hero-in{padding-bottom:clamp(60px,12vh,120px)}}
+#hero h1{font-weight:400;letter-spacing:-.02em}
+.hero-dots{position:absolute;z-index:3;right:calc(var(--pad) + 46px);bottom:clamp(60px,12vh,120px);display:none;gap:8px}
+.hero-dots i{display:block;width:44px;height:2px;background:rgba(255,255,255,.22);position:relative;overflow:hidden}
+.hero-dots i::after{content:"";position:absolute;inset:0;background:var(--gold2);transform:scaleX(0);transform-origin:left}
+.hero-dots i.on::after{animation:dot 7s linear forwards}
+@keyframes dot{to{transform:scaleX(1)}}
+@media(min-width:900px){.hero-dots{display:flex}.scroll{bottom:clamp(60px,12vh,120px)}}
+.price{border-radius:2px;background:rgba(10,12,11,.38)}
+.pill{border-radius:2px;letter-spacing:.14em;text-transform:uppercase;font-size:.72rem;font-weight:600}
+#bar .pill{padding:11px 20px}
+
+/* faixa fina */
+.marq{background:transparent;padding:22px 0}
+.marq span{font-weight:300}
+
+/* números */
+.stat b{font-weight:300}
+.stat{position:relative}
+.stat::before{content:"";position:absolute;left:0;top:-1px;width:44px;height:1px;background:var(--gold)}
+
+/* manifesto: detalhe de legenda */
+.duo .a{border-radius:260px 260px 0 0}
+.duo .b{border-radius:0}
+.duo::before{content:"";position:absolute;left:-14px;top:-14px;width:68%;height:72%;border:1px solid rgba(200,169,106,.35);border-radius:274px 274px 0 0;pointer-events:none}
+.duo .tag{border-radius:2px;background:rgba(10,12,11,.55)}
+
+/* ---------- um dia na casa ---------- */
+#dia{padding:clamp(70px,10vw,150px) 0;background:linear-gradient(180deg,var(--bg),#0d1210 50%,var(--bg))}
+.day{display:grid;gap:34px;align-items:center;margin-top:clamp(40px,7vw,100px)}
+.day:first-of-type{margin-top:0}
+.day .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg3);clip-path:inset(0 0 100% 0);transition:clip-path 1.5s cubic-bezier(.2,.8,.2,1)}
+.day .ph.in{clip-path:inset(0 0 0 0)}
+.day .ph img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.day .ph::after{content:"";position:absolute;inset:12px;border:1px solid rgba(234,214,163,.35);pointer-events:none}
+.day .tx .clock{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(4.4rem,12vw,9rem);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(200,169,106,.7);display:block;margin-bottom:6px}
+.day .tx h3{font-size:clamp(1.8rem,3.6vw,2.9rem);font-weight:400;margin:10px 0 16px}
+.day .tx h3 em{color:var(--gold2);font-weight:400}
+.day .tx p{color:var(--mut);font-weight:300;max-width:44ch;line-height:1.75}
+.day .go{margin-top:26px;display:inline-flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;font-weight:600;color:var(--gold2);padding-bottom:8px;border-bottom:1px solid rgba(200,169,106,.5);transition:gap .4s,color .3s}
+.day .go:hover{gap:24px;color:#fff}
+@media(min-width:900px){
+  .day{grid-template-columns:1fr 1fr;gap:clamp(60px,8vw,130px)}
+  .day:nth-of-type(even) .ph{order:2}
+  .day .ph{aspect-ratio:5/6}
+}
+
+/* ---------- arcos mais finos ---------- */
+.arc h3{font-weight:400}
+.arc .fr{border-color:rgba(200,169,106,.35)}
+.arc .fr::after{content:"";position:absolute;inset:-1px;border-radius:999px 999px 6px 6px;box-shadow:inset 0 0 0 1px rgba(234,214,163,.0);transition:box-shadow .5s;pointer-events:none}
+.arc:hover .fr::after{box-shadow:inset 0 0 0 1px rgba(234,214,163,.6)}
+
+/* ---------- planta: moldura e legenda ---------- */
+.pl-wrap{border:0}
+.pl-wrap::before,.pl-wrap::after{content:"";position:absolute;z-index:6;width:34px;height:34px;border:1px solid rgba(23,18,8,.55);pointer-events:none}
+.pl-wrap::before{left:14px;top:14px;border-right:0;border-bottom:0}
+.pl-wrap::after{right:14px;top:14px;border-left:0;border-bottom:0}
+@media(max-width:640px){.pl-wrap::before,.pl-wrap::after{display:none}}
+.pl-cap{padding:30px var(--pad) 6px;text-align:center;background:var(--bg);min-height:116px}
+.pl-cap b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:clamp(1.5rem,3vw,2.1rem);color:var(--gold2)}
+.pl-cap span{display:block;max-width:62ch;margin:6px auto 0;color:var(--mut);font-weight:300;font-size:.92rem;transition:opacity .3s}
+.pl-cap.sw b,.pl-cap.sw span{opacity:0}
+.pl-cap b,.pl-cap span{transition:opacity .3s}
+.pl-ui,.pl-tools button,.pl-hint,.pl-gate button{border-radius:2px}
+.pl-ui button{border-radius:2px;letter-spacing:.08em;text-transform:uppercase;font-size:.66rem}
+.pl-ui{border-radius:2px}
+.pl-tools button{border-radius:2px;text-transform:uppercase;letter-spacing:.1em;font-size:.66rem}
+.pl-gate button{letter-spacing:.14em;text-transform:uppercase;font-size:.72rem}
+
+/* ---------- detalhes finos ---------- */
+.feat{counter-reset:f}
+.fc{counter-increment:f;padding:34px 28px 36px}
+.fc::before{content:"0" counter(f);position:absolute;right:24px;top:22px;font-family:var(--serif);font-style:italic;color:rgba(168,163,150,.7);font-size:1.05rem}
+.fc::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fc:hover::after{width:100%}
+.fc svg{width:56px;height:56px;padding:13px;border:1px solid rgba(200,169,106,.4);border-radius:50%;stroke-width:1.1;margin-bottom:22px;transition:.5s}
+.fc:hover svg{background:var(--gold);stroke:#14110a;border-color:var(--gold)}
+.fc h4{font-weight:400;font-size:1.6rem}
+
+/* ---------- potencial ---------- */
+.dc{border-radius:0}
+.dc em{font-weight:300}
+.dc h4{font-weight:400}
+.sim{border-radius:0}
+
+/* ---------- visita e rodapé ---------- */
+#visita::after{content:"";position:absolute;z-index:2;inset:clamp(14px,3vw,34px);border:1px solid rgba(234,214,163,.22);pointer-events:none}
+.foot{padding:clamp(50px,8vw,100px) var(--pad) calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center;overflow:hidden}
+.foot .mark{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,11.5vw,10rem);letter-spacing:.14em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(200,169,106,.38);white-space:nowrap;text-transform:uppercase}
+.foot .sm{margin-top:clamp(28px,4vw,50px);display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;font-size:.76rem;color:var(--mut);border-top:1px solid var(--line);padding-top:22px;text-align:left}
+.foot b{color:var(--ink);font-weight:600}
+footer{display:none}
+
+/* ---------- indice lateral ---------- */
+#dots{position:fixed;right:20px;top:50%;transform:translateY(-50%);z-index:110;display:none;flex-direction:column;gap:14px;transition:opacity .4s}
+@media(min-width:1100px){#dots{display:flex}}
+body.lock #dots,body.menu #dots{opacity:0;pointer-events:none}
+#dots a{position:relative;width:11px;height:11px;display:block}
+#dots a::before{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px;border-radius:50%;background:rgba(244,239,230,.45);transition:.4s}
+#dots a.on::before{width:11px;height:11px;margin:-5.5px;background:transparent;border:1px solid var(--gold2);box-shadow:inset 0 0 0 3px var(--gold)}
+#dots a span{position:absolute;right:24px;top:50%;transform:translate(8px,-50%);white-space:nowrap;font-size:.64rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);opacity:0;pointer-events:none;transition:.35s;padding:5px 10px;background:rgba(10,12,11,.7);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#dots a:hover span{opacity:1;transform:translate(0,-50%)}
+
+/* ---------- visor do tour: linha de progresso ---------- */
+.t-prog{height:1px;background:rgba(255,255,255,.16);margin-bottom:14px;position:relative}
+.t-prog i{position:absolute;left:0;top:-0.5px;height:2px;background:var(--gold2);width:0;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.t-top h3{font-weight:400}
+.chips button,.xbtn,.nv{transition:.35s}
+
 @media(prefers-reduced-motion:reduce){
   *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
   html{scroll-behavior:auto}.rv{opacity:1;transform:none}
@@ -328,17 +458,21 @@ body.lock #wa,body.menu #wa,#wa.off{opacity:0;pointer-events:none;transform:tran
 
 <div id="menu">
   <a href="#casa"><small>01</small>A casa</a>
-  <a href="#tour-sec"><small>02</small>Tour pelos ambientes</a>
-  <a href="#planta"><small>03</small>Planta 3D</a>
-  <a href="#negocio"><small>04</small>Potencial</a>
-  <a href="#local"><small>05</small>Localização</a>
-  <a href="#visita"><small>06</small>Agendar visita</a>
+  <a href="#dia"><small>02</small>Um dia na casa</a>
+  <a href="#tour-sec"><small>03</small>Tour pelos ambientes</a>
+  <a href="#planta"><small>04</small>Planta 3D</a>
+  <a href="#detalhes"><small>05</small>Detalhes</a>
+  <a href="#negocio"><small>06</small>Potencial</a>
+  <a href="#local"><small>07</small>Localização</a>
+  <a href="#visita"><small>08</small>Agendar visita</a>
 </div>
 
 <main>
 <!-- HERO -->
 <section id="hero">
   <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-frame"></div>
+  <div class="hero-dots" id="heroDots"><i class="on"></i><i></i><i></i></div>
   <div class="wrap hero-in">
     <span class="eyebrow">Praia de Cotovelo · Parnamirim · RN</span>
     <h1 id="h1"></h1>
@@ -368,7 +502,7 @@ body.lock #wa,body.menu #wa,#wa.off{opacity:0;pointer-events:none;transform:tran
 <section id="casa">
   <div class="wrap mani">
     <div>
-      <span class="eyebrow rv">A casa</span>
+      <span class="eyebrow rv"><i>01</i>A casa</span>
       <h2 class="rv d1">Sofisticação, conforto e <em>natureza</em> no mesmo endereço.</h2>
       <p class="lead rv d2">Em uma das praias mais tranquilas do litoral potiguar, esta residência une arquitetura moderna, acabamento de alto padrão e um jardim que abraça a casa inteira. Sete suítes bem iluminadas e ventiladas, salas amplas para receber e uma área de lazer pensada para o dia inteiro.</p>
       <ul class="ticks rv d3">
@@ -386,11 +520,55 @@ body.lock #wa,body.menu #wa,#wa.off{opacity:0;pointer-events:none;transform:tran
   </div>
 </section>
 
+<!-- UM DIA NA CASA -->
+<section id="dia">
+  <div class="wrap">
+    <div class="head">
+      <span class="eyebrow rv"><i>02</i>Um dia na casa</span>
+      <h2 class="rv d1">Do primeiro café ao <em>último brinde.</em></h2>
+      <p class="lead rv d2">Três momentos para imaginar a rotina de quem mora, ou se hospeda, em Cotovelo.</p>
+    </div>
+
+    <article class="day">
+      <div class="ph" data-room="suites"><img id="dayA" data-speed="0.07" alt="Suíte com varanda e vista"></div>
+      <div class="tx">
+        <span class="clock rv">Manhã</span>
+        <span class="eyebrow rv d1">Suíte master</span>
+        <h3 class="rv d1">Acordar com a <em>luz do litoral.</em></h3>
+        <p class="rv d2">A suíte master tem varanda ampla e pode funcionar como área privativa no térreo. Janelas grandes, ar split e muita luz natural em todas as sete suítes.</p>
+        <button class="go rv d3" type="button" data-open="suites">Ver as suítes <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="ph"><img id="dayB" data-speed="0.07" alt="Piscina com gazebo e espreguiçadeiras"></div>
+      <div class="tx">
+        <span class="clock rv">Tarde</span>
+        <span class="eyebrow rv d1">Piscina e jardim</span>
+        <h3 class="rv d1">Piscina, deck e <em>sombra de gazebo.</em></h3>
+        <p class="rv d2">Espreguiçadeiras, gazebo e um jardim paisagístico que abraça a piscina. O lugar para os dias longos de verão, sem pressa.</p>
+        <button class="go rv d3" type="button" data-open="piscina">Ver a piscina <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+
+    <article class="day">
+      <div class="ph"><img id="dayC" data-speed="0.07" alt="Área gourmet com mesa"></div>
+      <div class="tx">
+        <span class="clock rv">Noite</span>
+        <span class="eyebrow rv d1">Área gourmet</span>
+        <h3 class="rv d1">A mesa grande de <em>todo mundo.</em></h3>
+        <p class="rv d2">A área gourmet é integrada à piscina, com mesa para receber a família e os amigos perto da churrasqueira. Onde a conversa se estende.</p>
+        <button class="go rv d3" type="button" data-open="gourmet">Ver a área gourmet <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+  </div>
+</section>
+
 <!-- ARCOS / TOUR -->
 <section id="tour-sec">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow rv">Tour pela casa</span>
+      <span class="eyebrow rv"><i>03</i>Tour pela casa</span>
       <h2 class="rv d1">Entre por um <em>arco.</em></h2>
       <p class="lead rv d2">Escolha um ambiente e percorra a casa como se estivesse lá. Toque em um arco para abrir o tour em tela cheia.</p>
     </div>
@@ -402,7 +580,7 @@ body.lock #wa,body.menu #wa,#wa.off{opacity:0;pointer-events:none;transform:tran
 <section id="planta">
   <div class="wrap">
     <div class="head" style="margin-bottom:clamp(30px,5vw,60px)">
-      <span class="eyebrow rv">Planta 3D interativa</span>
+      <span class="eyebrow rv"><i>04</i>Planta 3D interativa</span>
       <h2 class="rv d1">A casa inteira na <em>ponta dos dedos.</em></h2>
       <p class="lead rv d2">Gire, aproxime e navegue entre o térreo, o 1º andar e a área de lazer. Toque nos pontos dourados para ver as fotos reais de cada ambiente.</p>
     </div>
@@ -421,6 +599,7 @@ body.lock #wa,body.menu #wa,#wa.off{opacity:0;pointer-events:none;transform:tran
     <div class="pl-gate" id="plGate"><button id="plGo">Toque para explorar em 3D</button></div>
     <div class="pl-fail" id="plFail">Não foi possível carregar o 3D neste aparelho. Use o tour pelos arcos acima.</div>
   </div>
+  <div class="pl-cap" id="plCap"><b id="plCapT">Visão geral</b><span id="plCapD">Fachada, telhado com energia solar, garagem coberta e a área de lazer ao fundo.</span></div>
   <p class="pl-note">Representação ilustrativa feita a partir das fotos e da descrição do anúncio. Com a planta oficial do imóvel, o modelo fica fiel à casa real.</p>
 </section>
 
@@ -428,7 +607,7 @@ body.lock #wa,body.menu #wa,#wa.off{opacity:0;pointer-events:none;transform:tran
 <section id="detalhes">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow rv">Detalhes</span>
+      <span class="eyebrow rv"><i>05</i>Detalhes</span>
       <h2 class="rv d1">Pensada em cada <em>detalhe.</em></h2>
     </div>
     <div class="feat">
@@ -448,7 +627,7 @@ body.lock #wa,body.menu #wa,#wa.off{opacity:0;pointer-events:none;transform:tran
 <section id="negocio">
   <div class="wrap">
     <div class="head">
-      <span class="eyebrow rv">Potencial</span>
+      <span class="eyebrow rv"><i>06</i>Potencial</span>
       <h2 class="rv d1">Um imóvel, vários <em>destinos.</em></h2>
       <p class="lead rv d2">Ideal para morar e também para investir em hospedagem. A estrutura e a localização abrem espaço para diferentes ideias de negócio.</p>
     </div>
@@ -484,7 +663,7 @@ body.lock #wa,body.menu #wa,#wa.off{opacity:0;pointer-events:none;transform:tran
   <div class="wrap">
     <div class="loc">
       <div>
-        <span class="eyebrow rv">Localização</span>
+        <span class="eyebrow rv"><i>07</i>Localização</span>
         <h2 class="rv d1">Uma das praias mais <em>belas</em> do Rio Grande do Norte.</h2>
         <p class="lead rv d2">A Praia de Cotovelo é conhecida pela tranquilidade e pela beleza natural. Fica a poucos minutos de Natal, com acesso fácil a restaurantes, supermercados e vias principais.</p>
         <div class="addr rv d3"><b>Avenida José Seabra</b>Cotovelo (Distrito Litoral), Parnamirim, RN · CEP 59161-033</div>
@@ -504,7 +683,7 @@ body.lock #wa,body.menu #wa,#wa.off{opacity:0;pointer-events:none;transform:tran
 <section id="visita">
   <div class="bgp"><img id="visImg" data-speed="0.12" alt=""></div>
   <div class="wrap">
-    <span class="eyebrow rv">Visita</span>
+    <span class="eyebrow rv"><i>08</i>Visita</span>
     <h2 class="rv d1">Venha viver a <em>atmosfera</em> da casa.</h2>
     <p class="lead rv d2">Agende uma visita ou faça a sua proposta. Uma oportunidade única de adquirir um imóvel que une luxo, conforto e potencial de investimento.</p>
     <a class="pill fill js-visita rv d3" href="#visita" target="_blank" rel="noopener">Agendar visita</a>
@@ -512,10 +691,14 @@ body.lock #wa,body.menu #wa,#wa.off{opacity:0;pointer-events:none;transform:tran
 </section>
 </main>
 
-<footer>
-  <span><b>Casa Cotovelo</b> · Praia de Cotovelo, Parnamirim, RN</span>
-  <span>Fotos e informações do anúncio original · Site criado por <b>João Gabriel Geo</b></span>
-</footer>
+<div class="foot">
+  <span class="mark">Casa Cotovelo</span>
+  <div class="sm">
+    <span><b>Casa Cotovelo</b> · Praia de Cotovelo, Parnamirim, RN</span>
+    <span>Fotos e informações do anúncio original · Site criado por <b>João Gabriel Geo</b></span>
+  </div>
+</div>
+<nav id="dots" aria-label="Seções"></nav>
 
 <a id="wa" class="js-visita" href="#visita" target="_blank" rel="noopener">
   <svg viewBox="0 0 24 24"><path d="M5 3h14a3 3 0 013 3v9a3 3 0 01-3 3H10l-5 4v-4H5a3 3 0 01-3-3V6a3 3 0 013-3z"/></svg>
@@ -536,6 +719,7 @@ body.lock #wa,body.menu #wa,#wa.off{opacity:0;pointer-events:none;transform:tran
     <button class="nv n" id="tNext" aria-label="Próxima foto"><svg viewBox="0 0 20 20"><path d="M8 3l7 7-7 7"/></svg></button>
   </div>
   <div class="t-info">
+    <div class="t-prog"><i id="tProg"></i></div>
     <p id="tDesc"></p>
     <div class="t-row"><div class="thumbs" id="tThumbs"></div><span class="cnt" id="tCnt"></span></div>
     <div class="chips" id="tChips"></div>
@@ -646,7 +830,7 @@ function showPhoto(){
   tmp.onload=function(){apply(tmp.src)};
   tmp.onerror=function(){if(tmp.src.indexOf('.webp')>-1){tmp.src=fullJpg(n)}else{apply(tmp.src)}};
   setTimeout(function(){tmp.src=full(n)},150);
-  el.cnt.textContent=pad(T.i+1)+' / '+pad(r.fotos.length);
+  el.cnt.textContent=pad(T.i+1)+' / '+pad(r.fotos.length);document.getElementById('tProg').style.width=((T.i+1)/r.fotos.length*100)+'%';
   [].forEach.call(el.th.children,function(b,k){b.classList.toggle('on',k===T.i)});
   var nx=r.fotos[(T.i+1)%r.fotos.length];var pre=new Image();pre.referrerPolicy='no-referrer';pre.src=full(nx);
 }
@@ -747,6 +931,58 @@ onScroll();
 /* esconde o botão flutuante enquanto o 3D está na tela (não cobre os controles) */
 (function(){var w=document.getElementById('wa'),pl=document.getElementById('plWrap');
   new IntersectionObserver(function(es){w.classList.toggle('off',es[0].isIntersecting)},{threshold:.15}).observe(pl)})();
+
+
+/* ===== refinamento: um dia na casa, indicadores, legenda 3D, índice lateral ===== */
+(function(){
+  /* fotos da seção "um dia" */
+  [['dayA',12],['dayB',1],['dayC',9]].forEach(function(p){
+    var old=document.getElementById(p[0]);var im=mk(thumbBig(p[1]),old.alt);im.id=p[0];im.setAttribute('data-speed','0.07');old.replaceWith(im);
+  });
+  function thumbBig(n){return full(n)}
+  [].forEach.call(document.querySelectorAll('.day .ph'),function(ph){
+    ph.addEventListener('click',function(){var b=ph.parentElement.querySelector('[data-open]');if(b)abrirTour(b.getAttribute('data-open'))});
+    ph.style.cursor='pointer';
+  });
+  [].forEach.call(document.querySelectorAll('[data-open]'),function(b){b.addEventListener('click',function(){abrirTour(b.getAttribute('data-open'))})});
+  /* revela as fotos ao entrar na tela */
+  var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io2.unobserve(e.target)}})},{threshold:.2});
+  [].forEach.call(document.querySelectorAll('.day .ph'),function(n){io2.observe(n)});
+  pxEls=[].slice.call(document.querySelectorAll('[data-speed]'));onScroll();
+})();
+
+/* indicadores do hero acompanham a troca de fotos */
+(function(){
+  var dots=[].slice.call(document.querySelectorAll('#heroDots i')),k=0;
+  setInterval(function(){dots[k].classList.remove('on');k=(k+1)%dots.length;void dots[k].offsetWidth;dots[k].classList.add('on')},7000);
+})();
+
+/* legenda da planta 3D muda com o modo */
+(function(){
+  var CAP={
+    geral:['Visão geral','Fachada, telhado com energia solar, garagem coberta e a área de lazer ao fundo.'],
+    terreo:['Térreo','Hall e escada, sala de estar em 3 ambientes, sala de jantar, cozinha com copa, suíte master e garagem para 4 carros.'],
+    andar1:['1º andar','Quatro suítes, varanda superior e o pé-direito duplo que abre a sala para a luz.'],
+    lazer:['Lazer','Piscina com deck e gazebo, área gourmet com pergolado, duas suítes e o gramado para esportes.']
+  };
+  var cap=document.getElementById('plCap'),t=document.getElementById('plCapT'),d=document.getElementById('plCapD');
+  [].forEach.call(document.querySelectorAll('#plUi button'),function(b){
+    b.addEventListener('click',function(){
+      var c=CAP[b.getAttribute('data-m')];if(!c)return;
+      cap.classList.add('sw');setTimeout(function(){t.textContent=c[0];d.textContent=c[1];cap.classList.remove('sw')},260);
+    });
+  });
+})();
+
+/* índice lateral por seções */
+(function(){
+  var S=[['hero','Início'],['casa','A casa'],['dia','Um dia'],['tour-sec','Tour'],['planta','Planta 3D'],['detalhes','Detalhes'],['negocio','Potencial'],['local','Localização'],['visita','Visita']];
+  var nav=document.getElementById('dots');
+  S.forEach(function(x){var a=document.createElement('a');a.href='#'+x[0];a.setAttribute('aria-label',x[1]);a.innerHTML='<span>'+x[1]+'</span>';nav.appendChild(a)});
+  var links=[].slice.call(nav.children);
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var k=S.findIndex(function(x){return x[0]===e.target.id});links.forEach(function(l,i){l.classList.toggle('on',i===k)})}})},{rootMargin:'-45% 0px -50% 0px'});
+  S.forEach(function(x){var n=document.getElementById(x[0]);if(n)io.observe(n)});
+})();
 
 /* ===== abertura ===== */
 window.addEventListener('load',function(){setTimeout(function(){document.body.classList.add('ready')},1400)});
