@@ -50,7 +50,7 @@ body.embed .topo,body.embed .casas,body.embed .dock,body.embed .aviso,body.embed
 <div id="carregando">Montando a casa em 3D…</div>
 <div id="cena"></div>
 <div id="rotulos"></div>
-<div class="topo"><span class="marca">Casa no Massiambu</span><a class="volta" href="../">Voltar</a><a href="https://wa.me/553121810827?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Casa%20no%20Massiambu%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener">WhatsApp</a></div>
+<div class="topo"><span class="marca">Casa no Maciambu</span><a class="volta" href="../">Voltar</a><a href="https://wa.me/553121810827?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Casa%20no%20Maciambu%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener">WhatsApp</a></div>
 <div class="casas" id="casas" hidden></div>
 <div class="aviso" id="aviso"><button class="x" id="avx" aria-label="Fechar">×</button><b>Planta ilustrativa</b>Montada a partir das fotos e da descrição do anúncio. Com a planta real do proprietário, as medidas ficam exatas.</div>
 <div class="dica" id="dica">Arraste para girar · pince para aproximar</div>
@@ -68,7 +68,7 @@ import * as THREE from './vendor/three.module.min.js';
 import { OrbitControls } from './vendor/OrbitControls.js';
 import { CSS2DRenderer, CSS2DObject } from './vendor/CSS2DRenderer.js';
 
-const CFG = {"tema": {"sky": "#dfe8d2", "parede": "#efe3c6", "piso": "#e9dfca", "telha": "#a4552f", "grama": "#6ea34e", "muro": "#e8dcc0", "colcha": "#a8b98a"}, "casas": [{"nome": "Casa no Massiambu", "nomeCurto": "Casa", "frente": "s", "lote": {"w": 26, "d": 32}, "comodos": [{"n": "Sala", "k": "sala", "x0": 5, "x1": 12, "z0": 6, "z1": 13, "a": 0}, {"n": "Cozinha", "k": "cozinha", "x0": 12, "x1": 18, "z0": 6, "z1": 13, "a": 0}, {"n": "Quarto 1", "k": "quarto", "x0": 5, "x1": 11.5, "z0": 13, "z1": 18.5, "a": 0}, {"n": "Quarto 2", "k": "quarto", "x0": 11.5, "x1": 18, "z0": 13, "z1": 18.5, "a": 0}, {"n": "Banheiro", "k": "banheiro", "x0": 18, "x1": 21.5, "z0": 13, "z1": 18.5, "a": 0}], "ext": [{"k": "piso", "x0": 5, "x1": 18, "z0": 20, "z1": 29, "n": "Pátio e vaga"}], "arvores": [[2.5, 4, 1.2], [23, 5, 1.1], [23, 28, 1.2], [2.5, 29, 1]], "carros": [[9, 24, 0]]}]};
+const CFG = {"tema": {"sky": "#dfe8d2", "parede": "#efe3c6", "piso": "#e9dfca", "telha": "#a4552f", "grama": "#6ea34e", "muro": "#e8dcc0", "colcha": "#a8b98a"}, "casas": [{"nome": "Casa no Maciambu", "nomeCurto": "Casa", "frente": "s", "lote": {"w": 26, "d": 32}, "comodos": [{"n": "Sala", "k": "sala", "x0": 5, "x1": 12, "z0": 6, "z1": 13, "a": 0}, {"n": "Cozinha", "k": "cozinha", "x0": 12, "x1": 18, "z0": 6, "z1": 13, "a": 0}, {"n": "Quarto 1", "k": "quarto", "x0": 5, "x1": 11.5, "z0": 13, "z1": 18.5, "a": 0}, {"n": "Quarto 2", "k": "quarto", "x0": 11.5, "x1": 18, "z0": 13, "z1": 18.5, "a": 0}, {"n": "Banheiro", "k": "banheiro", "x0": 18, "x1": 21.5, "z0": 13, "z1": 18.5, "a": 0}, {"n": "Garagem coberta e tanque", "k": "garagem", "x0": 0.8, "x1": 4.7, "z0": 6, "z1": 13, "a": 0, "tanque": true}], "ext": [{"k": "piso", "x0": 5, "x1": 18, "z0": 20, "z1": 29, "n": "Pátio"}], "arvores": [[2.5, 4, 1.2], [23, 5, 1.1], [23, 28, 1.2], [2.5, 29, 1]], "carros": [[2.75, 9.6, 0]]}]};
 
 /* ============ base ============ */
 const MOBILE = innerWidth < 900 || /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
@@ -375,7 +375,12 @@ function mobiliar(g, r, y, cx, cz, w, d) {
   } else if (k === 'cozinha') {
     caixa(g, w - .5, .9, .6, M.movel, cx, base, r.z0 + .4); caixa(g, w - .5, .06, .66, M.preto, cx, base + .9, r.z0 + .4);
     caixa(g, .75, 1.8, .7, M.inox, r.x1 - .55, base, r.z1 - .5);
-    if (d > 3.4 && w > 3.4) { caixa(g, 1.5, .06, .9, M.mesa, cx, base + .74, cz + .6); caixa(g, 1.5, .74, .1, M.madeira, cx, base, cz + .6); }
+    if (d > 3.4 && w > 3.4) {
+      caixa(g, 1.5, .06, .9, M.mesa, cx, base + .74, cz + .6); caixa(g, 1.5, .74, .1, M.madeira, cx, base, cz + .6);
+      for (const [dx, dz, sg] of [[-.4, -.5, 1], [.4, -.5, 1], [-.4, .5, -1], [.4, .5, -1]]) { // 4 cadeiras
+        caixa(g, .42, .45, .42, M.madeira, cx + dx, base, cz + .6 + dz); caixa(g, .42, .5, .06, M.madeira, cx + dx, base + .45, cz + .6 + dz - sg * .18);
+      }
+    }
   } else if (k === 'banheiro') {
     caixa(g, .4, .4, .55, M.branco, r.x0 + .4, base, r.z0 + .45); caixa(g, .5, .9, .4, M.branco, r.x1 - .4, base, r.z0 + .35);
     caixa(g, .9, 2.0, .9, M.vidro, r.x1 - .6, base, r.z1 - .6);
@@ -389,6 +394,11 @@ function mobiliar(g, r, y, cx, cz, w, d) {
     caixa(g, 2.4, .08, 1.3, M.sinuca, cx, base + .8, cz); caixa(g, 2.5, .8, 1.4, M.madeira, cx, base, cz);
   } else if (k === 'garagem') {
     // vagas desenhadas por carros do config
+    if (r.tanque) { // tanque da área de serviço
+      caixa(g, .6, .85, .5, M.branco, r.x0 + .5, base, r.z0 + .45);
+      caixa(g, .5, .05, .4, M.inox, r.x0 + .5, base + .85, r.z0 + .45);
+      caixa(g, .06, .22, .06, M.inox, r.x0 + .5, base + .9, r.z0 + .2);
+    }
   }
 }
 
