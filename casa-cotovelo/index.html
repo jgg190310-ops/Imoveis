@@ -354,7 +354,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .day:first-of-type{margin-top:0}
 .day .ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--bg3);clip-path:inset(0 0 100% 0);transition:clip-path 1.5s cubic-bezier(.2,.8,.2,1)}
 .day .ph.in{clip-path:inset(0 0 0 0)}
-.day .ph img{position:absolute;left:0;top:-10%;width:100%;height:120%;object-fit:cover;will-change:transform}
+.day .ph img{position:absolute;left:-5%;top:-10%;width:110%;height:120%;object-fit:cover;will-change:transform}
 .day .ph::after{content:"";position:absolute;inset:12px;border:1px solid rgba(234,214,163,.35);pointer-events:none}
 .day .tx .clock{font-family:var(--serif);font-style:italic;font-weight:300;font-size:clamp(4.4rem,12vw,9rem);line-height:.9;color:transparent;-webkit-text-stroke:1px rgba(200,169,106,.7);display:block;margin-bottom:6px}
 .day .tx h3{font-size:clamp(1.8rem,3.6vw,2.9rem);font-weight:400;margin:10px 0 16px}
@@ -410,7 +410,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 /* ---------- visita e rodapé ---------- */
 #visita::after{content:"";position:absolute;z-index:2;inset:clamp(14px,3vw,34px);border:1px solid rgba(234,214,163,.22);pointer-events:none}
 .foot{padding:clamp(50px,8vw,100px) var(--pad) calc(28px + env(safe-area-inset-bottom));border-top:1px solid var(--line);text-align:center;overflow:hidden}
-.foot .mark{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(2.4rem,11.5vw,10rem);letter-spacing:.14em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(200,169,106,.38);white-space:nowrap;text-transform:uppercase}
+.foot .mark{display:block;font-family:var(--serif);font-weight:300;font-size:clamp(1.6rem,7.6vw,8rem);letter-spacing:.1em;line-height:1;color:transparent;-webkit-text-stroke:1px rgba(200,169,106,.38);white-space:nowrap;text-transform:uppercase}
 .foot .sm{margin-top:clamp(28px,4vw,50px);display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;font-size:.76rem;color:var(--mut);border-top:1px solid var(--line);padding-top:22px;text-align:left}
 .foot b{color:var(--ink);font-weight:600}
 footer{display:none}
@@ -929,8 +929,10 @@ onScroll();
 })();
 
 /* esconde o botão flutuante enquanto o 3D está na tela (não cobre os controles) */
-(function(){var w=document.getElementById('wa'),pl=document.getElementById('plWrap');
-  new IntersectionObserver(function(es){w.classList.toggle('off',es[0].isIntersecting)},{threshold:.15}).observe(pl)})();
+(function(){var w=document.getElementById('wa'),seen={};
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.target.id||e.target.className]=e.isIntersecting});
+    w.classList.toggle('off',Object.keys(seen).some(function(k){return seen[k]}))},{threshold:.15});
+  [document.getElementById('plWrap'),document.getElementById('visita'),document.querySelector('.foot')].forEach(function(n){if(n)io.observe(n)})})();
 
 
 /* ===== refinamento: um dia na casa, indicadores, legenda 3D, índice lateral ===== */
