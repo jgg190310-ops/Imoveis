@@ -212,7 +212,7 @@ const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = .07;
 controls.minDistance = 8;
-controls.maxDistance = MOBILE ? 210 : 150;
+controls.maxDistance = MOBILE ? 260 : 150;
 controls.maxPolarAngle = Math.PI / 2 - .03;
 
 /* ===================== LUZ ===================== */
@@ -910,7 +910,7 @@ TODOS_S.forEach(r => rotulo(r, 'cima', Y1 + 1.75));
 /* ===================== CÂMERA E ESTADO ===================== */
 /* vista inicial: de frente, de quem chega pelo estacionamento */
 const ALVO = new THREE.Vector3(0, 1.4, 4);
-const VISTA_INICIAL = MOBILE ? new THREE.Vector3(32, 112, -132) : new THREE.Vector3(30, 62, -92);
+const VISTA_INICIAL = MOBILE ? new THREE.Vector3(10, 130, -160) : new THREE.Vector3(30, 62, -92);
 
 function irPara(pos, alvo, ms = 900) {
   const p0 = camera.position.clone(), a0 = controls.target.clone();
@@ -991,7 +991,7 @@ document.getElementById('btnVista').addEventListener('click', () => {
   if (emPlanta) {
     abrirPiso('cima');
     aplicar();
-    irPara(new THREE.Vector3(0, MOBILE ? 166 : 152, .01), new THREE.Vector3(0, 0, 0));
+    irPara(new THREE.Vector3(0, MOBILE ? 190 : 152, .01), new THREE.Vector3(0, 0, 0));
   } else {
     abrirPiso('fechado');
     aplicar(); reset();
