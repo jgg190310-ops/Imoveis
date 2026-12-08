@@ -240,7 +240,8 @@ scene.add(new THREE.DirectionalLight('#dceeff', .38).translateX(26).translateY(1
 /* ===================== MEDIDAS =====================
    Lote aproximado de 18 m (X) por 32 m (Z), dentro de condomínio fechado.
    Z = 0 no portão da rua, Z = 32 no fundo. O sobrado fica ao fundo; a garagem
-   coberta fica sob a varanda do andar de cima. À esquerda (oeste) fica o
+   coberta fica sob a varanda do andar de cima. A casa é simétrica em torno do
+   eixo central (x = 9). À esquerda (oeste) fica o
    quiosque com churrasqueira e, à direita, a piscina com deck e o pergolado
    da sinuca. Atrás da casa fica a área zen com as redes.
    Modelo montado a partir das fotos, sem planta oficial: medidas e divisões
@@ -252,21 +253,20 @@ const LAJE = .22;
 const Y0  = .3;
 const Y2  = Y0 + PD + LAJE;
 const PDS = 2.9;
-const CASA = { x0: 2.5, x1: 15, z0: 19, z1: 29 };
+const CASA = { x0: 3, x1: 15, z0: 19, z1: 29 };
 
 const T = {
-  sala:    { x0: 2.5, x1: 7.2, z0: 19,   z1: 24.5, n: 'Sala de estar e jantar', foto: '87/874648811822641' },
-  cozinha: { x0: 2.5, x1: 7.2, z0: 24.5, z1: 29,   n: 'Cozinha',                foto: '81/814611330873731' },
-  escada:  { x0: 7.2, x1: 9,   z0: 24.5, z1: 29,   n: 'Escada',                 foto: '98/981695215658312' },
-  suite:   { x0: 9,   x1: 15,  z0: 24.5, z1: 29,   n: 'Suíte 1 · térreo',       foto: '91/917603334446254', nota: 'Foto de uma das suítes' },
-  garagem: { x0: 9,   x1: 15,  z0: 17.4, z1: 24.5, n: 'Garagem coberta' }
+  sala:    { x0: 3,    x1: 7.5,  z0: 19,   z1: 24.5, n: 'Sala de estar e jantar', foto: '87/874648811822641' },
+  cozinha: { x0: 3,    x1: 7.5,  z0: 24.5, z1: 29,   n: 'Cozinha',                foto: '81/814611330873731' },
+  escada:  { x0: 7.5,  x1: 10.5, z0: 17.4, z1: 29,   n: 'Hall e escada',          foto: '98/981695215658312' },
+  suite:   { x0: 10.5, x1: 15,   z0: 24.5, z1: 29,   n: 'Suíte 1 · térreo',       foto: '91/917603334446254', nota: 'Foto de uma das suítes' },
+  garagem: { x0: 10.5, x1: 15,   z0: 17.4, z1: 24.5, n: 'Garagem coberta' }
 };
 const A = {
-  q1:   { x0: 2.5, x1: 7.2, z0: 19,   z1: 24.5, n: 'Suíte 2', foto: '88/883632218159342', nota: 'Foto de uma das suítes' },
-  q3:   { x0: 2.5, x1: 7.2, z0: 24.5, z1: 29,   n: 'Suíte 3', foto: '94/948630695295462', nota: 'Foto de uma das suítes' },
-  hall: { x0: 7.2, x1: 9,   z0: 19,   z1: 24.6, n: 'Corredor' },
-  q2:   { x0: 9,   x1: 15,  z0: 19,   z1: 24.5, n: 'Suíte 4', foto: '91/917603334446254', nota: 'Foto de uma das suítes' },
-  q4:   { x0: 9,   x1: 15,  z0: 24.5, z1: 29,   n: 'Suíte 5', foto: '88/883632218159342', nota: 'Foto de uma das suítes' }
+  q1:   { x0: 3,    x1: 7.5,  z0: 19,   z1: 24.5, n: 'Suíte 2', foto: '88/883632218159342', nota: 'Foto de uma das suítes' },
+  q3:   { x0: 3,    x1: 7.5,  z0: 24.5, z1: 29,   n: 'Suíte 3', foto: '94/948630695295462', nota: 'Foto de uma das suítes' },
+  q2:   { x0: 10.5, x1: 15,   z0: 19,   z1: 24.5, n: 'Suíte 4', foto: '91/917603334446254', nota: 'Foto de uma das suítes' },
+  q4:   { x0: 10.5, x1: 15,   z0: 24.5, z1: 29,   n: 'Suíte 5', foto: '88/883632218159342', nota: 'Foto de uma das suítes' }
 };
 const EXT = {
   gourmet: { x0: .5,   x1: 6.5,  z0: 4,    z1: 19,   n: 'Quiosque com churrasqueira', foto: '97/974675094393080' },
@@ -274,8 +274,8 @@ const EXT = {
   deck:    { x0: 10.8, x1: 17.4, z0: 4.4,  z1: 14.4, n: 'Deck da piscina',      foto: '89/894662699393548' },
   piscina: { x0: 12.2, x1: 16,   z0: 5.6,  z1: 12.6, n: 'Piscina',              foto: '79/796605337660070' },
   sinuca:  { x0: 11,   x1: 17.2, z0: 14.6, z1: 17.3, n: 'Sinuca no pergolado',  foto: '84/845680816218574' },
-  zen:     { x0: 2.8,  x1: 15,   z0: 29.4, z1: 31.7, n: 'Área zen com 5 redes', foto: '85/854632216292342' },
-  patio:   { x0: 6.8,  x1: 10.4, z0: 1,    z1: 17,   n: 'Pátio de entrada' }
+  zen:     { x0: 3,    x1: 15,   z0: 29.4, z1: 31.7, n: 'Área zen com 5 redes', foto: '85/854632216292342' },
+  patio:   { x0: 7.5,  x1: 10.5, z0: 1,    z1: 17,   n: 'Pátio de entrada' }
 };
 
 /* ===================== MATERIAIS ===================== */
@@ -301,6 +301,27 @@ function texPedra() {
   t.anisotropy = 4;
   return t;
 }
+function texMarmore() {
+  const c = document.createElement('canvas'); c.width = c.height = 256;
+  const x = c.getContext('2d');
+  x.fillStyle = '#f2ead7'; x.fillRect(0, 0, 256, 256);
+  let sd = 11;
+  const rnd = () => (sd = (sd * 16807) % 2147483647) / 2147483647;
+  x.lineCap = 'round';
+  for (let i = 0; i < 16; i++) {
+    x.strokeStyle = `rgba(${150 + Math.round(rnd() * 40)},${118 + Math.round(rnd() * 30)},${78 + Math.round(rnd() * 30)},${.07 + rnd() * .1})`;
+    x.lineWidth = .6 + rnd() * 1.1;
+    x.beginPath();
+    let px = rnd() * 256, py = rnd() * 256; x.moveTo(px, py);
+    for (let k = 0; k < 4; k++) { px += (rnd() - .3) * 70; py += (rnd() - .5) * 50; x.quadraticCurveTo(px + (rnd() - .5) * 40, py + (rnd() - .5) * 40, px, py); }
+    x.stroke();
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 4;
+  return t;
+}
 const tPedra = texPedra();
 tPedra.repeat.set(18 / 3.2, 32 / 3.2);
 
@@ -314,6 +335,8 @@ const M = {
   pisoGourm:  std({ color: '#e4ddd0', roughness: .6 }),
   concreto:   std({ color: '#d3cec3', roughness: .99 }),
   laje:       std({ color: '#cac4b7', roughness: .95 }),
+  marmore:    std({ color: '#ffffff', roughness: .42, map: texMarmore() }),
+  tijolinho:  std({ color: '#c4743a', roughness: .85 }),
   telha:      std({ color: '#b9694b', roughness: .88 }),
   telhaBorda: std({ color: '#7d4331', roughness: .9 }),
   madeira:    std({ color: '#8a5a2f', roughness: .66 }),
@@ -595,164 +618,194 @@ function forma(x0, z0, x1, z1, r) {
   arvore(g, 24, 28, 8, 3.8);
   coqueiro(g, 22, 14, 8);
   coqueiro(g, -4, 14, 7);
-  conifera(g, 2.4, 18.4); conifera(g, 5.5, 18.4);
-  conifera(g, 8.2, 2.4); conifera(g, 10.2, 2.4);
+  conifera(g, 7.9, 2.4); conifera(g, 10.1, 2.4);
   conifera(g, 17.3, 2.6, 1.9); conifera(g, 17.3, 18.2, 1.9);
   conifera(g, 1.0, 3.2, 1.9); conifera(g, 1.0, 19.6, 1.6);
-  conifera(g, 9.3, 30.5); conifera(g, 14.4, 30.5);
-  palmeira(g, 16.9, 13.4); palmeira(g, 17.2, 19.8, 1.8);
+  palmeira(g, 16.9, 13.4); palmeira(g, 17.2, 19.8, 1.8); palmeira(g, .8, 19.8, 1.8);
+  /* caminho central de entrada e degraus até o hall */
+  caixa(g, 3.0, .05, 14.2, M.pisoGourm, CX, 0, 9.5, false);
+  caixa(g, 3.0, .1, .55, M.marmore, CX, 0, 16.725);
+  caixa(g, 3.0, .2, .25, M.marmore, CX, 0, 16.875);
 })();
 
 /* ===================== CASA (SOBRADO) ===================== */
+/* Casa contemporânea, de laje plana: tudo é espelhado em torno do eixo central (x = 9).
+   No centro, o hall de entrada de pé-direito duplo, com fachada de vidro e a escada.
+   Nas duas alas, suítes com varanda coberta, colunas de tijolinho e beiral de mármore. */
 (function casa() {
   const g = G.casa, gA = G.alto;
+  const mx = x => 2 * CX - x;
+  const mv = vs => vs.map(v => Object.assign({}, v, { a: mx(v.b), b: mx(v.a) }));
+  const parX = (gr, fixo, a0, a1, y, alt, mat, vaos = []) => {
+    parede(gr, 'x', fixo, a0, a1, y, alt, mat, vaos);
+    parede(gr, 'x', fixo, mx(a1), mx(a0), y, alt, mat, mv(vaos));
+  };
+  const parZ = (gr, fixo, a0, a1, y, alt, mat, vaos = []) => {
+    parede(gr, 'z', fixo, a0, a1, y, alt, mat, vaos);
+    parede(gr, 'z', mx(fixo), a0, a1, y, alt, mat, vaos);
+  };
+  const dupla = (fn) => { fn(1); fn(-1); };            /* chama para o lado esquerdo e o direito */
+  const X = (s, x) => s > 0 ? x : mx(x);
 
-  caixa(g, 13.3, Y0, 12.4, M.concreto, 8.75, 0, 23.2, false);
+  caixa(g, 13.0, Y0, 12.4, M.concreto, CX, 0, 23.2, false);
   [T.sala, T.cozinha, T.escada, T.suite].forEach((r, i) => piso(g, r, i === 1 ? M.pisoMolh : M.piso, Y0));
   piso(g, T.garagem, M.concreto, Y0);
+  dupla(s => piso(g, { x0: Math.min(X(s, 3), X(s, 7.5)), x1: Math.max(X(s, 3), X(s, 7.5)), z0: 17.4, z1: 19 }, M.pisoPedra, Y0, .03));
 
-  /* paredes do térreo */
-  parede(g, 'x', 19, 2.5, 9, Y0, PD, M.paredeExt, [
-    { a: 3.0, b: 4.8, y0: .05, y1: 2.4, vidro: true },
-    { a: 5.5, b: 7.0, y0: .9, y1: 2.2, vidro: true }
+  /* ---------- TÉRREO ---------- */
+  /* fachada da sala (a garagem, do outro lado, fica aberta sob a varanda) */
+  parede(g, 'x', 19, 3, 7.5, Y0, PD, M.paredeExt, [
+    { a: 3.5, b: 5.3, y0: .05, y1: 2.4, vidro: true },
+    { a: 5.8, b: 7.1, y0: .9, y1: 2.2, vidro: true }
   ]);
-  parede(g, 'z', 2.5, 19, 29, Y0, PD, M.paredeExt, [
+  parZ(g, 3, 19, 29, Y0, PD, M.paredeExt, [
     { a: 21, b: 22.8, y0: 1, y1: 2.2, vidro: true },
     { a: 26, b: 27.6, y0: 1.1, y1: 2.2, vidro: true }
   ]);
-  parede(g, 'x', 29, 2.5, 15, Y0, PD, M.paredeExt, [
+  parZ(g, 3, 17.4, 19, Y0, PD, M.paredeExt);
+  parede(g, 'x', 29, 3, 15, Y0, PD, M.paredeExt, [
     { a: 4, b: 5.8, y0: 1.1, y1: 2.2, vidro: true },
-    { a: 11.4, b: 13.2, y0: 1.2, y1: 2.2, vidro: true }
+    { a: 8.3, b: 9.7, y0: 1.1, y1: 2.2, vidro: true },
+    { a: 12.2, b: 14, y0: 1.1, y1: 2.2, vidro: true }
   ]);
-  parede(g, 'z', 15, 17.4, 29, Y0, PD, M.paredeExt);
-  parede(g, 'z', 9, 19, 29, Y0, PD, M.paredeInt, [{ a: 19.2, b: 20.4 }]);
-  parede(g, 'z', 7.2, 24.5, 29, Y0, PD, M.paredeInt, [{ a: 25.2, b: 26.4 }]);
-  parede(g, 'x', 24.5, 2.5, 7.2, Y0, PD, M.paredeInt, [{ a: 3.2, b: 5.8 }]);
-  parede(g, 'x', 24.5, 9, 15, Y0, PD, M.paredeInt, [{ a: 13.5, b: 14.6 }]);
-  /* pilares revestidos de pedra na frente da garagem */
-  pilar(g, 9.2, 17.6, Y0, PD); pilar(g, 14.8, 17.6, Y0, PD);
+  /* paredes do hall (portas para a sala e a garagem, a cozinha e a suíte) */
+  parZ(g, 7.5, 19, 29, Y0, PD, M.paredeInt, [{ a: 20, b: 21.2 }, { a: 27, b: 28.2 }]);
+  parZ(g, 7.5, 17.4, 19, Y0, PD, M.paredeExt, [{ a: 17.4, b: 19, y0: 0, y1: PD, vidro: true }]);
+  parede(g, 'x', 24.5, 3, 7.5, Y0, PD, M.paredeInt, [{ a: 3.6, b: 6.4 }]);
+  parede(g, 'x', 24.5, 10.5, 15, Y0, PD, M.paredeInt, [{ a: 13.6, b: 14.6 }]);
+  /* pilares de mármore sob as varandas */
+  dupla(s => [3.3, 5.1, 6.9].forEach(x => pilar(g, X(s, x), 17.45, Y0, PD, M.marmore)));
+
+  /* fachada de vidro do hall, com pé-direito duplo */
+  const HH = PD + LAJE + PDS;
+  caixa(g, 3.0, HH, .04, M.vidro, CX, Y0, 17.4, false);
+  [7.5, 8.5, 9.5, 10.5].forEach(x => caixa(g, .08, HH, .1, M.esquadria, x, Y0, 17.4, false));
+  caixa(g, 3.0, .08, .1, M.esquadria, CX, Y0 + 2.4, 17.4, false);
+  caixa(g, 3.0, .1, .1, M.esquadria, CX, Y0 + PD + .1, 17.4, false);
+  caixa(g, 3.0, .08, .1, M.esquadria, CX, Y0 + 4.9, 17.4, false);
+  dupla(s => caixa(g, .3, HH, .3, M.tijolinho, X(s, 7.35), Y0, 17.3));
+  /* mesma fachada de vidro nos fundos, atrás da escada */
 
   /* lajes entre pisos */
-  const L = (x0, x1, z0, z1) => caixa(gA, x1 - x0, LAJE, z1 - z0, M.laje, (x0 + x1) / 2, Y0 + PD, (z0 + z1) / 2, false);
-  L(2.4, 7.3, 19, 29.1);
-  L(7.2, 9.1, 19, 24.6);
-  L(8.9, 15.1, 17.4, 29.1);
-  L(2.8, 7, 17.4, 19);
+  const L = (x0, x1, z0, z1, mat = M.laje) => caixa(gA, x1 - x0, LAJE, z1 - z0, mat, (x0 + x1) / 2, Y0 + PD, (z0 + z1) / 2, false);
+  L(2.9, 7.6, 19, 29.1); L(10.4, 15.1, 19, 29.1);
+  L(2.9, 7.6, 17.2, 19, M.marmore); L(10.4, 15.1, 17.2, 19, M.marmore);
+  L(7.4, 10.6, 22, 24.6);
+  L(7.4, 8.25, 24.5, 29.1); L(9.75, 10.6, 24.5, 29.1);
+  /* faixa de mármore na frente das varandas */
+  dupla(s => caixa(gA, 4.6, .55, .2, M.marmore, X(s, 5.25), Y0 + PD - .33, 17.15, false));
 
-  /* escada (solida) */
+  /* escada (maciça), no centro do hall, subindo para a frente */
   for (let i = 0; i < 17; i++) {
-    caixa(g, 1.5, (i + 1) * .19, .26, M.piso, 8.1, Y0, 28.8 - i * .26, false);
+    caixa(g, 1.5, (i + 1) * .19, .26, M.piso, CX, Y0, 28.8 - i * .26, false);
   }
 
   /* ---------- ANDAR DE CIMA ---------- */
-  [A.q1, A.q3, A.q2, A.q4, A.hall].forEach(r => piso(gA, r, M.piso, Y2, .05));
-  piso(gA, { x0: 2.8, x1: 7, z0: 17.4, z1: 19 }, M.pisoPedra, Y2, .03);
-  piso(gA, { x0: 9, x1: 15, z0: 17.4, z1: 19 }, M.pisoPedra, Y2, .03);
+  [A.q1, A.q3, A.q2, A.q4].forEach(r => piso(gA, r, M.piso, Y2, .05));
+  piso(gA, { x0: 7.5, x1: 10.5, z0: 22, z1: 24.5 }, M.piso, Y2, .05);
+  piso(gA, { x0: 7.5, x1: 8.25, z0: 24.5, z1: 29 }, M.piso, Y2, .05);
+  piso(gA, { x0: 9.75, x1: 10.5, z0: 24.5, z1: 29 }, M.piso, Y2, .05);
+  dupla(s => piso(gA, { x0: Math.min(X(s, 3), X(s, 7.5)), x1: Math.max(X(s, 3), X(s, 7.5)), z0: 17.4, z1: 19 }, M.pisoPedra, Y2, .03));
 
-  parede(gA, 'x', 19, 2.5, 15, Y2, PDS, M.paredeExt, [
-    { a: 3.3, b: 6.3, y0: 0, y1: 2.3, vidro: true },
-    { a: 10.2, b: 13.8, y0: 0, y1: 2.3, vidro: true }
-  ]);
-  parede(gA, 'z', 2.5, 19, 29, Y2, PDS, M.paredeExt, [
+  parX(gA, 19, 3, 7.5, Y2, PDS, M.paredeExt, [{ a: 3.8, b: 6.8, y0: 0, y1: 2.3, vidro: true }]);
+  parZ(gA, 3, 19, 29, Y2, PDS, M.paredeExt, [
     { a: 21, b: 22.8, y0: 1, y1: 2.2, vidro: true },
     { a: 26, b: 27.6, y0: 1, y1: 2.2, vidro: true }
   ]);
-  parede(gA, 'z', 15, 19, 29, Y2, PDS, M.paredeExt, [
-    { a: 21, b: 22.8, y0: 1, y1: 2.2, vidro: true },
-    { a: 26, b: 27.4, y0: 1, y1: 2.2, vidro: true }
+  parede(gA, 'x', 29, 3, 15, Y2, PDS, M.paredeExt, [
+    { a: 3.8, b: 5.6, y0: 1.1, y1: 2.2, vidro: true },
+    { a: 8.3, b: 9.7, y0: 1.1, y1: 2.2, vidro: true },
+    { a: 12.4, b: 14.2, y0: 1.1, y1: 2.2, vidro: true }
   ]);
-  parede(gA, 'x', 29, 2.5, 15, Y2, PDS, M.paredeExt, [
-    { a: 3.6, b: 5.4, y0: 1.1, y1: 2.2, vidro: true },
-    { a: 11, b: 13, y0: 1.1, y1: 2.2, vidro: true },
-    { a: 7.6, b: 8.6, y0: 1.2, y1: 2.2, vidro: true }
+  /* paredes que cercam o vão do hall: janelas para ver o lustre e portas na ponte */
+  parZ(gA, 7.5, 19, 29, Y2, PDS, M.paredeInt, [
+    { a: 19.4, b: 21.6, y0: .9, y1: 2.3, vidro: true },
+    { a: 22.3, b: 23.3 }, { a: 27, b: 28.2 }
   ]);
-  parede(gA, 'z', 7.2, 19, 29, Y2, PDS, M.paredeInt, [{ a: 20, b: 21.1 }, { a: 24.7, b: 25.7 }]);
-  parede(gA, 'z', 9, 19, 29, Y2, PDS, M.paredeInt, [{ a: 20, b: 21.1 }, { a: 24.7, b: 25.7 }]);
-  parede(gA, 'x', 24.5, 2.5, 7.2, Y2, PDS, M.paredeInt);
-  parede(gA, 'x', 24.5, 9, 15, Y2, PDS, M.paredeInt);
+  parZ(gA, 7.5, 17.4, 19, Y2, PDS, M.paredeExt, [{ a: 17.4, b: 19, y0: 0, y1: PDS, vidro: true }]);
+  parX(gA, 24.5, 3, 7.5, Y2, PDS, M.paredeInt);
 
-  /* varandas com guarda-corpo de vidro */
-  guardaCorpo(gA, 'x', 17.45, 2.8, 7, Y2);
-  guardaCorpo(gA, 'x', 17.45, 9, 15, Y2);
-  guardaCorpo(gA, 'z', 2.82, 17.4, 19, Y2);
-  guardaCorpo(gA, 'z', 6.98, 17.4, 19, Y2);
-  guardaCorpo(gA, 'z', 9.02, 17.4, 19, Y2);
-  guardaCorpo(gA, 'z', 14.98, 17.4, 19, Y2);
-  /* guarda-corpo da escada, no andar de cima */
-  guardaCorpo(gA, 'z', 7.3, 24.7, 29, Y2);
-  guardaCorpo(gA, 'z', 8.95, 24.7, 29, Y2);
-
-  /* forro (some ao tirar o telhado) */
-  const forro = (x0, x1, z0, z1) => TETOS.push(caixa(gA, x1 - x0, .18, z1 - z0, M.laje, (x0 + x1) / 2, Y2 + PDS, (z0 + z1) / 2, false));
-  forro(2.4, 7.3, 19, 29.1); forro(7.2, 9.1, 19, 29.1); forro(8.9, 15.1, 19, 29.1);
+  /* varandas: mureta de tijolinho com vidro, colunas e guarda-corpo lateral */
+  dupla(s => {
+    const c = X(s, 5.25);
+    caixa(gA, 4.5, .5, .22, M.tijolinho, c, Y2, 17.3);
+    caixa(gA, 4.5, .6, .04, M.vidro, c, Y2 + .5, 17.3, false);
+    caixa(gA, 4.5, .05, .08, M.inox, c, Y2 + 1.1, 17.3, false);
+  });
+  guardaCorpo(gA, 'z', 3.02, 17.4, 19, Y2);
+  guardaCorpo(gA, 'z', mx(3.02), 17.4, 19, Y2);
+  /* guarda-corpos da ponte e da escada */
+  guardaCorpo(gA, 'x', 22, 7.5, 10.5, Y2);
+  guardaCorpo(gA, 'z', 8.25, 24.5, 29, Y2);
+  guardaCorpo(gA, 'z', 9.75, 24.5, 29, Y2);
 })();
 
 /* ===================== COBERTURA ===================== */
 (function cobertura() {
   const g = G.cobertura;
-  telhadoHip(g, { x0: CASA.x0, x1: CASA.x1, z0: CASA.z0, z1: CASA.z1 }, Y2 + PDS + .1, 2.1, 1.0)
-    .forEach(t => TETOS.push(t));
-  /* telhado da área gourmet: uma água, caindo para o pátio */
-  const lado = 6.9, queda = .6;
-  const ang = Math.atan2(queda, 6.4);
-  const telha = caixa(g, lado, .14, 15.8, M.telha, 3.65, 3.45, 11.5, true);
-  telha.rotation.z = -ang;
-  const calha = caixa(g, .16, .14, 15.8, M.paredeExt, 6.85, 3.0, 11.5, false);
-  TETOS.push(telha, calha);
+  const mx = x => 2 * CX - x;
+  const roofY = Y2 + PDS;
+  const topo = o => { TETOS.push(o); return o; };
+  /* lajes planas das alas, com beiral largo e faixa de mármore */
+  [[2.2, 7.3], [mx(7.3), mx(2.2)]].forEach(([x0, x1]) =>
+    topo(caixa(g, x1 - x0, .42, 29.9 - 16.7, M.marmore, (x0 + x1) / 2, roofY, (16.7 + 29.9) / 2)));
+  /* bloco central, mais alto, com a laje avançando sobre a entrada */
+  topo(caixa(g, 3.4, 1.35, 29.6 - 16.2, M.marmore, CX, roofY, (16.2 + 29.6) / 2));
+  /* colunas de tijolinho das varandas (ficam mesmo com o telhado aberto) */
+  [3.3, 5.1, 6.9].forEach(x => [x, mx(x)].forEach(px => caixa(g, .34, PDS, .34, M.tijolinho, px, Y2, 17.3)));
 })();
 
 /* ===================== MOBÍLIA DA CASA ===================== */
 (function mobilia() {
   const g = G.mob, gA = G.mobAlto;
+  const mx = x => 2 * CX - x;
 
-  /* sala de jantar */
-  caixa(g, 3.0, .02, 2.0, M.tapete, 4.75, Y0 + .01, 21.8, false);
-  caixa(g, 2.1, .08, 1.0, M.rattan, 4.75, Y0 + .72, 21.8);
+  /* sala de jantar e de estar (ala esquerda) */
+  caixa(g, 3.0, .02, 2.0, M.tapete, 5.25, Y0 + .01, 21.8, false);
+  caixa(g, 2.1, .08, 1.0, M.rattan, 5.25, Y0 + .72, 21.8);
   [[-.6, -.7], [.6, -.7], [-.6, .7], [.6, .7], [-1.15, 0], [1.15, 0]].forEach(([dx, dz]) =>
-    caixa(g, .42, .86, .42, M.rattan, 4.75 + dx, Y0, 21.8 + dz));
-  caixa(g, .1, .72, .1, M.rattan, 4.2, Y0, 21.4); caixa(g, .1, .72, .1, M.rattan, 5.3, Y0, 22.2);
-  /* sofá e TV da sala */
-  caixa(g, 2.2, .7, .9, M.sofaPreto, 3.8, Y0, 23.6);
+    caixa(g, .42, .86, .42, M.rattan, 5.25 + dx, Y0, 21.8 + dz));
+  caixa(g, .1, .72, .1, M.rattan, 4.7, Y0, 21.4); caixa(g, .1, .72, .1, M.rattan, 5.8, Y0, 22.2);
+  caixa(g, 2.2, .7, .9, M.sofaPreto, 4.3, Y0, 23.6);
   /* cozinha */
-  caixa(g, 4.4, .88, .62, M.branco, 4.7, Y0, 28.6);
-  caixa(g, 4.5, .07, .66, M.granito, 4.7, Y0 + .88, 28.6, false);
-  caixa(g, 4.0, .7, .34, M.paredeExt, 4.7, Y0 + 1.6, 28.8, false);
-  caixa(g, .62, .88, 2.2, M.branco, 2.95, Y0, 26.6);
-  caixa(g, .66, .07, 2.3, M.granito, 2.95, Y0 + .88, 26.6, false);
-  caixa(g, 1.0, 1.9, .82, M.inox, 6.4, Y0, 25.1);
-  cil(g, .6, .6, .06, M.vaso, 4.6, Y0 + .74, 25.9, 16);
-  cil(g, .08, .12, .74, M.vaso, 4.6, Y0, 25.9, 8);
-  [0, 1, 2].forEach(i => { const a = i * 2.1; caixa(g, .4, .46, .4, M.vaso, 4.6 + Math.cos(a) * 1.0, Y0, 25.9 + Math.sin(a) * 1.0); });
+  caixa(g, 4.2, .88, .62, M.branco, 5.25, Y0, 28.6);
+  caixa(g, 4.3, .07, .66, M.granito, 5.25, Y0 + .88, 28.6, false);
+  caixa(g, 3.8, .7, .34, M.paredeExt, 5.25, Y0 + 1.6, 28.8, false);
+  caixa(g, .62, .88, 2.2, M.branco, 3.45, Y0, 26.6);
+  caixa(g, .66, .07, 2.3, M.granito, 3.45, Y0 + .88, 26.6, false);
+  caixa(g, 1.0, 1.9, .82, M.inox, 6.85, Y0, 25.1);
+  cil(g, .6, .6, .06, M.vaso, 5.25, Y0 + .74, 25.9, 16);
+  cil(g, .08, .12, .74, M.vaso, 5.25, Y0, 25.9, 8);
+  [0, 1, 2].forEach(i => { const a = i * 2.1; caixa(g, .4, .46, .4, M.vaso, 5.25 + Math.cos(a) * 1.0, Y0, 25.9 + Math.sin(a) * 1.0); });
+
+  /* hall: lustre no pé-direito duplo e vasos na entrada */
+  cil(g, .012, .012, 2.4, M.inox, CX, Y0 + 3.7, 19.6, 4, false);
+  esfera(g, .32, M.lampada, CX, Y0 + 3.5, 19.6, 10);
+  [0, 1, 2, 3, 4].forEach(i => { const a = i * 1.26; esfera(g, .12, M.lampada, CX + Math.cos(a) * .55, Y0 + 3.2 - (i % 2) * .25, 19.6 + Math.sin(a) * .55, 6); });
+  [8.0, 10.0].forEach(x => cil(g, .22, .18, .6, M.vaso, x, Y0, 18.2, 10));
 
   /* garagem: uma vaga */
-  carro(g, 12, 21.2, M.carro2, 0);
+  carro(g, 12.75, 21.2, M.carro2, 0);
 
-  /* suíte do térreo */
-  cama(g, 12.2, 27.2, 1.8, 2.0, Math.PI, Y0);
-  caixa(g, 1.8, 2.1, .56, M.madClara, 13.8, Y0, 25.0);
+  /* suíte do térreo (ala direita) */
+  cama(g, 12.7, 27.5, 1.8, 2.0, Math.PI, Y0);
+  caixa(g, .56, 2.1, 1.8, M.madClara, 14.65, Y0, 27.6);
   banheiro(g, T.suite, Y0, true);
 
-  /* quartos do andar de cima */
+  /* quartos do andar de cima, espelhados dos dois lados */
   const y = Y2;
-  /* Suíte 2 */
-  cama(gA, 4.85, 22.2, 1.7, 2.0, Math.PI, y);
-  caixa(gA, .9, .3, .22, M.branco, 3.4, y + 1.7, 23.9, false);
-  caixa(gA, 1.8, 2.1, .56, M.madClara, 3.5, y, 20.5);
-  banheiro(gA, A.q1, y, false);
-  /* Suíte 4, com TV */
-  cama(gA, 12.0, 23.1, 1.9, 2.1, Math.PI, y);
-  caixa(gA, 1.6, .8, .08, M.granito, 14.85, y + 1.05, 21.2, false);
-  caixa(gA, .3, .3, 1.8, M.madClara, 14.7, y + .55, 21.2, false);
-  caixa(gA, .9, .3, .26, M.branco, 12, y + 2.2, 24.38, false);
-  banheiro(gA, A.q2, y, false);
-  /* Suíte 3 */
-  cama(gA, 4.6, 27.2, 1.6, 2.0, Math.PI, y);
-  caixa(gA, 1.8, 2.1, .56, M.madClara, 3.4, y, 25.0);
-  banheiro(gA, A.q3, y, true);
-  /* Suíte 5 */
-  cama(gA, 12.2, 27.2, 1.6, 2.0, Math.PI, y);
-  caixa(gA, 1.8, 2.1, .56, M.madClara, 13.8, y, 25.0);
-  banheiro(gA, A.q4, y, true);
+  [[A.q1, 1], [A.q2, -1]].forEach(([r, s]) => {
+    const x = s > 0 ? 5.25 : mx(5.25);
+    cama(gA, x, 22.6, 1.7, 2.0, Math.PI, y);
+    caixa(gA, 1.8, 2.1, .56, M.madClara, s > 0 ? 4.0 : mx(4.0), y, 24.2);
+    banheiro(gA, r, y, true);
+  });
+  caixa(gA, .08, .8, 1.6, M.granito, 14.85, y + 1.05, 21.6, false);
+  [[A.q3, 1], [A.q4, -1]].forEach(([r, s]) => {
+    cama(gA, s > 0 ? 5.3 : mx(5.3), 27.5, 1.6, 2.0, Math.PI, y);
+    caixa(gA, .56, 2.1, 1.8, M.madClara, s > 0 ? 3.3 : mx(3.3), y, 27.6);
+    banheiro(gA, r, y, true);
+  });
 })();
 
 /* ===================== LAZER E ÁREA EXTERNA ===================== */
@@ -783,6 +836,8 @@ function forma(x0, z0, x1, z1, r) {
   piso(g, S, M.pisoGourm, .15, .15);
   [4.4, 8.8, 13.4, 18.5].forEach(z => pilar(g, 6.3, z, .15, 3.05, M.paredeExt));
   caixa(g, .3, .32, 15.2, M.paredeExt, 6.3, 3.0, 11.5, false);
+  [4.0, 12.6, 18.6].forEach(z => pilar(g, .45, z, .15, 3.05, M.paredeExt));
+  TETOS.push(caixa(g, 7.0, .3, 15.8, M.marmore, 3.6, 3.2, 11.5));
   /* bancada de apoio com pia e parede de azulejo */
   caixa(g, .1, 2.2, 5.2, M.branco, .62, .15, 7.2, false);
   caixa(g, .9, 1.0, 5.0, M.paredeExt, 1.15, .15, 7.2);
@@ -955,7 +1010,7 @@ function mostrarCard(r) {
 const ambBox = document.getElementById('amb');
 const chips = document.getElementById('chips');
 const GRUPOS = [
-  ['Térreo', [T.sala, T.cozinha, T.suite, T.garagem]],
+  ['Térreo', [T.escada, T.sala, T.cozinha, T.suite, T.garagem]],
   ['Andar de cima', [A.q1, A.q2, A.q3, A.q4]],
   ['Área externa', [EXT.piscina, EXT.gourmet, EXT.sinuca, EXT.zen]]
 ];
