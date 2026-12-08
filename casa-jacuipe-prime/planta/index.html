@@ -199,7 +199,7 @@ const MOBILE = innerWidth < 900 || /Android|iPhone|iPad|iPod/i.test(navigator.us
 const SKY = '#d6e8ec';
 
 const renderer = new THREE.WebGLRenderer({ antialias: !MOBILE, powerPreference: 'high-performance' });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE ? 1.5 : 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -213,9 +213,9 @@ labelRenderer.setSize(innerWidth, innerHeight);
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(SKY);
-scene.fog = new THREE.Fog(SKY, 70, 210);
+scene.fog = new THREE.Fog(SKY, 70, 200);
 
-const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.5, 420);
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 1, 300);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = .07;
@@ -229,11 +229,11 @@ const sol = new THREE.DirectionalLight('#fff6e4', 2.8);
 sol.position.set(-24, 44, 14);
 sol.castShadow = true;
 sol.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048);
-sol.shadow.camera.left = -26; sol.shadow.camera.right = 26;
-sol.shadow.camera.top = 36; sol.shadow.camera.bottom = -36;
+sol.shadow.camera.left = -22; sol.shadow.camera.right = 22;
+sol.shadow.camera.top = 30; sol.shadow.camera.bottom = -30;
 sol.shadow.camera.near = 1; sol.shadow.camera.far = 130;
-sol.shadow.bias = -0.0006;
-sol.shadow.normalBias = 0.05;
+sol.shadow.bias = -0.0012;
+sol.shadow.normalBias = MOBILE ? 0.14 : 0.08;
 scene.add(sol);
 scene.add(new THREE.DirectionalLight('#dceeff', .38).translateX(26).translateY(18).translateZ(-26));
 
@@ -387,6 +387,12 @@ const M = {
   carro2:     std({ color: '#e9eaec', roughness: .4, metalness: .35 }),
   vidroCarro: new THREE.MeshPhysicalMaterial({ color: '#7f8b92', roughness: .12, metalness: .2, transparent: true, opacity: .7 })
 };
+
+/* pisos e tapetes assentados sobre outras superfícies: o offset de polígono
+   evita que o chão pisque (celulares têm pouca precisão de profundidade) */
+['pisoPedra', 'pisoGourm', 'grama', 'piso', 'pisoMolh', 'tapete', 'azulejo'].forEach(k => {
+  M[k].polygonOffset = true; M[k].polygonOffsetFactor = -2; M[k].polygonOffsetUnits = -4;
+});
 
 /* ===================== GRUPOS ===================== */
 const TETOS = [];
@@ -966,6 +972,51 @@ function forma(x0, z0, x1, z1, r) {
     const e2 = caixa(g, .8, .06, .6, mat, x, 1.4, zb - .35, false); e2.rotation.x = .8;
   }
 })();
+
+/* ===================== DESEMPENHO =====================
+   Cada caixa da maquete é um objeto. Aqui juntamos tudo o que é fixo, por material,
+   em poucos objetos: o celular desenha a cena inteira com bem menos chamadas.
+   O telhado (que some ao abrir a casa) e o vidro (transparente) ficam de fora. */
+function fundir(g) {
+  g.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(g.matrixWorld).invert();
+  const baldes = new Map(), velhos = [];
+  g.traverse(o => {
+    if (!o.isMesh || TETOS.indexOf(o) > -1) return;
+    const m = o.material;
+    if (Array.isArray(m) || m.transparent || m.transmission) return;
+    const geo = o.geometry;
+    if (!geo.attributes.position || !geo.attributes.normal || !geo.attributes.uv) return;
+    const key = m.uuid + (o.castShadow ? 'c' : 'n') + (o.receiveShadow ? 'r' : 'n');
+    let b = baldes.get(key);
+    if (!b) { b = { m, c: o.castShadow, r: o.receiveShadow, geos: [] }; baldes.set(key, b); }
+    const ng = geo.index ? geo.toNonIndexed() : geo.clone();
+    ng.applyMatrix4(new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld));
+    b.geos.push(ng);
+    velhos.push(o);
+  });
+  velhos.forEach(o => { o.parent.remove(o); o.geometry.dispose(); });
+  baldes.forEach(b => {
+    let n = 0; b.geos.forEach(x => { n += x.attributes.position.count; });
+    const pos = new Float32Array(n * 3), nor = new Float32Array(n * 3), uv = new Float32Array(n * 2);
+    let i = 0;
+    b.geos.forEach(x => {
+      const c = x.attributes.position.count;
+      pos.set(x.attributes.position.array, i * 3);
+      nor.set(x.attributes.normal.array, i * 3);
+      uv.set(x.attributes.uv.array, i * 2);
+      i += c; x.dispose();
+    });
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new THREE.BufferAttribute(nor, 3));
+    geo.setAttribute('uv', new THREE.BufferAttribute(uv, 2));
+    const mesh = new THREE.Mesh(geo, b.m);
+    mesh.castShadow = b.c; mesh.receiveShadow = b.r;
+    g.add(mesh);
+  });
+}
+Object.values(G).forEach(fundir);
 
 /* ===================== RÓTULOS ===================== */
 const rotulos = [];
