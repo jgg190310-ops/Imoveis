@@ -735,6 +735,7 @@ function forma(x0, z0, x1, z1, r) {
   /* escada (maciça), no centro do hall, subindo para a frente */
   for (let i = 0; i < 17; i++) {
     caixa(g, 1.5, (i + 1) * .19, .26, M.piso, CX, Y0, 28.8 - i * .26, false);
+    caixa(g, 1.56, .04, .3, M.madeira, CX, Y0 + (i + 1) * .19, 28.8 - i * .26 + .02, false);
   }
 
   /* ---------- ANDAR DE CIMA ---------- */
@@ -830,7 +831,12 @@ function forma(x0, z0, x1, z1, r) {
   /* hall: lustre no pé-direito duplo e vasos na entrada */
   cil(g, .012, .012, 2.4, M.inox, CX, Y0 + 3.7, 19.6, 4, false);
   esfera(g, .32, M.lampada, CX, Y0 + 3.5, 19.6, 10);
-  [0, 1, 2, 3, 4].forEach(i => { const a = i * 1.26; esfera(g, .12, M.lampada, CX + Math.cos(a) * .55, Y0 + 3.2 - (i % 2) * .25, 19.6 + Math.sin(a) * .55, 6); });
+  /* lustre de cristal em espiral, como no vídeo do hall */
+  cil(g, .01, .01, 1.0, M.inox, CX, Y0 + 3.9, 19.6, 4, false);
+  for (let i = 0; i < 26; i++) {
+    const a = i * .78, k = i / 25, r = .12 + .5 * Math.sin(Math.PI * Math.min(1, k * 1.15));
+    esfera(g, .06 + .02 * (i % 3), i % 2 ? M.lampada : M.inox, CX + Math.cos(a) * r, Y0 + 4.0 - k * 2.1, 19.6 + Math.sin(a) * r, 6);
+  }
   [8.0, 10.0].forEach(x => cil(g, .22, .18, .6, M.vaso, x, Y0, 18.2, 10));
 
   /* ar-condicionado das suítes */
@@ -850,19 +856,19 @@ function forma(x0, z0, x1, z1, r) {
   const y = Y2;
   [[A.q1, 1], [A.q2, -1]].forEach(([r, s]) => {
     const x = s > 0 ? 5.25 : mx(5.25);
-    cama(gA, x, 22.6, 1.7, 2.0, Math.PI, y);
-    caixa(gA, 2.8, .02, 2.6, M.tapete, x, y + .01, 22.3, false);
-    [-1.2, 1.2].forEach(d => { caixa(gA, .42, .5, .4, M.madClara, x + d, y, 23.35); cil(gA, .07, .1, .26, M.lampada, x + d, y + .5, 23.35, 8, false); });
+    [-.85, .85].forEach(d => cama(gA, x + d, 22.6, .95, 2.0, Math.PI, y));
+    caixa(gA, 3.0, .02, 2.6, M.tapete, x, y + .01, 22.3, false);
+    caixa(gA, .42, .5, .4, M.madClara, x, y, 23.35); cil(gA, .07, .1, .26, M.lampada, x, y + .5, 23.35, 8, false);
     caixa(gA, .95, .28, .22, M.gesso, x, y + 2.2, 24.38);
     caixa(gA, 1.8, 2.1, .56, M.madClara, s > 0 ? 4.0 : mx(4.0), y, 24.2);
     banheiro(gA, r, y, true);
   });
   caixa(gA, .08, .8, 1.6, M.granito, 14.85, y + 1.05, 21.6, false);
   [[A.q3, 1], [A.q4, -1]].forEach(([r, s]) => {
-    cama(gA, s > 0 ? 5.3 : mx(5.3), 27.5, 1.6, 2.0, Math.PI, y);
     const bx = s > 0 ? 5.3 : mx(5.3);
-    caixa(gA, 2.6, .02, 2.4, M.tapete, bx, y + .01, 27.2, false);
-    [-1.1, 1.1].forEach(d => { caixa(gA, .4, .5, .4, M.madClara, bx + d, y, 28.55); cil(gA, .07, .1, .26, M.lampada, bx + d, y + .5, 28.55, 8, false); });
+    [-.85, .85].forEach(d => cama(gA, bx + d, 27.5, .95, 2.0, Math.PI, y));
+    caixa(gA, 3.0, .02, 2.4, M.tapete, bx, y + .01, 27.2, false);
+    caixa(gA, .4, .5, .4, M.madClara, bx, y, 28.55); cil(gA, .07, .1, .26, M.lampada, bx, y + .5, 28.55, 8, false);
     caixa(gA, .95, .28, .22, M.gesso, bx, y + 2.2, 24.65);
     caixa(gA, .56, 2.1, 1.8, M.madClara, s > 0 ? 3.3 : mx(3.3), y, 27.6);
     banheiro(gA, r, y, true);
