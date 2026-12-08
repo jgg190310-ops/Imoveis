@@ -215,7 +215,7 @@ const scene = new THREE.Scene();
 scene.background = new THREE.Color(SKY);
 scene.fog = new THREE.Fog(SKY, 70, 210);
 
-const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.1, 700);
+const camera = new THREE.PerspectiveCamera(42, innerWidth / innerHeight, 0.5, 420);
 const controls = new OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true;
 controls.dampingFactor = .07;
@@ -337,6 +337,10 @@ const M = {
   laje:       std({ color: '#cac4b7', roughness: .95 }),
   marmore:    std({ color: '#ffffff', roughness: .42, map: texMarmore() }),
   tijolinho:  std({ color: '#c4743a', roughness: .85 }),
+  led:        std({ color: '#fff6d8', roughness: .4, emissive: '#ffe7b0', emissiveIntensity: 1.3 }),
+  azulejo:    std({ color: '#2a58a3', roughness: .35 }),
+  arbusto:    std({ color: '#3f7a35', roughness: 1 }),
+  gesso:      std({ color: '#ffffff', roughness: .6 }),
   telha:      std({ color: '#b9694b', roughness: .88 }),
   telhaBorda: std({ color: '#7d4331', roughness: .9 }),
   madeira:    std({ color: '#8a5a2f', roughness: .66 }),
@@ -498,6 +502,21 @@ function telhadoHip(g, r, yBase, altura, beiral = .9) {
   const borda = caixa(g, w + .14, .16, d + .14, M.telhaBorda, cx, yBase - .14, cz, false);
   return [m, borda];
 }
+function arbusto(g, x, z, r = .55, y = 0) {
+  esfera(g, r, M.arbusto, x, y + r * .8, z, 9);
+  esfera(g, r * .7, M.folhaClara, x + r * .6, y + r * .55, z + r * .3, 8);
+  esfera(g, r * .6, M.folhaEsc, x - r * .5, y + r * .5, z - r * .3, 8);
+}
+function sombrinha(g, x, z, y = 0) {
+  cil(g, .03, .03, 2.3, M.inox, x, y, z, 6);
+  const c = new THREE.Mesh(new THREE.ConeGeometry(1.5, .5, 12), M.cama);
+  c.position.set(x, y + 2.5, z); c.castShadow = true; c.receiveShadow = true; g.add(c);
+  esfera(g, .07, M.inox, x, y + 2.78, z, 6);
+}
+function pendente(g, x, y, z, larg = .5) {
+  cil(g, .008, .008, .9, M.inox, x, y + .3, z, 4, false);
+  cil(g, larg, larg * .7, .26, M.lampada, x, y, z, 14, false);
+}
 function conifera(g, x, z, h = 1.7, y = 0) {
   cil(g, .34, .26, .55, M.vaso, x, y, z, 12);
   const c = new THREE.Mesh(new THREE.ConeGeometry(.52, h, 10), M.folhaEsc);
@@ -596,12 +615,15 @@ function forma(x0, z0, x1, z1, r) {
 (function terreno() {
   const g = G.terreno;
   caixa(g, 170, .5, 170, M.gramaEsc, CX, -.5, CZ, false);
-  piso(g, LOTE, M.pisoPedra, 0, .3);
+  piso(g, LOTE, M.pisoPedra, .012, .3);
   caixa(g, 170, .1, 7, M.asfalto, CX, -.02, -4.5, false);
   const h = 2.4;
   caixa(g, 6.5, h, .25, M.muro, 3.25, 0, 0);
   caixa(g, 6.5, h, .25, M.muro, 14.75, 0, 0);
-  caixa(g, 5, 2.1, .1, M.esquadria, 9, 0, 0);
+  /* portão de ripas brancas, como o da casa real */
+  caixa(g, 5, 2.1, .06, M.esquadria, 9, 0, 0);
+  for (let i = 0; i < 11; i++) caixa(g, 4.9, .11, .1, M.branco, 9, .12 + i * .19, .03, false);
+  caixa(g, .1, 2.1, .12, M.branco, 6.55, 0, .03, false); caixa(g, .1, 2.1, .12, M.branco, 11.45, 0, .03, false);
   caixa(g, .5, 2.7, .5, M.muro, 6.5, 0, 0);
   caixa(g, .5, 2.7, .5, M.muro, 11.5, 0, 0);
   caixa(g, 18.25, h, .25, M.muro, 9, 0, 32);
@@ -622,6 +644,11 @@ function forma(x0, z0, x1, z1, r) {
   conifera(g, 17.3, 2.6, 1.9); conifera(g, 17.3, 18.2, 1.9);
   conifera(g, 1.0, 3.2, 1.9); conifera(g, 1.0, 19.6, 1.6);
   palmeira(g, 16.9, 13.4); palmeira(g, 17.2, 19.8, 1.8); palmeira(g, .8, 19.8, 1.8);
+  /* arbustos junto ao muro da frente e laterais da casa */
+  [1.6, 3.1, 4.6].forEach(x => { arbusto(g, x, 1.2, .5); arbusto(g, 18 - x, 1.2, .5); });
+  [21, 24.3, 27.6].forEach(z => { arbusto(g, 1.3, z, .55); arbusto(g, 16.7, z, .55); });
+  caixa(g, 1.6, .03, 11.4, M.grama, 1.5, .012, 23.7, false); caixa(g, 1.6, .03, 11.4, M.grama, 16.5, .012, 23.7, false);
+  [8.0, 10.0].forEach(x => arbusto(g, x === 8.0 ? 7.1 : 10.9, 17.6, .4));
   /* caminho central de entrada e degraus até o hall */
   caixa(g, 3.0, .05, 14.2, M.pisoGourm, CX, 0, 9.5, false);
   caixa(g, 3.0, .1, .55, M.marmore, CX, 0, 16.725);
@@ -648,9 +675,9 @@ function forma(x0, z0, x1, z1, r) {
   const X = (s, x) => s > 0 ? x : mx(x);
 
   caixa(g, 13.0, Y0, 12.4, M.concreto, CX, 0, 23.2, false);
-  [T.sala, T.cozinha, T.escada, T.suite].forEach((r, i) => piso(g, r, i === 1 ? M.pisoMolh : M.piso, Y0));
-  piso(g, T.garagem, M.concreto, Y0);
-  dupla(s => piso(g, { x0: Math.min(X(s, 3), X(s, 7.5)), x1: Math.max(X(s, 3), X(s, 7.5)), z0: 17.4, z1: 19 }, M.pisoPedra, Y0, .03));
+  [T.sala, T.cozinha, T.escada, T.suite].forEach((r, i) => piso(g, r, i === 1 ? M.pisoMolh : M.piso, Y0 + .012));
+  piso(g, T.garagem, M.concreto, Y0 + .012);
+  dupla(s => piso(g, { x0: Math.min(X(s, 3), X(s, 7.5)), x1: Math.max(X(s, 3), X(s, 7.5)), z0: 17.4, z1: 19 }, M.pisoPedra, Y0 + .012, .03));
 
   /* ---------- TÉRREO ---------- */
   /* fachada da sala (a garagem, do outro lado, fica aberta sob a varanda) */
@@ -684,6 +711,10 @@ function forma(x0, z0, x1, z1, r) {
   caixa(g, 3.0, .1, .1, M.esquadria, CX, Y0 + PD + .1, 17.4, false);
   caixa(g, 3.0, .08, .1, M.esquadria, CX, Y0 + 4.9, 17.4, false);
   dupla(s => caixa(g, .3, HH, .3, M.tijolinho, X(s, 7.35), Y0, 17.3));
+  /* puxador da porta de vidro e luzes embutidas no forro das varandas */
+  caixa(g, .04, .9, .04, M.inox, 8.85, Y0 + .9, 17.33, false); caixa(g, .04, .9, .04, M.inox, 9.15, Y0 + .9, 17.33, false);
+  dupla(s => [3.7, 5.25, 6.8].forEach(x => cil(g, .11, .11, .03, M.led, X(s, x), Y0 + PD - .03, 18.2, 10, false)));
+  /* ar-condicionado das suítes (ficam na parede de divisa) */
   /* mesma fachada de vidro nos fundos, atrás da escada */
 
   /* lajes entre pisos */
@@ -701,11 +732,11 @@ function forma(x0, z0, x1, z1, r) {
   }
 
   /* ---------- ANDAR DE CIMA ---------- */
-  [A.q1, A.q3, A.q2, A.q4].forEach(r => piso(gA, r, M.piso, Y2, .05));
-  piso(gA, { x0: 7.5, x1: 10.5, z0: 22, z1: 24.5 }, M.piso, Y2, .05);
-  piso(gA, { x0: 7.5, x1: 8.25, z0: 24.5, z1: 29 }, M.piso, Y2, .05);
-  piso(gA, { x0: 9.75, x1: 10.5, z0: 24.5, z1: 29 }, M.piso, Y2, .05);
-  dupla(s => piso(gA, { x0: Math.min(X(s, 3), X(s, 7.5)), x1: Math.max(X(s, 3), X(s, 7.5)), z0: 17.4, z1: 19 }, M.pisoPedra, Y2, .03));
+  [A.q1, A.q3, A.q2, A.q4].forEach(r => piso(gA, r, M.piso, Y2 + .012, .05));
+  piso(gA, { x0: 7.5, x1: 10.5, z0: 22, z1: 24.5 }, M.piso, Y2 + .012, .05);
+  piso(gA, { x0: 7.5, x1: 8.25, z0: 24.5, z1: 29 }, M.piso, Y2 + .012, .05);
+  piso(gA, { x0: 9.75, x1: 10.5, z0: 24.5, z1: 29 }, M.piso, Y2 + .012, .05);
+  dupla(s => piso(gA, { x0: Math.min(X(s, 3), X(s, 7.5)), x1: Math.max(X(s, 3), X(s, 7.5)), z0: 17.4, z1: 19 }, M.pisoPedra, Y2 + .012, .03));
 
   parX(gA, 19, 3, 7.5, Y2, PDS, M.paredeExt, [{ a: 3.8, b: 6.8, y0: 0, y1: 2.3, vidro: true }]);
   parZ(gA, 3, 19, 29, Y2, PDS, M.paredeExt, [
@@ -753,6 +784,10 @@ function forma(x0, z0, x1, z1, r) {
   topo(caixa(g, 3.4, 1.35, 29.6 - 16.2, M.marmore, CX, roofY, (16.2 + 29.6) / 2));
   /* colunas de tijolinho das varandas (ficam mesmo com o telhado aberto) */
   [3.3, 5.1, 6.9].forEach(x => [x, mx(x)].forEach(px => caixa(g, .34, PDS, .34, M.tijolinho, px, Y2, 17.3)));
+  /* fita de LED sob o beiral e friso escuro na junção do bloco central */
+  [[2.4, 7.2], [mx(7.2), mx(2.4)]].forEach(([x0, x1]) => topo(caixa(g, x1 - x0, .04, .06, M.led, (x0 + x1) / 2, roofY - .05, 16.95, false)));
+  topo(caixa(g, 3.2, .04, .06, M.led, CX, roofY - .05, 16.45, false));
+  topo(caixa(g, 3.42, .08, 13.5, M.esquadria, CX, roofY + .85, (16.2 + 29.6) / 2, false));
 })();
 
 /* ===================== MOBÍLIA DA CASA ===================== */
@@ -767,9 +802,17 @@ function forma(x0, z0, x1, z1, r) {
     caixa(g, .42, .86, .42, M.rattan, 5.25 + dx, Y0, 21.8 + dz));
   caixa(g, .1, .72, .1, M.rattan, 4.7, Y0, 21.4); caixa(g, .1, .72, .1, M.rattan, 5.8, Y0, 22.2);
   caixa(g, 2.2, .7, .9, M.sofaPreto, 4.3, Y0, 23.6);
+  caixa(g, 2.2, .5, .22, M.sofaPreto, 4.3, Y0 + .7, 24.0, false);
+  caixa(g, .9, .7, 1.8, M.sofaPreto, 6.9, Y0, 23.5); caixa(g, .22, .5, 1.8, M.sofaPreto, 7.25, Y0 + .7, 23.5, false);
+  caixa(g, .55, .5, 2.0, M.madClara, 3.35, Y0, 20.7); caixa(g, .06, .8, 1.4, M.granito, 3.12, Y0 + 1.15, 20.7, false);
+  caixa(g, .9, .4, .9, M.madEscura, 5.3, Y0, 23.3); cil(g, .35, .35, .06, M.vaso, 5.3, Y0 + .4, 23.3, 12);
+  pendente(g, 5.25, Y0 + 1.9, 21.8, .45);
+  palmeira(g, 6.8, 20.3, 1.5, Y0);
   /* cozinha */
   caixa(g, 4.2, .88, .62, M.branco, 5.25, Y0, 28.6);
   caixa(g, 4.3, .07, .66, M.granito, 5.25, Y0 + .88, 28.6, false);
+  caixa(g, .7, .02, .5, M.granito, 4.2, Y0 + .96, 28.6, false); caixa(g, .7, .55, .42, M.inox, 4.2, Y0 + 1.95, 28.8);
+  caixa(g, .55, .05, .4, M.inox, 6.0, Y0 + .93, 28.6, false);
   caixa(g, 3.8, .7, .34, M.paredeExt, 5.25, Y0 + 1.6, 28.8, false);
   caixa(g, .62, .88, 2.2, M.branco, 3.45, Y0, 26.6);
   caixa(g, .66, .07, 2.3, M.granito, 3.45, Y0 + .88, 26.6, false);
@@ -784,11 +827,16 @@ function forma(x0, z0, x1, z1, r) {
   [0, 1, 2, 3, 4].forEach(i => { const a = i * 1.26; esfera(g, .12, M.lampada, CX + Math.cos(a) * .55, Y0 + 3.2 - (i % 2) * .25, 19.6 + Math.sin(a) * .55, 6); });
   [8.0, 10.0].forEach(x => cil(g, .22, .18, .6, M.vaso, x, Y0, 18.2, 10));
 
+  /* ar-condicionado das suítes */
+  caixa(g, .95, .28, .22, M.gesso, 12.75, Y0 + 2.2, 24.62);
+
   /* garagem: uma vaga */
   carro(g, 12.75, 21.2, M.carro2, 0);
 
   /* suíte do térreo (ala direita) */
   cama(g, 12.7, 27.5, 1.8, 2.0, Math.PI, Y0);
+  caixa(g, 2.8, .02, 2.6, M.tapete, 12.7, Y0 + .014, 27.2, false);
+  [-1.25, 1.25].forEach(d => { caixa(g, .42, .5, .4, M.madClara, 12.7 + d, Y0, 28.55); cil(g, .07, .1, .26, M.lampada, 12.7 + d, Y0 + .5, 28.55, 8, false); });
   caixa(g, .56, 2.1, 1.8, M.madClara, 14.65, Y0, 27.6);
   banheiro(g, T.suite, Y0, true);
 
@@ -797,12 +845,19 @@ function forma(x0, z0, x1, z1, r) {
   [[A.q1, 1], [A.q2, -1]].forEach(([r, s]) => {
     const x = s > 0 ? 5.25 : mx(5.25);
     cama(gA, x, 22.6, 1.7, 2.0, Math.PI, y);
+    caixa(gA, 2.8, .02, 2.6, M.tapete, x, y + .01, 22.3, false);
+    [-1.2, 1.2].forEach(d => { caixa(gA, .42, .5, .4, M.madClara, x + d, y, 23.35); cil(gA, .07, .1, .26, M.lampada, x + d, y + .5, 23.35, 8, false); });
+    caixa(gA, .95, .28, .22, M.gesso, x, y + 2.2, 24.38);
     caixa(gA, 1.8, 2.1, .56, M.madClara, s > 0 ? 4.0 : mx(4.0), y, 24.2);
     banheiro(gA, r, y, true);
   });
   caixa(gA, .08, .8, 1.6, M.granito, 14.85, y + 1.05, 21.6, false);
   [[A.q3, 1], [A.q4, -1]].forEach(([r, s]) => {
     cama(gA, s > 0 ? 5.3 : mx(5.3), 27.5, 1.6, 2.0, Math.PI, y);
+    const bx = s > 0 ? 5.3 : mx(5.3);
+    caixa(gA, 2.6, .02, 2.4, M.tapete, bx, y + .01, 27.2, false);
+    [-1.1, 1.1].forEach(d => { caixa(gA, .4, .5, .4, M.madClara, bx + d, y, 28.55); cil(gA, .07, .1, .26, M.lampada, bx + d, y + .5, 28.55, 8, false); });
+    caixa(gA, .95, .28, .22, M.gesso, bx, y + 2.2, 24.65);
     caixa(gA, .56, 2.1, 1.8, M.madClara, s > 0 ? 3.3 : mx(3.3), y, 27.6);
     banheiro(gA, r, y, true);
   });
@@ -824,6 +879,21 @@ function forma(x0, z0, x1, z1, r) {
   const borda = new THREE.Mesh(new THREE.ExtrudeGeometry(anel, { depth: .12, bevelEnabled: false }), M.borda);
   borda.rotation.x = -Math.PI / 2; borda.position.y = .26;
   borda.castShadow = true; borda.receiveShadow = true; g.add(borda);
+  /* faixa de azulejo azul na borda interna da piscina */
+  const faixaA = forma(P.x0 - .12, P.z0 - .12, P.x1 + .12, P.z1 + .12, 1.7);
+  faixaA.holes.push(forma(P.x0 + .3, P.z0 + .3, P.x1 - .3, P.z1 - .3, 1.3));
+  const faixa = new THREE.Mesh(new THREE.ExtrudeGeometry(faixaA, { depth: .02, bevelEnabled: false }), M.azulejo);
+  faixa.rotation.x = -Math.PI / 2; faixa.position.y = .385; faixa.receiveShadow = true; g.add(faixa);
+  /* cascata no fundo da piscina */
+  caixa(g, 1.8, 1.0, .35, M.pedraRev, (P.x0 + P.x1) / 2, .26, P.z0 - .55);
+  caixa(g, 1.2, .05, .22, M.agua, (P.x0 + P.x1) / 2, 1.22, P.z0 - .45, false);
+  caixa(g, 1.2, .8, .05, M.agua, (P.x0 + P.x1) / 2, .45, P.z0 - .27, false);
+  /* escadinha cromada da piscina */
+  [P.x0 + .9, P.x0 + 1.5].forEach(x => { cil(g, .025, .025, .8, M.inox, x, .26, P.z1 + .02, 6); cil(g, .025, .025, .8, M.inox, x, .26, P.z1 - .6, 6); caixa(g, .05, .05, .65, M.inox, x, 1.0, P.z1 - .3, false); });
+  /* guarda-corpo de vidro no deck (frente da rua e lateral) */
+  guardaCorpo(g, 'z', D.z0, D.x0, D.x1, .26); guardaCorpo(g, 'x', D.x1, D.z0, D.z1 - 2.2, .26);
+  /* sombrinha e mesinha no deck */
+  sombrinha(g, 11.7, 8.6, .26); mesaRedonda(g, 11.7, 8.6, .26, .45, 2, M.madEscura);
   /* espreguiçadeiras no deck */
   [7.0, 8.4, 9.8].forEach(z => {
     caixa(g, .72, .12, 1.9, M.madClara, 16.85, .52, z);
@@ -876,6 +946,7 @@ function forma(x0, z0, x1, z1, r) {
   caixa(g, N.x1 - N.x0 + .4, .16, .16, M.madEscura, (N.x0 + N.x1) / 2, 2.5, N.z0 + .2, false);
   caixa(g, N.x1 - N.x0 + .4, .16, .16, M.madEscura, (N.x0 + N.x1) / 2, 2.5, N.z1 - .2, false);
   const cx = (N.x0 + N.x1) / 2, cz = (N.z0 + N.z1) / 2;
+  pendente(g, cx, 1.75, cz, .9);
   piso(g, N, M.pisoPedra, .12, .12);
   caixa(g, 2.7, .12, 1.5, M.madEscura, cx, .72, cz);
   caixa(g, 2.4, .04, 1.2, M.feltro, cx, .84, cz, false);
