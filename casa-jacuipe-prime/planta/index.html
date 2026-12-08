@@ -993,6 +993,20 @@ GRUPOS.forEach(([titulo, itens]) => {
   });
 });
 
+/* ===================== TOUR (chamado pelo site) ===================== */
+const PARADAS = {
+  piscina: EXT.piscina, quiosque: EXT.gourmet, sinuca: EXT.sinuca, zen: EXT.zen,
+  sala: T.sala, jantar: T.sala, cozinha: T.cozinha, suites: A.q1
+};
+function irParada(k) {
+  const r = PARADAS[k];
+  if (!r) { document.getElementById('btnReset').click(); return; }
+  document.getElementById('titulo').classList.add('fechado');
+  irAmbiente(r, []);
+}
+addEventListener('message', e => { if (e.data && typeof e.data.tour === 'string') irParada(e.data.tour); });
+if (location.hash.length > 1) setTimeout(() => irParada(decodeURIComponent(location.hash.slice(1))), 900);
+
 /* ===================== LOOP ===================== */
 addEventListener('resize', () => {
   camera.aspect = innerWidth / innerHeight;
