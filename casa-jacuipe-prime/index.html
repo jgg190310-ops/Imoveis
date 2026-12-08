@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jacuípe Prime House · Casa de temporada com piscina em Barra do Jacuípe, BA</title>
+<meta name="description" content="Casa de alto padrão com 5 suítes climatizadas, piscina, quiosque com churrasqueira, sinuca e área zen com redes, a 350 metros da praia em Barra do Jacuípe, a 40 minutos de Salvador. Acomoda até 15 adultos.">
+<meta name="theme-color" content="#0a2229">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Jacuípe Prime House · Piscina, sinuca e 5 suítes a 350 m da praia">
+<meta property="og:description" content="Casa de temporada em Barra do Jacuípe, a 40 minutos de Salvador. Até 15 adultos. Veja a planta 3D.">
+<meta property="og:image" content="https://img.olx.com.br/images/79/796605337660070.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Jost:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --noite:#0a2229; --mar:#0e3b47; --mar2:#15505e;
+  --ciano:#3fc1d4; --ciano2:#8fdce8;
+  --papel:#f6f2ea; --papel2:#ece5d8; --card:#fffdf8;
+  --tinta:#12222a; --tinta2:#4a5a60;
+  --ouro:#b8925a; --ouro2:#d6b57e; --ouroD:#7a5a2b;
+  --linha:rgba(18,34,42,.12); --linhaL:rgba(246,242,234,.18);
+  --wa:#12813d; --wa2:#0e6b32;
+  --f:'Jost',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --d:'Gloock',Georgia,'Times New Roman',serif;
+  --ez:cubic-bezier(.2,.7,.2,1); --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 16.5px/1.65 var(--f);color:var(--tinta);background:var(--papel);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+button{font-family:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+section[id]{scroll-margin-top:64px}
+.eyebrow{font:500 11.5px var(--f);letter-spacing:.26em;text-transform:uppercase;color:var(--ouro)}
+.dark .eyebrow,.hero .eyebrow{color:var(--ouro2)}
+h1,h2,h3{font-family:var(--d);font-weight:400;letter-spacing:-.01em;line-height:1.06}
+h2{font-size:clamp(32px,5vw,54px);margin:14px 0 16px}
+.lead{font-size:clamp(16.5px,2vw,19px);color:var(--tinta2);max-width:58ch}
+.dark .lead{color:rgba(246,242,234,.78)}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 24px;border-radius:999px;font:500 14px var(--f);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:transform .25s var(--ez),background .25s,color .25s,border-color .25s}
+.btn:hover{transform:translateY(-2px)}
+.btn svg{width:18px;height:18px;flex:none}
+.btn-wa{background:var(--wa);color:#fff}
+.btn-wa:hover{background:var(--wa2)}
+.btn-ouro{background:var(--ouro2);color:var(--noite)}
+.btn-ouro:hover{background:#e6c897}
+.btn-line{border:1px solid rgba(255,255,255,.55);color:#fff}
+.btn-line:hover{background:rgba(255,255,255,.14)}
+.btn-linha-d{border:1px solid var(--linha);color:var(--tinta)}
+.btn-linha-d:hover{background:var(--papel2)}
+
+/* ---------- barra de vidro ---------- */
+#bar{position:fixed;z-index:60;top:0;left:0;right:0;padding:12px 0;
+  background:rgba(10,34,41,.26);backdrop-filter:blur(18px) saturate(1.6);-webkit-backdrop-filter:blur(18px) saturate(1.6);
+  border-bottom:1px solid rgba(255,255,255,.12);transition:background .4s,padding .4s,box-shadow .4s}
+#bar.on{background:rgba(10,34,41,.66);padding:8px 0;box-shadow:0 12px 34px -22px rgba(0,0,0,.7)}
+#bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.marca{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;min-width:0}
+.marca svg{width:24px;height:24px;color:var(--ouro2);flex:none}
+.marca b{font:400 19px var(--d);letter-spacing:.01em;white-space:nowrap}
+.menu{display:flex;align-items:center;gap:26px}
+.menu a.l{color:rgba(255,255,255,.88);text-decoration:none;font:500 12.5px var(--f);letter-spacing:.14em;text-transform:uppercase;transition:color .2s}
+.menu a.l:hover{color:var(--ouro2)}
+.menu .btn{padding:10px 18px;font-size:12px}
+#burger{display:none;width:44px;height:44px;border-radius:50%;color:#fff;place-items:center;border:1px solid rgba(255,255,255,.3)}
+#burger svg{width:22px;height:22px}
+
+/* ---------- capa ---------- */
+.hero{position:relative;height:100svh;min-height:600px;max-height:1000px;display:flex;align-items:flex-end;overflow:hidden;background:var(--noite);color:#fff}
+.hero .bg{position:absolute;inset:0;overflow:hidden}
+.hero .bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;will-change:transform;transform:scale(1.16)}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,34,41,.5) 0%,rgba(10,34,41,.05) 32%,rgba(10,34,41,.2) 58%,rgba(10,34,41,.88) 100%)}
+.hero .in{position:relative;z-index:2;padding:0 0 clamp(46px,9vh,92px)}
+.hero h1{font-size:clamp(46px,9vw,120px);margin:16px 0 18px;letter-spacing:-.02em;max-width:12ch}
+.hero p{font-size:clamp(17px,2.2vw,22px);max-width:34ch;color:rgba(255,255,255,.88);font-weight:300}
+.hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.rolar{position:absolute;z-index:2;right:max(20px,calc((100vw - 1180px)/2));bottom:clamp(46px,9vh,92px);display:flex;flex-direction:column;align-items:center;gap:10px;font:500 10.5px var(--f);letter-spacing:.26em;text-transform:uppercase;color:rgba(255,255,255,.75);writing-mode:vertical-rl}
+.rolar i{display:block;width:1px;height:54px;background:linear-gradient(var(--ouro2),transparent)}
+
+/* ---------- carrossel ---------- */
+.car{padding:clamp(70px,10vw,130px) 0 clamp(50px,7vw,90px)}
+.car-top{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-bottom:34px}
+.car-btns{display:flex;gap:10px}
+.car-btns button{width:52px;height:52px;border-radius:50%;border:1px solid var(--linha);display:grid;place-items:center;transition:background .25s,color .25s,border-color .25s,opacity .25s}
+.car-btns button:hover:not(:disabled){background:var(--noite);color:#fff;border-color:var(--noite)}
+.car-btns button:disabled{opacity:.35;cursor:default}
+.car-btns svg{width:20px;height:20px}
+.track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding:4px max(20px,calc((100vw - 1180px)/2)) 10px;scroll-padding-inline:max(20px,calc((100vw - 1180px)/2));overscroll-behavior-x:contain}
+.track::-webkit-scrollbar{display:none}
+.sl{position:relative;flex:0 0 clamp(272px,78vw,520px);aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;scroll-snap-align:start;background:var(--mar);color:#fff;text-align:left;isolation:isolate}
+.sl .ph{position:absolute;inset:0;overflow:hidden}
+.sl img{position:absolute;left:-9%;top:0;width:118%;max-width:none;height:100%;object-fit:cover;will-change:transform;transition:filter .5s}
+.sl::after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,34,41,0) 46%,rgba(10,34,41,.86) 100%)}
+.sl .tx{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:26px 26px 28px}
+.sl .n{font:500 11.5px var(--f);letter-spacing:.24em;color:var(--ouro2)}
+.sl h3{font-size:clamp(25px,3vw,34px);margin:8px 0 6px}
+.sl p{font-size:15px;color:rgba(255,255,255,.84);max-width:30ch;line-height:1.5}
+.sl .ver{position:absolute;z-index:2;top:16px;right:16px;width:40px;height:40px;border-radius:50%;background:rgba(10,34,41,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.28)}
+.sl .ver svg{width:17px;height:17px}
+.sl:hover img{filter:brightness(1.06)}
+.dots{display:flex;justify-content:center;gap:8px;margin-top:22px}
+.dots button{width:8px;height:8px;border-radius:99px;background:rgba(18,34,42,.2);transition:width .3s var(--ez),background .3s;padding:0}
+.dots button.on{width:28px;background:var(--ouro)}
+
+/* ---------- a casa ---------- */
+.casa{padding:clamp(40px,6vw,80px) 0 clamp(70px,10vw,130px)}
+.casa .g{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(34px,6vw,90px);align-items:start}
+.casa p+p{margin-top:16px}
+.casa .lead{margin-bottom:6px}
+.lista{list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:4px 22px}
+.lista li{display:flex;gap:11px;align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--linha);font-size:15.5px;line-height:1.4}
+.lista svg{width:19px;height:19px;color:var(--ouro);flex:none;margin-top:1px}
+.lista-t{font:500 11.5px var(--f);letter-spacing:.24em;text-transform:uppercase;color:var(--ouro);margin-bottom:8px}
+.nota{font-size:13.5px;color:var(--tinta2);margin-top:14px}
+
+/* ---------- faixa com parallax ---------- */
+.faixa{position:relative;height:clamp(300px,56vh,560px);overflow:hidden;background:var(--noite)}
+.faixa img{position:absolute;left:0;top:-14%;width:100%;height:128%;object-fit:cover;will-change:transform}
+.faixa::after{content:"";position:absolute;inset:0;background:rgba(10,34,41,.34)}
+.faixa .in{position:absolute;z-index:2;inset:0;display:grid;place-items:center;text-align:center;color:#fff;padding:0 24px}
+.faixa h2{margin:0;font-size:clamp(30px,5.4vw,66px);max-width:20ch}
+
+/* ---------- planta 3D ---------- */
+.dark{background:var(--noite);color:var(--papel)}
+.p3d{padding:clamp(70px,10vw,130px) 0}
+.p3d .top{display:flex;justify-content:space-between;align-items:flex-end;gap:28px;flex-wrap:wrap;margin-bottom:34px}
+.p3d .top h2{color:#fff}
+.p3d-box{position:relative;height:clamp(460px,78vh,760px);border-radius:var(--r);overflow:hidden;background:var(--mar);border:1px solid var(--linhaL)}
+.p3d-box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.p3d-poster{position:absolute;inset:0;display:grid;place-items:center;text-align:center;width:100%;color:#fff;padding:20px}
+.p3d-poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(3px) brightness(.62);transform:scale(1.06)}
+.p3d-poster span.c{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;gap:18px}
+.p3d-poster .play{width:84px;height:84px;border-radius:50%;background:var(--ouro2);color:var(--noite);display:grid;place-items:center;transition:transform .3s var(--ez)}
+.p3d-poster:hover .play{transform:scale(1.08)}
+.p3d-poster .play svg{width:30px;height:30px}
+.p3d-poster b{font:400 clamp(24px,4vw,38px) var(--d)}
+.p3d-poster small{font-size:14.5px;color:rgba(255,255,255,.82);max-width:36ch}
+.dark .nota{color:rgba(246,242,234,.6)}
+.dark .nota a{color:var(--ouro2)}
+
+/* ---------- galeria ---------- */
+.gal{padding:clamp(70px,10vw,130px) 0}
+.gal .grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:clamp(130px,19vw,240px);gap:10px;margin-top:34px}
+.gal .grid button{position:relative;overflow:hidden;border-radius:12px;background:var(--papel2)}
+.gal .grid button:nth-child(7n+1){grid-column:span 2;grid-row:span 2}
+.gal .grid img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ez)}
+.gal .grid button:hover img{transform:scale(1.06)}
+
+/* ---------- local ---------- */
+.loc{padding:clamp(60px,9vw,110px) 0;background:var(--papel2)}
+.loc .g{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(30px,5vw,70px);align-items:center}
+.loc ul{list-style:none;margin-top:22px}
+.loc li{display:flex;gap:11px;padding:11px 0;border-bottom:1px solid var(--linha);font-size:15.5px}
+.loc li svg{width:19px;height:19px;color:var(--ouro);flex:none;margin-top:2px}
+.mapa{border-radius:var(--r);overflow:hidden;height:clamp(300px,46vh,440px);background:var(--papel);border:1px solid var(--linha)}
+.mapa iframe{width:100%;height:100%;border:0}
+
+/* ---------- valores ---------- */
+.val{padding:clamp(70px,10vw,120px) 0;text-align:center}
+.val .box{max-width:720px;margin-inline:auto}
+.val .lead{margin-inline:auto}
+.val .cta{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:30px}
+
+footer{background:var(--noite);color:rgba(246,242,234,.7);padding:34px 0 calc(34px + env(safe-area-inset-bottom));font-size:14px}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center}
+footer b{color:#fff;font:400 18px var(--d)}
+
+/* ---------- WhatsApp fixo ---------- */
+#wa{position:fixed;z-index:55;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));width:58px;height:58px;border-radius:50%;background:var(--wa);color:#fff;display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(0,0,0,.5);transition:transform .25s var(--ez),background .25s}
+#wa:hover{transform:scale(1.07);background:var(--wa2)}
+#wa.off{opacity:0;pointer-events:none;transform:scale(.8)}
+#wa svg{width:30px;height:30px}
+
+/* ---------- lightbox ---------- */
+#lb{position:fixed;inset:0;z-index:100;background:rgba(6,18,22,.98);display:none;flex-direction:column;touch-action:pan-y}
+#lb.on{display:flex}
+#lb .top{display:flex;justify-content:space-between;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 18px 10px;color:#fff;font:500 13px var(--f);letter-spacing:.14em}
+#lb .top button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);display:grid;place-items:center}
+#lb .top svg{width:20px;height:20px}
+#lb .st{position:relative;flex:1;min-height:0;display:grid;place-items:center;padding:0 12px}
+#lb .st img{max-width:100%;max-height:100%;object-fit:contain;border-radius:8px}
+#lb .nv{position:absolute;top:50%;transform:translateY(-50%);width:50px;height:50px;border-radius:50%;background:rgba(10,34,41,.55);border:1px solid rgba(255,255,255,.3);color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#lb .nv svg{width:22px;height:22px}
+#lb .pv{left:14px}#lb .nx{right:14px}
+#lb .cap{padding:12px 20px calc(18px + env(safe-area-inset-bottom));text-align:center;color:rgba(255,255,255,.85);font-size:15px;min-height:56px}
+
+.rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ez),transform .9s var(--ez)}
+.rv.in{opacity:1;transform:none}
+
+@media (max-width:900px){
+  #burger{display:grid}
+  .menu{gap:10px}
+  .menu.open .pn{display:flex}
+  .pn{display:none;position:fixed;top:64px;left:12px;right:12px;flex-direction:column;padding:10px;border-radius:20px;background:rgba(10,34,41,.96);border:1px solid var(--linhaL);z-index:70}
+  .pn a{padding:15px 16px;color:#fff;text-decoration:none;font:500 14px var(--f);letter-spacing:.12em;text-transform:uppercase;border-radius:12px}
+  .pn a:hover{background:rgba(255,255,255,.08)}
+  .casa .g,.loc .g{grid-template-columns:1fr}
+  .rolar{display:none}
+  .gal .grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:clamp(130px,38vw,220px)}
+  .gal .grid button:nth-child(7n+1){grid-column:span 2;grid-row:span 1}
+  #lb .nv{width:44px;height:44px}
+  .car-btns{display:none}
+}
+@media (min-width:901px){.pn{display:contents}}
+@media (max-width:520px){
+  .lista{grid-template-columns:1fr}
+  .marca b{font-size:17px}
+  .menu .btn.top-wa{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .rv{opacity:1;transform:none;transition:none}
+}
+</style>
+</head>
+<body>
+
+<header id="bar">
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Jacuípe Prime House, início">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18"/><path d="M5 21V9l7-5 7 5v12"/><path d="M10 21v-6h4v6"/></svg>
+      <b>Jacuípe Prime House</b>
+    </a>
+    <nav class="menu" id="menu" aria-label="Menu principal">
+      <div class="pn" id="pn">
+        <a class="l" href="#passeio">Passeio</a>
+        <a class="l" href="#casa">A casa</a>
+        <a class="l" href="#planta">Planta 3D</a>
+        <a class="l" href="#fotos">Fotos</a>
+        <a class="l" href="#local">Localização</a>
+        <a class="l" href="#valores">Valores</a>
+      </div>
+      <a class="btn btn-wa top-wa" data-wa href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7a11.600 11.600 0 0 1-4.800-4.200c-.4-.5-1.200-1.700-1.200-3.100s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.4.600-.3.400c-.1.100-.3.300-.1.600a7.800 7.800 0 0 0 2.900 2.600c.3.200.5.100.7-.1l.7-.9c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.6.300.1.200.1.800-.1 1.400Z"/></svg>WhatsApp</a>
+      <button id="burger" aria-label="Abrir menu" aria-expanded="false" aria-controls="pn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="topo" aria-label="Jacuípe Prime House">
+  <div class="bg"><img data-par="0.12" referrerpolicy="no-referrer" alt="Fachada da Jacuípe Prime House com a piscina em primeiro plano" src="https://img.olx.com.br/images/79/796605337660070.jpg" fetchpriority="high"></div>
+  <div class="wrap in">
+    <span class="eyebrow">Barra do Jacuípe · Bahia</span>
+    <h1>Jacuípe Prime House</h1>
+    <p>Casa de alto padrão com piscina, a 350 metros da praia e 40 minutos de Salvador.</p>
+    <div class="cta">
+      <a class="btn btn-ouro" href="#passeio">Passear pela casa</a>
+      <a class="btn btn-line" href="#planta">Ver a planta 3D</a>
+    </div>
+  </div>
+  <span class="rolar" aria-hidden="true">Role<i></i></span>
+</section>
+
+<section class="car" id="passeio" aria-labelledby="carT">
+  <div class="wrap car-top rv">
+    <div>
+      <span class="eyebrow">Passeio pela casa</span>
+      <h2 id="carT">Conheça cada espaço</h2>
+      <p class="lead">Deslize para o lado e veja a casa por dentro e por fora.</p>
+    </div>
+    <div class="car-btns">
+      <button id="prev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button id="next" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+  </div>
+  <div class="track" id="track" tabindex="0" aria-label="Carrossel de ambientes da casa"></div>
+  <div class="dots" id="dots" aria-hidden="true"></div>
+</section>
+
+<section class="casa" id="casa" aria-labelledby="casaT">
+  <div class="wrap g">
+    <div class="rv">
+      <span class="eyebrow">A casa</span>
+      <h2 id="casaT">Espaço para a família e os amigos</h2>
+      <p class="lead">A Jacuípe Prime House fica no Condomínio Parque de Jacuípe, em Barra do Jacuípe, na Bahia, a cerca de 350 metros da praia.</p>
+      <p>São 5 suítes climatizadas, 7 banheiros e lugar para até 15 adultos. O dia passa entre a piscina, o quiosque com churrasqueira, a mesa de sinuca sob o pergolado e a área zen, com 5 redes para descansar.</p>
+      <p>O condomínio é fechado, com segurança 24 horas, e Salvador fica a uns 40 minutos de carro.</p>
+    </div>
+    <div class="rv">
+      <div class="lista-t">O que a casa tem</div>
+      <ul class="lista" id="lista"></ul>
+      <p class="nota">Itens conforme o anúncio. Confirme os detalhes direto com o proprietário.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faixa" aria-label="Piscina à noite">
+  <img data-par="0.2" referrerpolicy="no-referrer" loading="lazy" alt="Piscina da casa iluminada à noite" src="https://img.olx.com.br/images/89/894662699393548.jpg">
+  <div class="in"><h2 class="rv">A piscina fica linda até de noite</h2></div>
+</section>
+
+<section class="p3d dark" id="planta" aria-labelledby="pT">
+  <div class="wrap">
+    <div class="top rv">
+      <div>
+        <span class="eyebrow">Planta 3D</span>
+        <h2 id="pT">Entre na casa antes de chegar</h2>
+        <p class="lead">Gire a casa, tire o telhado e veja cada ambiente por dentro, com a foto real ao lado.</p>
+      </div>
+      <a class="btn btn-line" href="planta/">Abrir em tela cheia</a>
+    </div>
+    <div class="p3d-box rv" id="p3dBox">
+      <button class="p3d-poster" id="p3dGo" aria-label="Abrir a planta 3D interativa">
+        <img referrerpolicy="no-referrer" loading="lazy" alt="" src="https://img.olx.com.br/images/86/869653811541557.jpg">
+        <span class="c">
+          <span class="play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.500z"/></svg></span>
+          <b>Explorar a casa em 3D</b>
+          <small>Toque para abrir. Funciona no celular e no computador.</small>
+        </span>
+      </button>
+    </div>
+    <p class="nota">Ilustração feita a partir das fotos e do anúncio, sem a planta oficial. Medidas e divisões são aproximadas. <a href="planta/">Abrir em tela cheia</a></p>
+  </div>
+</section>
+
+<section class="gal" id="fotos" aria-labelledby="gT">
+  <div class="wrap">
+    <div class="rv">
+      <span class="eyebrow">Fotos</span>
+      <h2 id="gT">Todas as fotos da casa</h2>
+    </div>
+    <div class="grid rv" id="grid"></div>
+  </div>
+</section>
+
+<section class="loc" id="local" aria-labelledby="lT">
+  <div class="wrap g">
+    <div class="rv">
+      <span class="eyebrow">Localização</span>
+      <h2 id="lT">Pertinho do mar</h2>
+      <ul>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6 7-11a7 7 0 1 0-14 0c0 5 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>Condomínio Parque de Jacuípe, Barra do Jacuípe, Bahia</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/><path d="M3 12c3 0 3-2 6-2s3 2 6 2 3-2 6-2"/></svg>Cerca de 350 metros da praia</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>40 minutos de Salvador</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6l8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Condomínio fechado, com segurança 24 horas</li>
+      </ul>
+      <p class="nota">O endereço exato é passado na confirmação da reserva.</p>
+    </div>
+    <div class="mapa rv"><iframe loading="lazy" title="Mapa da região de Barra do Jacuípe" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Condom%C3%ADnio%20Parque%20de%20Jacu%C3%ADpe%2C%20Barra%20do%20Jacu%C3%ADpe%2C%20Cama%C3%A7ari%20-%20BA&z=14&output=embed"></iframe></div>
+  </div>
+</section>
+
+<section class="val" id="valores" aria-labelledby="vT">
+  <div class="wrap">
+    <div class="box rv">
+      <span class="eyebrow">Reservas</span>
+      <h2 id="vT">Valores e disponibilidade</h2>
+      <p class="lead">Os valores mudam conforme a data e o número de pessoas. Fale direto no WhatsApp e confirme a sua data.</p>
+      <div class="cta">
+        <a class="btn btn-wa" data-wa href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm5.200 14.200c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7a11.600 11.600 0 0 1-4.800-4.200c-.4-.5-1.200-1.700-1.200-3.100s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.4.600-.3.400c-.1.100-.3.300-.1.600a7.800 7.800 0 0 0 2.900 2.600c.3.200.5.100.7-.1l.7-.9c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.6.300.1.200.1.800-.1 1.400Z"/></svg>Consultar no WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Jacuípe Prime House</b>
+    <span>Site criado por João Gabriel Geo</span>
+  </div>
+</footer>
+
+<a id="wa" data-wa href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.600 15.100L2 22l5-1.300A10 10 0 1 0 12 2Zm5.200 14.200c-.2.600-1.300 1.200-1.800 1.200-.5.100-1 .2-3.300-.7a11.600 11.600 0 0 1-4.800-4.200c-.4-.5-1.200-1.700-1.200-3.100s.7-2 1-2.300c.2-.3.500-.3.700-.3h.5c.2 0 .4 0 .6.500l.8 2c.1.200.1.400 0 .5l-.4.600-.3.400c-.1.100-.3.300-.1.600a7.800 7.800 0 0 0 2.900 2.600c.3.200.5.100.7-.1l.7-.9c.2-.3.400-.2.600-.1l1.900.9c.3.100.5.200.6.300.1.200.1.800-.1 1.400Z"/></svg></a>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true">
+  <div class="top"><span id="lbN"></span><button id="lbX" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5 5 19"/></svg></button></div>
+  <div class="st">
+    <button class="nv pv" id="lbP" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <img id="lbI" referrerpolicy="no-referrer" alt="">
+    <button class="nv nx" id="lbN2" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  </div>
+  <div class="cap" id="lbC"></div>
+</div>
+
+<script>
+(function(){
+'use strict';
+var ZAP='5571993581407';
+var MSG='Olá! Vi o site da Jacuípe Prime House e gostaria de consultar valores e disponibilidade.';
+var IMG=function(id){return 'https://img.olx.com.br/images/'+id+'.jpg'};
+
+/* fotos do anúncio, na ordem original */
+var F=[
+ ['79/796605337660070','Fachada e piscina'],
+ ['80/809602333048413','Piscina e varanda da casa'],
+ ['81/814611330873731','Cozinha com bancada'],
+ ['82/826606816938495','Bancada da cozinha com banquetas'],
+ ['84/845680816218574','Mesa de sinuca sob o pergolado'],
+ ['85/854632216292342','Área zen com redes'],
+ ['86/869653811541557','Frente da casa'],
+ ['87/874648811822641','Sala de estar'],
+ ['88/883632218159342','Suíte'],
+ ['89/894662699393548','Piscina à noite'],
+ ['90/907629458652066','Detalhe do jardim'],
+ ['91/917603334446254','Suíte climatizada'],
+ ['92/927648814758767','Banheiro'],
+ ['94/948630695295462','Suíte'],
+ ['95/956665575539358','Sala de estar e cozinha integradas'],
+ ['96/966691218649411','Sala de jantar'],
+ ['97/974675094393080','Quiosque ao lado da piscina'],
+ ['98/981695215658312','Escada'],
+ ['99/993603692975932','Mesa de sinuca']
+];
+/* slides do carrossel: [índice da foto, título, frase] */
+var S=[
+ [1,'Piscina','A casa de dois andares aberta para a piscina.'],
+ [16,'Quiosque com churrasqueira','Mesa grande para reunir todo mundo, ao lado da piscina.'],
+ [4,'Mesa de sinuca','Jogo à sombra do pergolado.'],
+ [5,'Área zen','Cinco redes no gramado para descansar.'],
+ [7,'Sala de estar','Ambiente amplo, com TV e sofás.'],
+ [15,'Sala de jantar','Mesa posta para a família.'],
+ [2,'Cozinha','Bancada, fogão e geladeira.'],
+ [11,'Suítes climatizadas','Cinco suítes com ar-condicionado.'],
+ [9,'Noite na piscina','A área da piscina iluminada.']
+];
+var COMODOS=['5 suítes climatizadas','7 banheiros','Piscina','Quiosque com churrasqueira','Mesa de sinuca','Pergolado','Área zen com 5 redes','Até 15 adultos','Wi-Fi','TV a cabo','Ar-condicionado','Cozinha com fogão e geladeira','Varanda e terraço','Vaga de garagem'];
+
+var $=function(s,r){return (r||document).querySelector(s)};
+var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+var CHECK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+var EXP='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>';
+
+/* WhatsApp */
+$$('[data-wa]').forEach(function(a){a.href='https://wa.me/'+ZAP+'?text='+encodeURIComponent(MSG)});
+
+/* lista de comodidades */
+$('#lista').innerHTML=COMODOS.map(function(c){return '<li>'+CHECK+'<span>'+c+'</span></li>'}).join('');
+
+/* ---------- lightbox ---------- */
+var lb=$('#lb'),lbI=$('#lbI'),cur=0,lastFocus=null;
+function mostrar(i){
+  cur=(i+F.length)%F.length;
+  lbI.src=IMG(F[cur][0]);
+  lbI.alt=F[cur][1];
+  $('#lbC').textContent=F[cur][1];
+  $('#lbN').textContent=(cur+1)+' / '+F.length;
+}
+function abrir(i){
+  lastFocus=document.activeElement;
+  mostrar(i);
+  lb.classList.add('on');lb.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  $('#lbX').focus();
+}
+function fechar(){
+  lb.classList.remove('on');lb.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+  lbI.removeAttribute('src');
+  if(lastFocus&&lastFocus.focus)lastFocus.focus();
+}
+$('#lbX').addEventListener('click',fechar);
+$('#lbP').addEventListener('click',function(){mostrar(cur-1)});
+$('#lbN2').addEventListener('click',function(){mostrar(cur+1)});
+lb.addEventListener('click',function(e){if(e.target===lb||e.target.classList.contains('st'))fechar()});
+document.addEventListener('keydown',function(e){
+  if(!lb.classList.contains('on'))return;
+  if(e.key==='Escape')fechar();
+  if(e.key==='ArrowLeft')mostrar(cur-1);
+  if(e.key==='ArrowRight')mostrar(cur+1);
+});
+var tx=null;
+lb.addEventListener('touchstart',function(e){tx=e.touches[0].clientX},{passive:true});
+lb.addEventListener('touchend',function(e){
+  if(tx===null)return;
+  var dx=e.changedTouches[0].clientX-tx;tx=null;
+  if(Math.abs(dx)>50)mostrar(cur+(dx<0?1:-1));
+},{passive:true});
+
+/* ---------- carrossel ---------- */
+var track=$('#track'),dots=$('#dots');
+track.innerHTML=S.map(function(s,i){
+  var f=F[s[0]];
+  return '<button class="sl" data-i="'+s[0]+'" aria-label="Ampliar foto: '+s[1]+'">'+
+    '<span class="ph"><img referrerpolicy="no-referrer" '+(i<2?'':'loading="lazy" ')+'alt="'+f[1]+'" src="'+IMG(f[0])+'"></span>'+
+    '<span class="ver">'+EXP+'</span>'+
+    '<span class="tx"><span class="n">'+('0'+(i+1)).slice(-2)+' / '+('0'+S.length).slice(-2)+'</span><h3>'+s[1]+'</h3><p>'+s[2]+'</p></span></button>';
+}).join('');
+dots.innerHTML=S.map(function(s,i){return '<button data-d="'+i+'" tabindex="-1"></button>'}).join('');
+var slides=$$('.sl',track),dbs=$$('button',dots);
+slides.forEach(function(b){b.addEventListener('click',function(){abrir(+b.getAttribute('data-i'))})});
+dbs.forEach(function(b){b.addEventListener('click',function(){irSlide(+b.getAttribute('data-d'))})});
+function irSlide(i){
+  i=Math.max(0,Math.min(S.length-1,i));
+  var s=slides[i];
+  track.scrollTo({left:s.offsetLeft-parseFloat(getComputedStyle(track).scrollPaddingLeft||0),behavior:'smooth'});
+}
+function atual(){
+  var tr=track.getBoundingClientRect(),c=tr.left+parseFloat(getComputedStyle(track).scrollPaddingLeft||0),best=0,bd=1e9;
+  slides.forEach(function(s,i){var d=Math.abs(s.getBoundingClientRect().left-c);if(d<bd){bd=d;best=i}});
+  return best;
+}
+$('#prev').addEventListener('click',function(){irSlide(atual()-1)});
+$('#next').addEventListener('click',function(){irSlide(atual()+1)});
+track.addEventListener('keydown',function(e){
+  if(e.key==='ArrowRight'){e.preventDefault();irSlide(atual()+1)}
+  if(e.key==='ArrowLeft'){e.preventDefault();irSlide(atual()-1)}
+});
+function marcaCar(){
+  var a=atual();
+  dbs.forEach(function(b,i){b.classList.toggle('on',i===a)});
+  var fim=track.scrollLeft>=track.scrollWidth-track.clientWidth-4;
+  $('#prev').disabled=track.scrollLeft<4;
+  $('#next').disabled=fim;
+  if(fim){dbs.forEach(function(b,i){b.classList.toggle('on',i===S.length-1)})}
+}
+
+/* ---------- galeria ---------- */
+$('#grid').innerHTML=F.map(function(f,i){
+  return '<button data-i="'+i+'" aria-label="Ampliar: '+f[1]+'"><img referrerpolicy="no-referrer" loading="lazy" alt="'+f[1]+'" src="'+IMG(f[0])+'"></button>';
+}).join('');
+$$('#grid button').forEach(function(b){b.addEventListener('click',function(){abrir(+b.getAttribute('data-i'))})});
+
+/* ---------- planta 3D ---------- */
+$('#p3dGo').addEventListener('click',function(){
+  var f=document.createElement('iframe');
+  f.src='planta/';f.title='Planta 3D da Jacuípe Prime House';f.allow='fullscreen';
+  var box=$('#p3dBox');
+  box.appendChild(f);
+  setTimeout(function(){var p=$('#p3dGo');if(p)p.remove()},700);
+});
+
+/* esconde o botão fixo do WhatsApp enquanto a planta 3D está na tela (não cobrir os controles) */
+if('IntersectionObserver' in window){
+  var ioW=new IntersectionObserver(function(es){es.forEach(function(e){$('#wa').classList.toggle('off',e.isIntersecting)})},{threshold:.15});
+  ioW.observe($('#p3dBox'));
+}
+
+/* ---------- menu do celular ---------- */
+var menu=$('#menu'),bg=$('#burger');
+bg.addEventListener('click',function(){
+  var o=menu.classList.toggle('open');
+  bg.setAttribute('aria-expanded',o?'true':'false');
+});
+$$('#pn a').forEach(function(a){a.addEventListener('click',function(){menu.classList.remove('open');bg.setAttribute('aria-expanded','false')})});
+document.addEventListener('click',function(e){if(!menu.contains(e.target)){menu.classList.remove('open');bg.setAttribute('aria-expanded','false')}});
+
+/* ---------- barra de vidro, parallax e entrada ---------- */
+var reduz=window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+var barra=$('#bar'),pars=$$('[data-par]'),ocupado=false;
+function quadro(){
+  ocupado=false;
+  barra.classList.toggle('on',window.scrollY>40);
+  if(reduz)return;
+  pars.forEach(function(el){
+    var box=el.parentElement.getBoundingClientRect();
+    if(box.bottom<-120||box.top>innerHeight+120)return;
+    var k=((box.top+box.height/2)-innerHeight/2)/innerHeight,sp=parseFloat(el.getAttribute('data-par'));
+    el.style.transform='translate3d(0,'+(-k*sp*220).toFixed(1)+'px,0) scale('+(el.closest('.hero')?1.16:1)+')';
+  });
+}
+function pedir(){if(!ocupado){ocupado=true;requestAnimationFrame(quadro)}}
+addEventListener('scroll',pedir,{passive:true});
+addEventListener('resize',function(){pedir();marcaCar();parCar()},{passive:true});
+
+/* parallax lateral das fotos do carrossel */
+function parCar(){
+  if(reduz)return;
+  var tr=track.getBoundingClientRect(),cx=tr.left+tr.width/2;
+  slides.forEach(function(s){
+    var r=s.getBoundingClientRect();
+    if(r.right<-50||r.left>innerWidth+50)return;
+    var d=((r.left+r.width/2)-cx)/tr.width;
+    s.querySelector('img').style.transform='translate3d('+(-d*46).toFixed(1)+'px,0,0)';
+  });
+}
+var tk=false;
+track.addEventListener('scroll',function(){
+  if(tk)return;tk=true;
+  requestAnimationFrame(function(){tk=false;marcaCar();parCar()});
+},{passive:true});
+
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.12});
+  $$('.rv').forEach(function(el){io.observe(el)});
+}else{$$('.rv').forEach(function(el){el.classList.add('in')})}
+
+quadro();marcaCar();parCar();
+addEventListener('load',function(){quadro();marcaCar();parCar()});
+})();
+</script>
+</body>
+</html>
