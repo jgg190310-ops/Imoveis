@@ -111,27 +111,28 @@ footer.rod b{color:var(--ink);font-weight:600}
 .s3d .nota3d{font-size:12.5px;margin-top:14px;opacity:.6}
 @media(max-width:860px){.s3d-h{grid-template-columns:1fr}}
 
-#hero{padding:0;min-height:100vh;min-height:100svh;display:flex;color:#fff;overflow:hidden;--hc:#fff;--em:#f3c9ab;background:#2a2620}
+#hero{padding:0;min-height:100vh;min-height:100svh;display:flex;align-items:flex-end;color:#fff;overflow:hidden;--hc:#fff;--em:#f3c9ab;background:#2a2620}
 #hero .hbg{position:absolute;inset:0;z-index:0}
 #hero .hbg .px{position:absolute;inset:-8% 0}
-#hero .hbg img{width:100%;height:100%;object-fit:cover}
-#hero .hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,11,8,.5) 0%,rgba(14,11,8,.12) 34%,rgba(14,11,8,.82) 100%)}
-#hero .hin{position:relative;z-index:1;display:flex;flex-direction:column;padding:104px 0 clamp(26px,4vw,52px);min-height:100vh;min-height:100svh}
-.mast{display:flex;justify-content:space-between;border-top:2px solid currentColor;border-bottom:1px solid currentColor;padding:9px 0;font:600 11px var(--fb);letter-spacing:.26em;text-transform:uppercase}
-#hero .mast{border-color:rgba(255,255,255,.6)}
-#hero .g{display:grid;grid-template-columns:7fr 5fr;gap:clamp(26px,5vw,80px);align-items:end;margin-top:auto;padding-top:40px}
-#hero h1{font-size:clamp(58px,10.4vw,160px);line-height:.88;letter-spacing:-.035em;text-shadow:0 2px 40px rgba(0,0,0,.35)}
-#hero .lead{font-size:clamp(16px,1.8vw,20px);max-width:44ch;color:rgba(255,255,255,.88)}
-#hero .btn.ghost{border-color:rgba(255,255,255,.7)}
-.duo{display:grid;gap:12px}
-.cd{display:flex;align-items:center;gap:16px;padding:10px 20px 10px 10px;border-radius:var(--rcard,4px);background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(16px) saturate(1.4);-webkit-backdrop-filter:blur(16px) saturate(1.4);transition:transform .3s,background .3s}
-.cd:hover{transform:translateY(-3px);background:rgba(255,255,255,.22)}
-.cd img{width:92px;height:92px;object-fit:cover;border-radius:2px;flex:none}
-.cd small{display:block;font:600 10.5px var(--fb);letter-spacing:.22em;text-transform:uppercase;opacity:.85}
-.cd b{display:block;font:400 clamp(24px,2.4vw,30px)/1.1 var(--fd);margin:5px 0 3px}
-.cd em{display:block;font:500 13px var(--fb);font-style:normal;opacity:.88}
-.cd .go{margin-left:auto;font-size:22px;opacity:.9}
-@media(max-width:900px){#hero .g{grid-template-columns:1fr}.cd img{width:68px;height:68px}}
+#hero .sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s ease}
+#hero .sl.on{opacity:1}
+#hero .hbg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(14,11,8,.55) 0%,rgba(14,11,8,.08) 30%,rgba(14,11,8,.3) 55%,rgba(14,11,8,.88) 100%)}
+#hero .hin{position:relative;z-index:2;padding:120px 0 clamp(22px,3.5vw,44px)}
+#hero .eb{color:#f3c9ab}
+#hero h1{font-size:clamp(52px,9.4vw,148px);line-height:.9;letter-spacing:-.035em;max-width:11ch;margin:18px 0 20px;text-shadow:0 6px 40px rgba(0,0,0,.35)}
+#hero .lead{font-size:clamp(16px,2vw,20px);max-width:48ch;color:rgba(255,255,255,.9);margin-top:0}
+#hero .cta{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0 36px}
+#hero .btn.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.55);color:#fff;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+#hero .btn.glass:hover{background:rgba(255,255,255,.18)}
+.hfacts{display:grid;grid-template-columns:repeat(5,1fr);border-radius:var(--rcard,4px);padding:6px;background:rgba(20,15,10,.34);backdrop-filter:blur(20px) saturate(1.6);-webkit-backdrop-filter:blur(20px) saturate(1.6);border:1px solid rgba(255,255,255,.2)}
+.hfacts div{padding:16px 18px;border-left:1px solid rgba(255,255,255,.18)}
+.hfacts div:first-child{border-left:0}
+.hfacts b{display:block;font:400 clamp(26px,3.2vw,38px)/1 var(--fd)}
+.hfacts span{display:block;margin-top:6px;font:600 10.5px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.sdots{position:absolute;z-index:3;right:clamp(14px,2.4vw,32px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:12px}
+.sdots button{width:11px;height:11px;border-radius:50%;border:1px solid #fff;background:transparent;padding:0;opacity:.8;transition:.3s}
+.sdots button.on{background:#fff;opacity:1;transform:scale(1.2)}
+@media(max-width:900px){#hero .hin{padding-top:104px}.hfacts{grid-template-columns:repeat(2,1fr)}.hfacts div{border-left:0;border-top:1px solid rgba(255,255,255,.18);padding:14px 16px}.hfacts div:nth-child(-n+2){border-top:0}.hfacts div:nth-child(even){border-left:1px solid rgba(255,255,255,.18)}.hfacts div:last-child{grid-column:1/-1;border-left:0}#hero .cta .btn:first-child{flex:1 1 100%}#hero .cta .btn.glass{flex:1 1 calc(50% - 6px)}.sdots{flex-direction:row;top:auto;bottom:auto;right:18px;transform:none;top:96px}}
 .faixa{background:var(--ink);color:var(--bg);overflow:hidden;white-space:nowrap;padding:15px 0}
 .faixa .in2{display:inline-flex;animation:marq 38s linear infinite}
 .faixa span{font:400 22px var(--fd);font-style:italic;padding:0 26px}
@@ -188,9 +189,13 @@ footer.rod b{color:var(--ink);font-weight:600}
 <header id="bar"><div class="in"><a class="marca" href="#topo"><i>CP</i><b>Casas na Paraíba</b></a>
 <nav id="nav"><a href="#comparar">Comparar</a><a href="#casa-1">Lucena</a><a href="#casa-2">Cabo Branco</a><a href="#contato">Contato</a><a class="btn sm" href="https://wa.me/5583999820201?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Casas%20na%20Para%C3%ADba%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener">Reservar</a></nav><button id="burger" aria-label="Menu"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></span></button></div></header>
 <div id="menu"><button class="fecha" aria-label="Fechar">×</button><a href="#comparar">Comparar</a><a href="#casa-1">Lucena</a><a href="#casa-2">Cabo Branco</a><a href="#contato">Contato</a><a href="https://wa.me/5583999820201?text=Ol%C3%A1%21%20Vi%20o%20site%20da%20Casas%20na%20Para%C3%ADba%20e%20queria%20saber%20a%20disponibilidade%20de%20datas." target="_blank" rel="noopener" style="color:var(--acc);border:0">Chamar no WhatsApp</a></div>
-<main id="topo"><section id="hero"><div class="hbg"><div class="px"><img src="https://img.olx.com.br/images/82/827343692445662.jpg" alt="Casa de frente para o mar em Lucena, Paraíba" fetchpriority="high"></div></div><div class="wrap hin"><div class="mast"><span>Paraíba</span><span>Temporada</span><span>Direto com o dono</span></div>
-<div class="g"><div><h1>Duas casas, <em>uma escolha.</em></h1><p class="lead">Uma com os pés na areia de Lucena, outra a poucos passos da praia de Cabo Branco, em João Pessoa. As duas com piscina, fotos reais e planta em 3D.</p><div style="margin-top:30px;display:flex;gap:10px;flex-wrap:wrap"><a class="btn" href="#casa-1">Ver Lucena</a><a class="btn ghost" href="#casa-2">Ver Cabo Branco</a></div></div>
-<div class="duo"><a class="cd" href="#casa-1"><img src="https://img.olx.com.br/images/82/827343692445662.jpg" alt="Casa de Lucena"><span><small>Casa 01 · Lucena</small><b>Pé na areia</b><em>a partir de R$ 800 a diária</em></span><span class="go">→</span></a><a class="cd" href="#casa-2"><img src="https://img.olx.com.br/images/70/706559950876047.jpg" alt="Casa de Cabo Branco"><span><small>Casa 02 · Cabo Branco</small><b>A poucos passos da praia</b><em>a partir de R$ 1.200 a diária</em></span><span class="go">→</span></a></div></div></div></section>
+<main id="topo"><section id="hero"><div class="hbg"><div class="px"><img class="sl on" src="https://img.olx.com.br/images/82/827343692445662.jpg" alt="Casa de frente para o mar em Lucena, Paraíba" fetchpriority="high"><img class="sl" src="https://img.olx.com.br/images/70/706559950876047.jpg" alt="Casa com piscina em Cabo Branco, João Pessoa"></div></div>
+<div class="sdots" aria-label="Trocar foto da capa"><button class="on" aria-label="Lucena"></button><button aria-label="Cabo Branco"></button></div>
+<div class="wrap hin"><span class="eb">Temporada na Paraíba · Lucena e Cabo Branco</span>
+<h1>Duas casas, <em>uma escolha.</em></h1>
+<p class="lead">Refúgio pé na areia com vista privilegiada para o mar, em Lucena, e casa com piscina a poucos passos da praia de Cabo Branco, em João Pessoa. Ideal para família.</p>
+<div class="cta"><a class="btn" href="#casa-1">Ver Lucena</a><a class="btn glass" href="#casa-2">Ver Cabo Branco</a><a class="btn glass" href="#planta-1">Planta em 3D</a></div>
+<div class="hfacts" aria-label="Resumo das casas"><div><b data-n="2">2</b><span>Casas</span></div><div><b data-n="5">5</b><span>Suítes em Lucena</span></div><div><b data-n="25">25</b><span>Hóspedes em Lucena</span></div><div><b data-n="560" data-s=" m²">560 m²</b><span>Cabo Branco</span></div><div><b>R$ 800</b><span>Diária, a partir de</span></div></div></div></section>
 <div class="faixa" aria-hidden="true"><div class="in2"><span>Pé na areia em Lucena</span><span>Piscina nas duas casas</span><span>Planta em 3D</span><span>Direto com o dono</span><span>Cabo Branco, João Pessoa</span><span>Fotos reais</span><span>Pé na areia em Lucena</span><span>Piscina nas duas casas</span><span>Planta em 3D</span><span>Direto com o dono</span><span>Cabo Branco, João Pessoa</span><span>Fotos reais</span></div></div>
 <section id="comparar"><div class="wrap"><span class="eb">Lado a lado</span><h2>Qual combina <em>com o seu grupo?</em></h2>
 <table class="cmp rev"><thead><tr><th></th><th>Lucena</th><th>Cabo Branco</th></tr></thead><tbody>
@@ -240,6 +245,11 @@ function par(){var h=innerHeight;px.forEach(function(e){var r=e.parentNode.getBo
 addEventListener('scroll',par,{passive:true});addEventListener('resize',par);par();
 var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('vis');io.unobserve(x.target)}})},{threshold:.1});
 document.querySelectorAll('.rev').forEach(function(e){io.observe(e)});
+/* capa: troca de fotos */
+(function(){var sl=[].slice.call(document.querySelectorAll('#hero .sl')),dt=[].slice.call(document.querySelectorAll('#hero .sdots button')),k=0,tm;
+function go(n){k=n;sl.forEach(function(e,i){e.classList.toggle('on',i===n)});dt.forEach(function(e,i){e.classList.toggle('on',i===n)})}
+function play(){clearInterval(tm);if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;tm=setInterval(function(){go((k+1)%sl.length)},6000)}
+dt.forEach(function(b,i){b.addEventListener('click',function(){go(i);play()})});play();})();
 /* contador */
 var red=matchMedia('(prefers-reduced-motion:reduce)').matches;
 var ioN=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;ioN.unobserve(x.target);var el=x.target,n=+el.getAttribute('data-n'),s=el.getAttribute('data-s')||'',t0=null;if(red)return;function f(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1100),v=Math.round(n*(1-Math.pow(1-p,3)));el.textContent=v+s;if(p<1)requestAnimationFrame(f)}requestAnimationFrame(f)})},{threshold:.6});
