@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Casa da Carmen · Casa de temporada com piscina</title>
-<meta name="claude:search" content="Prévia de site de apresentação de uma casa de temporada com piscina, área gourmet com churrasqueira e vários ambientes. Tem capa com foto grande, galeria com ampliação, passeio por um modelo 3D ilustrativo da casa e botão de contato por WhatsApp. Visual claro e elegante, parecido com site de pousada ou casa de veraneio.">
-<meta name="description" content="Casa de temporada com piscina, área gourmet e muito espaço pra família e amigos.">
+<meta name="claude:search" content="Site de apresentação de uma casa de temporada de dois pavimentos em São Pedro da Aldeia, com piscina gradeada, área gourmet com churrasqueira e sinuca, garagem e aluguel para eventos. Tem capa com foto grande, galeria com ampliação, passeio por um modelo 3D ilustrativo da casa e botão de contato por WhatsApp. Visual claro e elegante, parecido com site de pousada ou casa de veraneio.">
+<meta name="description" content="Casa de temporada em São Pedro da Aldeia com piscina, área gourmet e espaço pra eventos até 80 pessoas.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -105,6 +105,18 @@ section{position:relative;scroll-margin-top:60px}
 .card h3{font-size:1.6rem;margin-bottom:6px}
 .card p{font-size:.93rem;color:var(--mut)}
 /* galeria */
+.dgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.dc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:24px 22px}
+.dc h3{font-size:1.6rem;margin-bottom:10px}
+.dc ul{list-style:none;font-size:.92rem;color:var(--mut)}
+.dc li{padding:7px 0 7px 18px;position:relative;border-top:1px solid var(--line)}
+.dc li::before{content:"";position:absolute;left:0;top:15px;width:7px;height:7px;border-radius:50%;background:var(--terra)}
+.dc li:first-child{border-top:0}
+@media(max-width:980px){.dgrid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.dgrid{grid-template-columns:1fr}}
+.evt{background:linear-gradient(180deg,#0f2a33,#0b1d24);color:#fff}
+.evt p{color:rgba(255,255,255,.78)}
+.evt .split h2{color:#fff}
 .grid{columns:3 260px;column-gap:14px}
 .grid button{display:block;width:100%;margin:0 0 14px;border:0;padding:0;border-radius:14px;overflow:hidden;background:#ddd;break-inside:avoid;position:relative}
 .grid img{width:100%;height:auto;transition:transform .6s}
@@ -140,7 +152,8 @@ section{position:relative;scroll-margin-top:60px}
 /* contato */
 .cta{text-align:center}
 .cta h2{font-size:clamp(2.3rem,6vw,4.4rem);max-width:15ch;margin:0 auto 18px}
-.cta p{color:var(--mut);max-width:30rem;margin:0 auto 28px}
+.cta p{color:var(--mut);max-width:30rem;margin:0 auto 18px}
+.cta .loc{font-size:.9rem;margin-bottom:28px}.cta .loc a{color:var(--terra)}
 footer{padding:34px 0 50px;border-top:1px solid var(--line);font-size:.86rem;color:var(--mut)}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
 .preview{display:inline-block;margin-top:6px;font-size:.78rem;color:var(--terra)}
@@ -159,6 +172,7 @@ body.in-tour .fab{opacity:0;pointer-events:none}
   <nav id="nav">
     <a href="#casa">A casa</a>
     <a href="#dentro">Por dentro</a>
+    <a href="#detalhes">Detalhes</a>
     <a href="#fotos">Fotos</a>
     <a href="#tour">Modelo 3D</a>
     <a href="#contato">Contato</a>
@@ -173,9 +187,9 @@ body.in-tour .fab{opacity:0;pointer-events:none}
   <div class="par" data-speed=".22"><img src="img/capa.jpg" alt="Piscina e casa de temporada" fetchpriority="high"></div>
   <div class="veil"></div>
   <div class="wrap hero-copy">
-    <div class="eyebrow">Casa de temporada</div>
+    <div class="eyebrow">São Pedro da Aldeia · RJ</div>
     <h1>Piscina, sol e a família reunida</h1>
-    <p>Uma casa espaçosa com piscina, área gourmet com churrasqueira e vários ambientes pra receber todo mundo com conforto.</p>
+    <p>Casa de dois pavimentos a 5 minutos da praia a pé, com piscina, área gourmet completa e espaço pra receber a família toda.</p>
     <div class="row">
       <a class="btn" data-wa href="#contato">Quero reservar</a>
       <a class="btn ghost" href="#fotos">Ver as fotos</a>
@@ -192,8 +206,8 @@ body.in-tour .fab{opacity:0;pointer-events:none}
         <h2>Um lugar pra desacelerar com quem você gosta</h2>
       </div>
       <div>
-        <p>Aqui o dia começa na piscina e termina na churrasqueira. A casa tem sala ampla, cozinha, cantinho de bar, quartos confortáveis e uma área externa coberta, tudo pensado pra reunir família e amigos sem aperto.</p>
-        <div class="chips"><span>Piscina</span><span>Churrasqueira de tijolo</span><span>Área gourmet coberta</span><span>Sala ampla</span><span>Ventiladores de teto</span></div>
+        <p>Casa acolhedora na Praia da Pitória, no bairro Porto da Aldeia, com localização privilegiada: dá pra ir à praia caminhando em 5 minutos. São dois pavimentos, piscina gradeada, área gourmet completa com sinuca e espaço na frente pra 6 carros.</p>
+        <div class="chips"><span>5 min da praia a pé</span><span>Dois pavimentos</span><span>Piscina gradeada</span><span>Churrasqueira e sinuca</span><span>Garagem pra 6 carros</span><span>Eventos até 80 pessoas</span></div>
       </div>
     </div>
     <div class="window reveal"><div class="par" data-speed=".16"><img src="img/piscina-1.jpg" alt="Piscina com muro de pedra" loading="lazy"></div></div>
@@ -210,7 +224,7 @@ body.in-tour .fab{opacity:0;pointer-events:none}
       <div class="txt">
         <div class="eyebrow">Piscina</div>
         <h2>O coração da casa</h2>
-        <p>Piscina comprida, rodeada por muro de pedra e palmeiras. Espaço de sobra pra nadar, relaxar no sol e ficar de olho nas crianças de pertinho da varanda.</p>
+        <p>Piscina comprida, gradeada pra mais segurança de quem viaja com crianças, cercada por muro de pedra e palmeiras. Tem chuveirão por perto e vista direta do andar de cima.</p>
       </div>
     </div>
   </div>
@@ -226,7 +240,7 @@ body.in-tour .fab{opacity:0;pointer-events:none}
       <div class="txt">
         <div class="eyebrow">Área gourmet</div>
         <h2>Churrasco sem pressa</h2>
-        <p>Churrasqueira de tijolo, mesa com bancos e área coberta ao lado da piscina. Dá pra preparar, comer e conversar sem sair do lugar, com sol ou com chuva.</p>
+        <p>Mesa com 10 lugares, churrasqueira, fogão, geladeira, pia, sinuca e dois banheiros, tudo na área externa. Dá pra preparar, comer e jogar sem sair do lugar.</p>
       </div>
     </div>
   </div>
@@ -244,12 +258,40 @@ body.in-tour .fab{opacity:0;pointer-events:none}
       <div class="arrows"><button id="prev" aria-label="Anterior">←</button><button id="next" aria-label="Próximo">→</button></div>
     </div>
     <div class="rail" id="rail">
-      <button class="card" data-g="sala-1"><img src="img/sala-1.jpg" alt="Sala" loading="lazy"><div><h3>Sala de estar e jantar</h3><p>Sofás confortáveis, mesa de jantar, ventiladores de teto e forro de madeira.</p></div></button>
-      <button class="card" data-g="cozinha"><img src="img/cozinha.jpg" alt="Cozinha" loading="lazy"><div><h3>Cozinha</h3><p>Geladeira, micro-ondas e bastante bancada pra preparar as refeições.</p></div></button>
-      <button class="card" data-g="bar"><img src="img/bar.jpg" alt="Bar" loading="lazy"><div><h3>Cantinho do bar</h3><p>Bar em madeira com banquetas, ótimo pra uma bebida antes do jantar.</p></div></button>
-      <button class="card" data-g="quarto-2"><img src="img/quarto-2.jpg" alt="Quarto" loading="lazy"><div><h3>Quartos</h3><p>Cama de casal, beliche e cama extra pra acomodar o grupo todo.</p></div></button>
-      <button class="card" data-g="jantar"><img src="img/jantar.jpg" alt="Sala de jantar" loading="lazy"><div><h3>Sala de jantar</h3><p>Mesa grande com cadeiras, perfeita pra refeições em família.</p></div></button>
-      <button class="card" data-g="banheiro-2"><img src="img/banheiro-2.jpg" alt="Banheiro" loading="lazy"><div><h3>Banheiros</h3><p>Banheiros com box de vidro e ventilação natural.</p></div></button>
+      <button class="card" data-g="sala-1"><img src="img/sala-1.jpg" alt="Salão do andar superior" loading="lazy"><div><h3>Salão em três ambientes</h3><p>No andar superior: cama box de casal, espaço de TV com sofás e estar com mesa de 4 cadeiras e sofá-cama. Quatro janelas, muita luz e ventilação.</p></div></button>
+      <button class="card" data-g="quarto-2"><img src="img/quarto-2.jpg" alt="Suíte" loading="lazy"><div><h3>Suíte</h3><p>Cama de casal, beliche, cama de solteiro e armário. Ambiente claro e ventilado, com vista pra piscina.</p></div></button>
+      <button class="card" data-g="sala-2"><img src="img/sala-2.jpg" alt="Sala de estar" loading="lazy"><div><h3>Sala de estar</h3><p>No térreo, com TV e jogo de sofá.</p></div></button>
+      <button class="card" data-g="jantar"><img src="img/jantar.jpg" alt="Copa" loading="lazy"><div><h3>Copa</h3><p>Mesa com 6 cadeiras, perfeita pras refeições em família.</p></div></button>
+      <button class="card" data-g="cozinha"><img src="img/cozinha.jpg" alt="Cozinha" loading="lazy"><div><h3>Cozinha completa</h3><p>Utensílios, micro-ondas, geladeira, filtro e fogão.</p></div></button>
+      <button class="card" data-g="quarto-1"><img src="img/quarto-1.jpg" alt="Quarto do térreo" loading="lazy"><div><h3>Quarto no térreo</h3><p>Cama de casal e banheiro.</p></div></button>
+      <button class="card" data-g="bar"><img src="img/bar.jpg" alt="Bar" loading="lazy"><div><h3>Cantinho do bar</h3><p>Bar em madeira com banquetas.</p></div></button>
+      <button class="card" data-g="banheiro-2"><img src="img/banheiro-2.jpg" alt="Banheiro" loading="lazy"><div><h3>Banheiros</h3><p>Banheiro com box de vidro e janela pra ventilar.</p></div></button>
+    </div>
+  </div>
+</section>
+
+<section class="pad" id="detalhes">
+  <div class="wrap">
+    <div class="head"><h2>A casa em detalhes</h2></div>
+    <div class="dgrid">
+      <div class="dc reveal"><h3>Andar térreo</h3><ul><li>Sala com TV e jogo de sofá</li><li>Copa com mesa de 6 cadeiras</li><li>Cozinha completa: utensílios, micro-ondas, geladeira, filtro e fogão</li><li>Um quarto com cama de casal</li><li>Um banheiro</li></ul></div>
+      <div class="dc reveal"><h3>Andar superior</h3><ul><li>Suíte com cama de casal, beliche, cama de solteiro e armário</li><li>Vista pra piscina, ambiente claro e ventilado</li><li>Salão em três ambientes: cama box de casal, TV com sofás e estar</li><li>Mesa com 4 cadeiras e sofá-cama pra duas pessoas</li><li>Quatro janelas, muita luz e ventilação</li></ul></div>
+      <div class="dc reveal"><h3>Área externa</h3><ul><li>Mesa com 10 lugares</li><li>Churrasqueira, fogão, geladeira, pia e lixeira</li><li>Piscina gradeada e chuveirão</li><li>Sinuca</li><li>Dois banheiros</li></ul></div>
+      <div class="dc reveal"><h3>Na frente da casa</h3><ul><li>Amplo espaço pra 6 carros</li><li>5 minutos da praia caminhando</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section class="pad evt" id="eventos">
+  <div class="wrap">
+    <div class="split reveal">
+      <div class="txt">
+        <div class="eyebrow" style="color:#ffcba5">Eventos</div>
+        <h2>Pra confraternizar com todo mundo</h2>
+        <p>Além da temporada, a casa também é alugada pra eventos e confraternizações, com capacidade de até 80 pessoas.</p>
+        <p style="margin-top:22px"><a class="btn" data-wa href="#contato">Pedir orçamento</a></p>
+      </div>
+      <div class="media"><div class="a"><img src="img/area-gourmet.jpg" alt="Área gourmet" loading="lazy"></div></div>
     </div>
   </div>
 </section>
@@ -282,7 +324,7 @@ body.in-tour .fab{opacity:0;pointer-events:none}
       <div class="info" id="info"><img id="infoImg" alt=""><div><h3 id="infoT"></h3><p id="infoP"></p></div><button class="cl" id="infoX" aria-label="Fechar">×</button></div>
       <div class="fallback" id="fb">Seu aparelho não conseguiu abrir o modelo 3D. As fotos da galeria mostram todos os ambientes.</div>
     </div>
-    <p class="note">Modelo ilustrativo montado a partir das fotos. As medidas e a disposição dos ambientes seguem a planta real da casa quando ela é enviada.</p>
+    <p class="note">Modelo ilustrativo. Ele foi montado a partir das fotos e da descrição da casa, então a disposição é aproximada. Com a planta real, eu deixo fiel.</p>
   </div>
 </section>
 
@@ -291,13 +333,14 @@ body.in-tour .fab{opacity:0;pointer-events:none}
     <div class="eyebrow">Reservas</div>
     <h2>Gostou? Vamos combinar a sua data</h2>
     <p>Chame no WhatsApp pra ver disponibilidade, valores e tirar qualquer dúvida sobre a casa.</p>
+    <p class="loc">Praia da Pitória, bairro Porto da Aldeia, São Pedro da Aldeia · <a href="https://www.google.com/maps/search/?api=1&query=Praia+da+Pit%C3%B3ria+Porto+da+Aldeia+S%C3%A3o+Pedro+da+Aldeia" target="_blank" rel="noopener">ver no mapa</a></p>
     <a class="btn" data-wa href="#contato"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15L2 22l5.2-1.4A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.100-1.500-1.100-2.900s.7-2.100 1-2.400c.3-.3.600-.3.800-.3h.6c.2 0 .4 0 .6.500l.8 2c.1.2.1.4 0 .5l-.4.600c-.1.200-.3.300-.1.600.2.300.8 1.300 1.700 2.100 1.100 1 2.100 1.300 2.400 1.500.3.100.5.100.6-.1l.9-1.100c.2-.3.400-.2.700-.1l1.900.9c.3.100.5.200.5.300.1.200.1.800-.1 1.400z"/></svg>Chamar no WhatsApp</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
-    <div>Casa da Carmen · Casa de temporada<br><span class="preview">Prévia feita com as fotos enviadas. Textos e dados serão ajustados com você.</span></div>
+    <div>Casa da Carmen · São Pedro da Aldeia<br><span class="preview">Prévia feita com as fotos e a descrição enviadas. Ajustes são feitos com você.</span></div>
     <div>Site criado por João Gabriel Geo</div>
   </div>
 </footer>
@@ -306,8 +349,8 @@ body.in-tour .fab{opacity:0;pointer-events:none}
 
 <script>
 /* WhatsApp (trocar pelo número da Carmen quando ela passar) */
-var WA_NUMBER="";
-var WA_TEXT="Olá! Vi o site da casa e gostaria de saber sobre disponibilidade.";
+var WA_NUMBER="5521992429780";
+var WA_TEXT="Olá, Carmen! Vi o site da casa e gostaria de saber sobre disponibilidade.";
 document.querySelectorAll("[data-wa]").forEach(function(a){
   a.href="https://wa.me/"+WA_NUMBER+"?text="+encodeURIComponent(WA_TEXT);
   a.target="_blank";a.rel="noopener";
@@ -337,7 +380,7 @@ addEventListener("scroll",function(){requestAnimationFrame(par)},{passive:true})
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});
 document.querySelectorAll(".reveal").forEach(function(el){io.observe(el)});
 /* galeria */
-var G=[["capa","Piscina e casa"],["piscina-1","Piscina"],["piscina-2","Piscina"],["area-gourmet","Área gourmet"],["churrasqueira","Churrasqueira"],["sala-1","Sala"],["sala-4","Sala"],["sala-3","Sala"],["sala-2","Sala de estar"],["jantar","Sala de jantar"],["cozinha","Cozinha"],["bar","Bar"],["quarto-1","Quarto"],["quarto-2","Quarto"],["banheiro-1","Banheiro"],["banheiro-2","Banheiro"],["por-do-sol-1","Pôr do sol"],["por-do-sol-2","Pôr do sol"]];
+var G=[["capa","Piscina e casa"],["piscina-1","Piscina"],["piscina-2","Piscina"],["area-gourmet","Área gourmet"],["churrasqueira","Churrasqueira"],["sala-1","Salão do andar superior"],["sala-4","Salão do andar superior"],["sala-3","Salão do andar superior"],["sala-2","Sala de estar"],["jantar","Copa"],["cozinha","Cozinha"],["bar","Bar"],["quarto-1","Quarto do térreo"],["quarto-2","Suíte"],["banheiro-1","Banheiro"],["banheiro-2","Banheiro"],["por-do-sol-1","Pôr do sol"],["por-do-sol-2","Pôr do sol"]];
 var grid=document.getElementById("grid");
 G.forEach(function(g,i){
   var b=document.createElement("button");b.setAttribute("aria-label","Ampliar foto: "+g[1]);
