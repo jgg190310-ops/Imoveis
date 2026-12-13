@@ -364,7 +364,7 @@ export function criar(host, labelsHost) {
   let vistaAtual = '3d';
   let cartaz = null;
   const POS3D = new THREE.Vector3(LX + 5.5, 11.5, -8.5);
-  const POSPL = new THREE.Vector3(LX / 2, 21, LZ / 2 + 0.01);
+  const POSPL = new THREE.Vector3(LX / 2, 25, LZ / 2 + 0.01);
 
   function kTela() { const w = host.clientWidth || 390, h = host.clientHeight || 800; const a = w / h; return a < 0.6 ? 1.9 : a < 0.8 ? 1.5 : a < 1.1 ? 1.2 : 1; }
   function esc(pos, cen) { return cen.clone().add(pos.clone().sub(cen).multiplyScalar(kTela())); }
@@ -381,9 +381,14 @@ export function criar(host, labelsHost) {
     controls.autoRotate = false;
     host.classList.toggle('planta', v === 'planta');
     if (v === 'planta') {
+      // alinha o azimute (frente da casa pra cima) antes de subir
+      const off = camera.position.clone().sub(controls.target), r = off.length(), pol = Math.acos(Math.max(-1, Math.min(1, off.y / r)));
+      camera.position.set(controls.target.x, controls.target.y + r * Math.cos(pol), controls.target.z + r * Math.sin(pol));
+      controls.minAzimuthAngle = 0; controls.maxAzimuthAngle = 0;
       controls.enableRotate = false; controls.maxPolarAngle = 0.02; controls.minPolarAngle = 0;
       ir(POSPL, new THREE.Vector3(LX / 2, 0, LZ / 2), voar ? 1.0 : 0.01);
     } else {
+      controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity;
       controls.enableRotate = true; controls.maxPolarAngle = 1.42; controls.minPolarAngle = 0;
       ir(esc(POS3D, centro), centro, voar ? 1.0 : 0.01);
     }
@@ -391,7 +396,8 @@ export function criar(host, labelsHost) {
   function focar(id) {
     const a = AMBIENTES.find(x => x.id === id); if (!a) return;
     controls.autoRotate = false;
-    controls.enableRotate = true; controls.maxPolarAngle = 1.42;
+    controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity;
+    controls.enableRotate = true; controls.maxPolarAngle = 1.42; controls.minPolarAngle = 0;
     vistaAtual = '3d';
     const c = new THREE.Vector3(a.c[0], 0.3, a.c[1]);
     host.classList.remove('planta');
@@ -443,7 +449,7 @@ export function criar(host, labelsHost) {
   function inicio() {
     host.classList.remove('planta');
     camera.position.copy(esc(POS3D, centro)); controls.target.copy(centro); controls.autoRotate = true;
-    vistaAtual = '3d'; controls.enableRotate = true; controls.maxPolarAngle = 1.42; voo = 0;
+    vistaAtual = '3d'; controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity; controls.enableRotate = true; controls.maxPolarAngle = 1.42; controls.minPolarAngle = 0; voo = 0;
     camera.lookAt(centro);
   }
   inicio();
