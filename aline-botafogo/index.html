@@ -212,6 +212,15 @@ footer b{color:#fff;font-weight:600}
 .planta .rot3d.entrada{display:none}
 .rot3d.entrada{background:rgba(6,20,26,.7);color:#fff;border:1px solid rgba(255,255,255,.22);font-weight:500}
 
+/* estado de falha do 3D: planta 2D no lugar */
+.v-falha{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:92px 24px 40px;text-align:center;color:#e7f0f2;overflow:auto}
+.v-falha-svg{width:min(56vw,230px);filter:drop-shadow(0 18px 30px rgba(0,0,0,.45))}
+.v-falha-svg svg{display:block;width:100%;height:auto}
+.v-falha p{font:400 15.5px/1.5 var(--sans);max-width:30ch;color:rgba(255,255,255,.82)}
+.v-falha p b{color:#fff;font-weight:700}
+.v-falha small{font:12px var(--sans);color:rgba(255,255,255,.4);max-width:34ch;word-break:break-word}
+#viewer.falhou .v-bot .v-chips,#viewer.falhou .v-bot .v-ctrl,#viewer.falhou #vDica{display:none}
+
 @media (max-width:900px){
   .apto-grid,.pl-grid,.loc{grid-template-columns:1fr}
   .near{grid-template-columns:1fr}
@@ -230,6 +239,9 @@ footer b{color:#fff;font-weight:600}
   .cta .btn{flex:1 1 100%}
   .scroll-hint{display:none}
   #vDica{top:76px}
+  .rot3d{font-size:10.5px;padding:3px 8px}
+  .rot3d.entrada{display:none}
+  .v-chips{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:26px}
   .ph span{font-size:11px;left:9px;bottom:8px}
   #lbImg{padding:0 8px}
   #lbPrev{left:6px}#lbNext{right:6px}
@@ -603,12 +615,22 @@ function src(id, w){ return BASE + id + '?im_w=' + w; }
     }
     if (plan) { go(); return; }
     if (carregando) return;
-    carregando = true;
-    import('./planta3d.js').then(function(m){
+    carregando = true; viewer.classList.remove('falhou');
+    import('./planta3d.js?v=3').then(function(m){
       try { plan = m.criar(host); monta(); go(); }
-      catch (e) { host.innerHTML = '<p style="padding:90px 24px;text-align:center;color:#cfe0e4">Não foi possível abrir a planta 3D neste aparelho.</p>'; }
+      catch (e) { falha(e); }
       carregando = false;
-    }).catch(function(){ host.innerHTML = '<p style="padding:90px 24px;text-align:center;color:#cfe0e4">Não foi possível abrir a planta 3D neste aparelho.</p>'; carregando = false; });
+    }).catch(function(e){ falha(e); carregando = false; });
+  }
+  function falha(e){
+    plan = null; viewer.classList.add('falhou'); dica.classList.add('off');
+    var svg = $('#card3d svg'), det = '';
+    try { det = String((e && (e.message || e)) || '').slice(0, 90); } catch (x) {}
+    host.innerHTML = '<div class="v-falha"><div class="v-falha-svg">' + (svg ? svg.outerHTML : '') + '</div>' +
+      '<p><b>O modelo 3D não abriu neste aparelho.</b><br>Esta é a planta em 2D. Para ver o 3D, abra o site no Safari ou no Chrome do celular.</p>' +
+      '<button type="button" class="btn btn-main" id="vTentar">Tentar de novo</button>' +
+      (det ? '<small>' + det.replace(/[<>&]/g, '') + '</small>' : '') + '</div>';
+    var t = $('#vTentar'); if (t) t.addEventListener('click', function(){ host.innerHTML = ''; viewer.classList.remove('on'); setTimeout(abre, 30); });
   }
   function fechaV(){
     viewer.classList.remove('on'); document.body.classList.remove('lock');

@@ -41,10 +41,15 @@ function ladrilho(base, rejunte, n = 4) {
 }
 
 export function criar(host, labelsHost) {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+  const celular = matchMedia('(pointer:coarse)').matches || Math.min(screen.width, screen.height) < 700;
+  let renderer = null, erroGL = null;
+  for (const cfg of [{ antialias: !celular, alpha: true, powerPreference: 'default' }, { antialias: false, alpha: true }, { antialias: false, alpha: false, stencil: false }]) {
+    try { renderer = new THREE.WebGLRenderer(cfg); break; } catch (e) { erroGL = e; renderer = null; }
+  }
+  if (!renderer) throw erroGL || new Error('WebGL indisponível');
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, celular ? 1.75 : 2));
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = celular ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   renderer.domElement.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block';
   host.appendChild(renderer.domElement);
 
@@ -68,7 +73,7 @@ export function criar(host, labelsHost) {
   scene.add(new THREE.HemisphereLight(0xf4f1ea, 0xb9a58c, 1.05));
   const sol = new THREE.DirectionalLight(0xfff1dc, 1.9);
   sol.position.set(10, 16, -6); sol.target.position.set(LX / 2, 0, LZ / 2);
-  sol.castShadow = true; sol.shadow.mapSize.set(2048, 2048);
+  sol.castShadow = true; sol.shadow.mapSize.set(celular ? 1024 : 2048, celular ? 1024 : 2048);
   Object.assign(sol.shadow.camera, { left: -11, right: 11, top: 11, bottom: -11, near: 1, far: 40 });
   sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.02;
   scene.add(sol, sol.target);
@@ -367,6 +372,11 @@ export function criar(host, labelsHost) {
   const POSPL = new THREE.Vector3(LX / 2, 25, LZ / 2 + 0.01);
 
   function kTela() { const w = host.clientWidth || 390, h = host.clientHeight || 800; const a = w / h; return a < 0.6 ? 1.9 : a < 0.8 ? 1.5 : a < 1.1 ? 1.2 : 1; }
+  function p3() {
+    const w = host.clientWidth || 390, h = host.clientHeight || 800;
+    if (w / h < 0.8) { const b = new THREE.Vector3(LX / 2 + 3.2, 11.8, -6.4); return centro.clone().add(b.sub(centro).multiplyScalar(w / h < 0.6 ? 1.4 : 1.2)); }
+    return esc(POS3D, centro);
+  }
   function esc(pos, cen) { return cen.clone().add(pos.clone().sub(cen).multiplyScalar(kTela())); }
   function ir(pos, cen, dur = 1.1) {
     alvoPos = { de: camera.position.clone(), para: pos.clone() };
@@ -390,7 +400,7 @@ export function criar(host, labelsHost) {
     } else {
       controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity;
       controls.enableRotate = true; controls.maxPolarAngle = 1.42; controls.minPolarAngle = 0;
-      ir(esc(POS3D, centro), centro, voar ? 1.0 : 0.01);
+      ir(p3(), centro, voar ? 1.0 : 0.01);
     }
   }
   function focar(id) {
@@ -448,7 +458,7 @@ export function criar(host, labelsHost) {
   function parar() { rodando = false; cancelAnimationFrame(rid); }
   function inicio() {
     host.classList.remove('planta');
-    camera.position.copy(esc(POS3D, centro)); controls.target.copy(centro); controls.autoRotate = true;
+    camera.position.copy(p3()); controls.target.copy(centro); controls.autoRotate = (host.clientWidth || 390) / (host.clientHeight || 800) >= 0.8;
     vistaAtual = '3d'; controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity; controls.enableRotate = true; controls.maxPolarAngle = 1.42; controls.minPolarAngle = 0; voo = 0;
     camera.lookAt(centro);
   }
