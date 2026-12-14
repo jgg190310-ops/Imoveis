@@ -12,7 +12,7 @@ const AMBIENTES = [
   { id: 'sala',    nome: 'Sala',              c: [2.0, 3.35] },
   { id: 'copa',    nome: 'Copa',              c: [1.9, 5.85] },
   { id: 'cozinha', nome: 'Cozinha',           c: [2.0, 7.75] },
-  { id: 'quarto1', nome: 'Quarto 1 (suíte)',  c: [5.75, 3.05] },
+  { id: 'quarto1', nome: 'Suíte',            c: [5.6, 1.95] },
   { id: 'banho1',  nome: 'Banho da suíte',    c: [7.0, 3.35] },
   { id: 'banho2',  nome: 'Banheiro',          c: [6.2, 4.7] },
   { id: 'quarto2', nome: 'Quarto 2',          c: [5.7, 7.5] }

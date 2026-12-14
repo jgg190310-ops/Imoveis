@@ -90,7 +90,7 @@ h2.big em{font-family:var(--serif);font-style:italic;font-weight:300;letter-spac
 #hero{position:relative;min-height:100svh;min-height:max(100svh,620px);overflow:hidden;background:var(--deep-2);z-index:1;color:#fff}
 #heroImg{position:absolute;left:0;right:0;top:-6%;height:112%;will-change:transform}
 #heroImg img{width:100%;height:100%;object-fit:cover;filter:saturate(1.06) contrast(1.05)}
-#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,15,33,.62) 0%,rgba(7,15,33,.18) 28%,rgba(7,15,33,.38) 52%,rgba(7,15,33,.94) 100%);z-index:2;pointer-events:none}
+#hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,15,33,.5) 0%,rgba(7,15,33,0) 62%),linear-gradient(180deg,rgba(7,15,33,.62) 0%,rgba(7,15,33,.18) 28%,rgba(7,15,33,.38) 52%,rgba(7,15,33,.94) 100%);z-index:2;pointer-events:none}
 .hero-in{position:relative;z-index:3;min-height:inherit;display:flex;flex-direction:column;justify-content:flex-end;max-width:1180px;margin:0 auto;padding:calc(64px + 30px) clamp(20px,5vw,56px) clamp(40px,9vh,86px)}
 .hero-top{max-width:900px}
 .eyebrow{font-family:var(--sans);font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-2);text-shadow:0 1px 14px rgba(0,0,0,.65);font-weight:600;display:flex;align-items:center;gap:12px;margin-bottom:20px}
@@ -323,7 +323,7 @@ footer b{color:#fff;font-weight:600}
     <p class="mark-label rise">O apartamento</p>
     <div class="apto-grid">
       <div>
-        <h2 class="big rise">Novo, completo e <em>pronto para a virada</em></h2>
+        <h2 class="big rise" style="max-width:20ch">Novo, completo e <em>pronto para a virada</em></h2>
         <p class="prose rise" style="margin-top:26px">Um apartamento novo, com dois quartos (um deles suíte) e dois banheiros, em ótima localização no sul da ilha de Florianópolis, o bairro das ostras gratinadas e dos frutos do mar.</p>
         <p class="prose rise">Acomoda confortavelmente 4 adultos, com sacada, churrasqueira e garagem coberta.</p>
       </div>
@@ -752,7 +752,7 @@ function pronta(n, cb){
     if (plan) { go(); return; }
     if (carregando) return;
     carregando = true; viewer.classList.remove('falhou');
-    import('./planta3d.js?v=2').then(function(m){
+    import('./planta3d.js?v=3').then(function(m){
       try { plan = m.criar(host); monta(); go(); }
       catch (e) { falha(e); }
       carregando = false;
