@@ -129,7 +129,7 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;l
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.3,1)}
 .ph:hover img{transform:scale(1.04)}
 .ph span{position:absolute;left:12px;bottom:10px;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
-.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(7,15,33,.5));pointer-events:none}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 52%,rgba(7,15,33,.72));pointer-events:none}
 .ph[hidden]{display:none}
 
 /* ---------- planta 3D ---------- */
@@ -537,12 +537,11 @@ var FOTOS = [
   [8,'Banheiros','Banheiro',1],
   [12,'Banheiros','Banheiro',1],
   [9,'Banheiros','Banheiro',1],
-  [13,'Banheiros','Banheiro',1],
   [1,'Prédio','Fachada do prédio',0]
 ];
 function src(n){ return BASE + ID[n] + '.jpg'; }
 /* Estas fotos vieram como print de conversa (590x1280): corta só a área da foto, em pixels [topo, base] */
-var CROP = {6:[258,1034], 7:[258,1034], 10:[258,1034], 11:[258,1034], 12:[258,1034], 13:[166,934]};
+var CROP = {6:[258,1034], 7:[258,1034], 10:[258,1034], 11:[258,1034], 12:[258,1034]};
 var PRONTA = {};
 /* entrega o endereço da foto pronta pra exibir; se o recorte falhar, entrega null (a foto não aparece) */
 function pronta(n, cb){
