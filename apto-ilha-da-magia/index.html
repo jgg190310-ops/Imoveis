@@ -37,6 +37,7 @@ img{display:block;max-width:100%}
 section{position:relative;z-index:2;scroll-margin-top:70px}
 .wrap{max-width:1180px;margin:0 auto;padding:clamp(64px,10vh,120px) clamp(20px,5vw,56px)}
 .prose{font-size:18.5px;line-height:1.78;color:var(--ink-2);max-width:56ch}
+.prose+.prose{margin-top:16px}
 .mark-label{display:flex;align-items:baseline;gap:14px;margin-bottom:20px;font-style:italic;font-size:17px;color:var(--sea)}
 .mark-label::after{content:"";flex:1;height:1px;background:var(--rule);transform:translateY(-5px)}
 h2.big{font-size:clamp(34px,5.4vw,62px);font-weight:500;letter-spacing:-.04em;max-width:16ch}
@@ -88,7 +89,7 @@ h2.big em{font-family:var(--serif);font-style:italic;font-weight:300;letter-spac
 /* ---------- capa ---------- */
 #hero{position:relative;min-height:100svh;min-height:max(100svh,620px);overflow:hidden;background:var(--deep-2);z-index:1;color:#fff}
 #heroImg{position:absolute;left:0;right:0;top:-6%;height:112%;will-change:transform}
-#heroImg img{width:100%;height:100%;object-fit:cover;object-position:42% 50%;filter:saturate(1.06) contrast(1.05)}
+#heroImg img{width:100%;height:100%;object-fit:cover;filter:saturate(1.06) contrast(1.05)}
 #hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,15,33,.62) 0%,rgba(7,15,33,.18) 28%,rgba(7,15,33,.38) 52%,rgba(7,15,33,.94) 100%);z-index:2;pointer-events:none}
 .hero-in{position:relative;z-index:3;min-height:inherit;display:flex;flex-direction:column;justify-content:flex-end;max-width:1180px;margin:0 auto;padding:calc(64px + 30px) clamp(20px,5vw,56px) clamp(40px,9vh,86px)}
 .hero-top{max-width:900px}
@@ -125,7 +126,6 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;l
 .grid{column-count:3;column-gap:12px}
 .ph{position:relative;display:block;width:100%;margin:0 0 12px;break-inside:avoid;border:0;padding:0;border-radius:16px;overflow:hidden;aspect-ratio:4/3;background:#d9d2c4;box-shadow:var(--sh);cursor:zoom-in}
 .ph.p{aspect-ratio:3/4}
-.ph.t{aspect-ratio:.62}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.3,1)}
 .ph:hover img{transform:scale(1.04)}
 .ph span{position:absolute;left:12px;bottom:10px;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
@@ -255,7 +255,6 @@ footer b{color:#fff;font-weight:600}
   .ph{margin-bottom:10px}
 }
 @media (max-width:760px){
-  #heroImg img{object-position:36% 50%}
   #burger{display:block}
   #nav{position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 22px;background:rgba(7,15,33,.95);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
     border-bottom:1px solid rgba(255,255,255,.1);transform:translateY(-130%);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.3,1),opacity .3s}
@@ -264,6 +263,8 @@ footer b{color:#fff;font-weight:600}
   #nav a.btn{margin-top:14px;border-bottom:0;padding:15px;font-size:16px}
   .feats{grid-template-columns:1fr}
   .brand small{display:none}
+  .eyebrow{font-size:11.5px;letter-spacing:.14em;gap:10px}
+  .eyebrow::before{width:22px}
   .cta .btn{flex:1 1 100%}
   .scroll-hint{display:none}
   .pk{grid-template-columns:1fr 1fr;gap:10px}
@@ -305,7 +306,7 @@ footer b{color:#fff;font-weight:600}
   <div id="heroImg" data-par=".28"><img id="imgHero" alt="Sala do apartamento com sofá, smart TV e cristaleira azul" fetchpriority="high" referrerpolicy="no-referrer"></div>
   <div class="hero-in">
     <div class="hero-top" id="heroTxt">
-      <p class="eyebrow">Ribeirão da Ilha · Florianópolis, SC</p>
+      <p class="eyebrow">Ribeirão da Ilha · Florianópolis</p>
       <h1>Réveillon<em>na Ilha da Magia</em></h1>
       <p class="hero-say">Apartamento novo, com sacada e churrasqueira, no sul da ilha, perto das praias e do bairro das ostras.</p>
       <div class="cta">
@@ -393,7 +394,7 @@ footer b{color:#fff;font-weight:600}
             <g stroke="#0a142a" stroke-width="1.600"><path d="M16.500 18.700H38.500M44 45.100V53.900M44 58.300V69.300M44 79.200V90.200M55 22V31.900M55 45.700V53.300M55 63.800V73.700M69.300 29.700V37.400"/></g>
             <g stroke="#e0a070" stroke-width="1.200" stroke-linecap="round"><path d="M3 0H52M60.500 0H80.300M0 22V30.800M0 58V69M0 79V89M85.800 7.700V23M85.800 33V39.600M85.800 48.400V55M85.800 69.300V86.900M45 96.800H54"/></g>
             <g font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="600" font-size="4.200" fill="#0f1a2e" text-anchor="middle">
-              <text x="27" y="11.500">Sacada</text><text x="22" y="38">Sala</text><text x="22" y="65">Copa</text><text x="22" y="86">Cozinha</text><text x="68" y="19" font-size="3.800">Quarto 1 (suíte)</text><text x="77.500" y="37.500" font-size="3.200">Banho</text><text x="70" y="53" font-size="3.400">Banheiro</text><text x="70" y="80">Quarto 2</text>
+              <text x="27" y="11.500">Sacada</text><text x="22" y="38">Sala</text><text x="22" y="65">Copa</text><text x="22" y="86">Cozinha</text><text x="68" y="19" font-size="3.800">Suíte</text><text x="77.500" y="37.500" font-size="3.200">Banho</text><text x="70" y="53" font-size="3.400">Banheiro</text><text x="70" y="80">Quarto 2</text>
             </g>
           </g>
         </svg>
@@ -521,7 +522,7 @@ var ID = {
   6:'68/687652715443814', 7:'69/692609836421685', 8:'71/713644839625625', 9:'81/810629838380664', 10:'82/822643479470561',
   11:'83/836640591762731', 12:'84/849601952712705', 13:'84/840657479357566', 14:'86/860675714734075', 15:'87/871608836635764'
 };
-/* [foto, grupo, rótulo, formato: 0 paisagem, 1 retrato, 2 retrato estreito] */
+/* [foto, grupo, rótulo, formato: 0 paisagem, 1 retrato] */
 var FOTOS = [
   [5,'Sala','Sala de estar',0],
   [4,'Sala','Sala',1],
@@ -529,17 +530,36 @@ var FOTOS = [
   [3,'Cozinha','Copa',1],
   [15,'Sacada','Churrasqueira e vista',0],
   [14,'Sacada','Sacada',1],
-  [6,'Quartos','Quarto',2],
-  [11,'Quartos','Quarto',2],
-  [7,'Quartos','Armário do quarto',2],
-  [10,'Quartos','Quarto',2],
+  [6,'Quartos','Quarto',1],
+  [11,'Quartos','Quarto',1],
+  [7,'Quartos','Armário do quarto',1],
+  [10,'Quartos','Quarto',1],
   [8,'Banheiros','Banheiro',1],
-  [12,'Banheiros','Banheiro',2],
+  [12,'Banheiros','Banheiro',1],
   [9,'Banheiros','Banheiro',1],
-  [13,'Banheiros','Banheiro',2],
+  [13,'Banheiros','Banheiro',1],
   [1,'Prédio','Fachada do prédio',0]
 ];
 function src(n){ return BASE + ID[n] + '.jpg'; }
+/* Estas fotos vieram como print de conversa (590x1280): corta só a área da foto, em pixels [topo, base] */
+var CROP = {6:[258,1034], 7:[258,1034], 10:[258,1034], 11:[258,1034], 12:[258,1034], 13:[166,934]};
+var PRONTA = {};
+/* entrega o endereço da foto pronta pra exibir; se o recorte falhar, entrega null (a foto não aparece) */
+function pronta(n, cb){
+  if (!CROP[n]) { cb(src(n)); return; }
+  if (PRONTA[n]) { cb(PRONTA[n]); return; }
+  var im = new Image(); im.crossOrigin = 'anonymous'; im.referrerPolicy = 'no-referrer';
+  im.onload = function(){
+    try {
+      var y0 = CROP[n][0], y1 = CROP[n][1], c = document.createElement('canvas');
+      c.width = im.naturalWidth; c.height = y1 - y0;
+      c.getContext('2d').drawImage(im, 0, y0, im.naturalWidth, y1 - y0, 0, 0, im.naturalWidth, y1 - y0);
+      c.toBlob(function(bl){ if (!bl) { cb(null); return; } PRONTA[n] = URL.createObjectURL(bl); cb(PRONTA[n]); }, 'image/jpeg', 0.93);
+    } catch (e) { cb(null); }
+  };
+  im.onerror = function(){ cb(null); };
+  im.src = src(n);
+}
 </script>
 <script>
 (function(){
@@ -550,7 +570,13 @@ function src(n){ return BASE + ID[n] + '.jpg'; }
   $$('a.wa').forEach(function(a){ a.href = wa(MSG); a.target = '_blank'; a.rel = 'noopener'; });
 
   /* ----- fotos: capa, faixa e prédio ----- */
-  $('#imgHero').src = src(5);
+  var heroEl = $('#imgHero'), mq = window.matchMedia('(max-width:760px)');
+  function heroFoto(){
+    if (mq.matches) { heroEl.src = src(4); heroEl.alt = 'Sala do apartamento com sofá, poltrona e quadro colorido'; heroEl.style.objectPosition = '50% 58%'; }
+    else { heroEl.src = src(5); heroEl.alt = 'Sala do apartamento com sofá, smart TV e cristaleira azul'; heroEl.style.objectPosition = '42% 50%'; }
+  }
+  heroFoto();
+  if (mq.addEventListener) mq.addEventListener('change', heroFoto); else if (mq.addListener) mq.addListener(heroFoto);
   $('#imgBand').src = src(15);
   $('#imgPredio').src = src(1);
 
@@ -608,9 +634,9 @@ function src(n){ return BASE + ID[n] + '.jpg'; }
     function tam(){ W = sec.clientWidth; Hh = sec.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(Hh * dpr); g.setTransform(dpr,0,0,dpr,0,0); }
     function estoura(){
       var x = W * (0.12 + Math.random() * 0.76), y = Hh * (0.08 + Math.random() * 0.5), c = cores[(Math.random() * cores.length) | 0];
-      var n = W < 600 ? 34 : 52;
+      var n = W < 600 ? 46 : 70;
       for (var i = 0; i < n; i++) {
-        var a = Math.PI * 2 * i / n, v = 0.8 + Math.random() * 1.7;
+        var a = Math.PI * 2 * i / n, v = 0.9 + Math.random() * 1.9;
         ps.push({x:x, y:y, vx:Math.cos(a) * v, vy:Math.sin(a) * v, l:1, c:c});
       }
     }
@@ -625,7 +651,7 @@ function src(n){ return BASE + ID[n] + '.jpg'; }
         var p = ps[i];
         p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 0.022 * dt; p.vx *= 0.985; p.vy *= 0.985; p.l -= 0.011 * dt;
         if (p.l <= 0) { ps.splice(i, 1); continue; }
-        g.globalAlpha = Math.max(0, p.l) * 0.85; g.fillStyle = p.c; g.fillRect(p.x, p.y, 2, 2);
+        g.globalAlpha = Math.max(0, p.l) * 0.95; g.fillStyle = p.c; g.fillRect(p.x, p.y, 2.6, 2.6);
       }
       g.globalAlpha = 1;
     }
@@ -641,11 +667,20 @@ function src(n){ return BASE + ID[n] + '.jpg'; }
   var grid = $('#grid'), atual = 0;
   FOTOS.forEach(function(f, i){
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'ph' + (f[3] === 1 ? ' p' : f[3] === 2 ? ' t' : ''); b.setAttribute('data-g', f[1]); b.setAttribute('data-i', i);
+    b.type = 'button'; b.className = 'ph' + (f[3] === 1 ? ' p' : ''); b.setAttribute('data-g', f[1]); b.setAttribute('data-i', i);
     b.setAttribute('aria-label', 'Ampliar foto: ' + f[2]);
-    b.innerHTML = '<img loading="lazy" referrerpolicy="no-referrer" alt="' + f[2] + ' do apartamento" src="' + src(f[0]) + '"><span>' + f[2] + '</span>';
+    var im = document.createElement('img'); im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; im.alt = f[2] + ' do apartamento';
+    b.appendChild(im);
+    var sp = document.createElement('span'); sp.textContent = f[2]; b.appendChild(sp);
     b.addEventListener('click', function(){ abreLb(i); });
+    if (CROP[f[0]]) b.hidden = true;
     grid.appendChild(b);
+    pronta(f[0], function(u){
+      if (!u) { if (b.parentNode) b.parentNode.removeChild(b); return; }
+      im.src = u;
+      var ativa = $('.tab.on'); var g = ativa ? ativa.getAttribute('data-f') : 'todas';
+      b.hidden = !(g === 'todas' || g === f[1]);
+    });
   });
   $$('.tab').forEach(function(t){
     t.addEventListener('click', function(){
@@ -661,10 +696,13 @@ function src(n){ return BASE + ID[n] + '.jpg'; }
     lbPic.style.opacity = 0;
     lbPic.onload = function(){ lbPic.style.opacity = 1; };
     lbPic.alt = f[2] + ' do apartamento';
-    lbPic.src = src(f[0]);
     lbCap.textContent = f[2];
     lbCount.textContent = (pos + 1) + ' de ' + v.length;
-    if (lbPic.complete && lbPic.naturalWidth) lbPic.style.opacity = 1;
+    pronta(f[0], function(u){
+      if (atual !== i || !u) return;
+      lbPic.src = u;
+      if (lbPic.complete && lbPic.naturalWidth) lbPic.style.opacity = 1;
+    });
   }
   function abreLb(i){ lbFoco = document.activeElement; lb.classList.add('on'); document.body.classList.add('lock'); mostra(i); $('#lbClose').focus(); }
   function fechaLb(){ lb.classList.remove('on'); document.body.classList.remove('lock'); if (lbFoco && lbFoco.focus) lbFoco.focus(); }
@@ -715,7 +753,7 @@ function src(n){ return BASE + ID[n] + '.jpg'; }
     if (plan) { go(); return; }
     if (carregando) return;
     carregando = true; viewer.classList.remove('falhou');
-    import('./planta3d.js?v=1').then(function(m){
+    import('./planta3d.js?v=2').then(function(m){
       try { plan = m.criar(host); monta(); go(); }
       catch (e) { falha(e); }
       carregando = false;
