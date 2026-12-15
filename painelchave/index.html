@@ -249,13 +249,14 @@ h1 em svg { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 10
 .lista li .ic { margin-top: 1px; color: var(--ouro); stroke-width: 2.4; width: 20px; height: 20px; }
 .conta { margin-top: 24px; padding: 18px; border-radius: 22px; background: rgba(247, 245, 240, .06); box-shadow: inset 0 0 0 1px rgba(247, 245, 240, .14); }
 .conta-r { font-weight: 500; }
-.conta-l { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.conta-l { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
 .mexe { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(247, 245, 240, .1); }
 .mexe button { width: 46px; height: 46px; border: 0; border-radius: 12px; background: var(--tinta); color: var(--preto); font: 600 1.4rem/1 var(--f-c); display: grid; place-items: center; }
 .mexe button:disabled { opacity: .35; cursor: default; }
 .mexe output { min-width: 42px; text-align: center; font: 600 1.25rem/1 var(--f-c); }
-.conta-t { display: grid; justify-items: end; gap: 6px; font-size: .9rem; line-height: 1; color: var(--t3); }
+.conta-t { display: grid; justify-items: end; gap: 6px; margin-left: auto; font-size: .9rem; line-height: 1; color: var(--t3); }
 .conta-t b { font: 600 1.85rem/1 var(--f-c); letter-spacing: -.02em; color: var(--ouro); }
+.conta-t b.longo { font-size: 1.5rem; }
 .conta-t b.pula { animation: pula .35s var(--mola); }
 @keyframes pula { from { transform: translateY(8px); opacity: .3; } to { transform: none; opacity: 1; } }
 .conta-a { margin-top: 12px; font-size: .9rem; color: var(--t3); }
@@ -312,7 +313,19 @@ h1 em svg { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 10
   .js .pino-fone .fone { --fw: min(58vw, 210px); }
   h1 { font-size: 2.05rem; }
 }
+@media (max-width: 400px) {
+  .mexe button { width: 44px; height: 44px; }
+  .mexe output { min-width: 34px; }
+  .conta-t b { font-size: 1.7rem; }
+  .conta-t b.longo { font-size: 1.4rem; }
+}
 @media (max-width: 359px) {
+  .cartao { padding: 26px 16px; }
+  .conta { padding: 14px; }
+  .mexe button { width: 38px; height: 38px; font-size: 1.25rem; }
+  .mexe output { min-width: 30px; font-size: 1.15rem; }
+  .conta-t b { font-size: 1.45rem; }
+  .conta-t b.longo { font-size: 1.25rem; }
   .s-falta, .s-lucro { transform: scale(.88); }
   .s-falta { transform-origin: 0 50%; } .s-lucro { transform-origin: 100% 50%; }
 }
@@ -753,6 +766,7 @@ h1 em svg { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 10
     $('#qtd').textContent = n;
     $('#qtd-txt').textContent = n + (n === 1 ? ' imóvel' : ' imóveis');
     total.textContent = 'R$ ' + (PRECO * n).toLocaleString('pt-BR');
+    total.classList.toggle('longo', PRECO * n >= 1000);
     total.classList.remove('pula'); void total.offsetWidth; total.classList.add('pula');
     $('#menos').disabled = n <= 1; $('#mais').disabled = n >= 10;
     $('#muitos').hidden = n < 10;
