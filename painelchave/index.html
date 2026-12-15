@@ -244,6 +244,7 @@ h1 em svg { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 10
 .cartao::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(80% 60% at 0% 0%, rgba(226, 189, 108, .26), transparent 70%); }
 .valor { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; font: 500 clamp(3.6rem, 18vw, 5.6rem)/.95 var(--f-t); letter-spacing: -.035em; }
 .valor small { font: 500 1.05rem/1.2 var(--f-c); letter-spacing: -.01em; color: var(--t2); }
+.valor-mes { margin-top: 10px; font: 500 1.35rem/1.2 var(--f-c); letter-spacing: -.015em; color: var(--ouro); }
 .lista { display: grid; gap: 11px; margin-top: 22px; }
 .lista li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; color: var(--t2); line-height: 1.45; }
 .lista li .ic { margin-top: 1px; color: var(--ouro); stroke-width: 2.4; width: 20px; height: 20px; }
@@ -259,10 +260,17 @@ h1 em svg { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 10
 .conta-t b.longo { font-size: 1.5rem; }
 .conta-t b.pula { animation: pula .35s var(--mola); }
 @keyframes pula { from { transform: translateY(8px); opacity: .3; } to { transform: none; opacity: 1; } }
+.conta-n { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(247, 245, 240, .14); font-size: .9rem; line-height: 1.45; color: var(--t2); }
 .conta-a { margin-top: 12px; font-size: .9rem; color: var(--t3); }
+.planos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+.planos li { display: grid; gap: 4px; align-content: start; padding: 12px 10px; border-radius: 16px; background: rgba(247, 245, 240, .05); box-shadow: inset 0 0 0 1px rgba(247, 245, 240, .13); text-align: center; }
+.planos b { font-size: .82rem; font-weight: 500; color: var(--t2); }
+.planos span { font: 600 1.15rem/1.1 var(--f-c); letter-spacing: -.02em; }
+.planos small { font-size: .72rem; line-height: 1.25; color: var(--ouro); }
 .conta-a a { color: var(--ouro); }
 .cartao .btn { width: 100%; margin-top: 24px; }
 .miudo { margin-top: 14px; font-size: .88rem; line-height: 1.5; color: var(--t3); }
+.miudo a, .rodape a:not(.marca) { color: var(--ouro); }
 
 /* perguntas */
 .faq-lista { margin-top: 28px; border-top: 1px solid var(--linha); }
@@ -601,11 +609,12 @@ h1 em svg { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 10
           <p class="olho">Preço</p>
           <h2 id="t-preco" class="oculto">Quanto custa</h2>
           <p class="valor">R$&nbsp;150 <small>por imóvel</small></p>
-          <p class="sub">Em um Pix só, feito dentro do painel. Você paga pela quantidade de imóveis que tem.</p>
+          <p class="valor-mes">+ R$&nbsp;50 por mês</p>
+          <p class="sub">Os imóveis você paga uma vez, para liberar. A mensalidade é uma só, pelo painel inteiro.</p>
           <ul class="lista">
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Calendário, financeiro, tarefas e mensagens: tudo incluído.</li>
+            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Nos planos de 3 meses e de 1 ano, a mensalidade sai mais barata.</li>
             <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Você testa com o exemplo antes de pagar.</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Atendimento direto no WhatsApp.</li>
           </ul>
         </div>
         <div>
@@ -617,12 +626,18 @@ h1 em svg { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 10
                 <output id="qtd" aria-live="polite">1</output>
                 <button type="button" id="mais" aria-label="Um imóvel a mais">+</button>
               </span>
-              <p class="conta-t"><span id="qtd-txt">1 imóvel</span><b id="total">R$&nbsp;150</b></p>
+              <p class="conta-t"><span>Primeiro Pix</span><b id="total">R$&nbsp;200</b></p>
             </div>
+            <p class="conta-n" id="conta-n">R$&nbsp;150 de 1 imóvel + R$&nbsp;50 do primeiro mês. Depois, R$&nbsp;50 por mês.</p>
             <p class="conta-a" id="muitos" hidden>Tem mais de 10 imóveis? <a href="https://wa.me/553121810827?text=Ol%C3%A1!%20Tenho%20mais%20de%2010%20im%C3%B3veis%20e%20quero%20o%20Chave.">Fale com a gente</a>.</p>
           </div>
+          <ul class="planos" aria-label="Planos da mensalidade">
+            <li><b>Mensal</b><span>R$&nbsp;50</span></li>
+            <li><b>3 meses</b><span>R$&nbsp;135</span><small>R$&nbsp;45 por mês</small></li>
+            <li><b>1 ano</b><span>R$&nbsp;500</span><small>2 meses de graça</small></li>
+          </ul>
           <a class="btn btn-ouro" href="../chave/#exemplo">Testar antes de pagar <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-          <p class="miudo">Depois do Pix, você envia o comprovante pelo WhatsApp e recebe o código que libera o seu painel.</p>
+          <p class="miudo">O pagamento é por Pix, dentro do painel. Você envia o comprovante pelo WhatsApp e recebe o código que libera. A renovação é do mesmo jeito. <a href="../chave/termos.html">Termos e condições</a>.</p>
         </div>
       </div>
     </div>
@@ -637,9 +652,11 @@ h1 em svg { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 10
       <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Chave abre no navegador do celular e do computador. Se quiser, dá para colocar o atalho na tela inicial, como um aplicativo.</p></details>
       <details><summary>Como as reservas do Airbnb e do Booking entram?</summary><p>Cada anúncio tem um link de calendário. Você cola esse link no Chave uma vez, e o painel passa a buscar as datas reservadas sempre que é aberto e a cada 30 minutos. Vem a data. O nome do hóspede e o valor, você completa.</p></details>
       <details><summary>E a reserva que eu fecho direto? O Airbnb fica sabendo?</summary><p>O Chave te dá um link de calendário para colar no Airbnb e no Booking. Com ele, as plataformas passam a fechar as datas das suas reservas diretas. Cada plataforma atualiza no tempo dela, então vale conferir depois de fechar uma reserva em cima da hora.</p></details>
-      <details><summary>Tenho mais de uma casa. Funciona?</summary><p>Sim. Cada imóvel ganha uma linha no calendário e tem o lucro separado. O valor é R$&nbsp;150 por imóvel.</p></details>
+      <details><summary>Tenho mais de uma casa. Funciona?</summary><p>Sim. Cada imóvel ganha uma linha no calendário e tem o lucro separado. Para liberar, são R$&nbsp;150 por imóvel. A mensalidade continua uma só, de R$&nbsp;50.</p></details>
       <details><summary>Posso testar antes de pagar?</summary><p>Pode. O exemplo abre na hora, sem cadastro e sem pagar. É um painel de demonstração: o que você anotar nele não fica guardado.</p></details>
-      <details><summary>Como eu libero o meu painel?</summary><p>Dentro do painel aparece o Pix do valor certo para a sua quantidade de imóveis. Depois de pagar, você envia o comprovante pelo WhatsApp e recebe o código de liberação.</p></details>
+      <details><summary>Como eu libero o meu painel?</summary><p>Dentro do painel aparece o Pix do valor certo: R$&nbsp;150 por imóvel mais o primeiro período da mensalidade. Depois de pagar, você envia o comprovante pelo WhatsApp e recebe o código de liberação.</p></details>
+      <details><summary>Como funciona a mensalidade?</summary><p>São R$&nbsp;50 por mês pelo painel inteiro, pagos por Pix. No plano de 3 meses sai por R$&nbsp;135 e no de 1 ano por R$&nbsp;500. Não tem cobrança automática: o painel avisa alguns dias antes de vencer e você renova.</p></details>
+      <details><summary>E se eu não renovar?</summary><p>O painel trava até você renovar. O que você anotou continua guardado no seu aparelho, e dá para baixar um backup mesmo com o painel travado.</p></details>
       <details><summary>Onde ficam os meus dados?</summary><p>No seu aparelho. Se você ligar a nuvem para usar em mais de um aparelho, eles vão cifrados com um código que só você tem.</p></details>
       <details><summary>O Chave é do Airbnb ou do Booking?</summary><p>Não. O Chave é independente. Ele só lê o calendário que essas plataformas oferecem para cada anúncio.</p></details>
     </div>
@@ -667,6 +684,7 @@ h1 em svg { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 10
     <a class="marca" href="#topo"><i><svg aria-hidden="true"><use href="#marca"/></svg></i>Chave</a>
     <p>O painel de quem aluga casa por temporada.</p>
     <p>As telas desta página são do exemplo que você abre de graça, com dados inventados. Airbnb e Booking.com são marcas dos seus donos. O Chave é independente e não tem vínculo com elas.</p>
+    <p><a href="../chave/termos.html">Termos e condições</a></p>
   </div>
 </footer>
 
@@ -761,12 +779,13 @@ h1 em svg { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 10
   medir(); pedir();
 
   // conta do preço
-  var n = 1, PRECO = 150, total = $('#total');
+  var n = 1, PRECO = 150, MES = 50, total = $('#total'), reais = function (v) { return 'R$\u00a0' + v.toLocaleString('pt-BR'); };
   var pintar = function () {
+    var v = PRECO * n + MES;
     $('#qtd').textContent = n;
-    $('#qtd-txt').textContent = n + (n === 1 ? ' imóvel' : ' imóveis');
-    total.textContent = 'R$ ' + (PRECO * n).toLocaleString('pt-BR');
-    total.classList.toggle('longo', PRECO * n >= 1000);
+    total.textContent = reais(v);
+    $('#conta-n').textContent = reais(PRECO * n) + ' de ' + n + (n === 1 ? ' imóvel' : ' imóveis') + ' + ' + reais(MES) + ' do primeiro mês. Depois, ' + reais(MES) + ' por mês.';
+    total.classList.toggle('longo', v >= 1000);
     total.classList.remove('pula'); void total.offsetWidth; total.classList.add('pula');
     $('#menos').disabled = n <= 1; $('#mais').disabled = n >= 10;
     $('#muitos').hidden = n < 10;
