@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Chave: Airbnb, Booking e reserva direta num calendário só</title>
-<meta name="description" content="O painel de quem aluga casa por temporada. Reservas do Airbnb, do Booking e diretas no mesmo calendário, quem falta pagar, a limpeza de cada saída e o lucro de verdade do mês. Teste grátis com um exemplo.">
-<meta name="theme-color" content="#0E0D0A">
+<meta name="description" content="O painel de quem aluga casa por temporada. Reservas do Airbnb, do Booking e diretas no mesmo calendário, quem falta pagar, a limpeza de cada saída e o lucro do mês. Abra o exemplo sem cadastro.">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="https://jgg190310-ops.github.io/Imoveis/painelchave/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
 <meta property="og:site_name" content="Chave">
 <meta property="og:title" content="Chave: Airbnb, Booking e reserva direta num calendário só">
-<meta property="og:description" content="O painel de quem aluga casa por temporada: quem chega, quem falta pagar, a limpeza de cada saída e o lucro de verdade do mês. Teste grátis com um exemplo.">
+<meta property="og:description" content="O painel de quem aluga casa por temporada: quem chega, quem falta pagar, a limpeza de cada saída e o lucro do mês. Abra o exemplo sem cadastro.">
 <meta property="og:url" content="https://jgg190310-ops.github.io/Imoveis/painelchave/">
 <meta property="og:image" content="https://jgg190310-ops.github.io/Imoveis/painelchave/img/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -21,641 +21,458 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400..600;1,9..144,400..500&family=Geist:wght@400..700&display=swap">
-<link rel="preload" as="image" href="img/h-inicio-520.webp" imagesrcset="img/h-inicio-520.webp 520w, img/h-inicio-780.webp 780w" imagesizes="(min-width: 900px) 300px, 66vw" fetchpriority="high">
-<script>document.documentElement.classList.add('js');</script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&text=Chave&display=swap">
+<script>document.documentElement.className = 'js';</script>
 <style>
 :root {
-  --fundo: #0E0D0A; --tinta: #F7F5F0; --t2: rgba(247, 245, 240, .74); --t3: rgba(247, 245, 240, .52);
-  --linha: rgba(247, 245, 240, .11); --vidro: rgba(247, 245, 240, .05);
-  --ouro: #E2BD6C; --papel: #F3F1EC; --preto: #191813; --cinza: #5C594F;
-  --airbnb: #F47230; --booking: #257DE0; --direto: #00B894;
-  --f-t: "Fraunces", Georgia, "Times New Roman", serif;
-  --f-c: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --larg: 1120px; --mola: cubic-bezier(.2, .8, .2, 1);
+  /* Papel branco e tinta. A cor da página é a dos três canais, nas barras do calendário; o dourado fica na marca e no total do preço.
+     Texto alinhado à esquerda, fios finos, cantos pequenos, nenhuma sombra de enfeite. */
+  --papel: #FFFFFF; --apoio: #F4F4F1; --tinta: #121211; --tinta-2: #55544E; --tinta-3: #83827B; --linha: #E1E0DA; --linha-2: #C9C8C0;
+  --noite: #121211; --noite-2: #1C1C1A; --linha-noite: #343431; --clara: #F4F4F1; --clara-2: #A9A8A0; --ouro: #E2BD6C;
+  --airbnb: #F47230; --booking: #4A97EC; --direto: #00B894;
+  --f: "Archivo", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --f-marca: "Fraunces", Georgia, "Times New Roman", serif;
+  --margem: 20px; --larg: 1120px; --col: 46px;
 }
 *, *::before, *::after { box-sizing: border-box; }
-html { -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--fundo); color: var(--tinta); font: 400 17px/1.55 var(--f-c); letter-spacing: -.005em; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-tap-highlight-color: transparent; overflow-x: hidden; }
-@supports (overflow: clip) { html, body { overflow-x: clip; } }
-h1, h2, h3, p, ul, ol, figure { margin: 0; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.0625rem/1.55 var(--f); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
-h1, h2, h3 { text-wrap: balance; }
 img, video, svg { display: block; max-width: 100%; }
 a { color: inherit; }
-button { font: inherit; color: inherit; cursor: pointer; }
-:focus-visible { outline: 2.5px solid var(--ouro); outline-offset: 3px; border-radius: 10px; }
-.oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-.cont { width: min(100% - 40px, var(--larg)); margin-inline: auto; }
-.ic { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.sec { position: relative; padding: 84px 0; }
-.olho { font: 600 .76rem/1 var(--f-c); letter-spacing: .16em; text-transform: uppercase; color: var(--ouro); }
-h2 { font: 500 clamp(2.05rem, 8vw, 3.4rem)/1.05 var(--f-t); letter-spacing: -.025em; margin-top: 16px; }
-h2 em, h3 em, .vira em { font-style: italic; font-weight: 400; color: var(--ouro); }
-h3 { font: 500 clamp(1.45rem, 5.6vw, 2.2rem)/1.1 var(--f-t); letter-spacing: -.02em; }
-.sub { margin-top: 14px; color: var(--t2); font-size: 1.05rem; max-width: 40ch; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--booking); outline-offset: 3px; border-radius: 4px; }
+.cont { width: min(100% - 2 * var(--margem), var(--larg)); margin-inline: auto; }
 
-/* linha de progresso da leitura */
-.prog { position: fixed; z-index: 40; top: 0; left: 0; right: 0; height: 3px; transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, #B8923F, var(--ouro), #F4E0A8); }
+h1, h2, h3 { font-family: var(--f); font-weight: 700; letter-spacing: -.03em; text-wrap: balance; }
+h1 { font-size: clamp(2.3rem, 10.9vw, 5.6rem); line-height: .96; letter-spacing: -.04em; font-stretch: 82%; }
+h2 { font-size: clamp(1.9rem, 7vw, 3.1rem); line-height: 1.04; font-stretch: 94%; }
+h3 { font-size: 1.3rem; line-height: 1.18; letter-spacing: -.02em; }
+.lead { color: var(--tinta-2); font-size: 1.125rem; line-height: 1.5; text-wrap: pretty; }
+.peq { font-size: .875rem; line-height: 1.45; color: var(--tinta-3); }
 
-/* botões */
-.btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 56px; padding: 0 24px; border: 0; border-radius: 16px; font: 600 1.02rem/1.1 var(--f-c); letter-spacing: -.01em; text-decoration: none; text-align: center; transition: transform .15s ease, background-color .15s ease; }
-.btn:active { transform: translateY(1px) scale(.99); }
-.btn-ouro { background: var(--ouro); color: var(--preto); box-shadow: 0 16px 40px -14px rgba(226, 189, 108, .7), inset 0 -2px 0 rgba(25, 24, 19, .14); }
-.btn-ouro:hover { background: #EBC97C; }
-.btn-ouro::after { content: ""; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 38%, rgba(255, 255, 255, .6) 50%, transparent 62%); transform: translateX(-130%); animation: brilho 5s ease-in-out 1.6s infinite; }
-@keyframes brilho { 0%, 62% { transform: translateX(-130%); } 100% { transform: translateX(130%); } }
-.btn-vidro { color: var(--tinta); background: rgba(247, 245, 240, .07); box-shadow: inset 0 0 0 1.5px rgba(247, 245, 240, .26); }
-.btn-vidro:hover { background: rgba(247, 245, 240, .13); }
-.btn .ic { width: 20px; height: 20px; }
-.lig-ouro { display: inline-flex; align-items: center; gap: 6px; color: var(--ouro); font-weight: 600; font-size: .95rem; text-decoration: none; }
-.lig-ouro .ic { width: 17px; height: 17px; transition: transform .2s ease; }
-.lig-ouro:hover .ic { transform: translateX(3px); }
+.bt { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 54px; padding: 0 24px; border: 1px solid var(--tinta); border-radius: 10px; background: var(--tinta); color: #FFFFFF; font: 600 1rem/1.1 var(--f); text-decoration: none; cursor: pointer; transition: background-color .15s; }
+.bt:hover { background: #2B2B28; }
+.bt:active { transform: translateY(1px); }
+.bt svg { width: 18px; height: 18px; flex: none; }
+.bt-2 { border-color: var(--linha-2); background: transparent; color: var(--tinta); }
+.bt-2:hover { background: var(--apoio); }
+.bt-p { min-height: 42px; padding: 0 16px; border-radius: 8px; font-size: .9375rem; }
+.lig { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.lig:hover { text-decoration-thickness: 2px; }
 
-/* marca e pílulas */
-.marca { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font: 500 1.5rem/1 var(--f-t); letter-spacing: -.02em; }
-.marca i { width: 36px; height: 36px; border-radius: 11px; background: var(--preto); display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(247, 245, 240, .16); }
-.marca i svg { width: 24px; height: 24px; }
-.pil { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px 8px 11px; border-radius: 999px; background: var(--tinta); color: var(--preto); font: 600 .88rem/1 var(--f-c); white-space: nowrap; box-shadow: 0 14px 30px -14px rgba(0, 0, 0, .8); }
-.pil i { width: 9px; height: 9px; border-radius: 50%; background: var(--c); }
+/* topo */
+.topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
+.marca { display: inline-flex; align-items: center; gap: 10px; font: 500 1.45rem/1 var(--f-marca); letter-spacing: -.01em; text-decoration: none; }
+.marca img { width: 34px; height: 34px; border-radius: 8px; }
+.topo nav { display: none; gap: 30px; font-size: .9375rem; font-weight: 500; }
+.topo nav a { text-decoration: none; }
+.topo nav a:hover { text-decoration: underline; text-underline-offset: 4px; }
 
-/* celular */
-.fone { --fw: min(66vw, 270px); position: relative; flex: none; width: var(--fw); padding: calc(var(--fw) * .03); border-radius: calc(var(--fw) * .155); background: #0C0C0A; box-shadow: inset 0 0 0 1.5px #3A3933, 0 0 0 1px rgba(247, 245, 240, .1), 0 50px 90px -40px #000; }
-.fone .tela { position: relative; border-radius: calc(var(--fw) * .128); overflow: hidden; background: var(--papel); }
-.fone .st { height: calc(var(--fw) * .118); display: flex; align-items: flex-end; justify-content: space-between; padding: 0 calc(var(--fw) * .085) calc(var(--fw) * .014); color: var(--preto); font: 600 calc(var(--fw) * .042)/1 var(--f-c); }
-.fone .st svg { height: calc(var(--fw) * .036); width: auto; fill: currentColor; }
-.fone .st > span:last-child { display: inline-flex; gap: 5px; align-items: center; }
-.fone .ilha { position: absolute; z-index: 2; top: calc(var(--fw) * .058); left: 50%; width: 29%; height: calc(var(--fw) * .072); transform: translateX(-50%); border-radius: 999px; background: #0C0C0A; }
-.fone img { width: 100%; height: auto; }
+/* abertura */
+.heroi { padding-top: 30px; }
+.heroi .lead { margin-top: 22px; max-width: 33rem; }
+.acoes { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; margin-top: 26px; }
+.acoes .bt { flex: 1 1 auto; }
+.heroi .peq { margin-top: 12px; }
 
-/* luzes de fundo */
-.luz { position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; }
+/* o calendário de exemplo: duas casas, as reservas na cor de cada canal. Anda de lado conforme a página rola. */
+.cal { margin-top: 44px; border-block: 1px solid var(--linha); font-size: .8125rem; user-select: none; -webkit-user-select: none; }
+.cal-topo { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 18px; padding-block: 14px 12px; }
+.cal-mes { font-weight: 600; font-size: .9375rem; letter-spacing: -.01em; }
+.cal-mes::first-letter { text-transform: uppercase; }
+.cal-leg { display: flex; flex-wrap: wrap; gap: 4px 16px; color: var(--tinta-2); }
+.cal-leg li { display: inline-flex; align-items: center; gap: 7px; }
+.cal-leg i { width: 10px; height: 10px; border-radius: 3px; }
+.c-a { background: var(--airbnb); } .c-b { background: var(--booking); } .c-d { background: var(--direto); }
+.cal-grade { display: grid; grid-template-columns: 86px minmax(0, 1fr); border-top: 1px solid var(--linha); }
+.cal-casas { display: grid; grid-template-rows: 46px 62px 62px; border-right: 1px solid var(--linha); background: var(--papel); z-index: 1; }
+.cal-casas span { display: flex; align-items: center; padding-right: 10px; font-weight: 600; line-height: 1.2; border-top: 1px solid var(--linha); }
+.cal-casas span:first-child { border-top: 0; }
+.cal-janela { overflow: hidden; }
+.cal-trilho { position: relative; width: calc(var(--dias) * var(--col)); display: grid; grid-template-rows: 46px 62px 62px; will-change: transform;
+  background-image: repeating-linear-gradient(to right, transparent 0, transparent calc(var(--col) - 1px), var(--linha) calc(var(--col) - 1px), var(--linha) var(--col)); }
+.cal-dias { display: flex; }
+.cal-dias li { flex: 0 0 var(--col); display: grid; place-content: center; justify-items: center; gap: 1px; background: var(--papel); border-right: 1px solid var(--linha); }
+.cal-dias i { font-style: normal; font-size: .6875rem; color: var(--tinta-3); text-transform: lowercase; }
+.cal-dias b { display: grid; place-items: center; min-width: 24px; height: 24px; border-radius: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.cal-dias .fds { background: var(--apoio); }
+.cal-dias .hoje b { background: var(--tinta); color: #FFFFFF; }
+.cal-linha { position: relative; border-top: 1px solid var(--linha); }
+.cal-fds { position: absolute; top: 46px; bottom: 0; left: calc(var(--d) * var(--col)); width: calc(var(--col) - 1px); background: var(--apoio); }
+.r { position: absolute; z-index: 2; top: 50%; left: calc((var(--d) + .5) * var(--col) + 2px); width: calc(var(--n) * var(--col) - 4px); height: 36px; margin-top: -18px; padding: 0 10px; border-radius: 7px; color: var(--tinta); font-weight: 600; line-height: 36px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cal-agora { position: absolute; top: 46px; bottom: 0; left: calc((var(--d) + .5) * var(--col) - 1px); width: 2px; background: var(--tinta); z-index: 1; pointer-events: none; }
+.cal-nota { padding-block: 10px 12px; border-top: 1px solid var(--linha); }
 
-/* herói */
-.heroi { position: relative; isolation: isolate; overflow: hidden; }
-.heroi .l1 { left: -42%; top: -200px; width: 780px; height: 780px; background: radial-gradient(closest-side, rgba(226, 189, 108, .36), transparent); }
-.heroi .l2 { right: -55%; top: 260px; width: 860px; height: 860px; background: radial-gradient(closest-side, rgba(37, 125, 224, .28), transparent); }
-.heroi .l3 { left: -30%; top: 640px; width: 620px; height: 620px; background: radial-gradient(closest-side, rgba(244, 114, 48, .2), transparent); }
-.pontos { position: absolute; inset: 0; z-index: -1; background-image: radial-gradient(rgba(247, 245, 240, .13) 1px, transparent 1.5px); background-size: 22px 22px; -webkit-mask-image: radial-gradient(90% 50% at 50% 26%, #000, transparent); mask-image: radial-gradient(90% 50% at 50% 26%, #000, transparent); }
-.topo { display: flex; align-items: center; justify-content: space-between; padding: max(18px, env(safe-area-inset-top)) 0 0; }
-.topo .lig { font: 600 .9rem/1 var(--f-c); text-decoration: none; padding: 11px 14px; border-radius: 12px; box-shadow: inset 0 0 0 1.5px rgba(247, 245, 240, .22); }
-.topo .lig:hover { background: rgba(247, 245, 240, .1); }
-.heroi-grade { display: grid; gap: 30px; padding-top: 38px; }
-h1 { font: 500 clamp(2.45rem, 10.4vw, 4.4rem)/1.01 var(--f-t); letter-spacing: -.03em; margin-top: 16px; }
-h1 em { position: relative; display: inline-block; font-style: italic; font-weight: 400; color: var(--ouro); white-space: nowrap; }
-h1 em svg { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 104%; height: .24em; overflow: visible; fill: none; stroke: var(--ouro); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 320; stroke-dashoffset: 320; animation: risca 1s var(--mola) 1.1s forwards; }
-@keyframes risca { to { stroke-dashoffset: 0; } }
-.heroi .sub { max-width: 34ch; font-size: 1.08rem; }
-.acoes { display: grid; gap: 10px; margin-top: 26px; }
-.nota { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .9rem; color: var(--t3); }
-.nota span { display: inline-flex; align-items: center; gap: 6px; }
-.nota .ic { width: 16px; height: 16px; color: var(--ouro); stroke-width: 2.2; }
-.cena { position: relative; height: 470px; display: grid; justify-items: center; align-items: start; }
-.cena .cam { padding-top: 34px; }
-.solto { position: absolute; z-index: 3; }
-.s-airbnb { left: 0; top: 4px; } .s-booking { right: 0; top: 78px; } .s-direto { left: 4%; top: 372px; }
-.s-falta { left: -8px; top: 176px; } .s-lucro { right: -8px; top: 292px; } .s-conflito { display: none; }
-.aviso { display: flex; align-items: center; gap: 10px; padding: 10px 15px 10px 10px; border-radius: 17px; background: #FFFFFF; color: var(--preto); font: 600 .8rem/1.2 var(--f-c); white-space: nowrap; box-shadow: 0 22px 44px -18px rgba(0, 0, 0, .85), 0 0 0 1px rgba(25, 24, 19, .06); }
-.aviso > i { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; flex: none; background: #FCE7D9; color: #B4470F; }
-.aviso > i .ic { width: 17px; height: 17px; }
-.aviso small { display: block; margin-top: 2px; font-weight: 400; font-size: .72rem; color: var(--cinza); }
-.aviso.escuro { background: #1B1A15; color: var(--tinta); box-shadow: 0 22px 44px -18px #000, 0 0 0 1px rgba(226, 189, 108, .55); }
-.aviso.escuro > i { background: rgba(226, 189, 108, .16); color: var(--ouro); }
-.aviso.escuro small { color: var(--t3); }
-.aviso.escuro b { display: block; font-size: 1.02rem; letter-spacing: -.01em; color: var(--ouro); }
-.flutua { animation: flutua 6s ease-in-out infinite alternate; }
-.flutua.f2 { animation-duration: 7.5s; animation-delay: -2s; }
-.flutua.f3 { animation-duration: 5.2s; animation-delay: -3.4s; }
-@keyframes flutua { from { transform: translateY(-6px); } to { transform: translateY(7px); } }
-.js .ent { opacity: 0; transform: translateY(26px); animation: entra .9s var(--mola) var(--d, 0s) forwards; }
-.js .ent.gira { transform: translateY(60px) scale(.94); }
-@keyframes entra { to { opacity: 1; transform: none; } }
+/* seções */
+.sec { padding-block: 76px; }
+.sec-apoio { background: var(--apoio); }
+.sec-fio { border-top: 1px solid var(--linha); }
 
-/* faixa em movimento */
-.faixa { display: grid; gap: 12px; padding: 24px 0; border-block: 1px solid var(--linha); overflow: hidden; background: rgba(247, 245, 240, .025); }
-.trilho { display: flex; width: max-content; animation: corre 44s linear infinite; }
-.trilho.volta { animation-direction: reverse; animation-duration: 52s; }
-.trilho span { display: inline-flex; align-items: center; gap: 20px; padding-right: 20px; font: 500 clamp(1.5rem, 6.6vw, 2.5rem)/1.15 var(--f-t); letter-spacing: -.02em; white-space: nowrap; }
-.trilho span::after { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--ouro); }
-.trilho.volta span { color: transparent; -webkit-text-stroke: 1px rgba(247, 245, 240, .5); }
-.trilho.volta span::after { background: rgba(247, 245, 240, .4); }
-@keyframes corre { to { transform: translateX(-50%); } }
-
-/* dores */
-.dores { overflow: hidden; }
-.sec > .luz { inset: -6% 0; border-radius: 0; }
-.dores .luz { background: radial-gradient(70% 30% at 100% 26%, rgba(244, 114, 48, .17), transparent 72%), radial-gradient(70% 30% at 0% 74%, rgba(37, 125, 224, .13), transparent 72%); }
-.eco { position: absolute; z-index: -1; left: 0; top: 190px; white-space: nowrap; font: 500 clamp(7rem, 34vw, 17rem)/1 var(--f-t); letter-spacing: -.04em; color: transparent; -webkit-text-stroke: 1px rgba(247, 245, 240, .1); pointer-events: none; }
-.eco.e2 { top: 56%; }
-.caos { display: grid; gap: 22px; margin-top: 36px; }
-.caco:nth-child(odd) { margin-right: 22px; --r: -1.7deg; }
-.caco:nth-child(even) { margin-left: 22px; --r: 1.5deg; }
-.dor { display: grid; grid-template-columns: 46px 1fr; gap: 14px; align-items: start; padding: 18px; border-radius: 22px; background: var(--papel); color: var(--preto); transform: rotate(var(--r, 0deg)); box-shadow: 0 30px 60px -30px #000; }
-.dor > i { width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #FCE7D9; color: #B4470F; }
-.caco:nth-child(3n+2) .dor > i { background: #FBEFCF; color: #8A6100; }
-.caco:nth-child(3n) .dor > i { background: #DCE9FB; color: #1C5FB0; }
-.dor b { display: block; font: 600 1.08rem/1.25 var(--f-c); letter-spacing: -.012em; }
-.dor span { display: block; margin-top: 4px; color: var(--cinza); font-size: .96rem; line-height: 1.45; }
-.js .dor.rev { transform: translateY(46px) rotate(calc(var(--r, 0deg) * 4)); }
-.js .dor.rev.on { transform: rotate(var(--r, 0deg)); }
-.vira { margin-top: 44px; text-align: center; font: 500 clamp(1.7rem, 7vw, 2.8rem)/1.1 var(--f-t); letter-spacing: -.022em; }
-.desce { width: 2px; height: 64px; margin: 26px auto 0; border-radius: 2px; background: linear-gradient(var(--ouro), transparent); transform-origin: 50% 0; animation: desce 2.2s ease-in-out infinite; }
-@keyframes desce { 0% { transform: scaleY(0); opacity: 1; } 60% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
-
-/* história: o celular fica parado e a tela muda */
-.historia { padding-top: 20px; }
-.historia-cab { text-align: center; padding-bottom: 34px; }
-.pino { position: relative; }
-.pino-fixo { position: relative; overflow: hidden; }
-.brilhos i { position: absolute; z-index: -1; left: 50%; top: 34%; width: min(150vw, 880px); aspect-ratio: 1; border-radius: 50%; transform: translate(-50%, -50%); opacity: 0; transition: opacity .9s ease; }
-.brilhos i:nth-child(1) { background: radial-gradient(closest-side, rgba(37, 125, 224, .34), transparent); }
-.brilhos i:nth-child(2) { background: radial-gradient(closest-side, rgba(226, 189, 108, .34), transparent); }
-.brilhos i:nth-child(3) { background: radial-gradient(closest-side, rgba(244, 114, 48, .30), transparent); }
-.brilhos i:nth-child(4) { background: radial-gradient(closest-side, rgba(0, 184, 148, .28), transparent); }
-.brilhos i:nth-child(5) { background: radial-gradient(closest-side, rgba(247, 245, 240, .17), transparent); }
-.brilhos i.on { opacity: 1; }
-.pino-grade { display: grid; gap: 26px; padding: 8px 0 40px; }
-.pino-topo { display: none; align-items: center; gap: 12px; }
-.segs { flex: 1; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 6px; }
-.segs i { height: 4px; border-radius: 4px; background: rgba(247, 245, 240, .16); overflow: hidden; }
-.segs i b { display: block; height: 100%; border-radius: 4px; background: var(--ouro); transform: scaleX(0); transform-origin: 0 50%; }
-.pino-num { font: 500 .82rem/1 var(--f-c); color: var(--t3); white-space: nowrap; }
-.pino-num b { color: var(--tinta); font-weight: 600; }
-.pino-nome { color: var(--ouro); font-weight: 600; }
-.pino-nome::after { content: "·"; margin: 0 7px; color: var(--t3); }
-.pino-fone { display: flex; justify-content: center; }
-.pilha { position: relative; aspect-ratio: 390 / 700; overflow: hidden; }
-.pilha img { position: absolute; inset: 0; height: 100%; object-fit: cover; object-position: top; opacity: 0; transition: opacity .5s ease, transform .7s var(--mola); transform: scale(1.04); }
-.pilha img.on { opacity: 1; transform: none; }
-.legs { display: grid; gap: 30px; }
-.tag { display: inline-flex; align-items: center; gap: 8px; padding: 8px 13px 8px 10px; border-radius: 999px; background: rgba(247, 245, 240, .1); font: 600 .82rem/1 var(--f-c); }
-.tag .ic { width: 17px; height: 17px; color: var(--ouro); }
-.leg h3 { margin: 14px 0 10px; }
-.leg p { color: var(--t2); line-height: 1.5; }
-.leg .lig-ouro { display: none; margin-top: 18px; }
-/* com o JavaScript ligado: prende o celular e troca a tela conforme a rolagem.
-   Em tela muito baixa (celular deitado) não prende: vira uma lista comum. */
-@media (min-height: 520px) {
-  .js .pino { height: calc(100vh + var(--n) * 76vh); height: calc(100svh + var(--n) * 76svh); }
-  .js .pino-fixo { position: sticky; top: 0; height: 100vh; height: 100svh; }
-  .js .pino-grade { height: 100%; grid-template-rows: auto minmax(0, 1fr) auto; gap: 14px; padding: 18px 0 calc(94px + env(safe-area-inset-bottom)); }
-  .js .pino-topo { display: flex; }
-  .js .pino-fone { min-height: 0; align-items: flex-start; overflow: hidden; -webkit-mask-image: linear-gradient(#000 80%, transparent); mask-image: linear-gradient(#000 80%, transparent); perspective: 1100px; }
-  .js .pino-fone .fone { --fw: min(64vw, 262px); transform: rotateX(var(--rx, 0deg)) scale(var(--sc, 1)); transform-origin: 50% 0; will-change: transform; }
-  .js .legs { position: relative; display: block; min-height: 172px; }
-  .js .leg { position: absolute; inset: 0; opacity: 0; visibility: hidden; transform: translateY(16px); transition: opacity .4s ease, transform .5s var(--mola), visibility 0s .4s; pointer-events: none; }
-  .js .leg.on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; pointer-events: auto; }
+/* por dentro: uma tela de cada vez. Com espaço e JavaScript, o celular fica parado e a tela troca com a rolagem. */
+.dentro { padding-bottom: 0; }
+.telas { margin-top: 36px; display: grid; gap: 56px; padding-bottom: 76px; }
+.tela { display: grid; gap: 22px; }
+.tela-fone { display: grid; justify-items: center; }
+.fone { width: min(74vw, 300px); padding: 8px; border-radius: 38px; background: #0C0C0B; box-shadow: 0 24px 48px -28px rgba(18, 18, 17, .5); }
+.fone img { width: 100%; height: auto; border-radius: 30px; background: #F3F1EC; }
+.tela-n { font-size: .875rem; font-weight: 600; color: var(--tinta-3); font-variant-numeric: tabular-nums; }
+.tela-n b { color: var(--tinta); font-weight: 600; }
+.tela-txt h3 { margin-top: 8px; font-size: 1.5rem; }
+.tela-txt p:not(.tela-n) { margin-top: 10px; color: var(--tinta-2); max-width: 30rem; text-wrap: pretty; }
+@media (min-height: 600px) {
+  .js .pino { height: calc(100vh + 4 * 78vh); height: calc(100svh + 4 * 78svh); }
+  .js .telas { position: sticky; top: 0; height: 100vh; height: 100svh; margin-top: 0; padding: 18px 0 calc(92px + env(safe-area-inset-bottom)); gap: 0; }
+  .js .tela { grid-area: 1 / 1; grid-template-rows: minmax(0, 1fr) auto; gap: 0; min-height: 0; opacity: 0; visibility: hidden; transition: opacity .28s ease, visibility 0s linear .28s; }
+  .js .tela.on { opacity: 1; visibility: visible; transition: opacity .28s ease, visibility 0s; }
+  /* no celular a tela fica grande, para dar para ler; se não couber inteira, o pé do aparelho some atrás do texto */
+  .js .tela-fone { min-height: 0; overflow: hidden; align-content: start; }
+  .js .fone { width: min(76vw, 320px); box-shadow: none; }
+  .js .tela-txt { min-height: 13.4rem; padding-top: 16px; border-top: 1px solid var(--linha-2); }
 }
 
-/* e tem mais */
-.mais .luz { background: radial-gradient(70% 44% at 0% 36%, rgba(226, 189, 108, .14), transparent 72%); }
-.mais-grade { display: grid; gap: 12px; margin-top: 32px; }
-.item { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; padding: 18px; border-radius: 22px; background: var(--vidro); box-shadow: inset 0 0 0 1px var(--linha); transition: transform .3s var(--mola), background-color .3s ease; }
-.item:hover { transform: translateY(-4px); background: rgba(247, 245, 240, .08); }
-.item > i { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(226, 189, 108, .14); color: var(--ouro); }
-.item b { display: block; font: 600 1.05rem/1.25 var(--f-c); letter-spacing: -.012em; }
-.item span { display: block; margin-top: 4px; color: var(--t2); font-size: .95rem; line-height: 1.45; }
+/* também vem no painel */
+.mais { margin-top: 34px; display: grid; }
+.mais li { display: grid; gap: 4px; padding-block: 18px; border-top: 1px solid var(--linha); }
+.mais li:last-child { border-bottom: 1px solid var(--linha); }
+.mais b { font-weight: 600; letter-spacing: -.01em; }
+.mais span { color: var(--tinta-2); }
 
 /* vídeo */
-.video { text-align: center; }
-.video .luz { background: radial-gradient(70% 42% at 50% 58%, rgba(226, 189, 108, .22), transparent 72%); }
-.video .sub { margin-inline: auto; }
-.video-caixa { position: relative; width: min(100%, 320px); aspect-ratio: 9 / 16; margin: 32px auto 0; border-radius: 32px; overflow: hidden; background: #000; box-shadow: 0 0 0 1.5px #3A3933, 0 0 0 9px #0C0C0A, 0 0 0 10px rgba(247, 245, 240, .12), 0 60px 100px -50px #000; }
+.video-grade { display: grid; gap: 30px; }
+.video-txt .lead { margin-top: 14px; }
+.video-txt .bt { margin-top: 22px; }
+.video-caixa { position: relative; width: min(100%, 300px); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #0C0C0B; border: 1px solid var(--linha); }
 .video-caixa video { width: 100%; height: 100%; object-fit: cover; }
-.tocar { position: absolute; inset: 0; width: 100%; border: 0; padding: 0 0 30px; background: linear-gradient(180deg, transparent 52%, rgba(0, 0, 0, .7)); display: grid; place-items: end center; }
-.tocar span { position: relative; display: inline-flex; align-items: center; gap: 10px; padding: 14px 20px 14px 16px; border-radius: 999px; background: var(--ouro); color: var(--preto); font: 600 1rem/1 var(--f-c); box-shadow: 0 16px 34px -12px rgba(0, 0, 0, .7); }
-.tocar span::before { content: ""; position: absolute; inset: -6px; border-radius: 999px; box-shadow: 0 0 0 2px rgba(226, 189, 108, .6); animation: pulso 2s ease-out infinite; }
-@keyframes pulso { from { opacity: 1; transform: scale(.94); } to { opacity: 0; transform: scale(1.22); } }
-.tocar svg { width: 20px; height: 20px; fill: currentColor; }
 
-/* passos */
-.trilha { position: relative; display: grid; gap: 14px; margin-top: 34px; padding-left: 62px; }
-.fio { position: absolute; left: 20px; top: 22px; bottom: 22px; width: 2px; border-radius: 2px; background: rgba(247, 245, 240, .14); }
-.fio i { position: absolute; inset: 0; border-radius: 2px; background: linear-gradient(var(--ouro), #F4E0A8); transform: scaleY(0); transform-origin: 50% 0; }
-.passo { position: relative; padding: 20px; border-radius: 22px; background: var(--vidro); box-shadow: inset 0 0 0 1px var(--linha); }
-.passo::before { content: attr(data-n); position: absolute; left: -62px; top: 12px; width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #1B1A15; color: var(--t3); font: 600 1.15rem/1 var(--f-t); box-shadow: inset 0 0 0 1.5px rgba(247, 245, 240, .2); transition: background-color .4s ease, color .4s ease, box-shadow .4s ease, transform .4s var(--mola); }
-.passo.feito::before { background: var(--ouro); color: var(--preto); box-shadow: 0 0 0 6px rgba(226, 189, 108, .16); transform: scale(1.06); }
-.passo b { display: block; font: 600 1.08rem/1.25 var(--f-c); letter-spacing: -.012em; }
-.passo span { display: block; margin-top: 5px; color: var(--t2); font-size: .96rem; line-height: 1.45; }
+/* como começar */
+.passos { margin-top: 34px; counter-reset: passo; }
+.passos li { counter-increment: passo; display: grid; grid-template-columns: 3.2rem minmax(0, 1fr); gap: 4px 8px; padding-block: 22px; border-top: 1px solid var(--linha-2); }
+.passos li::before { content: counter(passo); grid-row: 1 / span 2; font: 700 2.4rem/1 var(--f); letter-spacing: -.04em; font-variant-numeric: tabular-nums; }
+.passos b { font-size: 1.1875rem; font-weight: 700; letter-spacing: -.02em; align-self: end; }
+.passos span { color: var(--tinta-2); }
 
 /* preço */
-.preco .luz { background: radial-gradient(60% 50% at 100% 46%, rgba(37, 125, 224, .2), transparent 72%); }
-.cartao { position: relative; isolation: isolate; overflow: hidden; border-radius: 32px; padding: 30px 22px; background: #16150F; box-shadow: inset 0 0 0 1px rgba(226, 189, 108, .34), 0 60px 110px -60px #000; }
-.cartao::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(80% 60% at 0% 0%, rgba(226, 189, 108, .26), transparent 70%); }
-.valor { display: flex; align-items: baseline; gap: 10px; margin-top: 14px; font: 500 clamp(3.6rem, 18vw, 5.6rem)/.95 var(--f-t); letter-spacing: -.035em; }
-.valor small { font: 500 1.05rem/1.2 var(--f-c); letter-spacing: -.01em; color: var(--t2); }
-.valor-mes { margin-top: 10px; font: 500 1.35rem/1.2 var(--f-c); letter-spacing: -.015em; color: var(--ouro); }
-.lista { display: grid; gap: 11px; margin-top: 22px; }
-.lista li { display: grid; grid-template-columns: 24px 1fr; gap: 10px; align-items: start; color: var(--t2); line-height: 1.45; }
-.lista li .ic { margin-top: 1px; color: var(--ouro); stroke-width: 2.4; width: 20px; height: 20px; }
-.conta { margin-top: 24px; padding: 18px; border-radius: 22px; background: rgba(247, 245, 240, .06); box-shadow: inset 0 0 0 1px rgba(247, 245, 240, .14); }
-.conta-r { font-weight: 500; }
-.conta-l { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
-.mexe { display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 16px; background: rgba(247, 245, 240, .1); }
-.mexe button { width: 46px; height: 46px; border: 0; border-radius: 12px; background: var(--tinta); color: var(--preto); font: 600 1.4rem/1 var(--f-c); display: grid; place-items: center; }
-.mexe button:disabled { opacity: .35; cursor: default; }
-.mexe output { min-width: 42px; text-align: center; font: 600 1.25rem/1 var(--f-c); }
-.conta-t { display: grid; justify-items: end; gap: 6px; margin-left: auto; font-size: .9rem; line-height: 1; color: var(--t3); }
-.conta-t b { font: 600 1.85rem/1 var(--f-c); letter-spacing: -.02em; color: var(--ouro); }
-.conta-t b.longo { font-size: 1.5rem; }
-.conta-t b.pula { animation: pula .35s var(--mola); }
-@keyframes pula { from { transform: translateY(8px); opacity: .3; } to { transform: none; opacity: 1; } }
-.conta-n { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(247, 245, 240, .14); font-size: .9rem; line-height: 1.45; color: var(--t2); }
-.conta-a { margin-top: 12px; font-size: .9rem; color: var(--t3); }
-.planos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-.planos li { display: grid; gap: 4px; align-content: start; padding: 12px 10px; border-radius: 16px; background: rgba(247, 245, 240, .05); box-shadow: inset 0 0 0 1px rgba(247, 245, 240, .13); text-align: center; }
-.planos b { font-size: .82rem; font-weight: 500; color: var(--t2); }
-.planos span { font: 600 1.15rem/1.1 var(--f-c); letter-spacing: -.02em; }
-.planos small { font-size: .72rem; line-height: 1.25; color: var(--ouro); }
-.conta-a a { color: var(--ouro); }
-.cartao .btn { width: 100%; margin-top: 24px; }
-.miudo { margin-top: 14px; font-size: .88rem; line-height: 1.5; color: var(--t3); }
-.miudo a, .rodape a:not(.marca) { color: var(--ouro); }
+.preco { background: var(--noite); color: var(--clara); }
+.preco-grade { display: grid; gap: 38px; }
+.preco-num { margin-top: 26px; display: grid; gap: 14px; }
+.preco-num p { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; padding-top: 14px; border-top: 1px solid var(--linha-noite); }
+.preco-num b { font: 700 clamp(2.6rem, 11vw, 3.8rem)/1 var(--f); letter-spacing: -.045em; font-stretch: 92%; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.preco-num span { color: var(--clara-2); }
+.inclui { margin-top: 26px; display: grid; color: var(--clara-2); font-size: 1rem; }
+.inclui li { padding-block: 11px; border-top: 1px solid var(--linha-noite); }
+.conta { padding: 22px 20px 20px; border: 1px solid var(--linha-noite); border-radius: 14px; background: var(--noite-2); display: grid; gap: 20px; }
+.conta fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.conta legend { padding: 0; }
+.conta-rot { font-weight: 600; }
+.conta-l { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 12px; }
+.mexe { display: inline-flex; align-items: center; gap: 2px; }
+.mexe button { width: 50px; height: 50px; border: 1px solid var(--linha-noite); border-radius: 10px; background: transparent; color: var(--clara); font: 500 1.5rem/1 var(--f); cursor: pointer; }
+.mexe button:hover:not(:disabled) { background: #2A2A27; }
+.mexe button:disabled { opacity: .3; cursor: default; }
+.mexe output { min-width: 52px; text-align: center; font: 700 1.5rem/1 var(--f); font-variant-numeric: tabular-nums; }
+.conta-v { text-align: right; color: var(--clara-2); font-size: .9375rem; line-height: 1.3; }
+.conta-v b { display: block; color: var(--clara); font: 600 1.25rem/1.2 var(--f); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.muitos { margin-top: 12px; }
+.planos { margin-top: 12px; display: grid; border: 1px solid var(--linha-noite); border-radius: 10px; overflow: hidden; }
+.planos label { display: grid; grid-template-columns: 20px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 13px 14px; border-top: 1px solid var(--linha-noite); cursor: pointer; }
+.planos label:first-child { border-top: 0; }
+.planos input { appearance: none; -webkit-appearance: none; width: 20px; height: 20px; margin: 0; border: 1.5px solid #6B6A64; border-radius: 50%; background: transparent; cursor: pointer; }
+.planos input:checked { border-color: var(--ouro); background: radial-gradient(circle, var(--ouro) 0 4.5px, transparent 5.5px); }
+.planos label.on { background: #272724; }
+.planos span { display: grid; line-height: 1.25; font-weight: 600; }
+.planos small { font-size: .8125rem; font-weight: 400; color: var(--clara-2); }
+.planos b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.total { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 14px; padding-top: 18px; border-top: 1px solid var(--linha-noite); }
+.total span { font-weight: 600; }
+.total b { font: 700 2.3rem/1 var(--f); letter-spacing: -.04em; color: var(--ouro); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.conta .peq { color: var(--clara-2); }
+.conta .peq.junto { margin-top: -8px; }
+.conta .bt { border-color: var(--clara); background: var(--clara); color: var(--tinta); }
+.conta .bt:hover { background: #FFFFFF; }
 
-/* perguntas */
-.faq-lista { margin-top: 28px; border-top: 1px solid var(--linha); }
-.faq-lista details { border-bottom: 1px solid var(--linha); }
-.faq-lista summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 20px 2px; cursor: pointer; list-style: none; font: 600 1.05rem/1.3 var(--f-c); letter-spacing: -.012em; }
-.faq-lista summary::-webkit-details-marker { display: none; }
-.faq-lista summary::after { content: ""; flex: none; width: 30px; height: 30px; border-radius: 50%; background: rgba(247, 245, 240, .07) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E2BD6C' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M12 6v12M6 12h12'/%3E%3C/svg%3E") center / 16px no-repeat; box-shadow: inset 0 0 0 1px var(--linha); transition: transform .25s var(--mola); }
-.faq-lista details[open] summary::after { transform: rotate(45deg); }
-.faq-lista details p { padding: 0 44px 22px 2px; color: var(--t2); line-height: 1.55; }
+/* dúvidas */
+.duvidas { margin-top: 30px; border-bottom: 1px solid var(--linha); }
+.duvidas details { border-top: 1px solid var(--linha); }
+.duvidas summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 19px; font-weight: 600; font-size: 1.0625rem; letter-spacing: -.01em; line-height: 1.3; cursor: pointer; list-style: none; }
+.duvidas summary::-webkit-details-marker { display: none; }
+.duvidas summary::after { content: "+"; flex: none; width: 22px; text-align: center; font: 400 1.5rem/1 var(--f); color: var(--tinta-3); }
+.duvidas details[open] summary::after { content: "−"; }
+.duvidas details p { padding-bottom: 20px; margin-top: -4px; color: var(--tinta-2); max-width: 44rem; text-wrap: pretty; }
 
-/* fecho */
-.final { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding: 96px 0 104px; }
-.final .luz { inset: 0; border-radius: 0; background: radial-gradient(80% 56% at 50% 38%, rgba(226, 189, 108, .3), transparent 72%), radial-gradient(60% 40% at 0% 100%, rgba(244, 114, 48, .15), transparent 72%), radial-gradient(60% 40% at 100% 100%, rgba(37, 125, 224, .2), transparent 72%); }
-.selo { width: 84px; height: 84px; margin: 0 auto 26px; border-radius: 25px; background: var(--preto); display: grid; place-items: center; box-shadow: inset 0 0 0 1px rgba(247, 245, 240, .18), 0 0 0 12px rgba(226, 189, 108, .07), 0 30px 60px -20px rgba(226, 189, 108, .45); }
-.selo svg { width: 56px; height: 56px; }
-.final h2 { margin-top: 0; }
-.final .sub { margin-inline: auto; }
-.final .acoes { max-width: 380px; margin-inline: auto; }
-.tel { margin-top: 16px; font-size: .95rem; color: var(--t3); }
-.tel a { color: var(--tinta); font-weight: 600; text-decoration: none; }
-
-/* rodapé */
-.rodape { border-top: 1px solid var(--linha); color: var(--t3); font-size: .86rem; line-height: 1.5; padding: 30px 0 calc(110px + env(safe-area-inset-bottom)); }
+/* fecho e rodapé */
+.fecho h2 { max-width: 16ch; }
+.fecho .lead { margin-top: 14px; max-width: 34rem; }
+.fecho .peq { margin-top: 14px; }
+.rodape { padding-block: 34px calc(108px + env(safe-area-inset-bottom)); border-top: 1px solid var(--linha); font-size: .875rem; color: var(--tinta-2); }
+.rodape .cont { display: grid; gap: 14px; }
 .rodape .marca { color: var(--tinta); font-size: 1.25rem; }
-.rodape p { margin-top: 12px; max-width: 60ch; }
+.rodape .marca img { width: 28px; height: 28px; border-radius: 7px; }
+.rodape p { max-width: 46rem; }
 
-/* barra fixa do celular */
-.barra { position: fixed; z-index: 30; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); display: flex; gap: 8px; padding: 8px; border-radius: 22px; background: rgba(20, 19, 15, .92); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 0 20px 40px -18px rgba(0, 0, 0, .8), inset 0 0 0 1px rgba(247, 245, 240, .14); transform: translateY(170%); transition: transform .4s var(--mola); }
+/* barra do celular: o botão principal sempre à mão */
+.barra { position: fixed; inset: auto 0 0; z-index: 20; display: flex; gap: 10px; padding: 10px var(--margem) calc(10px + env(safe-area-inset-bottom)); background: var(--papel); border-top: 1px solid var(--linha); transform: translateY(105%); transition: transform .22s ease; }
 .barra.on { transform: none; }
-.barra .btn { min-height: 50px; border-radius: 15px; }
-.barra .btn-ouro { flex: 1; box-shadow: none; }
-.barra .btn-vidro { width: 54px; padding: 0; }
+.barra .bt { flex: 1; min-height: 50px; }
+.barra .bt-2 { flex: 0 0 50px; padding: 0; }
 
-/* entrada suave das partes */
-.js .rev { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .8s var(--mola); transition-delay: var(--d, 0s); }
-.js .rev.on { opacity: 1; transform: none; }
-
-@media (min-height: 520px) {
-  .js .pilha img:nth-child(5).on { transform: translateY(calc(var(--sobe, 0) * -1%)); } /* sobe até o texto da mensagem e o botão do WhatsApp, quando o celular não cabe inteiro */
-}
-@media (max-width: 899px) and (min-height: 520px) {
-  .js .leg .tag { display: none; }
-  .js .leg h3 { margin: 0 0 8px; font-size: clamp(1.3rem, 5.6vw, 1.7rem); }
-  .js .leg p { font-size: .98rem; line-height: 1.45; }
-}
-@media (max-width: 374px) {
-  .js .legs { min-height: 200px; }
-  .js .pino-fone .fone { --fw: min(58vw, 210px); }
-  h1 { font-size: 2.05rem; }
-}
-@media (max-width: 400px) {
-  .mexe button { width: 44px; height: 44px; }
-  .mexe output { min-width: 34px; }
-  .conta-t b { font-size: 1.7rem; }
-  .conta-t b.longo { font-size: 1.4rem; }
-}
-@media (max-width: 359px) {
-  .cartao { padding: 26px 16px; }
-  .conta { padding: 14px; }
-  .mexe button { width: 38px; height: 38px; font-size: 1.25rem; }
-  .mexe output { min-width: 30px; font-size: 1.15rem; }
-  .conta-t b { font-size: 1.45rem; }
-  .conta-t b.longo { font-size: 1.25rem; }
-  .s-falta, .s-lucro { transform: scale(.88); }
-  .s-falta { transform-origin: 0 50%; } .s-lucro { transform-origin: 100% 50%; }
-}
 @media (min-width: 620px) {
-  .acoes { grid-template-columns: repeat(2, max-content); }
-  .final .acoes { grid-template-columns: 1fr; }
-  .caos, .mais-grade { grid-template-columns: repeat(2, 1fr); }
-  .caco:nth-child(n) { margin: 0; }
-  .cartao { padding: 44px; }
+  .acoes .bt { flex: 0 0 auto; }
+  .mais { grid-template-columns: 1fr 1fr; column-gap: 40px; }
+  .mais li:nth-last-child(2) { border-bottom: 1px solid var(--linha); }
 }
 @media (min-width: 900px) {
-  body { font-size: 18px; }
-  .sec { padding: 120px 0; }
-  .heroi-grade { grid-template-columns: 1.08fr .92fr; align-items: center; gap: 36px; padding: 60px 0 0; }
-  .heroi-txt { padding-bottom: 84px; }
-  .cena { height: 640px; }
-  .cena .fone { --fw: 300px; }
-  .s-airbnb { left: 2%; top: 30px; } .s-booking { right: 0; top: 120px; } .s-direto { left: 8%; top: 520px; }
-  .s-falta { left: -34px; top: 250px; } .s-lucro { right: -30px; top: 400px; }
-  .s-conflito { display: block; right: -6px; top: 548px; }
-  .caos { grid-template-columns: repeat(3, 1fr); gap: 22px; }
-  .caco:nth-child(3n+2) { margin-top: 46px; }
-  .mais-grade { grid-template-columns: repeat(3, 1fr); }
-  .historia { padding-top: 40px; }
-  .js .pino-grade { grid-template-columns: 1fr 1fr; grid-template-rows: 1fr auto auto 1fr; grid-template-areas: ". fone" "topo fone" "legs fone" ". fone"; column-gap: 72px; row-gap: 26px; padding: 7vh 0; align-items: start; }
-  .js .pino-topo { grid-area: topo; max-width: 460px; }
-  .pino-nome { display: none; }
-  .js .pino-fone { grid-area: fone; height: 100%; align-items: center; -webkit-mask-image: none; mask-image: none; overflow: visible; }
-  .js .pino-fone .fone { --fw: min(320px, 40vh); transform-origin: 50% 50%; }
-  .js .legs { grid-area: legs; min-height: 300px; max-width: 480px; }
-  .leg h3 { margin: 18px 0 14px; }
-  .leg p { font-size: 1.08rem; }
-  .leg .lig-ouro { display: inline-flex; }
-  .trilha { grid-template-columns: repeat(3, 1fr); gap: 22px; padding: 70px 0 0; }
-  .fio { left: 6%; right: 6%; top: 21px; bottom: auto; width: auto; height: 2px; }
-  .fio i { transform: scaleX(0); transform-origin: 0 50%; background: linear-gradient(90deg, var(--ouro), #F4E0A8); }
-  .passo::before { left: 20px; top: -70px; }
-  .preco-grade { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  .cartao { padding: 56px; }
-  .faq .cont { max-width: 780px; }
-  .barra { display: none; }
+  :root { --margem: 40px; --col: 58px; }
+  body { font-size: 1.125rem; }
+  .topo { padding-block: 22px; }
+  .topo nav { display: flex; }
+  .heroi { padding-top: 56px; }
+  .heroi-grade { display: grid; grid-template-columns: minmax(0, 1.9fr) minmax(0, 1fr); gap: 56px; align-items: end; }
+  .heroi h1 { font-size: min(5rem, 5.85vw); }
+  .heroi .lead { margin-top: 0; font-size: 1.25rem; }
+  .cal { margin-top: 72px; font-size: .875rem; }
+  .cal-grade { grid-template-columns: 150px minmax(0, 1fr); }
+  .sec { padding-block: 128px; }
+  .dentro { padding-bottom: 0; }
+  .telas { gap: 96px; padding-bottom: 128px; }
+  .tela { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: center; gap: 64px; }
+  .tela-txt { order: -1; }
+  .tela-txt h3 { font-size: 2.2rem; letter-spacing: -.03em; font-stretch: 94%; }
+  .tela-txt p:not(.tela-n) { font-size: 1.1875rem; margin-top: 16px; }
+  .fone { width: 320px; }
+  .mais { grid-template-columns: repeat(3, 1fr); margin-top: 48px; }
+  .mais li:nth-last-child(-n+3) { border-bottom: 1px solid var(--linha); }
+  .video-grade { grid-template-columns: minmax(0, 1fr) 300px; gap: 80px; align-items: center; }
+  .passos { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; margin-top: 48px; }
+  .passos li { grid-template-columns: 1fr; gap: 10px; align-content: start; }
+  .passos li::before { grid-row: auto; font-size: 3.4rem; margin-bottom: 14px; }
+  .preco-grade { grid-template-columns: minmax(0, 1fr) minmax(0, 440px); gap: 88px; align-items: start; }
+  .conta { padding: 28px; }
+  .duvidas-grade { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 64px; align-items: start; }
+  .duvidas { margin-top: 0; }
   .rodape { padding-bottom: 40px; }
+  .barra { display: none; }
 }
-@media (prefers-reduced-motion: reduce) {
-  .js .ent, .js .ent.gira { opacity: 1; transform: none; animation: none; }
-  .js .rev { opacity: 1; transform: none; transition: none; }
-  .flutua, .trilho, .desce, .btn-ouro::after, .tocar span::before { animation: none; }
-  h1 em svg { animation: none; stroke-dashoffset: 0; }
-  .pilha img, .js .leg, .barra, .brilhos i { transition: none; }
-  .trilho { flex-wrap: wrap; width: auto; justify-content: center; row-gap: 8px; }
-  .trilho span[aria-hidden] { display: none; }
+@media (min-width: 900px) and (min-height: 600px) {
+  .js .telas { padding: 40px 0; }
+  .js .tela { grid-template-rows: none; gap: 64px; }
+  .js .tela-fone { overflow: visible; align-content: center; }
+  .js .fone { width: auto; height: min(78vh, 700px); aspect-ratio: 796 / 1416; padding: 0; border: 8px solid #0C0C0B; overflow: hidden; box-shadow: 0 24px 48px -28px rgba(18, 18, 17, .5); }
+  .js .fone img { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 0; }
+  .js .tela-txt { min-height: 0; padding-top: 0; border-top: 0; }
 }
+@media (max-width: 359px) { :root { --margem: 16px; --col: 40px; } .cal-grade { grid-template-columns: 72px minmax(0, 1fr); } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 </style>
 </head>
-<body>
+<body id="topo">
 
-<div class="prog" id="prog" aria-hidden="true"></div>
-
-<svg class="oculto" aria-hidden="true" focusable="false">
-  <symbol id="marca" viewBox="0 0 512 512"><path d="M96 232 256 96l160 136v168a26 26 0 0 1-26 26H122a26 26 0 0 1-26-26Z" fill="#E2BD6C" stroke="#E2BD6C" stroke-width="26" stroke-linejoin="round"/><g fill="none" stroke="#191813" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"><circle cx="256" cy="232" r="40"/><path d="M256 272v120M256 332h40M256 384h32"/></g></symbol>
-  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5.5 12.5 4 4 9-9.5"/></symbol>
-  <symbol id="i-seta" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-  <symbol id="i-balao" viewBox="0 0 24 24"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4.5 19.5l1.4-4.2A7.5 7.5 0 1 1 20 11.5z"/></symbol>
-  <symbol id="i-calendario" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
-  <symbol id="i-notas" viewBox="0 0 24 24"><rect x="3" y="6.5" width="18" height="11" rx="1.6"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v.01M18 14.5v.01"/></symbol>
-  <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
-  <symbol id="i-brilho" viewBox="0 0 24 24"><path d="M11 3.5c.6 4.4 2.4 6.2 6.8 6.8-4.4.6-6.2 2.4-6.8 6.8-.6-4.4-2.4-6.2-6.8-6.8 4.4-.6 6.2-2.4 6.8-6.8z"/><path d="M18.5 15.5v5M16 18h5"/></symbol>
-  <symbol id="i-copiar" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
-  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3.5h7l4 4v13H7z"/><path d="M14 3.5v4h4M10 12h5M10 16h5"/></symbol>
-  <symbol id="i-grafico" viewBox="0 0 24 24"><path d="M5 20v-8M12 20V5M19 20v-11M3 20h18"/></symbol>
-  <symbol id="i-alerta" viewBox="0 0 24 24"><path d="M12 4 2.8 19.5h18.4z"/><path d="M12 10v4M12 16.8v.2"/></symbol>
-  <symbol id="i-estrela" viewBox="0 0 24 24"><path d="m12 3.8 2.5 5.2 5.7.8-4.1 4 1 5.6L12 16.7l-5.1 2.7 1-5.6-4.1-4 5.7-.8z"/></symbol>
-  <symbol id="i-raio" viewBox="0 0 24 24"><path d="M13 3 5.5 13.5H12L11 21l7.5-10.5H12z"/></symbol>
-  <symbol id="i-tarefas" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="4.5"/><path d="m8 12.2 2.8 2.8L16.2 9"/></symbol>
-  <symbol id="i-casa" viewBox="0 0 24 24"><path d="M4 10.5 12 4l8 6.5V20h-5.5v-5.5h-5V20H4z"/></symbol>
-  <symbol id="i-nuvem" viewBox="0 0 24 24"><path d="M7.2 18.5h10.3a4 4 0 0 0 .7-7.94A5.6 5.6 0 0 0 7.4 9.2a4.7 4.7 0 0 0-.2 9.3z"/></symbol>
-  <symbol id="st-sinal" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx=".8"/><rect x="5" y="5.5" width="3" height="6.5" rx=".8"/><rect x="10" y="3" width="3" height="9" rx=".8"/><rect x="15" y="0" width="3" height="12" rx=".8"/></symbol>
-  <symbol id="st-bateria" viewBox="0 0 27 12"><rect x=".6" y=".6" width="22.8" height="10.8" rx="3.2" fill="none" stroke="currentColor" stroke-width="1.2" opacity=".45"/><rect x="2.4" y="2.4" width="19.2" height="7.2" rx="1.8"/><rect x="25" y="4" width="2" height="4" rx="1" opacity=".5"/></symbol>
-</svg>
-
-<header class="heroi" id="topo">
-  <i class="luz l1" data-roll=".28"></i><i class="luz l2" data-roll=".4"></i><i class="luz l3" data-roll=".2"></i>
-  <i class="pontos" data-roll=".5"></i>
-  <div class="cont">
-    <div class="topo">
-      <a class="marca" href="#topo" aria-label="Chave"><i><svg aria-hidden="true"><use href="#marca"/></svg></i>Chave</a>
-      <a class="lig" href="../chave/#exemplo">Ver o exemplo</a>
-    </div>
-    <div class="heroi-grade">
-      <div class="heroi-txt">
-        <p class="olho ent">Para quem aluga casa por temporada</p>
-        <h1 class="ent" style="--d:.08s">Airbnb, Booking e reserva direta num <em>calendário só.<svg viewBox="0 0 300 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 10C58 3 150 1 297 7"/></svg></em></h1>
-        <p class="sub ent" style="--d:.18s">O Chave é o painel da sua casa de temporada. Mostra quem chega, quem falta pagar, a limpeza de cada saída e o lucro de verdade do mês. Sem planilha e sem caderno.</p>
-        <div class="acoes ent" id="acoes-topo" style="--d:.28s">
-          <a class="btn btn-ouro" href="../chave/#exemplo">Ver funcionando com um exemplo <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-          <a class="btn btn-vidro" href="https://wa.me/553121810827?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20do%20Chave%20e%20quero%20saber%20mais."><svg class="ic" aria-hidden="true"><use href="#i-balao"/></svg>Chamar no WhatsApp</a>
-        </div>
-        <p class="nota ent" style="--d:.36s"><span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Grátis para testar</span><span><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Não pede cadastro</span></p>
-      </div>
-      <div class="cena" aria-hidden="true">
-        <div class="cam" data-roll=".12">
-          <div class="ent gira" style="--d:.3s">
-            <div class="fone">
-              <span class="ilha"></span>
-              <div class="tela">
-                <div class="st"><span>9:41</span><span><svg viewBox="0 0 18 12"><use href="#st-sinal"/></svg><svg viewBox="0 0 27 12"><use href="#st-bateria"/></svg></span></div>
-                <img src="img/h-inicio-520.webp" srcset="img/h-inicio-520.webp 520w, img/h-inicio-780.webp 780w" sizes="(min-width: 900px) 300px, 66vw" width="780" height="1400" alt="" fetchpriority="high" decoding="async">
-              </div>
-            </div>
-          </div>
-        </div>
-        <div class="solto s-airbnb" data-roll=".1"><div class="ent" style="--d:.75s"><span class="pil flutua"><i style="--c:var(--airbnb)"></i>Airbnb</span></div></div>
-        <div class="solto s-booking" data-roll=".2"><div class="ent" style="--d:.9s"><span class="pil flutua f2"><i style="--c:var(--booking)"></i>Booking</span></div></div>
-        <div class="solto s-direto" data-roll="-.14"><div class="ent" style="--d:1.05s"><span class="pil flutua f3"><i style="--c:var(--direto)"></i>Reserva direta</span></div></div>
-        <div class="solto s-falta" data-roll="-.2"><div class="ent" style="--d:1.2s"><div class="aviso flutua f2"><i><svg class="ic"><use href="#i-alerta"/></svg></i><span>Falta receber R$&nbsp;300<small>Diego Prado · saiu quinta</small></span></div></div></div>
-        <div class="solto s-lucro" data-roll="-.3"><div class="ent" style="--d:1.35s"><div class="aviso escuro flutua f3"><i><svg class="ic"><use href="#i-grafico"/></svg></i><span><small>Lucro de dezembro</small><b>R$&nbsp;10.403</b></span></div></div></div>
-        <div class="solto s-conflito" data-roll="-.2"><div class="ent" style="--d:1.5s"><div class="aviso flutua"><i><svg class="ic"><use href="#i-calendario"/></svg></i><span>Datas em conflito<small>O painel te avisa</small></span></div></div></div>
-      </div>
-    </div>
-  </div>
+<header class="cont topo">
+  <a class="marca" href="#topo"><img src="icon.svg" width="34" height="34" alt="">Chave</a>
+  <nav aria-label="Seções">
+    <a href="#por-dentro">O painel</a>
+    <a href="#preco">Preço</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="bt bt-p" href="../chave/#exemplo">Abrir o exemplo</a>
 </header>
 
-<div class="faixa" aria-hidden="true">
-  <div class="trilho">
-    <span>Duas reservas no mesmo dia</span><span>Faturou, e quanto sobrou?</span><span>Sinal pago, e o restante?</span><span>Casa por limpar</span><span>A mesma mensagem de novo</span><span>Tudo no caderno</span>
-    <span aria-hidden="true">Duas reservas no mesmo dia</span><span aria-hidden="true">Faturou, e quanto sobrou?</span><span aria-hidden="true">Sinal pago, e o restante?</span><span aria-hidden="true">Casa por limpar</span><span aria-hidden="true">A mesma mensagem de novo</span><span aria-hidden="true">Tudo no caderno</span>
-  </div>
-  <div class="trilho volta">
-    <span>Airbnb</span><span>Booking</span><span>Reserva direta</span><span>WhatsApp</span><span>Planilha</span><span>Caderno</span><span>Banco</span>
-    <span aria-hidden="true">Airbnb</span><span aria-hidden="true">Booking</span><span aria-hidden="true">Reserva direta</span><span aria-hidden="true">WhatsApp</span><span aria-hidden="true">Planilha</span><span aria-hidden="true">Caderno</span><span aria-hidden="true">Banco</span>
-  </div>
-</div>
-
 <main>
-
-<section class="sec dores" aria-labelledby="t-dores">
-  <i class="luz" data-par="-.25"></i>
-  <p class="eco" aria-hidden="true"><span data-par="0" data-parx=".38" style="display:inline-block">caderno planilha print</span></p>
-  <p class="eco e2" aria-hidden="true"><span data-par="0" data-parx="-.3" style="display:inline-block;margin-left:-60vw">WhatsApp banco bloco de notas</span></p>
-  <div class="cont">
-    <p class="olho rev">Hoje é assim</p>
-    <h2 id="t-dores" class="rev">Se você aluga por temporada, <em>já passou por isso</em></h2>
-    <ul class="caos">
-      <li class="caco"><div data-par=".035"><div class="dor rev"><i><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg></i><div><b>Duas reservas no mesmo dia</b><span>O Airbnb não sabe o que o Booking reservou. E a reserva direta, menos ainda.</span></div></div></div></li>
-      <li class="caco"><div data-par="-.03"><div class="dor rev"><i><svg class="ic" aria-hidden="true"><use href="#i-notas"/></svg></i><div><b>Faturou. E quanto sobrou?</b><span>Taxa da plataforma, limpeza, luz, condomínio. O lucro de verdade fica no chute.</span></div></div></div></li>
-      <li class="caco"><div data-par=".04"><div class="dor rev"><i><svg class="ic" aria-hidden="true"><use href="#i-relogio"/></svg></i><div><b>Sinal pago. E o restante?</b><span>A cobrança se perde no meio das conversas do WhatsApp.</span></div></div></div></li>
-      <li class="caco"><div data-par="-.035"><div class="dor rev"><i><svg class="ic" aria-hidden="true"><use href="#i-brilho"/></svg></i><div><b>Hóspede chegando, casa por limpar</b><span>A limpeza de cada saída depende só da sua memória.</span></div></div></div></li>
-      <li class="caco"><div data-par=".03"><div class="dor rev"><i><svg class="ic" aria-hidden="true"><use href="#i-copiar"/></svg></i><div><b>A mesma mensagem, toda vez</b><span>Endereço, horário e regras digitados de novo para cada hóspede.</span></div></div></div></li>
-      <li class="caco"><div data-par="-.04"><div class="dor rev"><i><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></i><div><b>Tudo espalhado</b><span>Reserva num aplicativo, pagamento no banco, anotação no caderno.</span></div></div></div></li>
-    </ul>
-    <p class="vira rev">O Chave põe tudo isso <em>numa tela só.</em></p>
-    <div class="desce" aria-hidden="true"></div>
+<section class="heroi" aria-labelledby="t-topo">
+  <div class="cont heroi-grade">
+    <h1 id="t-topo">Airbnb, Booking e&nbsp;reserva&nbsp;direta num&nbsp;calendário&nbsp;só.</h1>
+    <div>
+      <p class="lead">O Chave é o painel de quem aluga casa por temporada. Ele junta as reservas de todos os canais, mostra quem ainda deve, marca a limpeza de cada saída e calcula o lucro do mês.</p>
+      <div class="acoes" id="acoes-topo">
+        <a class="bt" href="../chave/#exemplo">Abrir o exemplo</a>
+        <a class="lig" href="https://wa.me/553121810827?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20do%20Chave%20e%20quero%20saber%20mais.">Falar no WhatsApp</a>
+      </div>
+      <p class="peq">O exemplo abre no navegador, sem cadastro e sem pagar.</p>
+    </div>
   </div>
-</section>
 
-<section class="historia" id="historia" aria-labelledby="t-hist">
-  <div class="cont historia-cab">
-    <p class="olho rev">Com o Chave</p>
-    <h2 id="t-hist" class="rev">Você abre o painel e <em>já sabe o que precisa de atenção</em></h2>
-  </div>
-  <div class="pino" id="pino" style="--n:5">
-    <div class="pino-fixo">
-      <div class="brilhos" aria-hidden="true"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-      <div class="cont pino-grade">
-        <div class="pino-topo" aria-hidden="true">
-          <div class="segs" id="segs"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
-          <p class="pino-num"><span class="pino-nome" id="pino-nome">Calendário</span><b id="pino-n">1</b> de 5</p>
-        </div>
-        <div class="pino-fone">
-          <div class="fone" id="pino-fone">
-            <span class="ilha"></span>
-            <div class="tela">
-              <div class="st"><span>9:41</span><span><svg viewBox="0 0 18 12"><use href="#st-sinal"/></svg><svg viewBox="0 0 27 12"><use href="#st-bateria"/></svg></span></div>
-              <div class="pilha" id="pilha">
-                <img class="on" src="img/h-calendario-520.webp" srcset="img/h-calendario-520.webp 520w, img/h-calendario-780.webp 780w" sizes="(min-width: 900px) 320px, 60vw" width="780" height="1400" loading="lazy" decoding="async" alt="Calendário do Chave: duas casas, com reservas do Airbnb, do Booking e diretas na mesma grade.">
-                <img src="img/h-financeiro-520.webp" srcset="img/h-financeiro-520.webp 520w, img/h-financeiro-780.webp 780w" sizes="(min-width: 900px) 320px, 60vw" width="780" height="1400" loading="lazy" decoding="async" alt="Financeiro do Chave: o lucro do mês já sem as taxas e as despesas.">
-                <img src="img/h-alertas-520.webp" srcset="img/h-alertas-520.webp 520w, img/h-alertas-780.webp 780w" sizes="(min-width: 900px) 320px, 60vw" width="780" height="1400" loading="lazy" decoding="async" alt="Avisos do Chave: falta receber de um hóspede, reserva sem pagamento e saída sem limpeza marcada.">
-                <img src="img/h-tarefas-520.webp" srcset="img/h-tarefas-520.webp 520w, img/h-tarefas-780.webp 780w" sizes="(min-width: 900px) 320px, 60vw" width="780" height="1400" loading="lazy" decoding="async" alt="Tarefas do Chave: a limpeza depois de cada hóspede, com quem limpa e o custo.">
-                <img src="img/h-mensagem-520.webp" srcset="img/h-mensagem-520.webp 520w, img/h-mensagem-780.webp 780w" sizes="(min-width: 900px) 320px, 60vw" width="780" height="1400" loading="lazy" decoding="async" alt="Mensagem de cobrança pronta no Chave, com o valor, a chave Pix e o botão de abrir no WhatsApp.">
-              </div>
-            </div>
+  <div class="cont cal" id="cal" role="img" aria-label="Calendário de exemplo com duas casas. As reservas do Airbnb aparecem em laranja, as do Booking em azul e as diretas em verde, todas na mesma grade.">
+    <div class="cal-topo" aria-hidden="true">
+      <p class="cal-mes" id="cal-mes">Este mês</p>
+      <ul class="cal-leg"><li><i class="c-a"></i>Airbnb</li><li><i class="c-b"></i>Booking</li><li><i class="c-d"></i>Reserva direta</li></ul>
+    </div>
+    <div class="cal-grade" aria-hidden="true">
+      <div class="cal-casas"><span></span><span>Casa da Praia</span><span>Chalé da Serra</span></div>
+      <div class="cal-janela">
+        <div class="cal-trilho" id="cal-trilho" style="--dias:35">
+          <ol class="cal-dias" id="cal-dias"></ol>
+          <div class="cal-linha">
+            <span class="r c-a" style="--d:0;--n:3">Caio Barreto</span>
+            <span class="r c-d" style="--d:4;--n:5">Marina Lopes</span>
+            <span class="r c-b" style="--d:11;--n:4">Família Prado</span>
+            <span class="r c-a" style="--d:17;--n:6">Renata e Léo</span>
+            <span class="r c-d" style="--d:25;--n:4">Diego Prado</span>
+            <span class="r c-b" style="--d:30;--n:4">Lia Moura</span>
           </div>
-        </div>
-        <div class="legs" id="legs">
-          <article class="leg on">
-            <span class="tag"><svg class="ic" aria-hidden="true"><use href="#i-calendario"/></svg>Calendário</span>
-            <h3>Todas as reservas <em>na mesma tela</em></h3>
-            <p>Cole uma vez o link do Airbnb e o do Booking. As datas aparecem juntas, uma linha por casa, e o painel avisa se duas baterem.</p>
-            <a class="lig-ouro" href="../chave/#exemplo">Ver isso no exemplo <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-          </article>
-          <article class="leg">
-            <span class="tag"><svg class="ic" aria-hidden="true"><use href="#i-grafico"/></svg>Dinheiro</span>
-            <h3>O lucro de verdade, <em>não só o faturamento</em></h3>
-            <p>O painel desconta a taxa de cada plataforma e as despesas. Você vê o lucro do mês e de cada casa, e quanto cada canal te deixou.</p>
-            <a class="lig-ouro" href="../chave/#exemplo">Ver isso no exemplo <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-          </article>
-          <article class="leg">
-            <span class="tag"><svg class="ic" aria-hidden="true"><use href="#i-alerta"/></svg>Recebimentos</span>
-            <h3>Abriu, já sabe <em>quem falta pagar</em></h3>
-            <p>Anote o sinal e ele soma o restante. Avisa quem saiu devendo e monta a cobrança com o valor e a sua chave Pix.</p>
-            <a class="lig-ouro" href="../chave/#exemplo">Ver isso no exemplo <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-          </article>
-          <article class="leg">
-            <span class="tag"><svg class="ic" aria-hidden="true"><use href="#i-brilho"/></svg>Limpeza</span>
-            <h3>Nenhuma saída <em>fica sem limpeza</em></h3>
-            <p>Cada reserva já marca a limpeza do dia da saída, com quem limpa e quanto custa. Faltou marcar? Ele avisa antes.</p>
-            <a class="lig-ouro" href="../chave/#exemplo">Ver isso no exemplo <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-          </article>
-          <article class="leg">
-            <span class="tag"><svg class="ic" aria-hidden="true"><use href="#i-balao"/></svg>Mensagens</span>
-            <h3>A mensagem do hóspede <em>pronta, com um toque</em></h3>
-            <p>Confirmação, chegada, cobrança e saída já escritas, com nome, datas e endereço. Um toque e ela abre no WhatsApp.</p>
-            <a class="lig-ouro" href="../chave/#exemplo">Ver isso no exemplo <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-          </article>
+          <div class="cal-linha">
+            <span class="r c-b" style="--d:1;--n:2">Paulo</span>
+            <span class="r c-d" style="--d:3;--n:4">Ana e Rui Campos</span>
+            <span class="r c-a" style="--d:9;--n:3">Carla Mendes</span>
+            <span class="r c-b" style="--d:14;--n:5">Hugo Farias</span>
+            <span class="r c-d" style="--d:21;--n:3">Bianca Reis</span>
+            <span class="r c-a" style="--d:26;--n:7">Otávio e Jú</span>
+          </div>
+          <i class="cal-agora" style="--d:3"></i>
         </div>
       </div>
+    </div>
+    <p class="peq cal-nota">Calendário do exemplo, com hóspedes inventados.</p>
+  </div>
+</section>
+
+<section class="sec sec-apoio dentro" id="por-dentro" aria-labelledby="t-dentro">
+  <div class="cont">
+    <h2 id="t-dentro">O que você vê quando abre o painel</h2>
+  </div>
+  <div class="pino" id="pino">
+    <div class="cont telas" id="telas">
+      <article class="tela on">
+        <div class="tela-fone"><div class="fone"><img src="img/h-calendario-520.webp" srcset="img/h-calendario-520.webp 520w, img/h-calendario-780.webp 780w" sizes="(min-width: 900px) 340px, 74vw" width="780" height="1400" decoding="async" alt="Tela Calendário do Chave: duas casas, com reservas do Airbnb, do Booking e diretas na mesma grade."></div></div>
+        <div class="tela-txt">
+          <p class="tela-n"><b>1</b> de 5 · Calendário</p>
+          <h3>Todas as reservas na mesma tela</h3>
+          <p>Cole uma vez o link de calendário do Airbnb e o do Booking. As datas aparecem juntas, uma linha por casa, e o painel avisa se duas baterem.</p>
+        </div>
+      </article>
+      <article class="tela">
+        <div class="tela-fone"><div class="fone"><img src="img/h-financeiro-520.webp" srcset="img/h-financeiro-520.webp 520w, img/h-financeiro-780.webp 780w" sizes="(min-width: 900px) 340px, 74vw" width="780" height="1400" loading="lazy" decoding="async" alt="Tela Financeiro do Chave: o lucro do mês, já sem as taxas e as despesas."></div></div>
+        <div class="tela-txt">
+          <p class="tela-n"><b>2</b> de 5 · Dinheiro</p>
+          <h3>Quanto sobrou no mês</h3>
+          <p>O painel desconta a taxa de cada plataforma e as despesas. Você vê o lucro do mês e de cada casa, e quanto cada canal deixou.</p>
+        </div>
+      </article>
+      <article class="tela">
+        <div class="tela-fone"><div class="fone"><img src="img/h-alertas-520.webp" srcset="img/h-alertas-520.webp 520w, img/h-alertas-780.webp 780w" sizes="(min-width: 900px) 340px, 74vw" width="780" height="1400" loading="lazy" decoding="async" alt="Avisos do Chave: falta receber de um hóspede, reserva sem pagamento e saída sem limpeza marcada."></div></div>
+        <div class="tela-txt">
+          <p class="tela-n"><b>3</b> de 5 · Recebimentos</p>
+          <h3>Quem ainda falta pagar</h3>
+          <p>Anote o sinal e ele soma o restante. Avisa quem saiu devendo e monta a cobrança com o valor e a sua chave Pix.</p>
+        </div>
+      </article>
+      <article class="tela">
+        <div class="tela-fone"><div class="fone"><img src="img/h-tarefas-520.webp" srcset="img/h-tarefas-520.webp 520w, img/h-tarefas-780.webp 780w" sizes="(min-width: 900px) 340px, 74vw" width="780" height="1400" loading="lazy" decoding="async" alt="Tela Tarefas do Chave: a limpeza depois de cada hóspede, com quem limpa e o custo."></div></div>
+        <div class="tela-txt">
+          <p class="tela-n"><b>4</b> de 5 · Limpeza</p>
+          <h3>Nenhuma saída sem limpeza marcada</h3>
+          <p>Cada reserva já marca a limpeza do dia da saída, com quem limpa e quanto custa. Se faltar marcar, o painel avisa antes.</p>
+        </div>
+      </article>
+      <article class="tela">
+        <div class="tela-fone"><div class="fone"><img src="img/h-mensagem-520.webp" srcset="img/h-mensagem-520.webp 520w, img/h-mensagem-780.webp 780w" sizes="(min-width: 900px) 340px, 74vw" width="780" height="1400" loading="lazy" decoding="async" alt="Mensagem de cobrança pronta no Chave, com o valor, a chave Pix e o botão de abrir no WhatsApp."></div></div>
+        <div class="tela-txt">
+          <p class="tela-n"><b>5</b> de 5 · Mensagens</p>
+          <h3>A mensagem do hóspede já escrita</h3>
+          <p>Confirmação, chegada, cobrança e saída prontas, com nome, datas e endereço. Um toque e ela abre no WhatsApp.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<section class="sec mais" aria-labelledby="t-mais">
-  <i class="luz" data-par="-.2"></i>
+<section class="sec" aria-labelledby="t-mais">
   <div class="cont">
-    <p class="olho rev">Já vem junto</p>
-    <h2 id="t-mais" class="rev">E ainda <em>tem mais</em></h2>
-    <ul class="mais-grade">
-      <li class="item rev"><i><svg class="ic" aria-hidden="true"><use href="#i-estrela"/></svg></i><div><b>Preço por época</b><span>Réveillon, Carnaval e alta temporada com a diária certa, sugerida na hora de anotar a reserva.</span></div></li>
-      <li class="item rev" style="--d:.06s"><i><svg class="ic" aria-hidden="true"><use href="#i-raio"/></svg></i><div><b>Contas da casa</b><span>Luz, internet, condomínio e IPTU com lembrete antes de vencer.</span></div></li>
-      <li class="item rev" style="--d:.12s"><i><svg class="ic" aria-hidden="true"><use href="#i-tarefas"/></svg></i><div><b>Checklist de entrada e saída</b><span>A lista do que conferir antes do hóspede chegar e depois que ele sai.</span></div></li>
-      <li class="item rev"><i><svg class="ic" aria-hidden="true"><use href="#i-doc"/></svg></i><div><b>Relatório do mês</b><span>Reservas, taxas, despesas e lucro num resumo pronto para guardar ou enviar.</span></div></li>
-      <li class="item rev" style="--d:.06s"><i><svg class="ic" aria-hidden="true"><use href="#i-casa"/></svg></i><div><b>Várias casas</b><span>Cada imóvel tem a sua linha no calendário e o seu lucro separado.</span></div></li>
-      <li class="item rev" style="--d:.12s"><i><svg class="ic" aria-hidden="true"><use href="#i-nuvem"/></svg></i><div><b>Celular e computador</b><span>Ligue a nuvem e abra o mesmo painel nos dois.</span></div></li>
+    <h2 id="t-mais">Também vem no painel</h2>
+    <ul class="mais">
+      <li><b>Preço por época</b><span>Réveillon, Carnaval e alta temporada com a diária certa, sugerida na hora de anotar a reserva.</span></li>
+      <li><b>Contas da casa</b><span>Luz, internet, condomínio e IPTU com lembrete antes de vencer.</span></li>
+      <li><b>Checklist de entrada e saída</b><span>A lista do que conferir antes do hóspede chegar e depois que ele sai.</span></li>
+      <li><b>Relatório do mês</b><span>Reservas, taxas, despesas e lucro num resumo para guardar ou enviar.</span></li>
+      <li><b>Várias casas</b><span>Cada imóvel tem a sua linha no calendário e o seu lucro separado.</span></li>
+      <li><b>Celular e computador</b><span>Ligue a nuvem e abra o mesmo painel nos dois.</span></li>
     </ul>
   </div>
 </section>
 
-<section class="sec video" aria-labelledby="t-video">
-  <i class="luz" data-par="-.18"></i>
-  <div class="cont">
-    <p class="olho rev">Em vídeo</p>
-    <h2 id="t-video" class="rev">Veja em <em>30 segundos</em></h2>
-    <p class="sub rev">O painel funcionando, do link do Airbnb ao lucro do mês.</p>
-    <div data-par=".06">
-      <div class="video-caixa rev">
-        <video id="filme" playsinline preload="none" poster="img/video-capa.webp" width="720" height="1280" aria-label="Vídeo de 30 segundos mostrando o Chave">
-          <source src="video/chave.mp4" type="video/mp4">
-        </video>
-        <button class="tocar" id="tocar" type="button"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Assistir com som</span></button>
-      </div>
+<section class="sec sec-fio" aria-labelledby="t-video">
+  <div class="cont video-grade">
+    <div class="video-txt">
+      <h2 id="t-video">O painel em 30 segundos</h2>
+      <p class="lead">Do link do Airbnb ao lucro do mês, no celular.</p>
+      <button class="bt bt-2" id="tocar" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.6-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>Assistir com som</button>
+    </div>
+    <div class="video-caixa">
+      <video id="filme" playsinline preload="none" poster="img/video-capa.webp" width="720" height="1280" aria-label="Vídeo de 30 segundos mostrando o Chave">
+        <source src="video/chave.mp4" type="video/mp4">
+      </video>
     </div>
   </div>
 </section>
 
-<section class="sec passos" aria-labelledby="t-passos">
+<section class="sec sec-apoio" aria-labelledby="t-passos">
   <div class="cont">
-    <p class="olho rev">Como começar</p>
-    <h2 id="t-passos" class="rev">Três passos, do exemplo <em>ao seu painel</em></h2>
-    <ol class="trilha" id="trilha">
-      <li class="fio" aria-hidden="true"><i id="fio"></i></li>
-      <li class="passo rev" data-n="1"><b>Abra o exemplo</b><span>Duas casas inventadas, para você mexer à vontade. É grátis e não pede cadastro.</span></li>
-      <li class="passo rev" data-n="2"><b>Comece o seu</b><span>Toque em Começar do zero, libere o painel com um Pix e cadastre o seu imóvel.</span></li>
-      <li class="passo rev" data-n="3"><b>Ligue o Airbnb e o Booking</b><span>Cole o link do calendário de cada anúncio. As reservas passam a aparecer no painel.</span></li>
+    <h2 id="t-passos">Como começar</h2>
+    <ol class="passos">
+      <li><b>Abra o exemplo</b><span>Duas casas inventadas, para você mexer à vontade. Não pede cadastro.</span></li>
+      <li><b>Comece o seu</b><span>Toque em Começar o meu painel, libere por Pix ou cartão e cadastre o seu imóvel.</span></li>
+      <li><b>Ligue o Airbnb e o Booking</b><span>Cole o link do calendário de cada anúncio. As reservas passam a aparecer no painel.</span></li>
     </ol>
   </div>
 </section>
 
-<section class="sec preco" id="preco" aria-labelledby="t-preco" style="padding-top:0">
-  <i class="luz" data-par="-.2"></i>
-  <div class="cont">
-    <div class="cartao rev" id="cartao-preco">
-      <div class="preco-grade">
-        <div>
-          <p class="olho">Preço</p>
-          <h2 id="t-preco" class="oculto">Quanto custa</h2>
-          <p class="valor">R$&nbsp;150 <small>por imóvel</small></p>
-          <p class="valor-mes">+ R$&nbsp;50 por mês</p>
-          <p class="sub">Os imóveis você paga uma vez, para liberar. A mensalidade é uma só, pelo painel inteiro.</p>
-          <ul class="lista">
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Calendário, financeiro, tarefas e mensagens: tudo incluído.</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Nos planos de 3 meses e de 1 ano, a mensalidade sai mais barata.</li>
-            <li><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Você testa com o exemplo antes de pagar.</li>
-          </ul>
-        </div>
-        <div>
-          <div class="conta">
-            <p class="conta-r" id="conta-r">Quantos imóveis você tem?</p>
-            <div class="conta-l">
-              <span class="mexe" role="group" aria-labelledby="conta-r">
-                <button type="button" id="menos" aria-label="Um imóvel a menos" disabled>−</button>
-                <output id="qtd" aria-live="polite">1</output>
-                <button type="button" id="mais" aria-label="Um imóvel a mais">+</button>
-              </span>
-              <p class="conta-t"><span>Primeiro Pix</span><b id="total">R$&nbsp;200</b></p>
-            </div>
-            <p class="conta-n" id="conta-n">R$&nbsp;150 de 1 imóvel + R$&nbsp;50 do primeiro mês. Depois, R$&nbsp;50 por mês.</p>
-            <p class="conta-a" id="muitos" hidden>Tem mais de 10 imóveis? <a href="https://wa.me/553121810827?text=Ol%C3%A1!%20Tenho%20mais%20de%2010%20im%C3%B3veis%20e%20quero%20o%20Chave.">Fale com a gente</a>.</p>
-          </div>
-          <ul class="planos" aria-label="Planos da mensalidade">
-            <li><b>Mensal</b><span>R$&nbsp;50</span></li>
-            <li><b>3 meses</b><span>R$&nbsp;135</span><small>R$&nbsp;45 por mês</small></li>
-            <li><b>1 ano</b><span>R$&nbsp;500</span><small>2 meses de graça</small></li>
-          </ul>
-          <a class="btn btn-ouro" href="../chave/#exemplo">Testar antes de pagar <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-          <p class="miudo">O pagamento é por Pix, dentro do painel. Você envia o comprovante pelo WhatsApp e recebe o código que libera. A renovação é do mesmo jeito. <a href="../chave/termos.html">Termos e condições</a>.</p>
-        </div>
+<section class="sec preco" id="preco" aria-labelledby="t-preco">
+  <div class="cont preco-grade">
+    <div>
+      <h2 id="t-preco">Quanto custa</h2>
+      <div class="preco-num">
+        <p><b>R$&nbsp;150</b><span>por imóvel, uma vez só, para liberar</span></p>
+        <p><b>R$&nbsp;50</b><span>por mês, pelo painel inteiro</span></p>
       </div>
+      <ul class="inclui">
+        <li>Calendário, financeiro, tarefas e mensagens estão incluídos.</li>
+        <li>Nos planos de 3 meses e de 1 ano a mensalidade sai mais barata.</li>
+        <li>Pix ou cartão de crédito. Sem cobrança automática.</li>
+        <li>O exemplo é aberto: você testa antes de pagar.</li>
+      </ul>
+    </div>
+    <div class="conta" id="cartao-preco">
+      <div>
+        <p class="conta-rot" id="r-qtd">Quantos imóveis você tem?</p>
+        <div class="conta-l">
+          <span class="mexe" role="group" aria-labelledby="r-qtd">
+            <button type="button" id="menos" aria-label="Um imóvel a menos" disabled>−</button>
+            <output id="qtd" aria-live="polite">1</output>
+            <button type="button" id="mais" aria-label="Um imóvel a mais">+</button>
+          </span>
+          <p class="conta-v"><span id="qtd-rot">1 imóvel</span><b id="qtd-v">R$&nbsp;150</b></p>
+        </div>
+        <p class="peq muitos" id="muitos" hidden>Tem mais de 10 imóveis? <a class="lig" href="https://wa.me/553121810827?text=Ol%C3%A1!%20Tenho%20mais%20de%2010%20im%C3%B3veis%20e%20quero%20o%20Chave.">Fale com a gente</a>.</p>
+      </div>
+      <fieldset>
+        <legend class="conta-rot">Mensalidade do painel</legend>
+        <div class="planos" id="planos">
+          <label class="on"><input type="radio" name="plano" value="m" checked><span>Mensal<small>R$&nbsp;50 por mês</small></span><b>R$&nbsp;50</b></label>
+          <label><input type="radio" name="plano" value="t"><span>3 meses<small>R$&nbsp;45 por mês</small></span><b>R$&nbsp;135</b></label>
+          <label><input type="radio" name="plano" value="a"><span>1 ano<small>2 meses de graça</small></span><b>R$&nbsp;500</b></label>
+        </div>
+      </fieldset>
+      <p class="total"><span>Primeiro pagamento</span><b id="total">R$&nbsp;200</b></p>
+      <p class="peq junto" id="conta-n">R$&nbsp;150 de 1 imóvel, uma vez, mais R$&nbsp;50 do plano mensal.</p>
+      <a class="bt" href="../chave/#exemplo">Abrir o exemplo antes de pagar</a>
+      <p class="peq junto">O pagamento é feito dentro do painel. Depois dele, o código de liberação chega pelo WhatsApp. <a class="lig" href="../chave/termos.html">Termos e condições</a>.</p>
     </div>
   </div>
 </section>
 
-<section class="sec faq" aria-labelledby="t-faq" style="padding-top:0">
-  <div class="cont">
-    <p class="olho rev">Dúvidas</p>
-    <h2 id="t-faq" class="rev">Perguntas de quem <em>está chegando</em></h2>
-    <div class="faq-lista rev">
+<section class="sec" id="duvidas" aria-labelledby="t-duvidas">
+  <div class="cont duvidas-grade">
+    <h2 id="t-duvidas">Dúvidas</h2>
+    <div class="duvidas">
       <details><summary>Preciso instalar alguma coisa?</summary><p>Não. O Chave abre no navegador do celular e do computador. Se quiser, dá para colocar o atalho na tela inicial, como um aplicativo.</p></details>
       <details><summary>Como as reservas do Airbnb e do Booking entram?</summary><p>Cada anúncio tem um link de calendário. Você cola esse link no Chave uma vez, e o painel passa a buscar as datas reservadas sempre que é aberto e a cada 30 minutos. Vem a data. O nome do hóspede e o valor, você completa.</p></details>
       <details><summary>E a reserva que eu fecho direto? O Airbnb fica sabendo?</summary><p>O Chave te dá um link de calendário para colar no Airbnb e no Booking. Com ele, as plataformas passam a fechar as datas das suas reservas diretas. Cada plataforma atualiza no tempo dela, então vale conferir depois de fechar uma reserva em cima da hora.</p></details>
       <details><summary>Tenho mais de uma casa. Funciona?</summary><p>Sim. Cada imóvel ganha uma linha no calendário e tem o lucro separado. Para liberar, são R$&nbsp;150 por imóvel. A mensalidade continua uma só, de R$&nbsp;50.</p></details>
       <details><summary>Posso testar antes de pagar?</summary><p>Pode. O exemplo abre na hora, sem cadastro e sem pagar. É um painel de demonstração: o que você anotar nele não fica guardado.</p></details>
-      <details><summary>Como eu libero o meu painel?</summary><p>Dentro do painel aparece o Pix do valor certo: R$&nbsp;150 por imóvel mais o primeiro período da mensalidade. Depois de pagar, você envia o comprovante pelo WhatsApp e recebe o código de liberação.</p></details>
-      <details><summary>Como funciona a mensalidade?</summary><p>São R$&nbsp;50 por mês pelo painel inteiro, pagos por Pix. No plano de 3 meses sai por R$&nbsp;135 e no de 1 ano por R$&nbsp;500. Não tem cobrança automática: o painel avisa alguns dias antes de vencer e você renova.</p></details>
+      <details><summary>Como eu libero o meu painel?</summary><p>Dentro do painel aparece o valor certo: R$&nbsp;150 por imóvel mais o primeiro período da mensalidade. Você paga por Pix ou pede o link do cartão, envia o comprovante pelo WhatsApp e recebe o código de liberação.</p></details>
+      <details><summary>Posso pagar no cartão de crédito?</summary><p>Pode. No painel, toque em Pagar no cartão de crédito. Você recebe pelo WhatsApp um link de pagamento com o valor da sua conta.</p></details>
+      <details><summary>Como funciona a mensalidade?</summary><p>São R$&nbsp;50 por mês pelo painel inteiro. No plano de 3 meses sai por R$&nbsp;135 e no de 1 ano por R$&nbsp;500. Não tem cobrança automática: o painel avisa alguns dias antes de vencer e você renova por Pix ou cartão.</p></details>
       <details><summary>E se eu não renovar?</summary><p>O painel trava até você renovar. O que você anotou continua guardado no seu aparelho, e dá para baixar um backup mesmo com o painel travado.</p></details>
       <details><summary>Onde ficam os meus dados?</summary><p>No seu aparelho. Se você ligar a nuvem para usar em mais de um aparelho, eles vão cifrados com um código que só você tem.</p></details>
       <details><summary>O Chave é do Airbnb ou do Booking?</summary><p>Não. O Chave é independente. Ele só lê o calendário que essas plataformas oferecem para cada anúncio.</p></details>
@@ -663,34 +480,31 @@ h1 em svg { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 10
   </div>
 </section>
 
-<section class="final" id="fim" aria-labelledby="t-fim">
-  <i class="luz"></i>
+<section class="sec sec-apoio fecho" id="fim" aria-labelledby="t-fim">
   <div class="cont">
-    <div data-par=".1"><div class="selo flutua" aria-hidden="true"><svg><use href="#marca"/></svg></div></div>
-    <h2 id="t-fim" class="rev">Veja o painel <em>funcionando agora</em></h2>
-    <p class="sub rev">Abra o exemplo, mexa à vontade e decida depois.</p>
-    <div class="acoes rev">
-      <a class="btn btn-ouro" href="../chave/#exemplo">Ver funcionando com um exemplo <svg class="ic" aria-hidden="true"><use href="#i-seta"/></svg></a>
-      <a class="btn btn-vidro" href="https://wa.me/553121810827?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20do%20Chave%20e%20quero%20saber%20mais."><svg class="ic" aria-hidden="true"><use href="#i-balao"/></svg>Chamar no WhatsApp</a>
+    <h2 id="t-fim">Abra o exemplo e mexa à vontade</h2>
+    <p class="lead">São duas casas inventadas, com meses de reservas. Nada do que você fizer lá fica guardado.</p>
+    <div class="acoes">
+      <a class="bt" href="../chave/#exemplo">Abrir o exemplo</a>
+      <a class="bt bt-2" href="https://wa.me/553121810827?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20do%20Chave%20e%20quero%20saber%20mais."><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4.5 19.5l1.4-4.2A7.5 7.5 0 1 1 20 11.5z"/></svg>Falar no WhatsApp</a>
     </div>
-    <p class="tel">WhatsApp <a href="https://wa.me/553121810827?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20do%20Chave%20e%20quero%20saber%20mais.">(31) 2181-0827</a></p>
+    <p class="peq">WhatsApp (31) 2181-0827</p>
   </div>
 </section>
-
 </main>
 
 <footer class="rodape">
   <div class="cont">
-    <a class="marca" href="#topo"><i><svg aria-hidden="true"><use href="#marca"/></svg></i>Chave</a>
+    <a class="marca" href="#topo"><img src="icon.svg" width="28" height="28" alt="">Chave</a>
     <p>O painel de quem aluga casa por temporada.</p>
-    <p>As telas desta página são do exemplo que você abre de graça, com dados inventados. Airbnb e Booking.com são marcas dos seus donos. O Chave é independente e não tem vínculo com elas.</p>
-    <p><a href="../chave/termos.html">Termos e condições</a></p>
+    <p>As telas e o calendário desta página são do exemplo, com dados inventados. Airbnb e Booking.com são marcas dos seus donos. O Chave é independente e não tem vínculo com elas.</p>
+    <p><a class="lig" href="../chave/termos.html">Termos e condições</a></p>
   </div>
 </footer>
 
 <div class="barra" id="barra">
-  <a class="btn btn-ouro" href="../chave/#exemplo">Ver o exemplo grátis</a>
-  <a class="btn btn-vidro" href="https://wa.me/553121810827?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20do%20Chave%20e%20quero%20saber%20mais." aria-label="Chamar no WhatsApp"><svg class="ic" aria-hidden="true"><use href="#i-balao"/></svg></a>
+  <a class="bt" href="../chave/#exemplo">Abrir o exemplo</a>
+  <a class="bt bt-2" href="https://wa.me/553121810827?text=Ol%C3%A1!%20Vi%20a%20p%C3%A1gina%20do%20Chave%20e%20quero%20saber%20mais." aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11.5a7.5 7.5 0 0 1-11 6.6L4.5 19.5l1.4-4.2A7.5 7.5 0 1 1 20 11.5z"/></svg></a>
 </div>
 
 <script>
@@ -700,105 +514,78 @@ h1 em svg { position: absolute; left: -2%; right: -2%; bottom: -.16em; width: 10
   var calmo = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   var limite = function (v, a, b) { return v < a ? a : v > b ? b : v; };
 
-  // entrada suave das partes da página
-  var revs = todos('.rev');
-  if ('IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-    revs.forEach(function (r) { io.observe(r); });
-  } else revs.forEach(function (r) { r.classList.add('on'); });
+  // calendário do topo: as datas são as de verdade, começando três dias antes de hoje
+  var DIAS = 35, ANTES = 3, SEM = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'], MES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
+  var hoje = new Date(), trilho = $('#cal-trilho'), lista = $('#cal-dias'), html = '';
+  for (var i = 0; i < DIAS; i++) {
+    var d = new Date(hoje.getFullYear(), hoje.getMonth(), hoje.getDate() - ANTES + i), fds = d.getDay() === 0 || d.getDay() === 6;
+    html += '<li class="' + (fds ? 'fds' : '') + (i === ANTES ? ' hoje' : '') + '"><i>' + (d.getDate() === 1 ? MES[d.getMonth()].slice(0, 3) : SEM[d.getDay()]) + '</i><b>' + d.getDate() + '</b></li>';
+    if (fds) { var f = document.createElement('i'); f.className = 'cal-fds'; f.style.setProperty('--d', i); trilho.insertBefore(f, lista.nextSibling); }
+  }
+  lista.innerHTML = html;
+  $('#cal-mes').textContent = MES[hoje.getMonth()] + ' de ' + hoje.getFullYear();
 
-  // barra do celular: aparece depois dos botões do topo e some onde a página já tem os mesmos botões (preço e fecho)
-  var barra = $('#barra'), visto = {};
-  var ajustar = function () { barra.classList.toggle('on', !visto['acoes-topo'] && !visto['cartao-preco'] && !visto.fim); };
+  // por dentro: o celular fica parado e a tela troca conforme a rolagem
+  var pino = $('#pino'), caixa = $('#telas'), telas = todos('#telas .tela'), atual = 0;
+  var mostrar = function (i) {
+    if (i === atual) return; atual = i;
+    telas.forEach(function (t, k) { t.classList.toggle('on', k === i); });
+  };
+
+  var janela = $('.cal-janela'), heroi = $('.heroi');
+  var quadro = function () {
+    marcado = false;
+    var y = window.pageYOffset || 0, vh = window.innerHeight;
+    if (!calmo) { // o calendário anda para a frente conforme a página desce
+      var sobra = trilho.offsetWidth - janela.clientWidth, curso = Math.max(1, heroi.offsetTop + heroi.offsetHeight);
+      trilho.style.transform = 'translate3d(' + (-limite(y / curso, 0, 1) * Math.min(sobra, janela.clientWidth * 1.1)).toFixed(1) + 'px,0,0)';
+    }
+    if (getComputedStyle(caixa).position === 'sticky') {
+      var r = pino.getBoundingClientRect(), anda = r.height - vh;
+      if (anda > 0) mostrar(Math.min(telas.length - 1, Math.floor(limite(-r.top / anda, 0, 1) * telas.length)));
+    }
+  };
+  var marcado = false, pedir = function () { if (!marcado) { marcado = true; requestAnimationFrame(quadro); } };
+  window.addEventListener('scroll', pedir, { passive: true });
+  window.addEventListener('resize', pedir);
+  window.addEventListener('load', pedir);
+  pedir();
+
+  // barra do celular: aparece depois dos botões do topo e some onde a página já tem o mesmo botão (preço e fecho)
+  var barra = $('#barra'), visto = { 'acoes-topo': true };
   if ('IntersectionObserver' in window) {
-    visto['acoes-topo'] = true;
     var ob = new IntersectionObserver(function (es) {
       es.forEach(function (e) { visto[e.target.id] = e.isIntersecting; });
-      ajustar();
+      barra.classList.toggle('on', !visto['acoes-topo'] && !visto['cartao-preco'] && !visto.fim);
     }, { threshold: 0 });
     ['#acoes-topo', '#cartao-preco', '#fim'].forEach(function (s) { ob.observe($(s)); });
   }
 
-  // a história: o celular fica parado e a tela muda conforme a rolagem
-  var pino = $('#pino'), fone = $('#pino-fone'), N = 5, atual = -1, NOMES = ['Calendário', 'Dinheiro', 'Recebimentos', 'Limpeza', 'Mensagens'];
-  var telas = todos('#pilha img'), legs = todos('#legs .leg'), segs = todos('#segs b'), brilhos = todos('.brilhos i');
-  var mostrar = function (i) {
-    if (i === atual) return; atual = i;
-    telas.forEach(function (t, k) { t.classList.toggle('on', k === i); });
-    legs.forEach(function (l, k) { l.classList.toggle('on', k === i); l.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
-    brilhos.forEach(function (b, k) { b.classList.toggle('on', k === i); });
-    $('#pino-n').textContent = i + 1; $('#pino-nome').textContent = NOMES[i];
-  };
-  var historia = function (vh) {
-    var r = pino.getBoundingClientRect(), curso = r.height - vh;
-    if (curso <= 0) return;
-    var p = limite(-r.top / curso, 0, 1), passo = p * N, i = Math.min(N - 1, Math.floor(passo));
-    mostrar(i);
-    segs.forEach(function (s, k) { s.style.transform = 'scaleX(' + limite(passo - k, 0, 1) + ')'; });
-    if (!calmo) { // o celular chega deitado e se levanta
-      var chegada = limite(1 - r.top / (vh * .7), 0, 1);
-      fone.style.setProperty('--rx', ((1 - chegada) * 22).toFixed(2) + 'deg');
-      fone.style.setProperty('--sc', (.9 + chegada * .1).toFixed(3));
-    }
-  };
-
-  // parallax: cada camada anda numa velocidade
-  var rolam = todos('[data-roll]').map(function (el) { return { el: el, k: parseFloat(el.getAttribute('data-roll')) }; });
-  var pars = todos('[data-par]').map(function (el) { return { el: el, base: el.parentElement, k: parseFloat(el.getAttribute('data-par')) || 0, x: parseFloat(el.getAttribute('data-parx')) || 0 }; });
-  var trilha = $('#trilha'), fio = $('#fio'), passos = todos('.passo'), prog = $('#prog');
-  var largo = function () { return window.innerWidth >= 900; };
-  var quadro = function () {
-    marcado = false;
-    var y = window.pageYOffset || 0, vh = window.innerHeight, doc = document.documentElement;
-    prog.style.transform = 'scaleX(' + limite(y / Math.max(1, doc.scrollHeight - vh), 0, 1) + ')';
-    historia(vh);
-    // passos: o fio enche conforme a pessoa desce
-    var t = trilha.getBoundingClientRect(), andou = limite((vh * .72 - t.top) / Math.max(1, t.height), 0, 1);
-    fio.style.transform = (largo() ? 'scaleX(' : 'scaleY(') + andou + ')';
-    passos.forEach(function (p, k) { p.classList.toggle('feito', andou > (k + .2) / passos.length); });
-    if (calmo) return;
-    if (y < vh * 1.6) rolam.forEach(function (o) { o.el.style.transform = 'translate3d(0,' + (y * o.k).toFixed(1) + 'px,0)'; });
-    pars.forEach(function (o) {
-      var b = o.base.getBoundingClientRect();
-      if (b.bottom < -160 || b.top > vh + 160) return;
-      var d = b.top + b.height / 2 - vh / 2;
-      o.el.style.transform = 'translate3d(' + (d * o.x).toFixed(1) + 'px,' + (d * o.k).toFixed(1) + 'px,0)';
-    });
-  };
-  var medir = function () {
-    var area = $('.pino-fone'), pilha = $('#pilha'), larg = fone.offsetWidth;
-    var aVista = area.clientHeight * (largo() ? 1 : .8) - larg * .148; // o que aparece da tela, tirando a moldura e a barra do alto
-    pilha.style.setProperty('--sobe', (limite(.995 - aVista / Math.max(1, pilha.offsetHeight), 0, .46) * 100).toFixed(1));
-  };
-  var marcado = false, pedir = function () { if (!marcado) { marcado = true; requestAnimationFrame(quadro); } };
-  window.addEventListener('scroll', pedir, { passive: true });
-  window.addEventListener('resize', function () { medir(); pedir(); });
-  window.addEventListener('load', function () { medir(); pedir(); });
-  medir(); pedir();
-
-  // conta do preço
-  var n = 1, PRECO = 150, MES = 50, total = $('#total'), reais = function (v) { return 'R$\u00a0' + v.toLocaleString('pt-BR'); };
+  // conta do preço: imóveis (uma vez) + o plano da mensalidade
+  var n = 1, PRECO = 150, PLANOS = { m: [50, 'do plano mensal'], t: [135, 'do plano de 3 meses'], a: [500, 'do plano de 1 ano'] };
+  var reais = function (v) { return 'R$ ' + v.toLocaleString('pt-BR'); };
   var pintar = function () {
-    var v = PRECO * n + MES;
-    $('#qtd').textContent = n;
-    total.textContent = reais(v);
-    $('#conta-n').textContent = reais(PRECO * n) + ' de ' + n + (n === 1 ? ' imóvel' : ' imóveis') + ' + ' + reais(MES) + ' do primeiro mês. Depois, ' + reais(MES) + ' por mês.';
-    total.classList.toggle('longo', v >= 1000);
-    total.classList.remove('pula'); void total.offsetWidth; total.classList.add('pula');
+    var marcada = document.querySelector('input[name="plano"]:checked'), pl = PLANOS[marcada ? marcada.value : 'm'], im = n + (n === 1 ? ' imóvel' : ' imóveis');
+    todos('#planos label').forEach(function (l) { l.classList.toggle('on', l.contains(marcada)); });
+    $('#qtd').textContent = n; $('#qtd-rot').textContent = im; $('#qtd-v').textContent = reais(PRECO * n);
+    $('#total').textContent = reais(PRECO * n + pl[0]);
+    $('#conta-n').textContent = reais(PRECO * n) + ' de ' + im + ', uma vez, mais ' + reais(pl[0]) + ' ' + pl[1] + '.';
     $('#menos').disabled = n <= 1; $('#mais').disabled = n >= 10;
     $('#muitos').hidden = n < 10;
   };
   $('#menos').addEventListener('click', function () { if (n > 1) { n--; pintar(); } });
   $('#mais').addEventListener('click', function () { if (n < 10) { n++; pintar(); } });
+  todos('input[name="plano"]').forEach(function (r) { r.addEventListener('change', pintar); });
+  pintar();
 
   // vídeo: toca com som no primeiro toque e passa a mostrar os controles
   var filme = $('#filme'), tocar = $('#tocar');
-  tocar.addEventListener('click', function () {
+  var assistir = function () {
     tocar.hidden = true; filme.controls = true;
     var p = filme.play(); if (p && p.catch) p.catch(function () {});
-  });
+  };
+  tocar.addEventListener('click', assistir);
+  filme.addEventListener('click', function () { if (!filme.controls) assistir(); });
 })();
 </script>
 </body>
