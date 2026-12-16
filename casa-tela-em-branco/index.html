@@ -613,7 +613,7 @@ footer small{font:400 11.5px/1.6 var(--mono);display:block;max-width:60ch;margin
     foco = document.activeElement;
     mostra(i);
     lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false');
-    requestAnimationFrame(function () { lb.classList.add('vis'); });
+    void lb.offsetWidth; lb.classList.add('vis');
     document.documentElement.style.overflow = 'hidden';
     $('lbX').focus();
   }
