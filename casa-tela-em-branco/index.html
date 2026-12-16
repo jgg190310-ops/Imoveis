@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Casa para alugar em Horizonte, Ceará · 2 quartos · Tela em branco</title>
+<meta name="description" content="Casa com acabamento novo para alugar em Horizonte, Ceará: 2 quartos, varanda, área de serviço, quintal e 3 vagas. Veja cada cômodo, gire a casa em 3D e pinte as paredes do seu jeito.">
+<meta name="theme-color" content="#f6f3ec">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Tela em branco · Casa para alugar em Horizonte, CE">
+<meta property="og:description" content="2 quartos, varanda, quintal e 3 vagas. Gire a casa em 3D e pinte as paredes do seu jeito.">
+<meta property="og:image" content="https://jgg190310-ops.github.io/Imoveis/casa-tela-em-branco/fotos/fachada.webp">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23c2562f%27/%3E%3Cpath d=%27M6 16l10-8 10 8v9H6z%27 fill=%27%23f6f3ec%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Hanken+Grotesk:wght@300..700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --gesso:#f6f3ec; --gesso-2:#ece8dd; --gesso-3:#dfd9ca;
+  --tinta:#1b1c1e; --tinta-2:#2b2d30; --texto:#4a4d50; --suave:#8a8d90;
+  --telha:#c2562f; --telha-2:#e0794f; --ceu:#9fc4e4; --grama:#7aa447;
+  --serif:'Instrument Serif',Georgia,'Times New Roman',serif;
+  --sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'DM Mono',ui-monospace,Menlo,monospace;
+  --borda:rgba(27,28,30,.14);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:hidden}
+body{background:var(--gesso);color:var(--texto);font:400 16px/1.7 var(--sans);
+  -webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+::selection{background:var(--telha);color:#fff}
+.wrap{width:min(1160px,92vw);margin:0 auto}
+.olho{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--telha)}
+h2{font:400 clamp(38px,6.4vw,76px)/1 var(--serif);color:var(--tinta);letter-spacing:-.015em}
+h2 em{font-style:italic;color:var(--telha)}
+h2,h3,.faixa .grande{text-wrap:balance}
+.lead{font-size:clamp(16px,1.9vw,19px);line-height:1.75;max-width:56ch}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;border-radius:999px;
+  font:600 13px var(--sans);letter-spacing:.08em;text-transform:uppercase;
+  transition:background .25s,color .25s,transform .25s,border-color .25s}
+.btn:active{transform:scale(.98)}
+.btn.cheio{background:var(--telha);color:#fff}
+.btn.cheio:hover{background:#a8441f}
+.btn.vazio{border:1.5px solid rgba(255,255,255,.7);color:#fff}
+.btn.vazio:hover{background:#fff;color:var(--tinta)}
+.btn.escuro{background:var(--tinta);color:#fff}
+.btn.escuro:hover{background:var(--telha)}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* ---------- barra de vidro ---------- */
+#bar{position:fixed;z-index:60;top:0;left:0;right:0;padding:16px 0;border-bottom:1px solid transparent;
+  transition:background .4s,backdrop-filter .4s,padding .4s,border-color .4s,box-shadow .4s}
+#bar.on{background:rgba(246,243,236,.72);backdrop-filter:blur(18px) saturate(1.5);
+  -webkit-backdrop-filter:blur(18px) saturate(1.5);padding:10px 0;border-bottom-color:var(--borda);
+  box-shadow:0 10px 30px -24px rgba(27,28,30,.6)}
+#bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
+.marca{display:flex;align-items:baseline;gap:10px;color:#fff;transition:color .4s;min-width:0}
+.marca b{font:400 26px/1 var(--serif);white-space:nowrap}
+.marca i{font:500 9.5px var(--mono);letter-spacing:.18em;text-transform:uppercase;font-style:normal;opacity:.8;white-space:nowrap}
+#bar.on .marca,#bar.aberto .marca{color:var(--tinta)}
+#nav{display:flex;align-items:center;gap:28px}
+#nav a.l{font:500 13px var(--sans);letter-spacing:.06em;color:rgba(255,255,255,.9);transition:color .3s;position:relative}
+#nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
+#nav a.l:hover::after{transform:scaleX(1)}
+#bar.on #nav a.l{color:var(--tinta)}
+#bar .cta{padding:10px 18px;font-size:12px}
+#menuBtn{display:none;width:44px;height:44px;border-radius:50%;place-items:center;color:#fff;transition:color .3s,background .3s}
+#bar.on #menuBtn,#bar.aberto #menuBtn{color:var(--tinta)}
+#menuBtn span{display:block;width:20px;height:1.8px;background:currentColor;position:relative;transition:background .2s}
+#menuBtn span::before,#menuBtn span::after{content:"";position:absolute;left:0;width:20px;height:1.8px;background:currentColor;transition:transform .3s}
+#menuBtn span::before{top:-6px}#menuBtn span::after{top:6px}
+#bar.aberto #menuBtn span{background:transparent}
+#bar.aberto #menuBtn span::before{transform:translateY(6px) rotate(45deg)}
+#bar.aberto #menuBtn span::after{transform:translateY(-6px) rotate(-45deg)}
+
+/* ---------- capa ---------- */
+#hero{position:relative;height:100vh;height:100svh;min-height:600px;overflow:hidden;background:#3a4a5a;color:#fff}
+#hero .fundo{position:absolute;inset:-8% 0 -8% 0;will-change:transform}
+#hero .fundo img{width:100%;height:100%;object-fit:cover;object-position:50% 58%}
+#hero::before{content:"";position:absolute;inset:0;z-index:1;
+  background:linear-gradient(180deg,rgba(20,24,28,.5) 0%,rgba(20,24,28,0) 28%,rgba(20,24,28,0) 46%,rgba(20,24,28,.72) 100%)}
+#hero .conteudo{position:absolute;z-index:2;left:0;right:0;bottom:0;padding-bottom:clamp(36px,8vh,84px)}
+#hero .olho{color:#fff;opacity:.88;display:block;margin-bottom:18px}
+#hero h1{font:400 clamp(60px,14.5vw,188px)/.86 var(--serif);letter-spacing:-.03em;margin-bottom:22px}
+#hero h1 em{font-style:italic;color:var(--ceu)}
+#hero p{font-size:clamp(16px,2vw,21px);line-height:1.6;max-width:44ch;color:rgba(255,255,255,.92);margin-bottom:30px}
+#hero .bts{display:flex;flex-wrap:wrap;gap:12px}
+.etiqueta{position:absolute;z-index:2;right:4vw;bottom:clamp(36px,8vh,84px);background:rgba(246,243,236,.92);
+  color:var(--tinta);padding:14px 18px;font:400 11px/1.6 var(--mono);letter-spacing:.04em;max-width:230px;
+  box-shadow:0 14px 34px -18px rgba(0,0,0,.6)}
+.etiqueta b{display:block;font:400 19px/1.1 var(--serif);letter-spacing:0;margin-bottom:6px}
+.etiqueta span{display:block;color:var(--suave)}
+
+/* ---------- a obra ---------- */
+#obra{padding:clamp(80px,12vw,150px) 0}
+#obra .grade{display:grid;grid-template-columns:1.25fr 1fr;gap:clamp(36px,6vw,90px);align-items:start}
+#obra h2{margin:16px 0 28px}
+#obra .lead + .lead{margin-top:18px}
+.legenda{background:#fff;border:1px solid var(--borda);padding:28px 28px 24px;position:relative;
+  box-shadow:0 30px 60px -40px rgba(27,28,30,.45)}
+.legenda::before{content:"";position:absolute;left:28px;top:-9px;width:44px;height:18px;background:var(--gesso-3);opacity:.85;transform:rotate(-2deg)}
+.legenda h3{font:400 30px/1.05 var(--serif);color:var(--tinta);margin-bottom:4px}
+.legenda .sub{font:400 12px var(--mono);color:var(--suave);margin-bottom:20px;letter-spacing:.03em}
+.legenda dl{display:grid;grid-template-columns:auto 1fr;gap:11px 18px;font-size:14.5px;line-height:1.45}
+.legenda dt{font:500 10.5px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--telha);padding-top:3px}
+.legenda dd{color:var(--tinta)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding-top:20px;border-top:1px dashed var(--borda)}
+.chips span{font:500 12px var(--sans);padding:6px 12px;border:1px solid var(--borda);border-radius:99px;color:var(--tinta);background:var(--gesso)}
+
+/* ---------- visita guiada ---------- */
+#visita{padding:0 0 clamp(40px,6vw,80px)}
+.cab-visita{padding:0 0 clamp(40px,6vw,70px)}
+.cab-visita h2{margin:16px 0 18px}
+.sala{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:center;
+  padding:clamp(34px,5vw,64px) 0;position:relative}
+.sala:nth-of-type(even) .moldura{order:2}
+.sala:nth-of-type(even){grid-template-columns:minmax(0,6fr) minmax(0,5fr)}
+.moldura{position:relative;justify-self:center;width:min(100%,430px);cursor:zoom-in;
+  background:#fff;padding:clamp(12px,2vw,20px);border:1px solid #1b1c1e;
+  box-shadow:0 2px 0 rgba(0,0,0,.04),0 40px 60px -34px rgba(27,28,30,.55),0 14px 22px -14px rgba(27,28,30,.35);
+  transition:transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.moldura:hover{transform:translateY(-6px) rotate(-.4deg)}
+.moldura .miolo{position:relative;overflow:hidden;aspect-ratio:3/4;background:var(--gesso-2)}
+.moldura img{width:100%;height:100%;object-fit:cover}
+.moldura .lupa{position:absolute;right:12px;bottom:12px;width:40px;height:40px;border-radius:50%;
+  background:rgba(246,243,236,.9);color:var(--tinta);display:grid;place-items:center;opacity:0;transition:opacity .3s}
+.moldura:hover .lupa,.moldura:focus-visible .lupa{opacity:1}
+.moldura .lupa svg{width:18px;height:18px}
+.moldura:focus-visible{outline:3px solid var(--telha);outline-offset:4px}
+.sala .txt .num{font:500 11px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--telha)}
+.sala .txt h3{font:400 clamp(44px,7vw,92px)/.95 var(--serif);color:var(--tinta);margin:12px 0 18px;letter-spacing:-.02em}
+.sala .txt h3 em{font-style:italic}
+.sala .txt p{max-width:44ch;font-size:clamp(16px,1.8vw,18px)}
+.sala .txt .tec{margin-top:22px;padding-top:16px;border-top:1px solid var(--borda);font:400 12px/1.7 var(--mono);
+  color:var(--suave);letter-spacing:.02em;max-width:44ch}
+.sala .txt .tec b{font-weight:500;color:var(--tinta)}
+
+/* faixa com parallax */
+.faixa{position:relative;height:clamp(380px,62vh,640px);overflow:hidden;color:#fff;margin:clamp(30px,5vw,60px) 0;width:100vw;margin-left:calc(50% - 50vw)}
+.faixa .fundo{position:absolute;inset:-14% 0;will-change:transform}
+.faixa .fundo img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.faixa::before{content:"";position:absolute;inset:0;z-index:1;background:rgba(20,22,24,.38)}
+.faixa .wrap{position:relative;z-index:2;height:100%;display:flex;flex-direction:column;justify-content:center}
+.faixa .olho{color:#fff;opacity:.85}
+.faixa p.grande{font:400 clamp(38px,7vw,92px)/1 var(--serif);max-width:15ch;margin-top:16px;letter-spacing:-.02em}
+.faixa p.grande em{font-style:italic;color:var(--ceu)}
+
+/* ---------- pinte (3d) ---------- */
+#pinte{background:var(--tinta);color:rgba(246,243,236,.78);padding:clamp(80px,12vw,150px) 0;position:relative;overflow:hidden}
+#pinte h2{color:#fff;margin:16px 0 20px}
+#pinte h2 em{color:var(--ceu)}
+#pinte .olho{color:var(--telha-2)}
+#pinte .topo{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:end;margin-bottom:clamp(28px,4vw,46px)}
+.cena{position:relative;border-radius:22px;overflow:hidden;background:#d7e7f3 url(fotos/fachada@sm.webp) center/cover;
+  aspect-ratio:16/9.2;border:1px solid rgba(246,243,236,.16);box-shadow:0 50px 90px -50px rgba(0,0,0,.9)}
+.cena iframe{position:absolute;inset:0;width:100%;height:100%;border:0;display:block;pointer-events:none}
+.cena .abrir{position:absolute;right:14px;bottom:14px;z-index:3;background:rgba(246,243,236,.94);color:var(--tinta);
+  padding:11px 18px;border-radius:99px;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;
+  display:inline-flex;align-items:center;gap:8px;transition:background .25s,color .25s}
+.cena .abrir:hover{background:var(--telha);color:#fff}
+.cena .abrir svg{width:16px;height:16px}
+.mesa{display:flex;flex-wrap:wrap;align-items:center;gap:18px 28px;margin-top:26px}
+.mesa .grupo{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mesa .rot{font:500 10.5px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(246,243,236,.55)}
+.seg{display:flex;background:rgba(246,243,236,.1);border-radius:999px;padding:3px}
+.seg button{padding:9px 16px;border-radius:999px;font:500 13px var(--sans);color:rgba(246,243,236,.82);white-space:nowrap;transition:background .2s,color .2s}
+.seg button.on{background:var(--gesso);color:var(--tinta);font-weight:600}
+.cores{display:flex;gap:10px;flex-wrap:wrap}
+.cor{width:38px;height:38px;border-radius:50%;border:2px solid rgba(246,243,236,.3);transition:transform .15s,box-shadow .15s,border-color .15s}
+.cor:hover{transform:scale(1.1)}
+.cor.on{border-color:#fff;box-shadow:0 0 0 3px var(--telha)}
+.nomecor{font:400 13px var(--mono);color:rgba(246,243,236,.7);min-width:19ch}
+
+/* ---------- contato ---------- */
+#contato{padding:clamp(90px,13vw,170px) 0;text-align:center;background:var(--gesso)}
+#contato h2{margin:16px auto 22px;max-width:14ch}
+#contato .lead{margin:0 auto 34px}
+#contato .bts{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.vazar{margin-top:40px;font:400 12px var(--mono);color:var(--suave);letter-spacing:.03em}
+
+footer{background:var(--tinta);color:rgba(246,243,236,.6);padding:34px 0 calc(34px + env(safe-area-inset-bottom));font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px}
+footer b{font:400 20px var(--serif);color:#fff}
+footer small{font:400 11.5px/1.6 var(--mono);display:block;max-width:60ch;margin-top:6px;opacity:.8}
+
+/* whatsapp fixo */
+#zap{position:fixed;z-index:55;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));
+  width:58px;height:58px;border-radius:50%;background:#1faa59;color:#fff;display:grid;place-items:center;
+  box-shadow:0 16px 36px -14px rgba(0,0,0,.6);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;
+  transition:opacity .35s,transform .35s,background .25s}
+#zap.on{opacity:1;transform:none;pointer-events:auto}
+#zap:hover{background:#178a48}
+#zap svg{width:28px;height:28px}
+
+/* trilho */
+#trilho{position:fixed;z-index:40;left:max(14px,2vw);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px;
+  opacity:0;pointer-events:none;transition:opacity .4s}
+#trilho.on{opacity:1;pointer-events:auto}
+#trilho a{display:flex;align-items:center;gap:10px;font:500 10px var(--mono);letter-spacing:.12em;color:var(--suave)}
+#trilho a i{width:9px;height:9px;border-radius:50%;border:1.5px solid var(--suave);display:block;transition:background .25s,border-color .25s,transform .25s}
+#trilho a span{opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s;white-space:nowrap;color:var(--tinta)}
+#trilho a:hover span,#trilho a.on span{opacity:1;transform:none}
+#trilho a.on i{background:var(--telha);border-color:var(--telha);transform:scale(1.25)}
+
+/* lightbox */
+#lb{position:fixed;inset:0;z-index:100;background:rgba(14,15,16,.94);display:none;align-items:center;justify-content:center;
+  padding:56px 16px 90px;opacity:0;transition:opacity .3s}
+#lb.on{display:flex}
+#lb.vis{opacity:1}
+#lb img{max-width:min(94vw,820px);max-height:calc(100vh - 160px);max-height:calc(100dvh - 160px);object-fit:contain;
+  box-shadow:0 40px 80px -30px rgba(0,0,0,.8);background:#222}
+#lb .cap{position:absolute;left:0;right:0;bottom:max(18px,env(safe-area-inset-bottom));text-align:center;color:#fff;padding:0 70px}
+#lb .cap small{display:block;font:500 10.5px var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--telha-2)}
+#lb .cap b{font:400 28px/1.1 var(--serif)}
+#lb button{position:absolute;color:#fff;background:rgba(246,243,236,.14);border-radius:50%;display:grid;place-items:center;
+  width:48px;height:48px;transition:background .2s}
+#lb button:hover{background:var(--telha)}
+#lb button svg{width:22px;height:22px}
+#lb .x{top:max(14px,env(safe-area-inset-top));right:14px}
+#lb .ant{left:12px;top:50%;margin-top:-24px}
+#lb .prox{right:12px;top:50%;margin-top:-24px}
+
+/* revelar */
+.js .rev{opacity:0;transform:translateY(26px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.js .rev.in{opacity:1;transform:none}
+
+@media (max-width:1279px){#trilho{display:none}}
+@media (max-width:980px){
+  #nav a.l{display:none}
+  #menuBtn{display:grid}
+  #nav{gap:10px}
+  #trilho{display:none}
+  #obra .grade{grid-template-columns:1fr}
+  .sala,.sala:nth-of-type(even){grid-template-columns:1fr;gap:26px;padding:30px 0 44px}
+  .sala:nth-of-type(even) .moldura{order:0}
+  .moldura{width:min(100%,380px)}
+  #pinte .topo{grid-template-columns:1fr}
+  .cena{aspect-ratio:4/4.6}
+  .etiqueta{display:none}
+}
+@media (max-width:520px){
+  .marca i{display:none}
+  .marca b{font-size:23px}
+  #bar .cta{display:none}
+  #hero h1{margin-bottom:18px}
+  #hero .bts .btn{padding:14px 20px;font-size:12px}
+  .legenda{padding:24px 20px 20px}
+  .mesa{gap:16px}
+  .nomecor{min-width:0;width:100%}
+  .cor{width:42px;height:42px}
+  #lb .cap{padding:0 14px 0}
+  #lb .ant{top:auto;bottom:70px;left:14px;margin:0}
+  #lb .prox{top:auto;bottom:70px;right:14px;margin:0}
+}
+#menu{position:fixed;z-index:58;top:0;left:0;right:0;background:rgba(246,243,236,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+  flex-direction:column;padding:92px 6vw 30px;gap:4px;transform:translateY(-102%);transition:transform .45s cubic-bezier(.2,.7,.2,1);
+  display:flex;border-bottom:1px solid var(--borda);box-shadow:0 30px 60px -30px rgba(0,0,0,.4)}
+#menu.on{transform:none}
+#menu a{font:400 36px/1.2 var(--serif);color:var(--tinta);padding:10px 0;border-bottom:1px solid var(--borda)}
+#menu a.zap{color:var(--telha);border:0}
+@media (min-width:981px){#menu{display:none!important}}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .js .rev{opacity:1;transform:none;transition:none}
+  #hero .fundo,.faixa .fundo{transform:none!important}
+}
+</style>
+</head>
+<body>
+<script>document.documentElement.classList.add('js')</script>
+
+<header id="bar">
+  <div class="wrap">
+    <a class="marca" href="#topo" aria-label="Tela em branco, início"><b>Tela em branco</b><i>Casa para alugar · Horizonte CE</i></a>
+    <nav id="nav" aria-label="Principal">
+      <a class="l" href="#obra">A obra</a>
+      <a class="l" href="#visita">Visita guiada</a>
+      <a class="l" href="#pinte">Pinte em 3D</a>
+      <a class="l" href="#contato">Visitar</a>
+      <a class="btn cheio cta" href="#contato" data-zap>WhatsApp</a>
+      <button id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu"><span></span></button>
+    </nav>
+  </div>
+</header>
+<nav id="menu" aria-label="Menu">
+  <a href="#obra">A obra</a>
+  <a href="#visita">Visita guiada</a>
+  <a href="#pinte">Pinte em 3D</a>
+  <a href="#contato" class="zap">Quero visitar</a>
+</nav>
+
+<section id="hero">
+  <a id="topo"></a>
+  <div class="fundo" data-hero><img src="fotos/fachada.webp" srcset="fotos/fachada@sm.webp 600w, fotos/fachada.webp 1200w" sizes="100vw" width="1200" height="1600" alt="Fachada da casa: pátio, gramado e varanda coberta sob um céu azul" fetchpriority="high"></div>
+  <div class="conteudo">
+    <div class="wrap">
+      <span class="olho">Casa para alugar · Horizonte, Ceará</span>
+      <h1>Tela em <em>branco.</em></h1>
+      <p>Paredes limpas, piso claro e um quintal esperando. A casa já está pronta. O resto você pinta do seu jeito.</p>
+      <div class="bts">
+        <a class="btn cheio" href="#pinte">Pintar em 3D</a>
+        <a class="btn vazio" href="#visita">Entrar na casa</a>
+      </div>
+    </div>
+  </div>
+  <div class="etiqueta" aria-hidden="true"><b>Fachada</b>Pátio, gramado e varanda coberta.<span>Nº 01 de 08</span></div>
+</section>
+
+<section id="obra">
+  <div class="wrap grade">
+    <div class="rev">
+      <span class="olho">A obra</span>
+      <h2>Casa nova de ver, <em>sua</em> de decorar.</h2>
+      <p class="lead">Uma casa térrea de dois quartos com acabamento novo, fachada cinza e luz de sobra. Sala ampla, cozinha americana, varanda na frente e quintal nos fundos.</p>
+      <p class="lead">Nada de papel de parede do antigo morador. Aqui o primeiro traço é seu: a cor da sala, o canto do sofá, o lugar da rede.</p>
+    </div>
+    <aside class="legenda rev" aria-label="Ficha da casa">
+      <h3>Casa Tela em Branco</h3>
+      <div class="sub">Alvenaria, telha cerâmica e luz natural</div>
+      <dl>
+        <dt>Local</dt><dd>Horizonte, Ceará</dd>
+        <dt>Cômodos</dt><dd>2 quartos, 1 banheiro, sala, cozinha americana</dd>
+        <dt>Fora</dt><dd>Varanda, área de serviço, quintal e 3 vagas de garagem</dd>
+        <dt>Valor</dt><dd>Sob consulta</dd>
+        <dt>Visita</dt><dd>Combinada pelo WhatsApp</dd>
+      </dl>
+      <div class="chips"><span>Aceita pet</span><span>Área murada</span><span>Portão eletrônico</span></div>
+    </aside>
+  </div>
+</section>
+
+<section id="visita">
+  <div class="wrap">
+    <div class="cab-visita rev">
+      <span class="olho">Visita guiada</span>
+      <h2>Entre. Cada cômodo é uma <em>sala</em> da exposição.</h2>
+      <p class="lead">Toque em qualquer foto pra ver grande.</p>
+    </div>
+
+    <article class="sala" id="s1" data-nome="Entrada">
+      <button class="moldura rev" type="button" data-foto="fotos/fachada.webp" data-n="01" data-t="Entrada" aria-label="Ampliar foto da entrada">
+        <div class="miolo"><img src="fotos/fachada@sm.webp" srcset="fotos/fachada@sm.webp 600w, fotos/fachada.webp 1200w" sizes="(max-width:980px) 80vw, 400px" width="600" height="800" alt="Entrada da casa com pátio, gramado e varanda" loading="lazy"></div>
+        <span class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5"/></svg></span>
+      </button>
+      <div class="txt rev">
+        <span class="num">Nº 01 · Fachada</span>
+        <h3>A <em>entrada</em></h3>
+        <p>Pátio largo na frente, gramado de um lado e uma varanda coberta com forro de madeira. Cabem três carros e ainda sobra chão.</p>
+        <div class="tec"><b>Técnica:</b> concreto, grama e céu aberto.<br><b>Vagas:</b> 3.</div>
+      </div>
+    </article>
+
+    <article class="sala" id="s2" data-nome="Sala">
+      <button class="moldura rev" type="button" data-foto="fotos/sala.webp" data-n="02" data-t="Sala" aria-label="Ampliar foto da sala">
+        <div class="miolo"><img src="fotos/sala@sm.webp" srcset="fotos/sala@sm.webp 600w, fotos/sala.webp 1200w" sizes="(max-width:980px) 80vw, 400px" width="600" height="800" alt="Sala ampla com piso claro e balcão de granito" loading="lazy"></div>
+        <span class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5"/></svg></span>
+      </button>
+      <div class="txt rev">
+        <span class="num">Nº 02 · Sala</span>
+        <h3>A <em>sala</em></h3>
+        <p>Comprida, clara e sem divisória no meio. O balcão com tampo de granito separa da cozinha sem fechar o ambiente, e o corredor leva aos quartos.</p>
+        <div class="tec"><b>Técnica:</b> piso claro sobre luz natural.<br><b>Sugestão:</b> sofá de um lado, mesa do outro.</div>
+      </div>
+    </article>
+
+    <article class="sala" id="s3" data-nome="Cozinha">
+      <button class="moldura rev" type="button" data-foto="fotos/cozinha.webp" data-n="03" data-t="Cozinha" aria-label="Ampliar foto da cozinha">
+        <div class="miolo"><img src="fotos/cozinha@sm.webp" srcset="fotos/cozinha@sm.webp 600w, fotos/cozinha.webp 1200w" sizes="(max-width:980px) 80vw, 400px" width="600" height="800" alt="Cozinha americana com parede azulejada e janela" loading="lazy"></div>
+        <span class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5"/></svg></span>
+      </button>
+      <div class="txt rev">
+        <span class="num">Nº 03 · Cozinha</span>
+        <h3>A <em>cozinha</em></h3>
+        <p>Americana, com parede azulejada, pia e janela pra entrar ar. Cozinha de quem gosta de cozinhar conversando com a sala.</p>
+        <div class="tec"><b>Técnica:</b> azulejo, granito e janela de correr.</div>
+      </div>
+    </article>
+
+    <article class="sala" id="s4" data-nome="Quarto 1">
+      <button class="moldura rev" type="button" data-foto="fotos/quarto-1.webp" data-n="04" data-t="Quarto 1" aria-label="Ampliar foto do quarto 1">
+        <div class="miolo"><img src="fotos/quarto-1@sm.webp" srcset="fotos/quarto-1@sm.webp 600w, fotos/quarto-1.webp 1200w" sizes="(max-width:980px) 80vw, 400px" width="600" height="800" alt="Quarto com janela larga e piso claro" loading="lazy"></div>
+        <span class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5"/></svg></span>
+      </button>
+      <div class="txt rev">
+        <span class="num">Nº 04 · Quarto 1</span>
+        <h3>O <em>primeiro</em> quarto</h3>
+        <p>Janela larga, luz da manhã e parede branca. Dá pra deixar assim, clarinho, ou escolher uma cor no pintor 3D mais abaixo.</p>
+        <div class="tec"><b>Técnica:</b> tinta branca sobre reboco.<br><b>Sugestão:</b> cama de casal e guarda-roupa.</div>
+      </div>
+    </article>
+
+    <article class="sala" id="s5" data-nome="Quarto 2">
+      <button class="moldura rev" type="button" data-foto="fotos/quarto-2.webp" data-n="05" data-t="Quarto 2" aria-label="Ampliar foto do quarto 2">
+        <div class="miolo"><img src="fotos/quarto-2@sm.webp" srcset="fotos/quarto-2@sm.webp 600w, fotos/quarto-2.webp 1200w" sizes="(max-width:980px) 80vw, 400px" width="600" height="800" alt="Segundo quarto com janela de correr" loading="lazy"></div>
+        <span class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5"/></svg></span>
+      </button>
+      <div class="txt rev">
+        <span class="num">Nº 05 · Quarto 2</span>
+        <h3>O <em>segundo</em> quarto</h3>
+        <p>Também com janela de correr e piso claro. Serve pra filho, visita, escritório ou aquele canto de ver série.</p>
+        <div class="tec"><b>Técnica:</b> luz lateral sobre piso claro.</div>
+      </div>
+    </article>
+
+    <div class="faixa" data-faixa>
+      <div class="fundo" data-par="0.18"><img src="fotos/quintal.webp" srcset="fotos/quintal@sm.webp 600w, fotos/quintal.webp 1200w" sizes="100vw" width="1200" height="1600" alt="" loading="lazy"></div>
+      <div class="wrap rev">
+        <span class="olho">Lá fora</span>
+        <p class="grande">O quintal é a <em>maior</em> tela.</p>
+      </div>
+    </div>
+
+    <article class="sala" id="s6" data-nome="Banheiro">
+      <button class="moldura rev" type="button" data-foto="fotos/banheiro.webp" data-n="06" data-t="Banheiro" aria-label="Ampliar foto do banheiro">
+        <div class="miolo"><img src="fotos/banheiro@sm.webp" srcset="fotos/banheiro@sm.webp 600w, fotos/banheiro.webp 1200w" sizes="(max-width:980px) 80vw, 400px" width="600" height="800" alt="Banheiro revestido até o teto com janela basculante" loading="lazy"></div>
+        <span class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5"/></svg></span>
+      </button>
+      <div class="txt rev">
+        <span class="num">Nº 06 · Banheiro</span>
+        <h3>O <em>banheiro</em></h3>
+        <p>Revestido até o teto, com lavatório de coluna, vaso e janela basculante pra ventilar. Simples, limpo e fácil de manter.</p>
+        <div class="tec"><b>Técnica:</b> cerâmica clara do chão ao teto.</div>
+      </div>
+    </article>
+
+    <article class="sala" id="s7" data-nome="Área de serviço">
+      <button class="moldura rev" type="button" data-foto="fotos/area-servico.webp" data-n="07" data-t="Área de serviço" aria-label="Ampliar foto da área de serviço">
+        <div class="miolo"><img src="fotos/area-servico@sm.webp" srcset="fotos/area-servico@sm.webp 600w, fotos/area-servico.webp 1200w" sizes="(max-width:980px) 80vw, 400px" width="600" height="800" alt="Área de serviço com tanque e cobertura parcial" loading="lazy"></div>
+        <span class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5"/></svg></span>
+      </button>
+      <div class="txt rev">
+        <span class="num">Nº 07 · Área de serviço</span>
+        <h3>A <em>lavanderia</em></h3>
+        <p>Tanque, cobertura parcial e uma passagem lateral que leva até o quintal. Roupa no varal, sem depender do tempo.</p>
+        <div class="tec"><b>Técnica:</b> telha cerâmica e céu à vista.</div>
+      </div>
+    </article>
+
+    <article class="sala" id="s8" data-nome="Quintal">
+      <button class="moldura rev" type="button" data-foto="fotos/quintal.webp" data-n="08" data-t="Quintal" aria-label="Ampliar foto do quintal">
+        <div class="miolo"><img src="fotos/quintal@sm.webp" srcset="fotos/quintal@sm.webp 600w, fotos/quintal.webp 1200w" sizes="(max-width:980px) 80vw, 400px" width="600" height="800" alt="Quintal murado de terra batida ao lado da casa" loading="lazy"></div>
+        <span class="lupa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2M11 8.5v5M8.5 11h5"/></svg></span>
+      </button>
+      <div class="txt rev">
+        <span class="num">Nº 08 · Quintal</span>
+        <h3>O <em>quintal</em></h3>
+        <p>Murado dos dois lados e livre pra você decidir: horta, churrasqueira, cachorro correndo, brinquedo de criança. A casa aceita pet.</p>
+        <div class="tec"><b>Técnica:</b> terra, muro alto e muita ideia.</div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section id="pinte">
+  <div class="wrap">
+    <div class="topo rev">
+      <div>
+        <span class="olho">Pinte em 3D</span>
+        <h2>Pinte as paredes. <em>Mobilie</em> a casa.</h2>
+        <p class="lead">A casa está vazia de propósito. Escolha uma cor, tire o telhado, imagine o sofá no lugar. Modelo montado a partir das fotos, com medidas aproximadas.</p>
+      </div>
+    </div>
+    <div class="cena rev" id="cena">
+      <iframe id="quadro" src="planta/?embed=1" title="Casa em 3D girando" loading="lazy" tabindex="-1"></iframe>
+      <a class="abrir" href="planta/" aria-label="Abrir o 3D em tela cheia"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>Tela cheia e girar</a>
+    </div>
+    <div class="mesa rev">
+      <div class="grupo">
+        <span class="rot">Pintar</span>
+        <div class="seg" id="segAlvo"><button data-a="dentro" class="on">Dentro</button><button data-a="fora">Fora</button></div>
+      </div>
+      <div class="cores" id="cores" role="group" aria-label="Cores"></div>
+      <span class="nomecor" id="nomeCor">Branco gelo (como está)</span>
+    </div>
+    <div class="mesa rev">
+      <div class="grupo">
+        <span class="rot">Casa</span>
+        <div class="seg" id="segMob"><button data-m="vazia" class="on">Vazia</button><button data-m="mob">Mobiliada</button></div>
+      </div>
+      <div class="grupo">
+        <span class="rot">Telhado</span>
+        <div class="seg" id="segTel"><button data-t="com" class="on">Com</button><button data-t="sem">Sem</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato">
+  <div class="wrap rev">
+    <span class="olho">Visitar</span>
+    <h2>Pronta pra receber a <em>sua</em> cor.</h2>
+    <p class="lead">Quer ver a casa de perto? Chama no WhatsApp, combine o melhor horário e leve as ideias.</p>
+    <div class="bts">
+      <a class="btn cheio" data-zap href="#contato"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.9 5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 .9-2.3.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5.2.6.8 2 .9 2.2.1.1.1.3 0 .5-.1.2-.1.3-.3.5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.8.9.3.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg>Chamar no WhatsApp</a>
+      <a class="btn escuro" href="#pinte">Pintar de novo</a>
+    </div>
+    <p class="vazar">Valor e disponibilidade: consulte no WhatsApp.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><b>Tela em branco</b><small>Fotos e informações do anúncio do proprietário. Modelo 3D e medidas aproximados.</small></div>
+    <div>Site criado por João Gabriel Geo</div>
+  </div>
+</footer>
+
+<a id="zap" data-zap href="#contato" aria-label="Chamar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.9 5-1.3A10 10 0 1 0 12 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.3-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8 0-1.4.7-2 .9-2.3.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5.2.6.8 2 .9 2.2.1.1.1.3 0 .5-.1.2-.1.3-.3.5l-.4.5c-.1.2-.3.3-.1.6.2.3.7 1.2 1.5 1.9 1 .9 1.9 1.2 2.2 1.3.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.6-.1.2.1 1.5.7 1.8.9.3.1.4.2.5.3.1.2.1.8-.1 1.4z"/></svg></a>
+
+<nav id="trilho" aria-label="Salas da exposição"></nav>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Foto ampliada" aria-hidden="true">
+  <img id="lbImg" src="" alt="">
+  <div class="cap"><small id="lbN"></small><b id="lbT"></b></div>
+  <button class="x" id="lbX" type="button" aria-label="Fechar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="ant" id="lbA" type="button" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="prox" id="lbP" type="button" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</div>
+
+<script>
+(function () {
+  /* troque pelo WhatsApp do dono quando tiver (formato 55 + DDD + número) */
+  var WHATSAPP = '553121810827';
+  var MSG = 'Olá! Vi o site da casa para alugar em Horizonte (Tela em branco) e quero combinar uma visita.';
+  var zapUrl = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(MSG);
+  document.querySelectorAll('[data-zap]').forEach(function (a) {
+    a.href = zapUrl; a.target = '_blank'; a.rel = 'noopener';
+  });
+
+  var $ = function (id) { return document.getElementById(id); };
+  var bar = $('bar'), zap = $('zap'), trilho = $('trilho'), menu = $('menu'), menuBtn = $('menuBtn');
+  var reduz = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- menu mobile ---------- */
+  function menuFecha() {
+    menu.classList.remove('on'); bar.classList.remove('aberto');
+    menuBtn.setAttribute('aria-expanded', 'false'); menuBtn.setAttribute('aria-label', 'Abrir menu');
+  }
+  menuBtn.addEventListener('click', function () {
+    var on = !menu.classList.contains('on');
+    menu.classList.toggle('on', on); bar.classList.toggle('aberto', on);
+    menuBtn.setAttribute('aria-expanded', String(on)); menuBtn.setAttribute('aria-label', on ? 'Fechar menu' : 'Abrir menu');
+  });
+  menu.addEventListener('click', function (e) { if (e.target.closest('a')) menuFecha(); });
+  addEventListener('keydown', function (e) { if (e.key === 'Escape') menuFecha(); });
+
+  /* ---------- rolagem: barra de vidro, parallax, zap ---------- */
+  var heroFundo = document.querySelector('[data-hero]');
+  var pars = [].slice.call(document.querySelectorAll('[data-par]'));
+  var tick = false;
+  function frame() {
+    tick = false;
+    var y = scrollY, vh = innerHeight;
+    bar.classList.toggle('on', y > 40);
+    zap.classList.toggle('on', y > vh * .6);
+    if (!reduz) {
+      if (y < vh * 1.2) heroFundo.style.transform = 'translate3d(0,' + (y * .26).toFixed(1) + 'px,0)';
+      pars.forEach(function (el) {
+        var r = el.parentNode.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > vh + 100) return;
+        var d = (r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.par);
+        el.style.transform = 'translate3d(0,' + d.toFixed(1) + 'px,0)';
+      });
+    }
+    marcaTrilho();
+  }
+  function pede() { if (!tick) { tick = true; requestAnimationFrame(frame); } }
+  addEventListener('scroll', pede, { passive: true });
+  addEventListener('resize', pede, { passive: true });
+
+  /* ---------- revelar ao rolar ---------- */
+  var revs = [].slice.call(document.querySelectorAll('.rev'));
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    revs.forEach(function (el) { io.observe(el); });
+  } else { revs.forEach(function (el) { el.classList.add('in'); }); }
+
+  /* ---------- trilho das salas ---------- */
+  var salas = [].slice.call(document.querySelectorAll('.sala'));
+  salas.forEach(function (s, i) {
+    var a = document.createElement('a');
+    a.href = '#' + s.id; a.dataset.id = s.id;
+    a.innerHTML = '<i></i><span>' + ('0' + (i + 1)).slice(-2) + ' · ' + s.dataset.nome + '</span>';
+    trilho.appendChild(a);
+  });
+  function marcaTrilho() {
+    var vh = innerHeight, vis = null, dentro = false;
+    var v = $('visita').getBoundingClientRect();
+    dentro = v.top < vh * .5 && v.bottom > vh * .4;
+    trilho.classList.toggle('on', dentro);
+    salas.forEach(function (s) {
+      var r = s.getBoundingClientRect();
+      if (r.top < vh * .55 && r.bottom > vh * .45) vis = s.id;
+    });
+    [].forEach.call(trilho.children, function (a) { a.classList.toggle('on', a.dataset.id === vis); });
+  }
+
+  /* ---------- lightbox ---------- */
+  var lb = $('lb'), lbImg = $('lbImg'), fotos = [].slice.call(document.querySelectorAll('.moldura')), atual = 0, foco = null;
+  function mostra(i) {
+    atual = (i + fotos.length) % fotos.length;
+    var f = fotos[atual];
+    lbImg.src = f.dataset.foto; lbImg.alt = f.dataset.t;
+    $('lbN').textContent = 'Nº ' + f.dataset.n + ' de ' + ('0' + fotos.length).slice(-2);
+    $('lbT').textContent = f.dataset.t;
+  }
+  function abre(i) {
+    foco = document.activeElement;
+    mostra(i);
+    lb.classList.add('on'); lb.setAttribute('aria-hidden', 'false');
+    void lb.offsetWidth; lb.classList.add('vis');
+    document.documentElement.style.overflow = 'hidden';
+    $('lbX').focus();
+  }
+  function fecha() {
+    lb.classList.remove('vis'); lb.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    setTimeout(function () { lb.classList.remove('on'); lbImg.src = ''; }, 300);
+    if (foco && foco.focus) foco.focus();
+  }
+  fotos.forEach(function (f, i) { f.addEventListener('click', function () { abre(i); }); });
+  $('lbX').addEventListener('click', fecha);
+  $('lbA').addEventListener('click', function () { mostra(atual - 1); });
+  $('lbP').addEventListener('click', function () { mostra(atual + 1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) fecha(); });
+  addEventListener('keydown', function (e) {
+    if (!lb.classList.contains('on')) return;
+    if (e.key === 'Escape') fecha();
+    if (e.key === 'ArrowLeft') mostra(atual - 1);
+    if (e.key === 'ArrowRight') mostra(atual + 1);
+  });
+  var tx = null;
+  lb.addEventListener('touchstart', function (e) { tx = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) {
+    if (tx === null) return;
+    var dx = e.changedTouches[0].clientX - tx; tx = null;
+    if (Math.abs(dx) > 50) mostra(atual + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  /* ---------- pintor 3D (fala com o iframe) ---------- */
+  var quadro = $('quadro');
+  var CORES = [
+    ['#f3f4f4', 'Branco gelo'], ['#e6d5b8', 'Areia'], ['#f0dc8f', 'Amarelo manteiga'], ['#e8c3bd', 'Rosa chá'],
+    ['#c9714b', 'Terracota'], ['#a7bfa1', 'Verde sálvia'], ['#9fc4e4', 'Azul céu'], ['#5c6166', 'Grafite']
+  ];
+  var ORIG = { dentro: '#f3f4f4', fora: '#aeb1b4' };
+  var estado = { alvo: 'dentro', dentro: ORIG.dentro, fora: ORIG.fora, mob: false, sem: false };
+  function envia(m) { try { quadro.contentWindow.postMessage(m, location.origin === 'null' ? '*' : location.origin); } catch (e) {} }
+  function reenvia() {
+    envia({ tipo: 'pintar', alvo: 'dentro', cor: estado.dentro });
+    envia({ tipo: 'pintar', alvo: 'fora', cor: estado.fora });
+    envia({ tipo: 'mobiliar', v: estado.mob });
+    envia({ tipo: 'telhado', v: !estado.sem });
+  }
+  quadro.addEventListener('load', reenvia);
+  var box = $('cores');
+  function desenha() {
+    box.innerHTML = '';
+    CORES.forEach(function (c, i) {
+      var hex = (estado.alvo === 'fora' && i === 0) ? ORIG.fora : c[0];
+      var nome = (estado.alvo === 'fora' && i === 0) ? 'Cinza' : c[1];
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'cor'; b.style.background = hex; b.setAttribute('aria-label', nome);
+      if (estado[estado.alvo].toLowerCase() === hex.toLowerCase()) b.classList.add('on');
+      b.addEventListener('click', function () {
+        estado[estado.alvo] = hex;
+        envia({ tipo: 'pintar', alvo: estado.alvo, cor: hex });
+        [].forEach.call(box.children, function (x) { x.classList.toggle('on', x === b); });
+        $('nomeCor').textContent = nome + (i === 0 ? ' (como está)' : '');
+      });
+      box.appendChild(b);
+    });
+    var k = CORES.findIndex(function (c, i) {
+      var hex = (estado.alvo === 'fora' && i === 0) ? ORIG.fora : c[0];
+      return hex.toLowerCase() === estado[estado.alvo].toLowerCase();
+    });
+    if (k < 0) k = 0;
+    $('nomeCor').textContent = (estado.alvo === 'fora' && k === 0 ? 'Cinza' : CORES[k][1]) + (k === 0 ? ' (como está)' : '');
+  }
+  function seg(id, attr, fn) {
+    var el = $(id);
+    el.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      [].forEach.call(el.children, function (x) { x.classList.toggle('on', x === b); });
+      fn(b.getAttribute(attr));
+    });
+  }
+  seg('segAlvo', 'data-a', function (v) { estado.alvo = v; desenha(); });
+  seg('segMob', 'data-m', function (v) { estado.mob = v === 'mob'; envia({ tipo: 'mobiliar', v: estado.mob }); });
+  seg('segTel', 'data-t', function (v) { estado.sem = v === 'sem'; envia({ tipo: 'telhado', v: !estado.sem }); });
+  desenha();
+
+  frame();
+})();
+</script>
+</body>
+</html>
