@@ -61,7 +61,10 @@ h2.big em{font-family:'Newsreader',serif;font-style:italic;font-weight:300;lette
 #prog{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--sea);transition:width .12s linear,opacity .4s}
 #bar.inverse #prog{opacity:0}
 .brand{display:flex;align-items:center;gap:11px;text-decoration:none;min-width:0}
-.brand .mk{flex:none;width:38px;height:38px}
+.brand .logo{flex:none;height:58px;width:auto;background:#fff;border-radius:12px;padding:3px 9px;box-shadow:0 2px 14px rgba(8,37,32,.22);display:block}
+.brand .loc{display:none}
+@media (max-width:560px){.brand .logo{height:46px}.brand .loc{display:none}}
+.flogo{display:block;height:84px;width:auto;background:#fff;border-radius:14px;padding:4px 12px;margin-bottom:16px}
 .brand b{font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:700;letter-spacing:-.035em;display:block;line-height:1}
 .brand small{font-family:'Newsreader',serif;font-style:italic;font-size:12.5px;opacity:.68;display:block;margin-top:2px;white-space:nowrap}
 #bar nav{display:flex;gap:clamp(13px,1.5vw,24px);align-items:center}
@@ -491,8 +494,8 @@ footer nav a{color:rgba(246,242,233,.68);font-family:'Bricolage Grotesque',sans-
 <header id="bar">
   <div class="barin">
     <a class="brand" href="#hero">
-      <svg class="mk" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="10" fill="currentColor" opacity=".14"/><g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 30h32"/><path d="M12 30V19l12-8 12 8v11"/><path d="M8 36c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2"/></g></svg>
-      <span><b>Villa Felicidade</b><small>Mea&iacute;pe &middot; Guarapari, ES</small></span>
+      <img class="logo" src="logo-sm.webp" alt="Pousada Villa Felicidade" width="528" height="366" decoding="async">
+      
     </a>
     <nav id="nav">
       <a href="#casas">Os im&oacute;veis</a>
@@ -792,6 +795,7 @@ footer nav a{color:rgba(246,242,233,.68);font-family:'Bricolage Grotesque',sans-
 <footer>
   <div class="inner">
     <div>
+      <img class="flogo" src="logo-sm.webp" alt="Pousada Villa Felicidade" width="528" height="366" loading="lazy" decoding="async">
       <div class="fname">Pousada Villa Felicidade</div>
       <div style="margin-top:5px">Mea&iacute;pe &middot; Guarapari, Esp&iacute;rito Santo</div>
       <div style="margin-top:10px"><a href="https://wa.me/5527999508383" target="_blank" rel="noopener">(27) 99950-8383</a></div>
