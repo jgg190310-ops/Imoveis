@@ -297,11 +297,13 @@ export function criarViewer(host) {
     });
     // chão da propriedade
     const W = x1 - x0, D = z1 - z0;
-    const ch = new THREE.Mesh(new THREE.BoxGeometry(W + 6, 0.2, D + 6), mat(0xe3d9c2));
+    const ch = new THREE.Mesh(new THREE.BoxGeometry(W + 3, 0.2, D + 3), mat(0xe3d9c2));
     ch.position.set((x0 + x1) / 2, -0.1, (z0 + z1) / 2);
     casa.add(ch);
     alvo.set((x0 + x1) / 2, cfg.andares.length > 1 ? 1.6 : 0.5, (z0 + z1) / 2);
-    dist = Math.max(W, D) * 1.55 + (cfg.andares.length > 1 ? 4 : 2);
+    dist = Math.max(W, D) * 1.45 + (cfg.andares.length > 1 ? 3.5 : 2);
+    const asp = (host.clientWidth || 1) / (host.clientHeight || 1);
+    if (asp < 1.3) dist *= Math.min(1.55, 1.3 / asp);
     resetCamera();
     aplicarModo('tudo');
   }
