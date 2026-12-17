@@ -314,7 +314,7 @@ footer b{font-family:'Bricolage Grotesque',sans-serif;color:#fff;font-weight:600
   </div>
 </section>
 
-<div class="band" aria-hidden="true"><img id="bandimg" src="https://a0.muscache.com/im/pictures/466d6a44-1cda-4f82-b6e7-9a1347623266.jpg?im_w=1600" alt="" loading="lazy"><p>Praia da Armação</p></div>
+<div class="band" aria-hidden="true"><img id="bandimg" src="https://a0.muscache.com/im/pictures/466d6a44-1cda-4f82-b6e7-9a1347623266.jpg?im_w=1200" alt="" loading="lazy"><p>Praia da Armação</p></div>
 
 <section id="casas">
   <div class="wrap">
@@ -387,7 +387,8 @@ footer b{font-family:'Bricolage Grotesque',sans-serif;color:#fff;font-weight:600
 <script>
 (function(){
 'use strict';
-var IMG=function(p,w){return 'https://a0.muscache.com/im/pictures/'+p+'?im_w='+w;};
+/* o Airbnb só serve larguras fixas: 720 e 1200 */
+var IMG=function(p,w){return 'https://a0.muscache.com/im/pictures/'+p+'?im_w='+(w>800?1200:720);};
 var M=function(id,u){return 'miso/Hosting-'+id+'/original/'+u+'.jpeg';};
 
 var CASAS=[
