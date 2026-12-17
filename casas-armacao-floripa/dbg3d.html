@@ -1,0 +1,8 @@
+<!DOCTYPE html><meta charset=utf-8><body style="background:#fff;color:#000;font:16px monospace"><div id=o>start</div><div id=viewer style="width:600px;height:400px;position:relative"></div>
+<script type=module>
+const o=document.getElementById('o');const log=s=>o.innerHTML+='<br>'+s;
+try{const c=document.createElement('canvas');const g=c.getContext('webgl2')||c.getContext('webgl');log('webgl: '+(g?'ok':'NO'));}catch(e){log('gl err '+e)}
+try{const m=await import('./planta3d.js');log('import ok '+Object.keys(m));
+ try{const v=m.criarViewer(document.getElementById('viewer'));log('viewer ok');v.montar('terra');log('montar ok');}catch(e){log('ERR '+e+' '+(e.stack||'').slice(0,400))}
+}catch(e){log('IMPORT ERR '+e+' '+(e.stack||'').slice(0,300))}
+</script>
