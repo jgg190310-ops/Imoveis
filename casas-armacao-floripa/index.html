@@ -195,7 +195,7 @@ footer b{font-family:'Bricolage Grotesque',sans-serif;color:#fff;font-weight:600
 #view{position:fixed;inset:0;z-index:900;background:var(--paper);overflow-y:auto;overscroll-behavior:contain;transform:translateY(100%);visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.3,1),visibility 0s .55s}
 #view.open{transform:none;visibility:visible;transition:transform .55s cubic-bezier(.2,.8,.3,1)}
 .vbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px clamp(16px,4vw,48px);background:rgba(246,241,231,.78);-webkit-backdrop-filter:saturate(170%) blur(20px);backdrop-filter:saturate(170%) blur(20px);border-bottom:1px solid var(--hair)}
-.vbar .back{display:inline-flex;align-items:center;gap:9px;border:1.5px solid var(--rule);background:transparent;border-radius:999px;padding:9px 18px 9px 14px;cursor:pointer;font-size:14.5px;font-weight:500}
+.vbar .back{display:inline-flex;align-items:center;gap:9px;border:1.5px solid var(--rule);background:transparent;border-radius:999px;padding:9px 18px 9px 14px;cursor:pointer;white-space:nowrap;font-size:14.5px;font-weight:500}
 .vbar .back svg{width:16px;height:16px}
 .vbar .back:hover{border-color:var(--ink)}
 .vbar h4{font-size:18px;font-weight:700;letter-spacing:-.035em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -255,7 +255,8 @@ footer b{font-family:'Bricolage Grotesque',sans-serif;color:#fff;font-weight:600
   .sl .acts .btn{padding:13px 22px}
   .hud{top:calc(76px + 1vh)}
   .thint{display:none}
-  .vbar h4{font-size:16px}
+  .vbar h4{display:none}
+  .vbar .back{white-space:nowrap;padding:9px 14px 9px 11px;font-size:14px}
   .gnav{width:40px;height:40px}
   .gt{width:74px}
   .vhead h2{font-size:42px}
