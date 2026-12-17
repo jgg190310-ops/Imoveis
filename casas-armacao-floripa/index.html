@@ -2,19 +2,17 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8">
-<meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Casas na Praia da Armação, Florianópolis | Reserva pelo Airbnb</title>
 <meta name="description" content="Nove casas de temporada a poucos passos da Praia da Armação, em Florianópolis: de loft para dois a casa de 4 quartos para 8 pessoas. Fotos, planta 3D e reserva pelo Airbnb.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Casas na Praia da Armação, Florianópolis">
 <meta property="og:description" content="Nove casas a poucos passos do mar, de 1 a 4 quartos. Fotos, planta 3D e reserva pelo Airbnb.">
-<meta property="og:image" content="https://a0.muscache.com/im/pictures/466d6a44-1cda-4f82-b6e7-9a1347623266.jpg?im_w=1200">
+<meta property="og:image" content="https://jgg190310-ops.github.io/Imoveis/casas-armacao-floripa/fotos/praia-armacao.jpg">
 <meta name="theme-color" content="#0a2a33">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='11' fill='%230a2a33'/%3E%3Ccircle cx='33' cy='15' r='5' fill='%23e3a64d'/%3E%3Cg fill='none' stroke='%23f6f1e7' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 29V21l9-6 9 6v8'/%3E%3Cpath d='M6 36c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2 3 2 6 2'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preconnect" href="https://a0.muscache.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,500;12..96,700;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,300;1,6..72,400&display=swap" rel="stylesheet">
 <style>
 :root{
@@ -203,6 +201,9 @@ footer b{font-family:'Bricolage Grotesque',sans-serif;color:#fff;font-weight:600
 .gal{position:relative}
 .gmain{position:relative;aspect-ratio:16/10;max-height:72vh;width:100%;border-radius:22px;overflow:hidden;background:var(--deep);touch-action:pan-y}
 .gmain img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.gmain .gbg{filter:blur(26px) brightness(.6);transform:scale(1.25);opacity:0}
+.gmain.ct .gbg{opacity:1}
+.gmain img.ct{object-fit:contain}
 .gnav{position:absolute;top:50%;transform:translateY(-50%);width:46px;height:46px;border-radius:50%;border:0;background:rgba(253,251,246,.86);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px -10px rgba(0,0,0,.5);transition:transform .2s,background .2s;z-index:3}
 .gnav:hover{background:#fff;transform:translateY(-50%) scale(1.06)}
 .gnav svg{width:19px;height:19px}.gnav.p{left:14px}.gnav.n{right:14px}
@@ -315,7 +316,7 @@ footer b{font-family:'Bricolage Grotesque',sans-serif;color:#fff;font-weight:600
   </div>
 </section>
 
-<div class="band" aria-hidden="true"><img id="bandimg" src="https://a0.muscache.com/im/pictures/466d6a44-1cda-4f82-b6e7-9a1347623266.jpg?im_w=1200" alt="" loading="lazy"><p>Praia da Armação</p></div>
+<div class="band" aria-hidden="true"><img id="bandimg" src="fotos/praia-armacao.jpg" alt="" loading="lazy"><p>Praia da Armação</p></div>
 
 <section id="casas">
   <div class="wrap">
@@ -388,9 +389,7 @@ footer b{font-family:'Bricolage Grotesque',sans-serif;color:#fff;font-weight:600
 <script>
 (function(){
 'use strict';
-/* o Airbnb só serve larguras fixas: 720 e 1200 */
-var IMG=function(p,w){return 'https://a0.muscache.com/im/pictures/'+p+'?im_w='+(w>800?1200:720);};
-var M=function(id,u){return 'miso/Hosting-'+id+'/original/'+u+'.jpeg';};
+var IMG=function(p){return p;};
 
 var CASAS=[
 {id:'terra',nome:'Casa Terra',q:3,h:6,b:4,tag:'Piscina privativa',nota:4.89,av:18,air:'casaterrafloripa',
@@ -398,57 +397,57 @@ var CASAS=[
  desc:['Casa de descanso com portão de acesso à praia e piscina só dos hóspedes. No térreo ficam a cozinha e a sala integradas, a mesa de jantar, a churrasqueira, a varanda de descanso e a lavanderia.','No andar de cima, os três quartos têm banheiro, varanda ampla e ar-condicionado. O deck com vista para o mar e a área de fogueira são compartilhados com outros hóspedes.'],
  quartos:[['Quarto 1','1 cama de casal'],['Quarto 2','1 cama de casal'],['Quarto 3','2 camas de solteiro']],
  comod:['Piscina privativa','Acesso à praia','Cozinha equipada','Wi-Fi','Ar-condicionado split','TV','Máquina de lavar','Churrasqueira','Estacionamento gratuito','Deck com vista para o mar','Área de fogueira'],
- fotos:[[M('1006755406593241211','3894047b-d5d1-4f4d-914d-cbd0274eef0e'),'Casa Terra'],[M('1006755406593241211','62cb21e2-e6cc-4e8b-ad25-b8fa93a0ab1b'),'Casa Terra'],[M('1006755406593241211','30b927d5-3149-465b-bf5e-6b5e9244962d'),'Casa Terra'],[M('1006755406593241211','3bf32367-ca8e-4f92-b4f6-4440d1388ceb'),'Casa Terra'],[M('1006755406593241211','8c5e4743-b6b3-4063-a45b-c10fe68dd288'),'Casa Terra'],[M('1006755406593241211','cf73f3ad-355f-4b28-9041-038187c7db0e'),'Quarto 1 da Casa Terra'],[M('1006755406593241211','404a5407-3470-4cc5-82a5-11bc8bfb16d6'),'Quarto 2 da Casa Terra'],[M('1006755406593241211','acfe6c8f-0c4c-4bc3-a339-0f60e8f42df7'),'Quarto 3 da Casa Terra']]},
+ fotos:[['fotos/terra/1.jpg','Sala de estar'],['fotos/terra/5.jpg','Churrasqueira e mesa de jantar'],['fotos/terra/2.jpg','Piscina privativa'],['fotos/terra/4.jpg','Fachada da Casa Terra'],['fotos/terra/8.jpg','Quarto de casal com varanda'],['fotos/terra/7.jpg','Quarto de casal com varanda'],['fotos/terra/6.jpg','Quarto com duas camas de solteiro'],['fotos/terra/3.jpg','Piscina vista de cima']]},
 {id:'estrela',nome:'Casa Estrela',q:4,h:8,b:4,tag:'Até 8 pessoas',nota:4.94,av:32,air:'floripacasaestrela',
  lead:'Quatro quartos, varanda privativa e deck com vista para a praia e a Ilha do Campeche.',
  desc:['Casa grande e tranquila, numa parte bem preservada da praia. Tem cozinha equipada, sala, área de churrasco, varanda privativa e vaga coberta compartilhada.','São quatro quartos: uma suíte no térreo, dois quartos de casal e um com duas camas de solteiro no andar de cima. A suíte do térreo é liberada para grupos de 7 pessoas ou mais, e um dos quartos de casal de cima não tem ar-condicionado.'],
  quartos:[['Quarto 1','1 cama de casal'],['Quarto 2','1 cama de casal'],['Quarto 3','2 camas de solteiro, com ar-condicionado'],['Suíte 4 (térreo)','só para grupos de 7 ou mais']],
  comod:['Acesso à praia','Cozinha equipada','Wi-Fi','Espaço de trabalho','Estacionamento gratuito','TV','Máquina de lavar','Ar-condicionado','Varanda privativa','Churrasqueira','Deck com vista para o mar'],
- fotos:[[M('1042091402352913978','cea1ef9f-d4a3-4368-b45e-f8e7fc6b0f7d'),'Quarto da Casa Estrela'],[M('1042091402352913978','1af895be-cd20-4f0c-b28e-c214932d5eec'),'Quarto 1 da Casa Estrela'],[M('1042091402352913978','bbf5ea85-7468-4455-bb5f-4efc8057fc05'),'Casa Estrela'],['95a2bde3-7a5e-402f-9f7d-58dd09f492de.jpg','Quarto 3 da Casa Estrela']]},
+ fotos:[['fotos/estrela/3.jpg','Varanda e churrasqueira'],['fotos/estrela/1.jpg','Quarto de casal'],['fotos/estrela/2.jpg','Quarto de casal com varanda'],['fotos/estrela/4.jpg','Quarto com duas camas de solteiro']]},
 {id:'azul',nome:'Casa Azul',q:3,h:6,b:3,tag:'Em frente à praia',nota:4.94,av:16,air:'floripacasaazul',
  lead:'Em frente à Praia da Armação, com deck, varanda de redes e fogueira de frente para o mar.',
  desc:['Casa estilosa e silenciosa, a poucos passos do mar. Tem três quartos, sala, cozinha equipada, churrasqueira, estacionamento e uma varanda com redes.','O deck com vista para o mar e a área de fogueira em frente à praia são de uso comum, e a casa ainda tem o seu deck próprio.'],
  quartos:[['Quarto 1','1 cama queen'],['Quarto 2','2 camas de solteiro'],['Quarto 3','1 cama king']],
  comod:['Acesso à praia','Cozinha equipada','Wi-Fi','TV','Ar-condicionado split','Quintal','Churrasqueira','Varanda com redes','Área de fogueira','Geladeira e micro-ondas','Estacionamento'],
- fotos:[[M('801518079519939381','d22320ad-1348-4c06-9b47-5a0efc0d1355'),'Fachada da Casa Azul'],[M('801518079519939381','0a9ca740-633d-411b-b749-6a048f1afb49'),'Casa Azul'],[M('801518079519939381','a1f10c68-f7c3-4f10-807e-dad558f947fb'),'Quarto 1 da Casa Azul'],[M('801518079519939381','2f0c46e7-7a0c-4bb4-b329-8fb7ac1901d7'),'Quarto 2 da Casa Azul'],[M('801518079519939381','c4ee57c8-523a-4a12-839f-a7f25e00c5cc'),'Quarto 3 da Casa Azul']]},
+ fotos:[['fotos/azul/1.jpg','Fachada com redes e deck'],['fotos/azul/2.jpg','Sala de estar e jantar'],['fotos/azul/3.jpg','Quarto de casal'],['fotos/azul/5.jpg','Quarto de casal'],['fotos/azul/4.jpg','Quarto com duas camas de solteiro']]},
 {id:'lua',nome:'Casa Lua',q:3,h:5,b:2,tag:'Lareira',nota:4.8,av:30,air:'floripacasalua',
  lead:'Três quartos, churrasqueira coberta, lareira na área comum e a praia a cerca de 5 minutos a pé.',
  desc:['Uma casa de natureza e sossego. No térreo ficam a sala com a cozinha integrada, um banheiro e a lavanderia, mais uma área coberta com churrasqueira.','No andar de cima, o quarto de casal tem uma varanda grande, o quarto de duas camas de solteiro tem varanda e o terceiro tem uma cama de solteiro. Há vaga para um carro na frente da casa, sem cobertura.'],
  quartos:[['Quarto 1','1 cama de casal, varanda grande'],['Quarto 2','2 camas de solteiro, varanda'],['Quarto 3','1 cama de solteiro']],
  comod:['Acesso à praia','Cozinha','Wi-Fi','Ar-condicionado','TV','Quintal','Churrasqueira coberta','Lareira (área comum)','Deck com vista para o mar','Geladeira e micro-ondas','Estacionamento gratuito'],
- fotos:[['466d6a44-1cda-4f82-b6e7-9a1347623266.jpg','Praia da Armação'],[M('804509787800353046','953161dd-9aab-47a6-a1d1-615206387eae'),'Quarto 2 da Casa Lua'],[M('804509787800353046','520d4306-4cc6-401c-9ce3-3ae21ed1f189'),'Casa Lua'],[M('804509787800353046','c1465bba-8b88-4faa-9a67-868e665f814c'),'Quarto 1 da Casa Lua'],[M('804509787800353046','b85b6d44-18ec-44c2-81c1-be64b76bebd0'),'Casa Lua'],[M('804509787800353046','e4805f4d-8b09-4288-9f4b-e9caed446003'),'Quarto 3 da Casa Lua']]},
+ fotos:[['fotos/lua/3.jpg','Sala e cozinha integradas'],['fotos/lua/4.jpg','Fachada com varanda'],['fotos/lua/2.jpg','Quarto com duas camas e varanda'],['fotos/lua/6.jpg','Quarto de solteiro'],['fotos/lua/5.jpg','Lavabo com azulejos'],['fotos/lua/1.jpg','Praia da Armação']]},
 {id:'brisa',nome:'Chalé Brisa',q:2,h:4,b:2,tag:'Nota 5,0',nota:5.0,av:17,air:'chalebrisafloripa',
  lead:'Chalé no meio do verde, a cerca de 3 minutos a pé da praia, com churrasqueira e varanda.',
  desc:['Um espaço tranquilo e cheio de estilo, em meio à natureza. No térreo ficam a cozinha completa, a mesa de jantar, o banheiro, a sala de TV e uma varanda fechada, além da churrasqueira e da lavanderia.','No andar de cima, o quarto de casal tem varanda e o outro quarto tem duas camas de solteiro, com um banheiro no andar. A Lagoa do Peri fica a uns 10 minutos a pé.'],
  quartos:[['Quarto 1','1 cama de casal, com varanda'],['Quarto 2','2 camas de solteiro']],
  comod:['Acesso à praia','Cozinha completa','Wi-Fi','TV','Máquina de lavar','Varanda privativa','Churrasqueira','Quintal','Garagem gratuita (1 vaga)','Deck com vista para o mar','Área de fogueira'],
- fotos:[[M('987616477964444416','5e02c4d9-c293-41ef-80ff-8913effc7f73'),'Quarto 1 do Chalé Brisa'],[M('987616477964444416','38b90466-7d94-4279-ac22-53ce4d25c66b'),'Chalé Brisa'],[M('987616477964444416','a799fa47-adf9-4666-84e4-4b272b234dfa'),'Chalé Brisa'],[M('987616477964444416','83d444ed-616e-4cfd-81fe-d1861d489357'),'Chalé Brisa'],[M('987616477964444416','151e4e92-9792-40df-8744-5d373d7a5104'),'Chalé Brisa'],['8a822e27-63df-48c6-ae77-9dd688313aaa.jpg','Quarto 2 do Chalé Brisa']]},
+ fotos:[['fotos/brisa/1.jpg','Quarto de casal'],['fotos/brisa/2.jpg','Área externa com sofá'],['fotos/brisa/3.jpg','Varanda coberta'],['fotos/brisa/4.jpg','Deck e fogueira']]},
 {id:'conchas',nome:'Casa Conchas',q:2,h:4,b:3,tag:'Duas suítes',nota:null,av:1,air:'chaleconchasdomar',
  lead:'Duas suítes, churrasqueira e deck com vista para o mar e as ilhas do Campeche e da Campanha.',
  desc:['A casa fica na Praia da Armação, a cerca de 100 m do acesso à praia, com um portão que dá direto na areia, compartilhado com hóspedes das casas vizinhas.','São duas suítes no andar de cima, cozinha equipada, sala e um banheiro no térreo, além de churrasqueira e lavanderia externa. O pátio é só da casa.'],
  quartos:[['Quarto 1','1 cama de casal'],['Quarto 2','1 cama de casal']],
  comod:['Acesso à praia','Cozinha equipada','Wi-Fi','TV','Ar-condicionado','Máquina de lavar','Quintal','Churrasqueira','Estacionamento gratuito','Deck com vista para o mar'],
- fotos:[['hosting/Hosting-1599339467869204370/original/4787896b-1b7b-463a-8151-e5e96db0796e.jpeg','Casa Conchas'],['hosting/Hosting-1599339467869204370/original/e8858e3c-7642-47aa-bb16-1e882e29860f.jpeg','Casa Conchas'],['hosting/Hosting-1599339467869204370/original/621503d0-41e7-43b2-a270-5d86fb262baa.jpeg','Casa Conchas'],['hosting/Hosting-1599339467869204370/original/06643c8b-dc1c-4214-8899-5997b3186335.jpeg','Casa Conchas'],['hosting/Hosting-1599339467869204370/original/cdabf59f-6cbd-40da-a7e9-12bda5a86791.jpeg','Casa Conchas'],['hosting/Hosting-1599339467869204370/original/01ffef88-8921-4de2-828e-40bd028ee6cd.jpeg','Quarto 1 da Casa Conchas'],['hosting/Hosting-1599339467869204370/original/62abcb08-2937-45b7-a1a1-528b5520e9b0.jpeg','Quarto 2 da Casa Conchas']]},
+ fotos:[['fotos/conchas/3.jpg','Deck com vista para o mar'],['fotos/conchas/4.jpg','Cantinho com vista para a praia'],['fotos/conchas/1.jpg','Chuveiro externo e jardim'],['fotos/conchas/5.jpg','Deck e jardim'],['fotos/conchas/2.jpg','Quarto de casal com varanda'],['fotos/conchas/6.jpg','Quarto de casal com varanda'],['fotos/conchas/7.jpg','Quarto de casal']]},
 {id:'mare',nome:'Casa Maré',q:2,h:4,b:1,tag:'A poucos passos do mar',nota:4.88,av:26,air:'floripacasamare',
  lead:'Dois quartos e uma varanda grande, a poucos passos do mar.',
  desc:['Uma casa de sossego a alguns passos da praia. Tem um quarto de casal, um quarto com duas camas de solteiro, sala, cozinha, banheiro, lavanderia, uma varanda grande e área de churrasqueira.','A sala tem ar-condicionado, os quartos têm ventilador de teto e há uma vaga coberta. O pátio é da casa; o deck com vista, a fogueira e o portão da praia são de uso comum.'],
  quartos:[['Quarto 1','1 cama de casal'],['Quarto 2','2 camas de solteiro']],
  comod:['Acesso à praia','Cozinha','Wi-Fi','TV','Ar-condicionado na sala','Ventilador nos quartos','Quintal','Churrasqueira','Geladeira e micro-ondas','Vaga coberta','Área de fogueira'],
- fotos:[['ae619aae-ca09-48dd-93e7-5b3b42ae1f38.jpg','Casa Maré'],['4b84a442-fee0-401e-bc73-b27617fb9168.jpg','Casa Maré'],[M('804451794508007060','d4f1bb55-c2da-4c6f-a4c8-5df9630b839f'),'Casa Maré'],['552b4e5f-4539-4875-88d1-1a32bac5668a.jpg','Casa Maré'],['f5eeb1c5-0eb3-467b-8541-2e4456d6a798.jpg','Casa Maré'],[M('804451794508007060','90ffa6a2-c099-4ce4-b08e-1e58d72a8bd1'),'Quarto 1 da Casa Maré'],['89efd7b8-a0bc-4c1b-ab80-1781724fb1b4.jpg','Quarto 2 da Casa Maré']]},
+ fotos:[['fotos/mare/1.jpg','Deck, fogueira e mar'],['fotos/mare/2.jpg','Varanda coberta'],['fotos/mare/4.jpg','Pátio com mesa'],['fotos/mare/3.jpg','Vista para a praia'],['fotos/mare/6.jpg','Quarto com duas camas de solteiro'],['fotos/mare/5.jpg','Quarto de casal']]},
 {id:'ondas',nome:'Casa Ondas',q:2,h:4,b:2,tag:'Ar nos quartos',nota:4.71,av:14,air:'floripacasaondas',
  lead:'Dois quartos com ar-condicionado e uma varanda grande, perto da praia.',
  desc:['Um lugar tranquilo para relaxar. O quarto de casal tem banheiro, ar-condicionado e uma pequena varanda, e o outro quarto tem duas camas de solteiro, ar-condicionado e varanda.','A sala também tem ar-condicionado, a cozinha é completa e a varanda grande é ótima para o fim de tarde. Para chegar, há um pequeno lance de escada, e a vaga coberta é compartilhada.'],
  quartos:[['Quarto 1','1 cama queen, com banheiro'],['Quarto 2','2 camas de solteiro']],
  comod:['Acesso à praia','Cozinha completa','Wi-Fi','TV','Ar-condicionado split','Quintal','Geladeira e micro-ondas','Vaga coberta compartilhada','Deck com vista para o mar','Área de fogueira'],
- fotos:[['63078257-a3a2-4c58-bffc-8dfa8b705b5d.jpg','Quarto 1 da Casa Ondas'],[M('802156225326889741','209ba829-4125-4719-82c3-717816dc8280'),'Casa Ondas'],[M('802156225326889741','b3ab24b0-ba67-4ac7-939b-ced8d4aaa9c8'),'Casa Ondas'],[M('802156225326889741','3abbcc33-fbf1-4526-aa10-8681b4e702e5'),'Casa Ondas'],[M('802156225326889741','2e47c49e-ee06-43af-92f4-cde30caf6941'),'Casa Ondas'],[M('802156225326889741','7ba22f84-a989-40ee-828b-0f7528404e62'),'Quarto 2 da Casa Ondas']]},
+ fotos:[['fotos/ondas/3.jpg','Sala de estar'],['fotos/ondas/2.jpg','Sala com TV e varanda'],['fotos/ondas/1.jpg','Quarto de casal com varanda'],['fotos/ondas/4.jpg','Quarto de casal'],['fotos/ondas/5.jpg','Quarto com duas camas de solteiro']]},
 {id:'loft',nome:'Loft Céu',q:1,h:2,b:1.5,tag:'Para dois',nota:4.88,av:8,air:'floripaloftceu',
  lead:'Loft romântico para dois, com suíte e varanda grande com vista para o mar.',
  desc:['Um refúgio sofisticado e diferente de tudo na Armação. O loft tem uma suíte, cozinha e sala com vista para o mar, e uma varanda grande de frente para a água.','Fica a uma curta caminhada da praia e a uns 5 minutos da Lagoa do Peri. O deck com vista e a fogueira são de uso comum.'],
  quartos:[['Suíte','1 cama de casal']],
  comod:['Vista para o mar','Acesso à praia','Cozinha','Wi-Fi','TV','Ar-condicionado','Varanda privativa','Geladeira e micro-ondas','Estacionamento gratuito (1 vaga)','Deck e fogueira'],
- fotos:[[M('804429412819550743','73d6046c-605f-4fd3-a16c-025104b6c242'),'Loft Céu'],[M('804429412819550743','9bc6ccc9-6172-455b-b011-03528dcea016'),'Loft Céu'],[M('804429412819550743','8b872801-42bd-497d-87a9-1e344daec3a9'),'Loft Céu'],[M('804429412819550743','e67337b6-8046-4166-87c2-c86b278f61e5'),'Loft Céu'],[M('804429412819550743','04e4fa5b-380f-44bd-b0f1-bf6ebb5343e6'),'Loft Céu']]}
+ fotos:[['fotos/loft/1.jpg','Sala com vista para o mar'],['fotos/loft/2.jpg','Varanda com vista para o mar'],['fotos/loft/4.jpg','Trilha até a praia'],['fotos/loft/3.jpg','Vista do terreno']]}
 ];
-var BEACH='466d6a44-1cda-4f82-b6e7-9a1347623266.jpg';
+var BEACH='fotos/praia-armacao.jpg';
 var $=function(s,r){return (r||document).querySelector(s);};
 var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));};
 var ARR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
@@ -531,7 +530,7 @@ function renderView(c){
   var air=$('#vair');air.href=airUrl(c);air.textContent='Reservar no Airbnb';
   var th=c.fotos.map(function(f,i){return '<button class="gt'+(i===0?' on':'')+'" data-g="'+i+'" aria-label="Foto '+(i+1)+'"><img src="'+IMG(f[0],300)+'" alt="" loading="lazy"></button>';}).join('');
   vin.innerHTML=
-   '<div class="gal"><div class="gmain" id="gmain"><img id="gimg" src="'+IMG(c.fotos[0][0],1400)+'" alt="'+esc(c.fotos[0][1])+'">'+
+   '<div class="gal"><div class="gmain" id="gmain"><img class="gbg" id="gbg" alt="" aria-hidden="true" src="'+c.fotos[0][0]+'"><img id="gimg" src="'+IMG(c.fotos[0][0],1400)+'" alt="'+esc(c.fotos[0][1])+'">'+
    '<button class="gnav p" id="gprev" aria-label="Foto anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>'+
    '<button class="gnav n" id="gnext" aria-label="Próxima foto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>'+
    '<span class="gcount" id="gcount">1 / '+c.fotos.length+'</span></div><div class="gthumbs" id="gthumbs">'+th+'</div></div>'+
@@ -547,7 +546,7 @@ function showFoto(i){
   var c=gcur;if(!c)return;gi=((i%c.fotos.length)+c.fotos.length)%c.fotos.length;
   var im=$('#gimg');im.style.opacity='.25';
   var f=c.fotos[gi],src=IMG(f[0],1400),pre=new Image();
-  pre.onload=function(){im.src=src;im.alt=f[1];im.style.opacity='1';};
+  pre.onload=function(){var p=pre.naturalHeight>pre.naturalWidth;im.src=src;im.alt=f[1];im.classList.toggle('ct',p);$('#gmain').classList.toggle('ct',p);$('#gbg').src=src;im.style.opacity='1';};
   pre.onerror=function(){im.style.opacity='1';};
   pre.src=src;
   $('#gcount').textContent=(gi+1)+' / '+c.fotos.length;
