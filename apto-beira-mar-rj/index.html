@@ -3,12 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Apartamento no Centro do Rio de Janeiro | Avenida Beira Mar</title>
-<meta name="description" content="Apartamento no Centro do Rio de Janeiro, na Avenida Beira Mar, perto do MAM, do Vivo Rio e do VLT. Veja as fotos e a planta em 3D.">
+<title>Quarto e sala e quarto suíte no Centro do Rio | Avenida Beira Mar</title>
+<meta name="description" content="Dois espaços mobiliados e independentes na Avenida Beira Mar, Centro do Rio: quarto e sala com cozinha e quarto suíte. Perto do MAM, do Vivo Rio e do VLT.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Apartamento no Centro do Rio de Janeiro">
-<meta property="og:description" content="Avenida Beira Mar, perto do MAM, do Vivo Rio e do VLT. Fotos e planta em 3D.">
-<meta property="og:image" content="https://jgg190310-ops.github.io/Imoveis/apto-beira-mar-rj/fotos/sala.jpg">
+<meta property="og:title" content="Dois espaços na Avenida Beira Mar, Centro do Rio">
+<meta property="og:description" content="Quarto e sala com cozinha e quarto suíte, com entradas independentes. Fotos e planta em 3D.">
+<meta property="og:image" content="https://jgg190310-ops.github.io/Imoveis/apto-beira-mar-rj/fotos/q-sala.jpg">
+<link rel="preload" as="image" href="./fotos/q-sala2.jpg" media="(max-aspect-ratio:1/1)">
+<link rel="preload" as="image" href="./fotos/q-sala.jpg" media="(min-aspect-ratio:1001/1000)">
 <meta name="theme-color" content="#0f2a33">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f2a33'/%3E%3Cpath d='M6 50 L22 26 Q27 19 32 27 L38 36 Q42 31 46 36 L58 50Z' fill='%23e9d3a8'/%3E%3Ccircle cx='46' cy='18' r='6' fill='%23f0b48a'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -85,14 +87,7 @@ h2.big em{font-family:var(--serif);font-style:italic;font-weight:300;letter-spac
 /* ---------- capa ---------- */
 #hero{position:relative;min-height:100svh;min-height:max(100svh,620px);overflow:hidden;background:var(--deep-2);z-index:1;color:#fff}
 #heroImg{position:absolute;left:0;right:0;top:-6%;height:112%;will-change:transform}
-#heroImg img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
-.hbg{display:none}
-@media (min-width:900px) and (min-aspect-ratio:11/10){
-  .hbg{display:block;position:absolute;inset:-4%;width:108%!important;height:108%!important;object-fit:cover;filter:blur(34px) brightness(.7) saturate(1.1)}
-  #heroImg #imgHero{position:absolute;right:max(6vw,calc((100vw - 1180px)/2 + 20px));top:17%;height:68%!important;width:auto!important;aspect-ratio:9/16;border-radius:20px;box-shadow:0 30px 80px rgba(0,0,0,.5);object-position:50% 50%}
-  #hero .hero-top{max-width:min(560px,48vw)}
-  #hero .hero-top h1{font-size:clamp(44px,4.5vw,64px)}
-}
+#heroImg img{width:100%;height:100%;object-fit:cover;object-position:60% 50%}
 #hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,28,.5) 0%,rgba(8,22,28,.1) 26%,rgba(8,22,28,.3) 50%,rgba(8,22,28,.9) 100%);z-index:2;pointer-events:none}
 .hero-in{position:relative;z-index:3;min-height:inherit;display:flex;flex-direction:column;justify-content:flex-end;max-width:1180px;margin:0 auto;padding:calc(64px + 30px) clamp(20px,5vw,56px) clamp(40px,9vh,86px)}
 .hero-top{max-width:900px}
@@ -105,43 +100,67 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;l
 .scroll-hint{position:absolute;z-index:3;right:clamp(20px,5vw,56px);bottom:clamp(40px,9vh,86px);font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.78);writing-mode:vertical-rl;display:flex;align-items:center;gap:12px}
 .scroll-hint::after{content:"";width:1px;height:54px;background:rgba(255,255,255,.5)}
 
-/* ---------- o apê ---------- */
-#apto{background:var(--paper)}
-.apto-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(30px,6vw,80px);align-items:start}
-.feats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:6px}
-.feat{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:18px;background:#fff;border:1px solid var(--hair)}
-.feat svg{flex:none;color:var(--sea);margin-top:2px}
-.feat b{display:block;font-family:var(--sans);font-weight:600;font-size:15.5px;letter-spacing:-.01em;line-height:1.25}
-.feat span{display:block;font-size:15px;color:var(--ink-2);line-height:1.4;margin-top:2px}
-.extra{margin-top:18px;font-size:16.5px;color:var(--ink-2)}
-.band{position:relative;height:clamp(300px,56vh,560px);overflow:hidden;z-index:2;background:var(--deep-2)}
-.band .pimg{position:absolute;left:0;right:0;top:-14%;height:128%;will-change:transform}
-.band img{width:100%;height:100%;object-fit:cover}
-.band figcaption{position:absolute;z-index:2;left:clamp(20px,5vw,56px);bottom:22px;font-family:var(--sans);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,22,28,.55));pointer-events:none}
-
-/* ---------- tríptico ---------- */
-.tri{position:relative;z-index:2;display:grid;grid-template-columns:repeat(3,1fr);gap:6px;height:clamp(300px,64vh,640px);overflow:hidden;background:var(--deep-2)}
-.tri figure{position:relative;overflow:hidden;margin:0}
-.tri .pimg{position:absolute;left:0;right:0;top:-10%;height:120%;will-change:transform}
-.tri img{width:100%;height:100%;object-fit:cover}
-.tri figcaption{position:absolute;z-index:2;left:14px;bottom:16px;font-family:var(--sans);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#fff;text-shadow:0 2px 12px rgba(0,0,0,.6)}
-.tri figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(8,22,28,.55));pointer-events:none}
-.fnote{margin-top:22px;font-size:15.5px;font-style:italic;color:var(--ink-2);max-width:62ch}
+/* ---------- dois espaços ---------- */
+#espacos{background:var(--paper)}
+.duo{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;margin-top:46px}
+.esp{position:relative;display:block;overflow:hidden;border-radius:26px;height:clamp(420px,68vh,640px);text-decoration:none;color:#fff;background:var(--deep-2);box-shadow:var(--sh)}
+.esp .pimg{position:absolute;left:0;right:0;top:-9%;height:118%;will-change:transform}
+.esp img{width:100%;height:100%;object-fit:cover}
+.esp::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,22,28,.04) 35%,rgba(8,22,28,.88));transition:opacity .4s}
+.esp div.tx{position:absolute;z-index:2;left:clamp(20px,3vw,34px);right:clamp(20px,3vw,34px);bottom:clamp(20px,3vw,32px)}
+.esp h3{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.04em}
+.esp p{margin-top:8px;font-size:18px;line-height:1.45;color:rgba(255,255,255,.88);max-width:34ch}
+.esp u{display:inline-block;margin-top:14px;font:600 14.5px var(--sans);text-underline-offset:5px;text-decoration-thickness:1px}
+.sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,80px);align-items:start}
+.sp-grid .btn{margin-top:28px}
+.fl{list-style:none}
+.fl li{display:flex;gap:16px;align-items:flex-start;padding:16px 2px;border-top:1px solid var(--rule)}
+.fl li:last-child{border-bottom:1px solid var(--rule)}
+.fl svg{flex:none;color:var(--sea);margin-top:3px}
+.fl b{display:block;font-family:var(--sans);font-weight:600;font-size:16.5px;letter-spacing:-.01em;line-height:1.3}
+.fl span{display:block;font-size:16.5px;color:var(--ink-2);line-height:1.45;margin-top:2px}
 
 /* ---------- galeria ---------- */
-#fotos{background:var(--paper-2)}
-.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:30px 0 22px}
-.tab{font:600 14px var(--sans);color:var(--ink);padding:9px 18px;border-radius:999px;border:1px solid var(--rule);background:transparent;transition:background .2s,color .2s}
-.tab:hover{background:rgba(20,40,46,.06)}
-.tab.on{background:var(--deep);border-color:var(--deep);color:#fff}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+#quarto-e-sala{background:var(--paper-2)}
+#suite{background:var(--paper)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:clamp(38px,6vh,64px)}
 .ph{position:relative;display:block;border:0;padding:0;border-radius:16px;overflow:hidden;aspect-ratio:3/4;background:#d9d2c4;box-shadow:var(--sh);cursor:zoom-in}
+.ph.largo{grid-column:span 2;aspect-ratio:auto}
+.ph.so-m{display:none}
+.grid.g4{grid-template-columns:repeat(4,1fr)}
+.g4 .ph{aspect-ratio:9/15}
 .ph img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.8,.3,1)}
+.ph.largo img{position:absolute;inset:0}
 .ph:hover img{transform:scale(1.04)}
-.ph span{position:absolute;left:12px;bottom:10px;font:600 12px var(--sans);letter-spacing:.08em;text-transform:uppercase;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
-.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(8,22,28,.5));pointer-events:none}
-.ph[hidden]{display:none}
+.ph span{position:absolute;z-index:1;left:14px;bottom:12px;font:600 14px var(--sans);color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+.ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(8,22,28,.5));pointer-events:none}
+.mais{margin-top:20px;text-align:center}
+
+/* ---------- como funciona ---------- */
+#como{background:var(--paper-2)}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);margin-top:44px}
+.modo h3{font-size:clamp(24px,2.8vw,32px);letter-spacing:-.035em;margin-bottom:6px}
+.modo .qd{font-style:italic;font-size:18px;color:var(--sea);margin-bottom:16px}
+.modo ul{list-style:none}
+.modo li{padding:13px 0;border-top:1px solid var(--rule);font-size:18px;line-height:1.5;color:var(--ink-2)}
+.modo li b{color:var(--ink);font-weight:500}
+
+/* ---------- pedido de datas ---------- */
+.pedido{margin:36px auto 0;max-width:620px;text-align:left;background:#fff;border:1px solid var(--hair);border-radius:26px;padding:clamp(20px,4vw,34px);box-shadow:var(--sh)}
+.pedido fieldset{border:0}
+.pedido legend,.pedido label.lb{display:block;font:600 14.5px var(--sans);margin-bottom:9px}
+.opt{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px}
+.opt label{position:relative;cursor:pointer}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer}
+.opt span{display:block;text-align:center;padding:14px 8px;border-radius:14px;border:1px solid var(--rule);font:600 15.5px var(--sans);transition:background .2s,color .2s}
+.opt input:checked+span{background:var(--deep);border-color:var(--deep);color:#fff}
+.opt input:focus-visible+span{outline:2px solid var(--coral);outline-offset:3px}
+.dts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.dts>div{min-width:0}
+.dts input{width:100%;min-width:0;height:52px;padding:0 12px;border-radius:14px;border:1px solid var(--rule);background:var(--paper);font:500 16px var(--sans);color:var(--ink);-webkit-appearance:none;appearance:none}
+.fim .aviso{margin:14px 0 18px;font-size:16.5px;line-height:1.5;max-width:none;color:var(--ink-2)}
+.fim .aviso.erro{color:#a8401c}
+.pedido .btn{width:100%;padding:16px}
 
 /* ---------- planta 3D ---------- */
 #planta{background:var(--deep);color:#fff;overflow:hidden}
@@ -184,7 +203,9 @@ footer{position:relative;z-index:2;background:var(--deep-2);padding:28px clamp(2
 footer b{color:#fff;font-weight:600}
 
 .wa-fab{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:700;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;
-  background:var(--deep);color:#fff;box-shadow:0 10px 30px -8px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.25) inset;transition:transform .25s,background .25s}
+  background:var(--deep);color:#fff;box-shadow:0 10px 30px -8px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.25) inset;transition:transform .25s,background .25s,opacity .3s}
+.wa-fab{opacity:0;pointer-events:none}
+.wa-fab.on{opacity:1;pointer-events:auto}
 .wa-fab:hover{transform:translateY(-3px) scale(1.04);background:var(--sea)}
 .wa-fab svg{width:30px;height:30px}
 
@@ -237,20 +258,22 @@ footer b{color:#fff;font-weight:600}
 #viewer.falhou .v-bot .v-chips,#viewer.falhou .v-bot .v-ctrl,#viewer.falhou #vDica{display:none}
 
 @media (max-width:900px){
-  .apto-grid,.pl-grid,.loc{grid-template-columns:1fr}
+  .duo,.sp-grid,.modo,.pl-grid,.loc{grid-template-columns:1fr}
+  .esp{height:clamp(380px,58vh,520px)}
   .near{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .ph.largo{aspect-ratio:4/3}
+  .grid.g4{grid-template-columns:repeat(2,1fr)}
+  .grid .ph.so-m{display:block}
 }
 @media (max-width:760px){
-  #heroImg img{object-position:50% 40%}
-  .tri figcaption{left:9px;bottom:12px;font-size:10px;letter-spacing:.1em}
+  #heroImg img{object-position:60% 60%}
   #burger{display:block}
   #nav{position:fixed;top:64px;left:0;right:0;flex-direction:column;align-items:stretch;gap:0;padding:8px 20px 22px;background:rgba(10,29,36,.95);-webkit-backdrop-filter:blur(22px);backdrop-filter:blur(22px);
     border-bottom:1px solid rgba(255,255,255,.1);transform:translateY(-130%);opacity:0;pointer-events:none;transition:transform .4s cubic-bezier(.2,.8,.3,1),opacity .3s}
   #nav.open{transform:none;opacity:1;pointer-events:auto}
   #nav a{font-size:18px;padding:15px 2px;border-bottom:1px solid rgba(255,255,255,.1)}
   #nav a.btn{margin-top:14px;border-bottom:0;padding:15px;font-size:16px}
-  .feats{grid-template-columns:1fr}
   .brand small{display:none}
   .cta .btn{flex:1 1 100%}
   .scroll-hint{display:none}
@@ -258,7 +281,7 @@ footer b{color:#fff;font-weight:600}
   .rot3d{font-size:10.5px;padding:3px 8px}
   .rot3d.entrada{display:none}
   .v-chips{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:26px}
-  .ph span{font-size:11px;left:9px;bottom:8px}
+  .ph span{font-size:13px;left:11px;bottom:9px}
   #lbImg{padding:0 8px}
   #lbPrev{left:6px}#lbNext{right:6px}
   .lb-btn{width:42px;height:42px}
@@ -275,12 +298,12 @@ footer b{color:#fff;font-weight:600}
       <span><b>Apê Beira Mar</b><small>Centro · Rio</small></span>
     </a>
     <nav id="nav">
-      <a href="#apto">O apê</a>
-      <a href="#fotos">Fotos</a>
+      <a href="#quarto-e-sala">Quarto e sala</a>
+      <a href="#suite">Quarto suíte</a>
       <a href="#planta">Planta 3D</a>
-      <a href="#perto">Por perto</a>
-      <a href="#local">Localização</a>
-      <a class="btn btn-main wa" href="#contato">Consultar datas</a>
+      <a href="#como">Como funciona</a>
+      <a href="#perto">Localização</a>
+      <a class="btn btn-main" href="#contato">Consultar datas</a>
     </nav>
     <button id="burger" aria-label="Abrir menu" aria-expanded="false"><i></i><i></i><i></i></button>
     <div id="prog"></div>
@@ -288,99 +311,100 @@ footer b{color:#fff;font-weight:600}
 </header>
 
 <section id="hero">
-  <div id="heroImg" data-par=".28"><img id="imgHeroBg" alt="" aria-hidden="true" class="hbg"><img id="imgHero" alt="Sala do apartamento com mesa, janela e arco para a cozinha" fetchpriority="high" referrerpolicy="no-referrer"></div>
+  <div id="heroImg"><picture><source media="(max-aspect-ratio:1/1)" srcset="./fotos/q-sala2.jpg"><img id="imgHero" src="./fotos/q-sala.jpg" alt="Sala do quarto e sala, com sofá-cama de madeira, tapete e abajur aceso" fetchpriority="high"></picture></div>
   <div class="hero-in">
     <div class="hero-top" id="heroTxt">
       <p class="eyebrow">Centro · Rio de Janeiro</p>
-      <h1>Um apê na Avenida Beira Mar<em>no Centro do Rio</em></h1>
-      <p class="hero-say">Perto do MAM, do Vivo Rio e do VLT, e a um ponto do Aeroporto Santos Dumont.</p>
+      <h1>Avenida Beira Mar<em>no Centro do Rio</em></h1>
+      <p class="hero-say">Um quarto e sala e um quarto suíte, mobiliados e com entradas independentes.</p>
       <div class="cta">
-        <a class="btn btn-main wa" href="#contato"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.5-.1 1.1z"/></svg>Consultar datas</a>
-        <a class="btn btn-glass" href="#planta">Ver planta 3D</a>
+        <a class="btn btn-main" href="#contato"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.5-.1 1.1z"/></svg>Consultar datas</a>
+        <a class="btn btn-glass" href="#espacos">Ver os dois espaços</a>
       </div>
     </div>
   </div>
   <div class="scroll-hint" aria-hidden="true">Role</div>
 </section>
 
-<section id="apto">
+<section id="espacos">
   <div class="wrap">
-    <p class="mark-label rise">O apartamento</p>
-    <div class="apto-grid">
-      <div>
-        <h2 class="big rise">Central, prático e <em>bem localizado</em></h2>
-        <p class="prose rise" style="margin-top:26px">Um apartamento no Centro do Rio de Janeiro, com sala e cozinha integradas por um arco, quarto, quarto suíte e área de serviço com máquina de lavar. Tem ar-condicionado na sala e nos quartos.</p>
-        <p class="prose rise">Fica na Avenida Beira Mar, perto do MAM, do Vivo Rio e do VLT, um ótimo ponto de apoio para quem vem a passeio ou a trabalho.</p>
-      </div>
-      <div>
-        <div class="feats">
-          <div class="feat rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M3 14v-3M21 14v-3M7 10V7a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3"/></svg><div><b>Quarto e quarto suíte</b><span>Dois ambientes para dormir.</span></div></div>
-          <div class="feat rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="8" rx="2"/><path d="M7 16c0 1.500-1 2-1 3.500M12 16v4M17 16c0 1.500 1 2 1 3.500"/></svg><div><b>Ar-condicionado</b><span>Na sala e nos quartos.</span></div></div>
-          <div class="feat rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3v8a2 2 0 0 0 2 2v8M5 3v6M9 3v6M17 3c-2 2-3 5-3 8h3v10"/></svg><div><b>Cozinha integrada</b><span>Ligada à sala por um arco, com bancada e pia.</span></div></div>
-          <div class="feat rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 6.500h.01M11 6.500h.01"/></svg><div><b>Máquina de lavar</b><span>Na área de serviço.</span></div></div>
-          <div class="feat rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0M8 20v1M16 20v1"/></svg><div><b>Banheiro com box de vidro</b><span>No quarto suíte.</span></div></div>
-          <div class="feat rise"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.100 7-11.500A7 7 0 0 0 5 9.500C5 14.900 12 21 12 21z"/><circle cx="12" cy="9.500" r="2.500"/></svg><div><b>Centro do Rio</b><span>Avenida Beira Mar, perto do MAM e do VLT.</span></div></div>
-        </div>
-        <p class="extra rise">A sala tem sofá-cama e mesa com cadeiras dobráveis.</p>
-      </div>
+    <h2 class="big rise" style="max-width:20ch">Dois espaços, <em>cada um com a sua porta</em></h2>
+    <p class="prose rise" style="margin-top:24px">No mesmo endereço, o quarto e sala e o quarto suíte são alugados separadamente. Escolha o que combina com a sua estadia.</p>
+    <div class="duo">
+      <a class="esp rise" href="#quarto-e-sala"><div class="pimg" data-k=".5"><img style="object-position:50% 62%" src="./fotos/q-cozinha.jpg" alt="Cozinha do quarto e sala, com arco e fogão" loading="lazy"></div><div class="tx"><h3>Quarto e sala</h3><p>Sala, cozinha equipada, quarto com cama de casal e banheiro.</p><u>Conhecer o quarto e sala</u></div></a>
+      <a class="esp rise" href="#suite"><div class="pimg" data-k="-.5"><img style="object-position:50% 38%" src="./fotos/s-cafe.jpg" alt="Cantinho do café do quarto suíte" loading="lazy"></div><div class="tx"><h3>Quarto suíte</h3><p>Quarto com ar-condicionado, banheiro próprio e cantinho do café.</p><u>Conhecer o quarto suíte</u></div></a>
     </div>
   </div>
 </section>
 
-<div class="tri" aria-label="Ambientes do apartamento">
-  <figure><div class="pimg" data-k=".5"><img src="./fotos/t/sofa.jpg" alt="Sofá-cama de madeira na sala, sob a janela" loading="lazy"></div><figcaption>A sala</figcaption></figure>
-  <figure><div class="pimg" data-k="-.5"><img src="./fotos/t/quarto1.jpg" alt="Quarto com cama de casal, janela e piso de madeira" loading="lazy"></div><figcaption>O quarto</figcaption></figure>
-  <figure><div class="pimg" data-k=".5"><img src="./fotos/t/cafe.jpg" alt="Cantinho do café no quarto suíte" loading="lazy"></div><figcaption>Cantinho do café</figcaption></figure>
-</div>
-
-<section id="fotos">
+<section id="quarto-e-sala">
   <div class="wrap">
-    <p class="mark-label rise">Fotos</p>
-    <h2 class="big rise">Conheça cada <em>ambiente</em></h2>
-    <div class="tabs rise" id="tabs" role="tablist" aria-label="Filtrar fotos">
-      <button class="tab on" type="button" data-f="todas" role="tab" aria-selected="true">Todas</button>
-      <button class="tab" type="button" data-f="Sala" role="tab" aria-selected="false">Sala</button>
-      <button class="tab" type="button" data-f="Cozinha" role="tab" aria-selected="false">Cozinha</button>
-      <button class="tab" type="button" data-f="Quartos" role="tab" aria-selected="false">Quartos</button>
-      <button class="tab" type="button" data-f="Banheiros" role="tab" aria-selected="false">Banheiros</button>
+    <div class="sp-grid">
+      <div>
+        <h2 class="big rise">Quarto e sala <em>com cozinha completa</em></h2>
+        <p class="prose rise" style="margin-top:24px">A sala tem sofá-cama de madeira, mesa para duas pessoas e um arco que leva ao recanto do fogão. O quarto fica separado, com cama de casal e um armário grande de correr com espelho.</p>
+        <p class="rise"><a class="btn btn-dark" href="#contato" data-esp="Quarto e sala">Consultar o quarto e sala</a></p>
+      </div>
+      <ul class="fl"><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M8 6h.01M11 6h.01"/><rect x="8" y="12" width="8" height="6" rx="1"/></svg><div><b>Cozinha para o dia a dia</b><span>Fogão com forno, frigobar, micro-ondas, cafeteira, panelas, pratos, copos e talheres.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M7 10V7a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3"/></svg><div><b>Cama de casal e sofá-cama</b><span>Um no quarto e outro na sala.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="8" rx="2"/><path d="M7 16c0 1.5-1 2-1 3.500M12 16v4M17 16c0 1.500 1 2 1 3.500"/></svg><div><b>Ar-condicionado</b><span>Na sala e no quarto.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 6.500h.01M11 6.500h.01"/></svg><div><b>Máquina de lavar e varal</b><span>Para estadias mais longas.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0"/></svg><div><b>Banheiro com box de vidro</b><span>Com acesso pelo quarto.</span></div></li></ul>
     </div>
-    <div class="grid" id="grid"></div>
-    <p class="fnote rise">Fotos provisórias, tiradas durante a preparação do apartamento. As imagens definitivas entram assim que o apê estiver finalizado.</p>
+    <div class="grid" data-grid="Quarto e sala"></div>
+    <p class="mais rise"><button class="btn btn-line" type="button" data-todas="Quarto e sala">Ver todas as fotos</button></p>
+  </div>
+</section>
+
+<section id="suite">
+  <div class="wrap">
+    <div class="sp-grid">
+      <div>
+        <h2 class="big rise">Quarto suíte <em>compacto e reservado</em></h2>
+        <p class="prose rise" style="margin-top:24px">Um espaço menor, com entrada só dele. Você chega pelo cantinho do café, passa pelo arco e já está no quarto, com ar-condicionado e banheiro próprio.</p>
+        <p class="rise"><a class="btn btn-dark" href="#contato" data-esp="Quarto suíte">Consultar o quarto suíte</a></p>
+      </div>
+      <ul class="fl"><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18M14.500 12h.01"/></svg><div><b>Entrada independente</b><span>Sem passar pelo quarto e sala.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="8" rx="2"/><path d="M7 16c0 1.5-1 2-1 3.500M12 16v4M17 16c0 1.500 1 2 1 3.500"/></svg><div><b>Ar-condicionado</b><span>No quarto.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0"/></svg><div><b>Banheiro próprio</b><span>Com box de vidro.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 10h2a2.500 2.500 0 0 1 0 5h-2M8 3v3M12 3v3"/></svg><div><b>Cantinho do café</b><span>Cafeteira e xícaras logo na entrada.</span></div></li></ul>
+    </div>
+    <div class="grid g4" data-grid="Quarto suíte"></div>
+    <p class="mais rise"><button class="btn btn-line" type="button" data-todas="Quarto suíte">Ver todas as fotos</button></p>
   </div>
 </section>
 
 <section id="planta">
   <div class="wrap">
-    <p class="mark-label rise">Planta 3D</p>
     <div class="pl-grid">
       <div>
-        <h2 class="big rise">Entre no apê <em>antes de chegar</em></h2>
-        <p class="prose rise" style="margin-top:26px">Gire a planta, aproxime e passeie pela sala, cozinha, quartos e banheiro para ver como tudo se encaixa.</p>
-        <p class="pl-note rise">Planta ilustrativa, com medidas e disposição aproximadas, feita a partir das filmagens do apartamento. A mobília é só uma referência.</p>
+        <h2 class="big rise">Passeie pelos dois <em>antes de chegar</em></h2>
+        <p class="prose rise" style="margin-top:26px">Gire, aproxime e toque em cada ambiente. O quarto e sala e o quarto suíte aparecem separados, cada um com a sua entrada.</p>
+        <p class="pl-note rise">Planta ilustrativa, com medidas e disposição aproximadas, feita a partir das filmagens dos espaços.</p>
         <p class="rise" style="margin-top:26px"><button class="btn btn-main" type="button" id="abrir3d">Abrir a planta 3D</button></p>
       </div>
       <div class="pl-card rise" id="card3d" role="button" tabindex="0" aria-label="Abrir a planta 3D">
-        <svg viewBox="0 0 100 130" aria-hidden="true">
-          <g transform="translate(6 6)">
-            <rect x="0" y="0" width="88" height="117.300" rx="1.500" fill="#0b2128"/>
-            <rect x="0" y="0" width="48" height="64" fill="#e4dccd"/>
-            <rect x="0" y="64" width="48" height="29.300" fill="#ece6da"/>
-            <rect x="0" y="93.300" width="48" height="24" fill="#aaa59b"/>
-            <rect x="48" y="0" width="40" height="53.300" fill="#d9b88f"/>
-            <rect x="48" y="53.300" width="40" height="34.700" fill="#d9b88f"/>
-            <rect x="56" y="88" width="32" height="29.300" fill="#f1efe9"/>
-            <rect x="48" y="88" width="8" height="29.300" fill="#c9c3b6"/>
-            <g fill="none" stroke="#fbf8f1" stroke-width="1.100" stroke-linejoin="round">
-              <path d="M0 0H88V117.300H0Z"/><path d="M48 0V117.300M0 64H48M0 93.300H48M48 53.300H88M48 88H88M56 88V117.300"/>
-            </g>
-            <g stroke="#0b2128" stroke-width="1.500"><path d="M48 13.300V25.300M48 56V68M10.700 64H34.700M10.700 93.300H25.300M61.300 88H73.300"/></g>
-            <g stroke="#e0a070" stroke-width="1.200" stroke-linecap="round"><path d="M12 0H30.700M58.700 0H77.300M12 117.300H26.700M69.300 117.300H78.700M0 13.300V25.300M0 72V85.300M88 60V76"/></g>
-            <g font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="600" font-size="4.200" fill="#14282e" text-anchor="middle">
-              <text x="24" y="34">Sala</text><text x="24" y="81">Cozinha</text><text x="24" y="107" font-size="3.400">Área de serviço</text><text x="68" y="28">Quarto</text><text x="68" y="71" font-size="3.800">Quarto suíte</text><text x="72" y="104" font-size="3.400">Banheiro</text>
-            </g>
-          </g>
-        </svg>
+        <svg viewBox="-4 -4 92 132" aria-hidden="true"><rect x="0" y="12" width="36" height="50" fill="#e4dccd" stroke="#fbf8f1" stroke-width="1.1"/><rect x="23" y="0" width="13" height="12" fill="#ece6da" stroke="#fbf8f1" stroke-width="1.1"/><rect x="36" y="50" width="16" height="12" fill="#e4dccd" stroke="#fbf8f1" stroke-width="1.1"/><rect x="36" y="12" width="30" height="38" fill="#d9b88f" stroke="#fbf8f1" stroke-width="1.1"/><rect x="66" y="12" width="18" height="15" fill="#bcb7ac" stroke="#fbf8f1" stroke-width="1.1"/><rect x="66" y="27" width="18" height="23" fill="#f1efe9" stroke="#fbf8f1" stroke-width="1.1"/><rect x="16" y="76" width="28" height="30" fill="#d9b88f" stroke="#fbf8f1" stroke-width="1.1"/><rect x="16" y="106" width="20" height="18" fill="#d9b88f" stroke="#fbf8f1" stroke-width="1.1"/><rect x="44" y="76" width="19" height="26" fill="#f1efe9" stroke="#fbf8f1" stroke-width="1.1"/><g stroke="#0b2128" stroke-width="1.7"><path d="M36 51.500V60.500M24 12H33.500M38 50H46.500M66 15V23M66 29.500V37M24 106H34M44 93V100.500"/></g><g stroke="#e0a070" stroke-width="1.4" stroke-linecap="round"><path d="M7 12H19M24.500 0H34.500M45 12H58M68 12H82M84 30V36M23 76H35M52 76H58"/></g><g stroke="#e0a070" stroke-width="2.200"><path d="M39.500 62H48M19 124H27.500"/></g><g font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="600" fill="#14282e" text-anchor="middle" font-size="4"><text x="18" y="40">Sala</text><text x="29.5" y="7.5" font-size="2.900">Cozinha</text><text x="51" y="32">Quarto</text><text x="75" y="41" font-size="3.200">Banheiro</text><text x="75" y="20.5" font-size="3.200">Varal</text><text x="30" y="91">Quarto</text><text x="26" y="116" font-size="3.400">Café</text><text x="53.5" y="90" font-size="3.200">Banheiro</text></g><g font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="600" fill="#e9d3a8" font-size="4.600"><text x="0" y="69.500">Quarto e sala</text><text x="40" y="115">Quarto suíte</text></g></svg>
         <button class="btn btn-glass" type="button" tabindex="-1">Abrir em 3D</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <h2 class="big rise">Como funciona <em>o aluguel</em></h2>
+    <div class="modo">
+      <div class="rise">
+        <h3>Por temporada</h3>
+        <p class="qd">Até o fim de fevereiro de 2027</p>
+        <ul>
+          <li><b>Mínimo de 5 dias</b> em qualquer um dos espaços.</li>
+          <li>Você manda pelo WhatsApp <b>as datas que quer</b>.</li>
+          <li>A Suze confere e <b>responde com o valor</b>.</li>
+        </ul>
+      </div>
+      <div class="rise">
+        <h3>Anual</h3>
+        <p class="qd">A partir de 1º de março de 2027, se o apartamento não for vendido</p>
+        <ul>
+          <li>Cada espaço é alugado separado, <b>mobiliado, do jeito que está nas fotos</b>.</li>
+          <li><b>Condomínio, luz, gás, água e internet</b> já incluídos no valor.</li>
+          <li>Valores direto com a Suze.</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -388,8 +412,7 @@ footer b{color:#fff;font-weight:600}
 
 <section id="perto">
   <div class="wrap">
-    <p class="mark-label rise">Por perto</p>
-    <h2 class="big rise" style="max-width:18ch">O Centro do Rio a <em>poucos passos</em></h2>
+    <h2 class="big rise" style="max-width:18ch">Perto do MAM, do Vivo Rio <em>e do VLT</em></h2>
     <div class="near">
       <div class="nr rise">
         <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V10M9 21V10M15 21V10M19 21V10M2 10l10-6 10 6z"/></svg>
@@ -409,12 +432,11 @@ footer b{color:#fff;font-weight:600}
 
 <section id="local">
   <div class="wrap">
-    <p class="mark-label rise">Localização</p>
     <div class="loc">
       <div>
         <h2 class="big rise" style="font-size:clamp(32px,4.6vw,54px)">Centro, <em>Rio de Janeiro</em></h2>
         <p class="addr rise">Avenida Beira Mar, Centro<br>Rio de Janeiro, RJ</p>
-        <p class="prose rise">Perto do MAM, do Vivo Rio e do VLT Antônio Carlos, e a um ponto do VLT do Aeroporto Santos Dumont. O número do apartamento é combinado direto com a Suze no momento da reserva.</p>
+        <p class="prose rise">O número do apartamento é passado pela Suze na confirmação da reserva.</p>
       </div>
       <div class="mapa rise">
         <svg class="mgrid" viewBox="0 0 600 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g stroke="rgba(255,255,255,.08)" stroke-width="1"><path d="M0 70H600M0 140H600M0 210H600M0 280H600M0 350H600M100 0V420M200 0V420M300 0V420M400 0V420M500 0V420"/></g><path d="M-20 300L620 120" stroke="rgba(233,211,168,.25)" stroke-width="10" fill="none"/></svg>
@@ -430,12 +452,23 @@ footer b{color:#fff;font-weight:600}
 <section id="contato">
   <div class="wrap">
     <div class="fim">
-      <p class="mark-label rise" style="justify-content:center">Reservas</p>
-      <h2 class="rise">Vamos <em>combinar as datas?</em></h2>
-      <p class="rise">Chame a Suze no WhatsApp para consultar datas e valores. O aluguel é por temporada até o fim de fevereiro de 2027. A partir de 1º de março, o apartamento passa a ser alugado completo, por ano.</p>
-      <p class="row rise">
-        <a class="btn btn-dark wa" id="waFim" href="#contato"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.5-.1 1.1z"/></svg>Falar com a Suze</a>
-      </p>
+            <h2 class="rise">Vamos <em>combinar as datas?</em></h2>
+      <p class="rise">Escolha o espaço e as datas. O pedido abre pronto no WhatsApp da Suze, e ela responde com o valor.</p>
+      <form class="pedido rise" id="pedido" novalidate>
+        <fieldset><legend>Qual espaço?</legend>
+          <div class="opt">
+            <label><input type="radio" name="esp" value="Quarto e sala" checked><span>Quarto e sala</span></label>
+            <label><input type="radio" name="esp" value="Quarto suíte"><span>Quarto suíte</span></label>
+          </div>
+        </fieldset>
+        <div class="dts">
+          <div><label class="lb" for="dIn">Chegada</label><input type="date" id="dIn" max="2027-02-23"></div>
+          <div><label class="lb" for="dOut">Saída</label><input type="date" id="dOut" max="2027-02-28"></div>
+        </div>
+        <p class="aviso" id="aviso" role="status">Mínimo de 5 dias. Temporada até o fim de fevereiro de 2027.</p>
+        <button class="btn btn-dark" type="submit"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.1c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.2.5.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 .9c.3.1.5.2.5.3.1.1.1.5-.1 1.1z"/></svg>Enviar pelo WhatsApp</button>
+      </form>
+      <p class="row rise" style="margin:22px auto 0"><a class="btn btn-line wa" href="#contato">Só quero tirar uma dúvida</a></p>
     </div>
   </div>
 </section>
@@ -454,10 +487,10 @@ footer b{color:#fff;font-weight:600}
   <div class="lb-bot"><span id="lbCount"></span></div>
 </div>
 
-<div id="viewer" role="dialog" aria-modal="true" aria-label="Planta 3D do apartamento">
+<div id="viewer" role="dialog" aria-modal="true" aria-label="Planta 3D dos dois espaços">
   <div id="vHost"></div>
   <div class="v-top">
-    <div><b>Planta 3D</b><small>Apartamento no Centro do Rio</small></div>
+    <div><b>Planta 3D</b><small>Avenida Beira Mar, Centro do Rio</small></div>
     <button id="vClose" type="button" aria-label="Fechar a planta 3D">×</button>
   </div>
   <p id="vDica">Arraste para girar · pinça para aproximar</p>
@@ -473,19 +506,28 @@ footer b{color:#fff;font-weight:600}
 <script>
 /* ===== WhatsApp da Suze (DDI + DDD + número, só dígitos) ===== */
 var WA_NUM = '5521993546737';
-/* [arquivo, grupo, rótulo] */
+/* [arquivo, espaço, rótulo, aparece na grade, classe] */
+var A = 'Quarto e sala', B = 'Quarto suíte';
 var FOTOS = [
-  ['sala','Sala','Sala'],
-  ['sofa','Sala','Sofá-cama'],
-  ['entrada','Sala','Entrada'],
-  ['cozinha','Cozinha','Cozinha'],
-  ['pia','Cozinha','Pia e cafeteira'],
-  ['quarto1','Quartos','Quarto'],
-  ['quarto2','Quartos','Quarto'],
-  ['armario','Quartos','Armário com espelho'],
-  ['cafe','Quartos','Cantinho do café'],
-  ['banho1','Banheiros','Banheiro'],
-  ['banho2','Banheiros','Banheiro']
+  ['q-sala',A,'Sala',1,'largo'],
+  ['q-mesa',A,'Mesa para dois',1],
+  ['q-quarto',A,'Quarto',1],
+  ['q-armario',A,'Armário com espelho',1],
+  ['q-cozinha',A,'Cozinha',1],
+  ['q-copa',A,'Frigobar e micro-ondas',1],
+  ['q-pia',A,'Bancada e pia',1],
+  ['q-banho',A,'Banheiro',1],
+  ['q-sala2',A,'Sala vista da janela',0],
+  ['q-fogao',A,'Fogão com forno',1,'so-m'],
+  ['q-louca',A,'Pratos e copos',0],
+  ['q-panelas',A,'Panelas',0],
+  ['q-talheres',A,'Talheres',0],
+  ['q-cortina',A,'Janela do quarto',0],
+  ['s-cama',B,'Cama e ar-condicionado',1],
+  ['s-cafe',B,'Cantinho do café',1],
+  ['s-banho',B,'Banheiro',1],
+  ['s-pia',B,'Pia e espelho',1],
+  ['s-box',B,'Box de vidro',0]
 ];
 function src(id, w){ return (w <= 720 ? './fotos/t/' : './fotos/') + id + '.jpg'; }
 </script>
@@ -494,12 +536,8 @@ function src(id, w){ return (w <= 720 ? './fotos/t/' : './fotos/') + id + '.jpg'
   var $ = function(s,r){return (r||document).querySelector(s)};
   var $$ = function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   function wa(msg){ return 'https://wa.me/' + WA_NUM + '?text=' + encodeURIComponent(msg); }
-  var MSG = 'Olá, Suze! Vi o site do apartamento na Avenida Beira Mar e queria consultar datas e valores.';
+  var MSG = 'Olá, Suze! Vi o site da Avenida Beira Mar e queria tirar uma dúvida.';
   $$('a.wa').forEach(function(a){ a.href = wa(MSG); a.target = '_blank'; a.rel = 'noopener'; });
-
-  /* ----- fotos: capa e faixa ----- */
-  $('#imgHero').src = src('sala', 1440);
-  $('#imgHeroBg').src = src('sala', 720);
 
   /* ----- menu ----- */
   var nav = $('#nav'), bur = $('#burger'), bar = $('#bar');
@@ -508,13 +546,13 @@ function src(id, w){ return (w <= 720 ? './fotos/t/' : './fotos/') + id + '.jpg'
   $$('#nav a').forEach(function(a){ a.addEventListener('click', fecha); });
 
   /* ----- scroll: barra, progresso, parallax ----- */
-  var heroImg = $('#heroImg'), heroTxt = $('#heroTxt'), prog = $('#prog'), hero = $('#hero'), tri = $('.tri'), triImgs = $$('.tri .pimg');
+  var heroImg = $('#heroImg'), heroTxt = $('#heroTxt'), prog = $('#prog'), hero = $('#hero'), pims = $$('.pimg'), fab = $('.wa-fab');
   var reduz = window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   var tick = false;
   function frame(){
     tick = false;
     var y = window.scrollY || 0, hh = hero.offsetHeight;
-    bar.classList.toggle('solid', y > 40);
+    bar.classList.toggle('solid', y > 40); fab.classList.toggle('on', y > hh * .6);
     var max = document.documentElement.scrollHeight - innerHeight;
     prog.style.width = (max > 0 ? Math.min(100, y / max * 100) : 0) + '%';
     if (!reduz) {
@@ -523,11 +561,12 @@ function src(id, w){ return (w <= 720 ? './fotos/t/' : './fotos/') + id + '.jpg'
         heroTxt.style.transform = 'translate3d(0,' + (y * 0.12).toFixed(1) + 'px,0)';
         heroTxt.style.opacity = Math.max(0, 1 - y / (hh * 0.75)).toFixed(2);
       }
-      var r = tri.getBoundingClientRect();
-      if (r.bottom > -100 && r.top < innerHeight + 100) {
-        var p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-        triImgs.forEach(function(im){ var k = parseFloat(im.getAttribute('data-k')) || .5; im.style.transform = 'translate3d(0,' + (p * -70 * k).toFixed(1) + 'px,0)'; });
-      }
+      pims.forEach(function(im){
+        var r = im.parentNode.getBoundingClientRect();
+        if (r.bottom < -100 || r.top > innerHeight + 100) return;
+        var p = (r.top + r.height / 2 - innerHeight / 2) / innerHeight, k = parseFloat(im.getAttribute('data-k')) || .5;
+        im.style.transform = 'translate3d(0,' + (Math.max(-1, Math.min(1, p)) * -80 * k).toFixed(1) + 'px,0)';
+      });
     }
   }
   function req(){ if (!tick) { tick = true; requestAnimationFrame(frame); } }
@@ -546,31 +585,27 @@ function src(id, w){ return (w <= 720 ? './fotos/t/' : './fotos/') + id + '.jpg'
   revela();
 
   /* ----- galeria + lightbox ----- */
-  var grid = $('#grid'), lista = [], atual = 0;
+  var atual = 0;
   FOTOS.forEach(function(f, i){
+    if (!f[3]) return;
     var b = document.createElement('button');
-    b.type = 'button'; b.className = 'ph'; b.setAttribute('data-g', f[1]); b.setAttribute('data-i', i);
+    b.type = 'button'; b.className = 'ph' + (f[4] ? ' ' + f[4] : '');
     b.setAttribute('aria-label', 'Ampliar foto: ' + f[2]);
-    b.innerHTML = '<img loading="lazy" referrerpolicy="no-referrer" alt="' + f[2] + ' do apartamento" src="' + src(f[0], 720) + '"><span>' + f[2] + '</span>';
+    b.innerHTML = '<img loading="lazy" alt="' + f[2] + ', ' + f[1].toLowerCase() + '" src="' + src(f[0], f[4] === 'largo' ? 1440 : 720) + '"><span>' + f[2] + '</span>';
     b.addEventListener('click', function(){ abreLb(i); });
-    grid.appendChild(b);
+    $('[data-grid="' + f[1] + '"]').appendChild(b);
   });
-  $$('.tab').forEach(function(t){
-    t.addEventListener('click', function(){
-      var f = t.getAttribute('data-f');
-      $$('.tab').forEach(function(x){ var on = x === t; x.classList.toggle('on', on); x.setAttribute('aria-selected', on ? 'true' : 'false'); });
-      $$('.ph', grid).forEach(function(p){ p.hidden = !(f === 'todas' || p.getAttribute('data-g') === f); });
-    });
-  });
+  $$('[data-todas]').forEach(function(b){ b.addEventListener('click', function(){ abreLb(doEspaco(b.getAttribute('data-todas'))[0]); }); });
+  function doEspaco(e){ var v = []; FOTOS.forEach(function(f, i){ if (f[1] === e) v.push(i); }); return v; }
   var lb = $('#lb'), lbPic = $('#lbPic'), lbCap = $('#lbCap'), lbCount = $('#lbCount'), lbFoco = null;
-  function visiveis(){ return $$('.ph', grid).filter(function(p){ return !p.hidden; }).map(function(p){ return parseInt(p.getAttribute('data-i'), 10); }); }
+  function visiveis(){ return doEspaco(FOTOS[atual][1]); }
   function mostra(i){
     atual = i; var f = FOTOS[i], v = visiveis(), pos = v.indexOf(i);
     lbPic.style.opacity = 0;
     lbPic.onload = function(){ lbPic.style.opacity = 1; };
-    lbPic.alt = f[2] + ' do apartamento';
+    lbPic.alt = f[2];
     lbPic.src = src(f[0], 1440);
-    lbCap.textContent = f[2];
+    lbCap.textContent = f[1] + ' · ' + f[2];
     lbCount.textContent = (pos + 1) + ' de ' + v.length;
     if (lbPic.complete && lbPic.naturalWidth) lbPic.style.opacity = 1;
   }
@@ -590,6 +625,33 @@ function src(id, w){ return (w <= 720 ? './fotos/t/' : './fotos/') + id + '.jpg'
       else if (e.key === 'ArrowRight') passo(1);
       else if (e.key === 'ArrowLeft') passo(-1);
     }
+  });
+
+  /* ----- pedido de datas ----- */
+  var dIn = $('#dIn'), dOut = $('#dOut'), aviso = $('#aviso'), AV = aviso.textContent;
+  function iso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
+  function soma(v, n){ var p = v.split('-'); return iso(new Date(+p[0], p[1] - 1, +p[2] + n)); }
+  function br(v){ return v.split('-').reverse().join('/'); }
+  function dias(a, b){ var x = a.split('-'), y = b.split('-'); return Math.round((Date.UTC(+y[0], y[1] - 1, +y[2]) - Date.UTC(+x[0], x[1] - 1, +x[2])) / 864e5); }
+  var hoje = iso(new Date()); dIn.min = hoje; dOut.min = soma(hoje, 5);
+  function erro(t){ aviso.textContent = t; aviso.classList.add('erro'); return false; }
+  function confere(){
+    aviso.classList.remove('erro'); aviso.textContent = AV;
+    if (dIn.value) dOut.min = soma(dIn.value, 5);
+    if (!dIn.value || !dOut.value) return erro('Escolha a data de chegada e a de saída.');
+    if (dIn.value < hoje) return erro('A data de chegada já passou.');
+    var n = dias(dIn.value, dOut.value);
+    if (n < 5) return erro('O mínimo é de 5 dias. Escolha uma saída a partir de ' + br(soma(dIn.value, 5)) + '.');
+    if (dOut.value > '2027-02-28') return erro('A temporada vai até 28/02/2027. Para aluguel anual a partir de março, use o botão de dúvida abaixo.');
+    aviso.textContent = br(dIn.value) + ' a ' + br(dOut.value) + ', ' + n + ' dias.';
+    return true;
+  }
+  [dIn, dOut].forEach(function(i){ i.addEventListener('change', function(){ if (dIn.value && dOut.value) confere(); else if (dIn.value) dOut.min = soma(dIn.value, 5); }); });
+  $$('[data-esp]').forEach(function(a){ a.addEventListener('click', function(){ var v = a.getAttribute('data-esp'); $$('[name=esp]').forEach(function(r){ r.checked = r.value === v; }); }); });
+  $('#pedido').addEventListener('submit', function(e){
+    e.preventDefault(); if (!confere()) return;
+    var esp = $('[name=esp]:checked').value;
+    window.open(wa('Olá, Suze! Vi o site da Avenida Beira Mar e queria o valor do ' + esp.toLowerCase() + ', de ' + br(dIn.value) + ' a ' + br(dOut.value) + ' (' + dias(dIn.value, dOut.value) + ' dias).'), '_blank', 'noopener');
   });
 
   /* ----- planta 3D ----- */
@@ -623,7 +685,7 @@ function src(id, w){ return (w <= 720 ? './fotos/t/' : './fotos/') + id + '.jpg'
     if (plan) { go(); return; }
     if (carregando) return;
     carregando = true; viewer.classList.remove('falhou');
-    import('./planta3d.js?v=1').then(function(m){
+    import('./planta3d.js?v=2').then(function(m){
       try { plan = m.criar(host); monta(); go(); }
       catch (e) { falha(e); }
       carregando = false;
