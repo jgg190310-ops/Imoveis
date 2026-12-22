@@ -685,7 +685,7 @@ function src(id, w){ return (w <= 720 ? './fotos/t/' : './fotos/') + id + '.jpg'
     if (plan) { go(); return; }
     if (carregando) return;
     carregando = true; viewer.classList.remove('falhou');
-    import('./planta3d.js?v=2').then(function(m){
+    import('./planta3d.js?v=3').then(function(m){
       try { plan = m.criar(host); monta(); go(); }
       catch (e) { falha(e); }
       carregando = false;

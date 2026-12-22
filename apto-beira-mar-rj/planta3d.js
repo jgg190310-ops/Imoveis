@@ -351,8 +351,8 @@ export function criar(host, labelsHost) {
     const o = new CSS2DObject(d); o.position.set(x, y, z); scene.add(o); return d;
   }
   for (const a of AMBIENTES) if (!a.grupo) rotulos[a.id] = rotulo(a.nome, a.c[0], 0.05, a.c[1]);
-  rotulo('Entrada do quarto e sala', 4.4, 0.9, 6.7, 'entrada');
-  rotulo('Entrada da suíte', 2.3, 0.9, 12.95, 'entrada');
+  rotulo('Entrada', 4.4, 0.4, 6.6, 'entrada');
+  rotulo('Entrada', 2.3, 0.4, 12.9, 'entrada');
 
 
   // ----- câmera -----
@@ -434,7 +434,7 @@ export function criar(host, labelsHost) {
     for (const r of ventiladores) r.rotation.y += dt * 2.4;
     for (const e of exteriores) {
       dir.set(camera.position.x - e.c[0], 0, camera.position.z - e.c[1]);
-      const fora = dir.x * e.n[0] + dir.z * e.n[1] > 0.4 && camera.position.y < 21;
+      const fora = dir.x * e.n[0] + dir.z * e.n[1] > 0.4 && camera.position.y < 23.2;
       const alvo = fora ? 0.06 : 1;
       e.f += (alvo - e.f) * Math.min(1, dt * 8);
       for (const [m, base] of e.mats) { m.opacity = base * e.f; if (base === 1) m.depthWrite = e.f > 0.9; }
