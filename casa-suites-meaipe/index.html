@@ -3,11 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Casa &amp; Suítes em Meaípe — Guarapari, ES</title>
+<title>Surf Vibes Hospedagem · Meaípe, Guarapari ES</title>
+<link rel="icon" type="image/png" href="img/icone-180.png">
+<link rel="apple-touch-icon" href="img/icone-180.png">
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
-<meta name="description" content="Casa completa e suítes em frente ao mar de Meaípe, Guarapari. Pacotes de Réveillon 2027 e diárias no verão.">
-<meta property="og:title" content="Casa &amp; Suítes em Meaípe · Guarapari">
+<meta name="description" content="Surf Vibes Hospedagem: casa completa e suítes em frente ao mar de Meaípe, Guarapari. Pacotes de Réveillon 2027 e diárias no verão.">
+<meta property="og:title" content="Surf Vibes Hospedagem · Meaípe, Guarapari">
 <meta property="og:description" content="Em frente ao mar de Meaípe. Pacotes de Réveillon e diárias no verão 2027.">
 <meta property="og:image" content="https://img.olx.com.br/images/90/907654691446233.jpg">
 <meta name="theme-color" content="#0c2f3a">
@@ -264,6 +266,26 @@ img.cb,figure img.cb,div img.cb{position:absolute;left:0;width:100%;height:162%;
 img.cbp,div img.cbp{position:absolute;left:0;width:100%;height:190%;top:-45%;object-fit:cover}
 .lb img.cb-lb{clip-path:inset(19.5% 0 18.5% 0);transform:scale(1.42)}
 
+/* ---------- LOGO ---------- */
+.marca-logo{flex-direction:row;align-items:center;gap:12px}
+.marca-logo img{width:46px;height:46px;border-radius:50%;box-shadow:0 4px 16px rgba(12,47,58,.25)}
+.marca-logo i{font-style:normal;display:flex;flex-direction:column;gap:3px}
+.marca-logo b{font-family:'Jost',sans-serif;font-weight:500;font-size:1.02rem;letter-spacing:.14em;white-space:nowrap}
+.marca-logo span{font-size:.56rem;letter-spacing:.36em}
+.glassbar.solida .marca-logo span{color:var(--mar)}
+.logo-rodape{width:260px;height:auto;margin:0 auto 22px;border-radius:6px}
+
+/* ---------- QUARTOS EM FOTO ---------- */
+.dormir{background:var(--areia-2)}
+.dorm{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+.dorm figure{position:relative;overflow:hidden;cursor:zoom-in;height:clamp(380px,40vw,520px);background:#ddd}
+.dorm .g7{grid-column:span 7}.dorm .g5{grid-column:span 5}
+.dorm img{position:absolute;left:0;top:-7%;width:100%;height:114%;object-fit:cover;will-change:transform}
+.dorm figure::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,rgba(8,31,39,.78))}
+.dorm figcaption{position:absolute;z-index:2;left:26px;right:26px;bottom:22px;color:#fff}
+.dorm figcaption b{display:block;font-family:'Cormorant Garamond',serif;font-size:1.8rem;font-weight:400;line-height:1.15}
+.dorm figcaption span{font-size:.92rem;color:rgba(255,255,255,.88)}
+
 /* ---------- REVEAL ---------- */
 .rv{opacity:0;transform:translateY(34px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
 .rv.on{opacity:1;transform:none}
@@ -285,6 +307,11 @@ img.cbp,div img.cbp{position:absolute;left:0;width:100%;height:190%;top:-45%;obj
   .gal figure.largo{grid-column:span 2}
   .rolar{display:none}
 }
+@media (max-width:760px){
+  .dorm{grid-template-columns:1fr;gap:12px}
+  .dorm .g7,.dorm .g5{grid-column:auto}
+  .dorm figure{height:auto;aspect-ratio:4/3}.dorm figure.g5{aspect-ratio:4/5}
+}
 @media (max-width:560px){
   .quartos{grid-template-columns:1fr}
   .com-grid{grid-template-columns:repeat(2,1fr)}
@@ -292,7 +319,7 @@ img.cbp,div img.cbp{position:absolute;left:0;width:100%;height:190%;top:-45%;obj
   .pc{padding:18px 8px}.pc b{font-size:1.05rem}.pc span{font-size:.56rem;letter-spacing:.08em}
   .capa-acoes .btn{flex:1 1 100%;justify-content:center}
   .capa-txt{padding-bottom:104px}
-  .marca b{font-size:1.05rem;letter-spacing:.16em}
+  .marca-logo b{font-size:.95rem}
   .mapa{height:340px}
   .lb .ant,.lb .prox{width:44px;height:44px;top:auto;bottom:60px;transform:none}
 }
@@ -303,10 +330,11 @@ img.cbp,div img.cbp{position:absolute;left:0;width:100%;height:190%;top:-45%;obj
 <div class="aviso" role="note"><span>PRÉVIA NÃO AUTORIZADA · Site demonstrativo, sem vínculo oficial com Josie Lyrio. Fotos e textos do imóvel pertencem aos titulares. Layout, design e código © João Gabriel Geo – reprodução proibida sem autorização (Lei 9.610/98)</span></div>
 
 <header class="glassbar" id="barra">
-  <a href="#inicio" class="marca"><b>Meaípe</b><span>Casa &amp; Suítes</span></a>
+  <a href="#inicio" class="marca marca-logo"><img src="img/logo-simbolo.png" alt="" width="46" height="46"><i><b>Surf Vibes</b><span>Hospedagem</span></i></a>
   <nav class="menu">
     <a href="#mar">O mar</a>
     <a href="#acomodacoes">Acomodações</a>
+    <a href="#quartos">Quartos</a>
     <a href="#galeria">Galeria</a>
     <a href="#localizacao">Localização</a>
     <a href="#" class="btn-barra js-zap" data-msg="Olá! Vi o site e quero saber da disponibilidade em Meaípe.">Reservar</a>
@@ -316,7 +344,8 @@ img.cbp,div img.cbp{position:absolute;left:0;width:100%;height:190%;top:-45%;obj
 <nav class="gaveta" id="gaveta">
   <a href="#mar">O mar</a>
   <a href="#acomodacoes">Acomodações</a>
-  <a href="#galeria">Galeria</a>
+  <a href="#quartos">Quartos</a>
+    <a href="#galeria">Galeria</a>
   <a href="#localizacao">Localização</a>
   <a href="#" class="cta js-zap" data-msg="Olá! Vi o site e quero saber da disponibilidade em Meaípe.">Reservar</a>
 </nav>
@@ -324,7 +353,7 @@ img.cbp,div img.cbp{position:absolute;left:0;width:100%;height:190%;top:-45%;obj
 <section class="capa" id="inicio">
   <div class="capa-img" data-px="0.35"><img class="cbp" src="https://img.olx.com.br/images/90/907654691446233.jpg" alt="Praia de Meaípe, Guarapari" fetchpriority="high"></div>
   <div class="capa-txt">
-    <div class="olho rv">Guarapari · Espírito Santo</div>
+    <div class="olho rv">Surf Vibes Hospedagem · Guarapari, ES</div>
     <h1 class="rv d1">Em frente ao mar<br>de <em>Meaípe</em></h1>
     <p class="rv d2">Casa completa e suítes a poucos passos da areia. Réveillon 2027 e verão inteiro no litoral mais charmoso de Guarapari.</p>
     <div class="capa-acoes rv d3">
@@ -420,6 +449,22 @@ img.cbp,div img.cbp{position:absolute;left:0;width:100%;height:190%;top:-45%;obj
   </div>
 </section>
 
+<section class="sec dormir" id="quartos">
+  <div class="wrap">
+    <div class="titulo">
+      <div class="olho rv">Os quartos</div>
+      <h2 class="rv d1">Acorda e vai pro <em>mar</em></h2>
+      <div class="fio rv d1"></div>
+    </div>
+    <div class="dorm">
+      <figure class="g7 rv" data-foto="img/quarto-amarelo.jpg"><img data-px2="0.05" src="img/quarto-amarelo.jpg" alt="Quarto amarelo" loading="lazy"><figcaption><b>Quarto amarelo</b><span>Duas camas de casal e ventilador</span></figcaption></figure>
+      <figure class="g5 rv" data-foto="img/quarto-verde.jpg"><img data-px2="0.05" src="img/quarto-verde.jpg" alt="Quarto verde" loading="lazy" style="object-position:50% 60%"><figcaption><b>Quarto verde</b><span>Cama de casal, frigobar e banheiro</span></figcaption></figure>
+      <figure class="g5 rv" data-foto="img/quarto-lilas.jpg"><img data-px2="0.05" src="img/quarto-lilas.jpg" alt="Quarto lilás" loading="lazy" style="object-position:50% 75%"><figcaption><b>Quarto lilás</b><span>Beliche, cama de solteiro e ventilador</span></figcaption></figure>
+      <figure class="g7 rv" data-foto="img/quarto-azul.jpg"><img data-px2="0.05" src="img/quarto-azul.jpg" alt="Quarto azul" loading="lazy"><figcaption><b>Quarto azul</b><span>Cama de casal, beliche e ventilador</span></figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section class="sec piscina">
   <div class="wrap pis-grid">
     <div>
@@ -496,7 +541,7 @@ img.cbp,div img.cbp{position:absolute;left:0;width:100%;height:190%;top:-45%;obj
 </section>
 
 <footer>
-  <div class="marca"><b style="color:#fff">Meaípe</b><span style="color:var(--dourado)">Casa &amp; Suítes</span></div>
+  <img class="logo-rodape" src="img/logo.png" alt="Surf Vibes Hospedagem" width="260" height="120" loading="lazy">
   Rua Izaltino Alves de Souza · Meaípe · Guarapari · ES<br>
   Site criado por João Gabriel Geo · Layout e código © João Gabriel Geo
 </footer>
@@ -517,20 +562,30 @@ img.cbp,div img.cbp{position:absolute;left:0;width:100%;height:190%;top:-45%;obj
 /* ===== CONFIG ===== */
 const WHATSAPP = ''; // número da Josie com DDI+DDD, ex.: 5527999999999
 
+// 4º campo true = já aparece na seção "Os quartos" (entra só na foto ampliada)
 const FOTOS = [
   ['90/907654691446233','Praia de Meaípe','alto'],
   ['88/885693452403133','Águas de Meaípe','alto'],
-  ['83/830607696383934','Quarto','largo'],
   ['89/893687578081567','Piscinas naturais','alto'],
-  ['85/852606210888491','Sala',''],
-  ['79/792666332010516','Quarto',''],
+  ['img/jardim.jpg','Jardim','alto'],
+  ['img/quarto-amarelo.jpg','Quarto amarelo','',true],
+  ['img/quarto-amarelo-2.jpg','Quarto amarelo','alto'],
+  ['img/quarto-verde.jpg','Quarto verde','',true],
+  ['img/quarto-verde-2.jpg','Quarto verde','alto'],
+  ['img/quarto-lilas.jpg','Quarto lilás','',true],
+  ['img/quarto-lilas-2.jpg','Quarto lilás','alto'],
+  ['img/quarto-lilas-3.jpg','Quarto lilás','alto'],
+  ['img/quarto-azul.jpg','Quarto azul','',true],
+  ['83/830607696383934','Quarto','largo'],
+  ['85/852606210888491','Varanda','alto'],
+  ['79/792666332010516','Quarto','alto'],
   ['87/879630212059294','Quarto','largo'],
   ['81/811695695082332','Quarto',''],
   ['84/849626091169515','Quarto com sala',''],
   ['78/788616571427599','Fachada','largo'],
 ];
 const MAR = ['90/907654691446233','88/885693452403133','89/893687578081567'];
-const src = id => 'https://img.olx.com.br/images/' + id + '.jpg';
+const src = id => id.startsWith('img/') ? id : 'https://img.olx.com.br/images/' + id + '.jpg';
 
 /* ===== WhatsApp ===== */
 document.querySelectorAll('.js-zap').forEach(a=>{
@@ -542,6 +597,7 @@ document.querySelectorAll('.js-zap').forEach(a=>{
 /* ===== Galeria ===== */
 const gal = document.getElementById('gal');
 FOTOS.forEach((f,i)=>{
+  if(f[3]) return;
   const fig = document.createElement('figure');
   fig.className = 'rv ' + (f[2]||'');
   fig.dataset.idx = i;
@@ -552,6 +608,10 @@ FOTOS.forEach((f,i)=>{
 document.querySelectorAll('.mar-fotos figure').forEach(fig=>{
   const id = fig.querySelector('img').src.match(/images\/(\d+\/\d+)/)[1];
   fig.dataset.idx = FOTOS.findIndex(f=>f[0]===id);
+});
+
+document.querySelectorAll('[data-foto]').forEach(fig=>{
+  fig.dataset.idx = FOTOS.findIndex(f=>f[0]===fig.dataset.foto);
 });
 
 /* ===== Lightbox ===== */
