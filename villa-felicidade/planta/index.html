@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>Planta 3D — Pousada Villa Felicidade, Meaípe</title>
-<meta name="description" content="Planta 3D interativa dos imóveis do Oswaldo: o sítio Villa Felicidade, em Guarapari, com treze suítes, piscina e lago, e a casa de praia de frente para o mar.">
+<meta name="description" content="Planta 3D interativa do sítio Villa Felicidade, em Guarapari, com treze suítes, piscina e lagoas, e a casa do sítio.">
 <meta name="theme-color" content="#0f3a2f">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230f3a2f'/%3E%3Cg fill='none' stroke='%23e3b45c' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M8 30h32'/%3E%3Cpath d='M12 30V19l12-8 12 8v11'/%3E%3Cpath d='M8 36c3 0 3-2 6-2s3 2 6 2 3-2 6-2 3 2 6 2 3-2 6-2'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1577,6 +1577,8 @@ scene.fog.near = 95; scene.fog.far = 230;
 Object.assign(sol.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, near: 1, far: 120 });
 sol.position.set(18, 34, 26); sol.shadow.camera.updateProjectionMatrix();
 
+// casa de praia fora do site por enquanto (o Oswaldo pediu para focar no sitio); apague esta linha para ela voltar
+CASAS.splice(CASAS.findIndex(c => c.id === 'casa-praia'), 1);
 let DEF = CASAS[0], AMB = [];
 const rotulos = [];
 function limpar() {
