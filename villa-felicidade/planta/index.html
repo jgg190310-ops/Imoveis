@@ -220,6 +220,19 @@ body.noite .nota{color:#dfe9ec;background:rgba(10,31,37,.5);border-color:rgba(25
 <p class="nota" id="nota"></p>
 
 <div id="carregando"><div><b>Villa Felicidade</b><i></i></div></div>
+<script>
+/* sem suporte a 3D (ou se o modelo nao abrir), mostra a imagem em vez de carregar para sempre */
+(function(){
+  var c=document.getElementById('carregando'),feito=false;
+  function semTresD(){
+    if(feito||c.classList.contains('fora'))return;feito=true;
+    c.innerHTML='<div style="padding:24px;max-width:640px;color:#fff;font:400 18px/1.55 system-ui,sans-serif"><img src="capa.webp" alt="Imagem do modelo 3D do sítio" style="display:block;width:100%;height:auto;margin-bottom:22px"><p style="margin:0 0 22px">Este navegador não abriu o modelo em 3D. Tente pelo Chrome ou pelo Safari do celular.</p><a href="../" style="display:inline-block;padding:14px 28px;border-radius:99px;background:#f3ad74;color:#0c3524;font-weight:600;text-decoration:none">Voltar ao site</a></div>';
+  }
+  var ok=false;try{var k=document.createElement('canvas');ok=!!k.getContext('webgl2')}catch(e){}
+  if(!ok)semTresD();
+  addEventListener('error',function(e){if(e.message&&/webgl/i.test(e.message))semTresD()});
+})();
+</script>
 
 <script type="module">
 import * as THREE from './vendor/three.module.min.js';
