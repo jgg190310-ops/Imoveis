@@ -136,6 +136,26 @@ h1 em{display:block;font-family:var(--serif);font-style:italic;font-weight:400;l
 .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 62%,rgba(8,22,28,.5));pointer-events:none}
 .mais{margin-top:20px;text-align:center}
 
+/* ---------- nos dois espaços ---------- */
+#nos-dois{background:var(--paper)}
+#nos-dois .wrap{padding-top:0}
+.nd{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(30px,6vw,80px);align-items:center}
+.nd-ft{display:block;width:100%;border:0;padding:0;border-radius:26px;overflow:hidden;aspect-ratio:3/4;max-height:600px;background:#8d8378;box-shadow:var(--sh);cursor:zoom-in}
+.nd-ft img{width:100%;height:100%;object-fit:cover}
+
+/* ---------- vídeos ---------- */
+#videos{background:var(--paper-2)}
+.vds{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:46px}
+.vd-q{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:9/16;background:var(--deep-2);box-shadow:var(--sh)}
+.vd video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.vd-p{position:absolute;inset:0;width:100%;border:0;background:rgba(8,22,28,.16);color:var(--deep);display:flex;align-items:center;justify-content:center;transition:background .25s}
+.vd-p:hover{background:rgba(8,22,28,.04)}
+.vd-p i{width:70px;height:70px;border-radius:50%;background:rgba(255,255,255,.94);display:flex;align-items:center;justify-content:center;box-shadow:0 14px 34px -12px rgba(0,0,0,.6)}
+.vd-p[hidden]{display:none}
+.vd figcaption{padding:14px 4px 0;line-height:1.35}
+.vd b{display:block;font:600 17px var(--sans);letter-spacing:-.02em}
+.vd figcaption span{font-size:16px;color:var(--ink-2)}
+
 /* ---------- como funciona ---------- */
 #como{background:var(--paper-2)}
 .modo{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,80px);margin-top:44px}
@@ -258,7 +278,8 @@ footer b{color:#fff;font-weight:600}
 #viewer.falhou .v-bot .v-chips,#viewer.falhou .v-bot .v-ctrl,#viewer.falhou #vDica{display:none}
 
 @media (max-width:900px){
-  .duo,.sp-grid,.modo,.pl-grid,.loc{grid-template-columns:1fr}
+  .duo,.sp-grid,.modo,.pl-grid,.loc,.nd{grid-template-columns:1fr}
+  .nd-ft{aspect-ratio:1/1;max-height:440px}
   .esp{height:clamp(380px,58vh,520px)}
   .near{grid-template-columns:1fr}
   .grid{grid-template-columns:repeat(2,1fr);gap:10px}
@@ -281,6 +302,9 @@ footer b{color:#fff;font-weight:600}
   .rot3d{font-size:10.5px;padding:3px 8px}
   .rot3d.entrada{display:none}
   .v-chips{-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent);padding-right:26px}
+  .vds{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:-20px;margin-right:-20px;padding:0 20px 34px;scroll-padding:0 20px;scrollbar-width:none}
+  .vds::-webkit-scrollbar{display:none}
+  .vd{flex:0 0 76%;scroll-snap-align:start}
   .ph span{font-size:13px;left:11px;bottom:9px}
   #lbImg{padding:0 8px}
   #lbPrev{left:6px}#lbNext{right:6px}
@@ -300,6 +324,7 @@ footer b{color:#fff;font-weight:600}
     <nav id="nav">
       <a href="#quarto-e-sala">Quarto e sala</a>
       <a href="#suite">Quarto suíte</a>
+      <a href="#videos">Vídeos</a>
       <a href="#planta">Planta 3D</a>
       <a href="#como">Como funciona</a>
       <a href="#perto">Localização</a>
@@ -311,7 +336,7 @@ footer b{color:#fff;font-weight:600}
 </header>
 
 <section id="hero">
-  <div id="heroImg"><picture><source media="(max-aspect-ratio:1/1)" srcset="./fotos/q-sala2.jpg"><img id="imgHero" src="./fotos/q-sala.jpg" alt="Sala do quarto e sala, com sofá-cama de madeira, tapete e abajur aceso" fetchpriority="high"></picture></div>
+  <div id="heroImg"><picture><source media="(max-aspect-ratio:1/1)" srcset="./fotos/q-sala2.jpg"><img id="imgHero" src="./fotos/q-sala.jpg" alt="Sala do quarto e sala, com bicama de madeira, tapete e abajur aceso" fetchpriority="high"></picture></div>
   <div class="hero-in">
     <div class="hero-top" id="heroTxt">
       <p class="eyebrow">Centro · Rio de Janeiro</p>
@@ -331,8 +356,24 @@ footer b{color:#fff;font-weight:600}
     <h2 class="big rise" style="max-width:20ch">Dois espaços, <em>cada um com a sua porta</em></h2>
     <p class="prose rise" style="margin-top:24px">No mesmo endereço, o quarto e sala e o quarto suíte são alugados separadamente. Escolha o que combina com a sua estadia.</p>
     <div class="duo">
-      <a class="esp rise" href="#quarto-e-sala"><div class="pimg" data-k=".5"><img style="object-position:50% 62%" src="./fotos/q-cozinha.jpg" alt="Cozinha do quarto e sala, com arco e fogão" loading="lazy"></div><div class="tx"><h3>Quarto e sala</h3><p>Sala, cozinha equipada, quarto com cama de casal e banheiro.</p><u>Conhecer o quarto e sala</u></div></a>
-      <a class="esp rise" href="#suite"><div class="pimg" data-k="-.5"><img style="object-position:50% 38%" src="./fotos/s-cafe.jpg" alt="Cantinho do café do quarto suíte" loading="lazy"></div><div class="tx"><h3>Quarto suíte</h3><p>Quarto com ar-condicionado, banheiro próprio e cantinho do café.</p><u>Conhecer o quarto suíte</u></div></a>
+      <a class="esp rise" href="#quarto-e-sala"><div class="pimg" data-k=".5"><img style="object-position:50% 62%" src="./fotos/q-cozinha.jpg" alt="Cozinha do quarto e sala, com arco e fogão" loading="lazy"></div><div class="tx"><h3>Quarto e sala</h3><p>Para até 5 pessoas, com sala, cozinha equipada, quarto e banheiro.</p><u>Conhecer o quarto e sala</u></div></a>
+      <a class="esp rise" href="#suite"><div class="pimg" data-k="-.5"><img style="object-position:50% 38%" src="./fotos/s-cafe.jpg" alt="Cantinho do café do quarto suíte" loading="lazy"></div><div class="tx"><h3>Quarto suíte</h3><p>Para até 2 pessoas, com ar-condicionado, banheiro próprio e frigobar.</p><u>Conhecer o quarto suíte</u></div></a>
+    </div>
+  </div>
+</section>
+
+<section id="nos-dois">
+  <div class="wrap">
+    <div class="nd">
+      <button class="nd-ft rise" type="button" id="ndFoto" aria-label="Ampliar foto: Fechadura eletrônica"><img src="./fotos/fechadura.jpg" alt="Fechadura eletrônica instalada na porta do apartamento" loading="lazy"></button>
+      <div>
+        <h2 class="big rise">Entrada com <em>fechadura eletrônica</em></h2>
+        <ul class="fl" style="margin-top:34px">
+          <li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.500" width="10" height="19" rx="2.500"/><path d="M10.500 6.500h.01M13.500 6.500h.01M10.500 9.500h.01M13.500 9.500h.01M10 15h4"/></svg><div><b>Abre com senha</b><span>Sem precisar carregar chave.</span></div></li>
+          <li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9.500a13 13 0 0 1 18 0M6 13a8.500 8.500 0 0 1 12 0M9 16.300a4.300 4.300 0 0 1 6 0M12 19.500h.01"/></svg><div><b>Wi-Fi nos dois espaços</b><span>No quarto e sala e no quarto suíte.</span></div></li>
+          <li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V7M3 14h18v4M21 14v-1.500a3 3 0 0 0-3-3H9V14"/><circle cx="6" cy="10.800" r="1.600"/></svg><div><b>Traga a sua roupa de cama</b><span>Os colchões têm capa, mas lençóis e fronhas não estão incluídos.</span></div></li>
+        </ul>
+      </div>
     </div>
   </div>
 </section>
@@ -342,10 +383,10 @@ footer b{color:#fff;font-weight:600}
     <div class="sp-grid">
       <div>
         <h2 class="big rise">Quarto e sala <em>com cozinha completa</em></h2>
-        <p class="prose rise" style="margin-top:24px">A sala tem sofá-cama de madeira, mesa para duas pessoas e um arco que leva ao recanto do fogão. O quarto fica separado, com cama de casal e um armário grande de correr com espelho.</p>
+        <p class="prose rise" style="margin-top:24px">A sala tem bicama de madeira, mesa para duas pessoas e um arco que leva ao recanto do fogão. O quarto fica separado, com cama queen e um armário grande de correr com espelho.</p>
         <p class="rise"><a class="btn btn-dark" href="#contato" data-esp="Quarto e sala">Consultar o quarto e sala</a></p>
       </div>
-      <ul class="fl"><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M8 6h.01M11 6h.01"/><rect x="8" y="12" width="8" height="6" rx="1"/></svg><div><b>Cozinha para o dia a dia</b><span>Fogão com forno, frigobar, micro-ondas, cafeteira, panelas, pratos, copos e talheres.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M7 10V7a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3"/></svg><div><b>Cama de casal e sofá-cama</b><span>Um no quarto e outro na sala.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="8" rx="2"/><path d="M7 16c0 1.5-1 2-1 3.500M12 16v4M17 16c0 1.500 1 2 1 3.500"/></svg><div><b>Ar-condicionado</b><span>Na sala e no quarto.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 6.500h.01M11 6.500h.01"/></svg><div><b>Máquina de lavar e varal</b><span>Para estadias mais longas.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0"/></svg><div><b>Banheiro com box de vidro</b><span>Com acesso pelo quarto.</span></div></li></ul>
+      <ul class="fl"><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M5 9h14M8 6h.01M11 6h.01"/><rect x="8" y="12" width="8" height="6" rx="1"/></svg><div><b>Cozinha para o dia a dia</b><span>Fogão com forno, frigobar, micro-ondas, cafeteira, panelas, pratos, copos e talheres.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18v-6a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v6M3 18h18M7 10V7a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v3"/></svg><div><b>Até 5 pessoas</b><span>Cama queen no quarto e bicama na sala.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="8" rx="2"/><path d="M7 16c0 1.5-1 2-1 3.500M12 16v4M17 16c0 1.500 1 2 1 3.500"/></svg><div><b>Ar-condicionado</b><span>Na sala e no quarto.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="14" r="4"/><path d="M8 6.500h.01M11 6.500h.01"/></svg><div><b>Máquina de lavar e varal</b><span>Para estadias mais longas.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0"/></svg><div><b>Banheiro com box de vidro</b><span>Com acesso pelo quarto.</span></div></li></ul>
     </div>
     <div class="grid" data-grid="Quarto e sala"></div>
     <p class="mais rise"><button class="btn btn-line" type="button" data-todas="Quarto e sala">Ver todas as fotos</button></p>
@@ -360,10 +401,22 @@ footer b{color:#fff;font-weight:600}
         <p class="prose rise" style="margin-top:24px">Um espaço menor, com entrada só dele. Você chega pelo cantinho do café, passa pelo arco e já está no quarto, com ar-condicionado e banheiro próprio.</p>
         <p class="rise"><a class="btn btn-dark" href="#contato" data-esp="Quarto suíte">Consultar o quarto suíte</a></p>
       </div>
-      <ul class="fl"><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18M14.500 12h.01"/></svg><div><b>Entrada independente</b><span>Sem passar pelo quarto e sala.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="8" rx="2"/><path d="M7 16c0 1.5-1 2-1 3.500M12 16v4M17 16c0 1.500 1 2 1 3.500"/></svg><div><b>Ar-condicionado</b><span>No quarto.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0"/></svg><div><b>Banheiro próprio</b><span>Com box de vidro.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 10h2a2.500 2.500 0 0 1 0 5h-2M8 3v3M12 3v3"/></svg><div><b>Cantinho do café</b><span>Cafeteira e xícaras logo na entrada.</span></div></li></ul>
+      <ul class="fl"><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c.4-3.4 2.600-5.200 5.500-5.200s5.100 1.800 5.500 5.200M16 5.200a3.200 3.200 0 0 1 0 5.600M17.500 14c1.800.7 2.800 2.400 3 5"/></svg><div><b>Até 2 pessoas</b><span>Quarto compacto, com cama de casal.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 21V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v17M3 21h18M14.500 12h.01"/></svg><div><b>Entrada independente</b><span>Sem passar pelo quarto e sala.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="8" rx="2"/><path d="M7 16c0 1.5-1 2-1 3.500M12 16v4M17 16c0 1.500 1 2 1 3.500"/></svg><div><b>Ar-condicionado</b><span>No quarto.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16v4a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM6 12V6a2 2 0 0 1 4 0"/></svg><div><b>Banheiro próprio</b><span>Com box de vidro.</span></div></li><li class="rise"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v6a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4zM16 10h2a2.500 2.500 0 0 1 0 5h-2M8 3v3M12 3v3"/></svg><div><b>Cantinho do café</b><span>Frigobar, cafeteira e xícaras logo na entrada.</span></div></li></ul>
     </div>
     <div class="grid g4" data-grid="Quarto suíte"></div>
     <p class="mais rise"><button class="btn btn-line" type="button" data-todas="Quarto suíte">Ver todas as fotos</button></p>
+  </div>
+</section>
+
+<section id="videos">
+  <div class="wrap">
+    <h2 class="big rise">Veja <em>por dentro</em></h2>
+    <p class="prose rise" style="margin-top:24px">Filmagens dos espaços prontos, do jeito que você vai encontrar.</p>
+    <div class="vds">
+      <figure class="vd rise"><div class="vd-q"><video src="./videos/sala-cozinha.mp4" poster="./videos/sala-cozinha.jpg" preload="none" playsinline muted aria-label="Vídeo: Sala e cozinha, Quarto e sala"></video><button type="button" class="vd-p" aria-label="Assistir ao vídeo: Sala e cozinha, Quarto e sala"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.200v13.600a.8.800 0 0 0 1.200.7l11-6.800a.8.800 0 0 0 0-1.400l-11-6.800a.8.800 0 0 0-1.200.7z"/></svg></i></button></div><figcaption><b>Sala e cozinha</b><span>Quarto e sala, 1 min 29 s</span></figcaption></figure>
+      <figure class="vd rise"><div class="vd-q"><video src="./videos/quarto.mp4" poster="./videos/quarto.jpg" preload="none" playsinline muted aria-label="Vídeo: Quarto, Quarto e sala"></video><button type="button" class="vd-p" aria-label="Assistir ao vídeo: Quarto, Quarto e sala"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.200v13.600a.8.800 0 0 0 1.200.7l11-6.800a.8.800 0 0 0 0-1.400l-11-6.800a.8.800 0 0 0-1.200.7z"/></svg></i></button></div><figcaption><b>Quarto</b><span>Quarto e sala, 30 s</span></figcaption></figure>
+      <figure class="vd rise"><div class="vd-q"><video src="./videos/suite.mp4" poster="./videos/suite.jpg" preload="none" playsinline muted aria-label="Vídeo: Quarto suíte, Espaço completo"></video><button type="button" class="vd-p" aria-label="Assistir ao vídeo: Quarto suíte, Espaço completo"><i><svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.200v13.600a.8.800 0 0 0 1.200.7l11-6.800a.8.800 0 0 0 0-1.400l-11-6.800a.8.800 0 0 0-1.200.7z"/></svg></i></button></div><figcaption><b>Quarto suíte</b><span>Espaço completo, 19 s</span></figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -377,7 +430,7 @@ footer b{color:#fff;font-weight:600}
         <p class="rise" style="margin-top:26px"><button class="btn btn-main" type="button" id="abrir3d">Abrir a planta 3D</button></p>
       </div>
       <div class="pl-card rise" id="card3d" role="button" tabindex="0" aria-label="Abrir a planta 3D">
-        <svg viewBox="-4 -4 92 132" aria-hidden="true"><rect x="0" y="12" width="36" height="50" fill="#e4dccd" stroke="#fbf8f1" stroke-width="1.1"/><rect x="23" y="0" width="13" height="12" fill="#ece6da" stroke="#fbf8f1" stroke-width="1.1"/><rect x="36" y="50" width="16" height="12" fill="#e4dccd" stroke="#fbf8f1" stroke-width="1.1"/><rect x="36" y="12" width="30" height="38" fill="#d9b88f" stroke="#fbf8f1" stroke-width="1.1"/><rect x="66" y="12" width="18" height="15" fill="#bcb7ac" stroke="#fbf8f1" stroke-width="1.1"/><rect x="66" y="27" width="18" height="23" fill="#f1efe9" stroke="#fbf8f1" stroke-width="1.1"/><rect x="16" y="76" width="28" height="30" fill="#d9b88f" stroke="#fbf8f1" stroke-width="1.1"/><rect x="16" y="106" width="20" height="18" fill="#d9b88f" stroke="#fbf8f1" stroke-width="1.1"/><rect x="44" y="76" width="19" height="26" fill="#f1efe9" stroke="#fbf8f1" stroke-width="1.1"/><g stroke="#0b2128" stroke-width="1.7"><path d="M36 51.500V60.500M24 12H33.500M38 50H46.500M66 15V23M66 29.500V37M24 106H34M44 93V100.500"/></g><g stroke="#e0a070" stroke-width="1.4" stroke-linecap="round"><path d="M7 12H19M24.500 0H34.500M45 12H58M68 12H82M84 30V36M23 76H35M52 76H58"/></g><g stroke="#e0a070" stroke-width="2.200"><path d="M39.500 62H48M19 124H27.500"/></g><g font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="600" fill="#14282e" text-anchor="middle" font-size="4"><text x="18" y="40">Sala</text><text x="29.5" y="7.5" font-size="2.900">Cozinha</text><text x="51" y="32">Quarto</text><text x="75" y="41" font-size="3.200">Banheiro</text><text x="75" y="20.5" font-size="3.200">Varal</text><text x="30" y="91">Quarto</text><text x="26" y="116" font-size="3.400">Café</text><text x="53.5" y="90" font-size="3.200">Banheiro</text></g><g font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="600" fill="#e9d3a8" font-size="4.600"><text x="0" y="69.500">Quarto e sala</text><text x="40" y="115">Quarto suíte</text></g></svg>
+        <svg viewBox="-4 -4 92 132" aria-hidden="true"><rect x="0" y="12" width="36" height="50" fill="#e4dccd" stroke="#fbf8f1" stroke-width="1.1"/><rect x="23" y="0" width="13" height="12" fill="#ece6da" stroke="#fbf8f1" stroke-width="1.1"/><rect x="36" y="50" width="16" height="12" fill="#e4dccd" stroke="#fbf8f1" stroke-width="1.1"/><rect x="36" y="12" width="30" height="38" fill="#d9b88f" stroke="#fbf8f1" stroke-width="1.1"/><rect x="66" y="12" width="18" height="15" fill="#bcb7ac" stroke="#fbf8f1" stroke-width="1.1"/><rect x="66" y="27" width="18" height="23" fill="#f1efe9" stroke="#fbf8f1" stroke-width="1.1"/><rect x="16" y="76" width="28" height="30" fill="#d9b88f" stroke="#fbf8f1" stroke-width="1.1"/><rect x="16" y="106" width="20" height="18" fill="#d9b88f" stroke="#fbf8f1" stroke-width="1.1"/><rect x="44" y="76" width="19" height="26" fill="#f1efe9" stroke="#fbf8f1" stroke-width="1.1"/><g stroke="#0b2128" stroke-width="1.7"><path d="M36 51.500V60.500M24 12H33.500M38 50H46.500M66 15V23M66 29.500V37M24 106H34M44 93V100.500"/></g><g stroke="#e0a070" stroke-width="1.4" stroke-linecap="round"><path d="M7 12H19M24.500 0H34.500M45 12H58M68 12H82M84 30V36M23 76H35M52 76H58"/></g><g stroke="#e0a070" stroke-width="2.200"><path d="M39.500 62H48M24 124H32.500"/></g><g font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="600" fill="#14282e" text-anchor="middle" font-size="4"><text x="18" y="40">Sala</text><text x="29.5" y="7.5" font-size="2.900">Cozinha</text><text x="51" y="32">Quarto</text><text x="75" y="41" font-size="3.200">Banheiro</text><text x="75" y="20.5" font-size="3.200">Varal</text><text x="30" y="91">Quarto</text><text x="26" y="116" font-size="3.400">Café</text><text x="53.5" y="90" font-size="3.200">Banheiro</text></g><g font-family="Bricolage Grotesque,system-ui,sans-serif" font-weight="600" fill="#e9d3a8" font-size="4.600"><text x="0" y="69.500">Quarto e sala</text><text x="40" y="115">Quarto suíte</text></g></svg>
         <button class="btn btn-glass" type="button" tabindex="-1">Abrir em 3D</button>
       </div>
     </div>
@@ -403,6 +456,7 @@ footer b{color:#fff;font-weight:600}
         <ul>
           <li>Cada espaço é alugado separado, <b>mobiliado, do jeito que está nas fotos</b>.</li>
           <li><b>Condomínio, luz, gás, água e internet</b> já incluídos no valor.</li>
+          <li><b>Duas faxinas por mês</b> incluídas, nos dois espaços.</li>
           <li>Valores direto com a Suze.</li>
         </ul>
       </div>
@@ -511,12 +565,13 @@ var A = 'Quarto e sala', B = 'Quarto suíte';
 var FOTOS = [
   ['q-sala',A,'Sala',1,'largo'],
   ['q-mesa',A,'Mesa para dois',1],
-  ['q-quarto',A,'Quarto',1],
-  ['q-armario',A,'Armário com espelho',1],
+  ['q-quarto2',A,'Quarto com cama queen',1],
+  ['q-armario2',A,'Armário com espelho',1],
   ['q-cozinha',A,'Cozinha',1],
   ['q-copa',A,'Frigobar e micro-ondas',1],
   ['q-pia',A,'Bancada e pia',1],
-  ['q-banho',A,'Banheiro',1],
+  ['q-banho2',A,'Banheiro com lavadora',1],
+  ['q-porta',A,'Porta do banheiro com papel de parede',0],
   ['q-sala2',A,'Sala vista da janela',0],
   ['q-fogao',A,'Fogão com forno',1,'so-m'],
   ['q-louca',A,'Pratos e copos',0],
@@ -524,10 +579,13 @@ var FOTOS = [
   ['q-talheres',A,'Talheres',0],
   ['q-cortina',A,'Janela do quarto',0],
   ['s-cama',B,'Cama e ar-condicionado',1],
-  ['s-cafe',B,'Cantinho do café',1],
+  ['s-frigobar',B,'Frigobar e cafeteira',1],
   ['s-banho',B,'Banheiro',1],
   ['s-pia',B,'Pia e espelho',1],
-  ['s-box',B,'Box de vidro',0]
+  ['s-cabeceira',B,'Cabeceira da cama',0],
+  ['s-cafe',B,'Cantinho do café',0],
+  ['s-box',B,'Box de vidro',0],
+  ['fechadura','Os dois espaços','Fechadura eletrônica',0]
 ];
 function src(id, w){ return (w <= 720 ? './fotos/t/' : './fotos/') + id + '.jpg'; }
 </script>
@@ -627,6 +685,17 @@ function src(id, w){ return (w <= 720 ? './fotos/t/' : './fotos/') + id + '.jpg'
     }
   });
 
+  $('#ndFoto').addEventListener('click', function(){ abreLb(FOTOS.length - 1); });
+
+  /* ----- vídeos: toca um por vez ----- */
+  var vids = $$('.vd');
+  vids.forEach(function(c){
+    var v = $('video', c), p = $('.vd-p', c);
+    p.addEventListener('click', function(){ p.hidden = true; v.controls = true; var t = v.play(); if (t && t.catch) t.catch(function(){ p.hidden = false; v.controls = false; }); });
+    v.addEventListener('play', function(){ vids.forEach(function(o){ var w = $('video', o); if (w !== v) w.pause(); }); });
+    v.addEventListener('ended', function(){ v.controls = false; p.hidden = false; v.load(); });
+  });
+
   /* ----- pedido de datas ----- */
   var dIn = $('#dIn'), dOut = $('#dOut'), aviso = $('#aviso'), AV = aviso.textContent;
   function iso(d){ return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
@@ -685,7 +754,7 @@ function src(id, w){ return (w <= 720 ? './fotos/t/' : './fotos/') + id + '.jpg'
     if (plan) { go(); return; }
     if (carregando) return;
     carregando = true; viewer.classList.remove('falhou');
-    import('./planta3d.js?v=3').then(function(m){
+    import('./planta3d.js?v=4').then(function(m){
       try { plan = m.criar(host); monta(); go(); }
       catch (e) { falha(e); }
       carregando = false;

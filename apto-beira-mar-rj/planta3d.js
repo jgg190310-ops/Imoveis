@@ -17,7 +17,7 @@ const AMBIENTES = [
   { id: 'banhoA',   nome: 'Banheiro',       c: [7.5, 4.0] },
   { id: 'servico',  nome: 'Varal',          c: [7.5, 1.95] },
   { id: 'dormir',   nome: 'Cama e ar',      c: [3.0, 9.0] },
-  { id: 'cafe',     nome: 'Cantinho do café', c: [2.6, 11.4] },
+  { id: 'cafe',     nome: 'Café e frigobar', c: [2.6, 11.4] },
   { id: 'banhoB',   nome: 'Banheiro da suíte', c: [5.4, 8.9] }
 ];
 
@@ -226,7 +226,7 @@ export function criar(host, labelsHost) {
   ext('z', 4.4, 10.2, 10.6, [], 1, 0, 4.4, 10.4);
   ext('x', 10.6, 3.6, 4.4, [], 0, 1, 4.0, 10.6);
   ext('z', 3.6, 10.6, LZ, [], 1, 0, 3.6, 11.5);
-  ext('x', LZ, 1.6, 3.6, [PT(1.9, 2.75)], 0, 1, 2.6, LZ);
+  ext('x', LZ, 1.6, 3.6, [PT(2.4, 3.25)], 0, 1, 2.6, LZ);
   ext('z', 1.6, 7.6, LZ, [], -1, 0, 1.6, 10);
 
   // ----- paredes internas (meia altura, pra enxergar dentro) -----
@@ -317,8 +317,16 @@ export function criar(host, labelsHost) {
   caixa(0.17, 0.24, 0.17, M.preto, 1.98, 0.71, 11.4);
   for (const dz of [-0.12, -0.02]) cil(0.035, 0.028, 0.07, M.branco, 2.0, 0.625, 11.2 + dz, tudo, 12);
 
+  caixa(0.5, 0.84, 0.5, M.branco, 1.95, 0.42, 12.0);  // B: frigobar
+
   // ----- A: varal -----
   for (const dz of [-0.45, -0.15, 0.15, 0.45]) caixa(1.3, 0.015, 0.015, M.aluminio, 7.5, 2.2, 1.95 + dz, tudo, false);
+
+  // ----- A: porta de correr do banheiro, com papel de parede claro -----
+  caixa(0.05, HI - 0.02, 0.78, new THREE.MeshStandardMaterial({ roughness: 0.9, map: textura(128, 128, (g, w, h) => {
+    g.fillStyle = '#d9cec2'; g.fillRect(0, 0, w, h); g.strokeStyle = '#f3efe9'; g.lineWidth = 5;
+    for (const [x, y] of [[32, 32], [96, 96], [96, 32], [32, 96]]) { g.beginPath(); g.arc(x, y, 18, 0.4, 5.2); g.stroke(); g.beginPath(); g.arc(x + 6, y - 4, 7, 2, 6); g.stroke(); }
+  }, 2, 3) }), 6.5, HI / 2, 4.05);
 
   // ----- banheiros -----
   function banheiro(vx, vz, px, pz, bx, bz, bw, bd, abreX) {
@@ -352,7 +360,7 @@ export function criar(host, labelsHost) {
   }
   for (const a of AMBIENTES) if (!a.grupo) rotulos[a.id] = rotulo(a.nome, a.c[0], 0.05, a.c[1]);
   rotulo('Entrada', 4.4, 0.4, 6.6, 'entrada');
-  rotulo('Entrada', 2.3, 0.4, 12.9, 'entrada');
+  rotulo('Entrada', 2.8, 0.4, 12.9, 'entrada');
 
 
   // ----- câmera -----
@@ -388,7 +396,7 @@ export function criar(host, labelsHost) {
       controls.minAzimuthAngle = 0; controls.maxAzimuthAngle = 0;
       controls.enableRotate = false; controls.maxPolarAngle = 0.02; controls.minPolarAngle = 0;
       const largo = (host.clientWidth || 390) > (host.clientHeight || 800), dz = largo ? 1.6 : 0;
-      ir(new THREE.Vector3(POSPL.x, largo ? 27 : 24, POSPL.z + dz), new THREE.Vector3(LX / 2, 0, LZ / 2 + dz), voar ? 1.0 : 0.01);
+      ir(new THREE.Vector3(POSPL.x, largo ? 32 : 24, POSPL.z + dz), new THREE.Vector3(LX / 2, 0, LZ / 2 + dz), voar ? 1.0 : 0.01);
     } else {
       controls.minAzimuthAngle = -Infinity; controls.maxAzimuthAngle = Infinity;
       controls.enableRotate = true; controls.maxPolarAngle = 1.42; controls.minPolarAngle = 0;
